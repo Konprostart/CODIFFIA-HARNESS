@@ -20,7 +20,7 @@ class GitTagCommandTest {
     val tmp = TemporaryFolder()
 
     private fun shell(command: String): Pair<Int, String> {
-        val process = ProcessBuilder("/system/bin/sh", "-c", command)
+        val process = ProcessBuilder("bash", "-c", command)
             .directory(tmp.root)
             .redirectErrorStream(true)
             .start()

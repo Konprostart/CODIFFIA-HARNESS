@@ -359,6 +359,9 @@ class AppContainer(val appContext: Context) {
         deviceAccess = deviceAccess,
         // Declared below; resolved on each call, after construction.
         pullRequests = { githubRepositories },
+        githubReleases = { com.androidharness.app.github.GitHubReleases(github.api) },
+        githubRepository = { runCatching { githubRepositories.originRepository() }.getOrNull() },
+        githubToken = { runCatching { github.accessToken() }.getOrNull() },
         sessionMessages = { sessions.messages(it) },
         appSettings = settings,
         plugins = pluginManager,

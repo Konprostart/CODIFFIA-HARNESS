@@ -82,13 +82,27 @@ class GitHubReleaseTool(
      * True when [tag] names [versionName]. Accepts a leading v, matching what `git_tag` and
      * the release notes already use, and compares the numeric core so v1.0 == 1.0.
      */
-    private fun tagMatchesVersion(tag: String, versionName: String): Boolean {
-        fun core(value: String): String =
-            value.trim().removePrefix("v").removePrefix("V").substringBefore('-').substringBefore('+').trim()
-        if (core(tag) == core(versionName)) return true
-        // A tag that only carries a different numeric core is a real mismatch; a tag with no
-        // parsable core (for example a codename) is left to the user.
-        return core(tag).toDoubleOrNull() == null
+    internal fun tagMatchesVersion(tag: String, versionName: String): Boolean {
+        // Compare the numeric core part by part so 1.0 and 1.0.0 agree, which a plain
+        // string comparison would wrongly reject.
+        val wanted = versionParts(versionName) ?: return true
+        val claimed = versionParts(tag) ?: return true
+        val size = maxOf(wanted.size, claimed.size)
+        for (index in 0 until size) {
+            val a = claimed.getOrElse(index) { 0 }
+            val b = wanted.getOrElse(index) { 0 }
+            if (a != b) return false
+        }
+        return true
+    }
+
+    /** The dotted numeric core of a version, ignoring a leading v and any -/+ suffix. */
+    internal fun versionParts(value: String): List<Int>? {
+        val core = value.trim().removePrefix("v").removePrefix("V")
+            .substringBefore('-').substringBefore('+').trim()
+        if (core.isEmpty()) return null
+        val parts = core.split('.').map { it.toIntOrNull() ?: return null }
+        return parts
     }
 
     private suspend fun publish(

@@ -103,7 +103,7 @@
     <string name="backup_chat_password_label">Mot de passe de la sauvegarde</string>
     <string name="backup_chat_password_hint">Ajoutez un mot de passe pour chiffrer cette sauvegarde. Une sauvegarde non chiffrée peut être lue par quiconque copie le fichier.</string>
     <string name="backup_chat_encrypted_note">Cette sauvegarde est chiffrée avec votre mot de passe. Conservez-le : sans lui, la restauration est impossible.</string>
-    <string name="backup_chat_unencrypted_warning">Cette sauvegarde n'est PAS chiffrée. Désactivez l'option des images pour activer le chiffrement.</string>
+    <string name="backup_chat_unencrypted_warning">Cette sauvegarde n\'est PAS chiffrée. Désactivez l\'option des images pour activer le chiffrement.</string>
     <string name="backup_chat_password_prompt_title">Sauvegarde chiffrée</string>
     <string name="backup_chat_password_unlock">Déverrouiller la sauvegarde</string>
 </resources>

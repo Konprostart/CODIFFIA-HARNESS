@@ -63,6 +63,7 @@ jobs:
           CODIFFIA_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
           CODIFFIA_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
           CODIFFIA_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          CODIFFIA_GITHUB_CLIENT_ID: ${{ secrets.CODIFFIA_GITHUB_CLIENT_ID }}
         run: ./gradlew :app:assembleRelease --no-daemon --stacktrace
 
       - name: Verify signature and print fingerprint

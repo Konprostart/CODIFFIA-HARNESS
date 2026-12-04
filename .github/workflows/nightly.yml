@@ -47,6 +47,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y glslc
 
       - name: Run unit tests
+        env:
+          CODIFFIA_GITHUB_CLIENT_ID: ${{ secrets.CODIFFIA_GITHUB_CLIENT_ID }}
         run: ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace
 
       - name: Upload test report (on failure)
@@ -57,6 +59,8 @@ jobs:
           path: app/build/reports/tests/testDebugUnitTest
 
       - name: Build debug APK
+        env:
+          CODIFFIA_GITHUB_CLIENT_ID: ${{ secrets.CODIFFIA_GITHUB_CLIENT_ID }}
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Stamp APK with date + commit

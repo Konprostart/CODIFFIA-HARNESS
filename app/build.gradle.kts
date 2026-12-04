@@ -25,9 +25,12 @@ val pinnedNdk = "27.2.12479018"
 val githubBuildProperties = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
-// Load only from the ignored local build settings; never from public CI variables.
-// Device Flow never embeds an OAuth client secret or auth backend.
+// Prefer the ignored local build settings; CI supplies the same public value through
+// CODIFFIA_GITHUB_CLIENT_ID. The Client ID is not a secret: Device Flow embeds it in
+// every APK and never uses a client secret or an auth backend.
+// GitHub rejects workflow secret names that start with GITHUB_, hence the prefix.
 val githubClientId = githubBuildProperties.getProperty("GITHUB_CLIENT_ID", "")
+    .ifBlank { System.getenv("CODIFFIA_GITHUB_CLIENT_ID").orEmpty() }
 val distributionChannel = providers.gradleProperty("distribution").getOrElse("github")
 require(distributionChannel in setOf("github", "play")) { "distribution must be github or play" }
 require(githubClientId.matches(Regex("[A-Za-z0-9]*"))) { "Invalid GitHub OAuth Client ID" }

@@ -534,7 +534,8 @@ class GitTagTool(
                     val exists = "git $GIT_BASE_ARGS rev-parse -q --verify ${"refs/tags/$name".shellQuote()} >/dev/null 2>&1"
                     val tag = if (message.isEmpty()) gitCmd("tag ${if (force) "-f " else ""}${name.shellQuote()} ${ref.shellQuote()}")
                     else gitCmd("tag ${if (force) "-f " else ""}-a ${name.shellQuote()} -m ${message.shellQuote()} ${ref.shellQuote()}")
-                    val guard = if (force) "" else "$exists && { echo "Tag '$name' already exists. Pass force=true to move it."; exit 1; }; "
+                    val guard = if (force) "" else
+                        "$exists && { echo ${"'Tag '$name' already exists. Pass force=true to move it.'".shellQuote()}; exit 1; }; "
                     "$guard$tag"
                 }
                 "delete" -> gitCmd("tag -d ${tagName(rawName).shellQuote()}")

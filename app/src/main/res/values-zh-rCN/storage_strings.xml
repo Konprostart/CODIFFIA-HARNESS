@@ -88,7 +88,7 @@
     <string name="storage_role_canvas">Canvas</string>
     <string name="storage_role_canvas_note">Canvas 画板及其图片</string>
     <string name="storage_role_settings">设置和配置</string>
-    <string name="storage_role_settings_note">偏好设置和 harness 配置</string>
+    <string name="storage_role_settings_note">偏好设置和 CODIFFIA HARNESS 配置</string>
     <string name="storage_role_scratch">Shell 暂存空间</string>
     <string name="storage_role_scratch_note">Shell 命令的临时工作文件夹</string>
     <string name="storage_role_router">9router</string>

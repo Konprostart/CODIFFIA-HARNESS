@@ -64,7 +64,7 @@ jobs:
         run: |
           STAMP=$(date -u +%Y%m%d-%H%M)
           SHA=$(git rev-parse --short HEAD)
-          NAME="AndroidHarness-${STAMP}-${SHA}-debug.apk"
+          NAME="CODIFFIA-HARNESS-${STAMP}-${SHA}-debug.apk"
           mkdir dist && cp app/build/outputs/apk/debug/app-debug.apk "dist/${NAME}"
           cp app/build/outputs/gpuRuntime/debug/*.gz dist/
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
@@ -74,13 +74,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GPU_RUNTIME_PUBLISH_TOKEN }}
         run: |
           if [ -z "${GH_TOKEN:-}" ]; then
-            echo 'GPU packages are included in the build artifact. Publish them from AH-GPU-Runtime, or configure GPU_RUNTIME_PUBLISH_TOKEN for automatic cross-repository uploads.'
+            echo 'GPU packages are included in the build artifact. Publish them from CODIFFIA-GPU-RUNTIME, or configure GPU_RUNTIME_PUBLISH_TOKEN for automatic cross-repository uploads.'
             exit 0
           fi
-          if ! gh release view 1 --repo Sanuu7/AH-GPU-Runtime >/dev/null 2>&1; then
-            gh release create 1 --repo Sanuu7/AH-GPU-Runtime --title 'Optional local GPU runtime' --notes 'Verified GPU packages downloaded by AndroidHarness when requested.' --latest=false
+          if ! gh release view 1 --repo Konprostart/CODIFFIA-GPU-RUNTIME >/dev/null 2>&1; then
+            gh release create 1 --repo Konprostart/CODIFFIA-GPU-RUNTIME --title 'Optional local GPU runtime' --notes 'Verified GPU packages downloaded by CODIFFIA HARNESS when requested.' --latest=false
           fi
-          gh release upload 1 --repo Sanuu7/AH-GPU-Runtime app/build/outputs/gpuRuntime/debug/*.gz --clobber
+          gh release upload 1 --repo Konprostart/CODIFFIA-GPU-RUNTIME app/build/outputs/gpuRuntime/debug/*.gz --clobber
 
       - name: Upload artifact (Actions tab, kept 30 days)
         uses: actions/upload-artifact@v7

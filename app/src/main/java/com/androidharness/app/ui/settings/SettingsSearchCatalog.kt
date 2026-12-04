@@ -100,7 +100,7 @@ internal val settingsControlEntries: List<SettingsSearchEntry> = listOfNotNull(
         R.string.settings_language_contribute_title,
         R.string.settings_language_contribute_description,
         SettingsPage.LANGUAGE,
-        "translation translate contribute community poeditor language",
+        "translation translate contribute community language",
         anchor = R.string.settings_language_contribute_title,
     ),
     SettingsSearchEntry(
@@ -492,7 +492,7 @@ internal val settingsControlEntries: List<SettingsSearchEntry> = listOfNotNull(
         R.string.settings_search_author_title,
         R.string.settings_search_author_desc,
         SettingsPage.ABOUT,
-        "sanuu github repository maintainer source code",
+        "konprostart github repository maintainer source code",
     ),
 
     // Environment

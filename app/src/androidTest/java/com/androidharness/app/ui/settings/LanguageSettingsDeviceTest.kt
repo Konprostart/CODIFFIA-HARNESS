@@ -496,38 +496,6 @@ class LanguageSettingsDeviceTest {
         }
     }
 
-    @Test fun contributionButtonOpensThePublicProjectAtLargeFont() {
-        var opened: String? = null
-        var action = ""
-        ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
-            scenario.onActivity { activity ->
-                action = activity.getString(R.string.settings_language_contribute_action)
-                activity.setContent {
-                    val density = LocalDensity.current.density
-                    CompositionLocalProvider(
-                        LocalDensity provides Density(density, 1.5f),
-                        LocalUriHandler provides object : UriHandler {
-                            override fun openUri(uri: String) { opened = uri }
-                        },
-                    ) {
-                        HarnessTheme(dynamicColor = false) {
-                            Surface {
-                                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                                    verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                                    LanguageSection()
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            scrollTo(action)
-            screenshot("language-contribute-150-percent.png")
-            click(action)
-            assertEquals("https://poeditor.com/join/project/ZPbHNa9WWc", opened)
-        }
-    }
-
     private fun openLanguage(scenario: ActivityScenario<MainActivity>) {
         scenario.onActivity { container.pendingSettingsScroll.value = "language" }
     }

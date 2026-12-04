@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"வழங்குநரை இணைக்கவும்"</string>
     <string name="ui_start_with_an_idea_or_create_a">"ஒரு யோசனையுடன் தொடங்கவும் அல்லது புதிய திட்டத்தை உருவாக்கவும்."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"தொடங்குவதற்கு OpenAI, Anthropic அல்லது Gemini க்கான API விசையைச் சேர்க்கவும்."</string>
-    <string name="ui_open_buy_me_a_coffee">"பை மீ எ காபியைத் திறக்கவும்"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"உலாவி இல்லை. நன்கொடை வழங்க buymeacoffee.com/sanuj7 ஐப் பார்வையிடவும்."</string>
-    <string name="ui_donate">"தானம் செய்"</string>
     <string name="ui_help_us_keep_building">"தொடர்ந்து கட்ட உதவுங்கள்"</string>
     <string name="ui_open_navigation">"வழிசெலுத்தலைத் திறக்கவும்"</string>
     <string name="ui_forked_session">"முட்கரண்டி அமர்வு"</string>
@@ -1633,8 +1630,6 @@
         <item quantity="other">"%1$d வரிசைகள்"</item>
     </plurals>
     <string name="voice_transcribing">"படியெடுத்தல்…"</string>
-    <string name="donate_funding_message">"CODIFFIA HARNESS மேம்பாட்டைத் தொடர எங்களிடம் நிதி குறைவாக உள்ளது. உங்கள் ஆதரவு நாங்கள் தொடர்ந்து கட்டமைக்க உதவுகிறது."</string>
-    <string name="donate_dismiss_message">"நன்கொடை செய்தியை நிராகரி"</string>
     <string name="background_settings_title">"பின்னணி மற்றும் அறிவிப்புகள்"</string>
     <string name="background_settings_description">"பின்னணி வேலை மற்றும் அறிவிப்புகளை நிர்வகிக்கவும்."</string>
     <string name="background_run_title">"பின்னணியில் இயக்கவும்"</string>
@@ -1646,7 +1641,7 @@
     <string name="background_run_blocked">"பின்னணி இயக்கம் முடக்கப்பட்டுள்ளது. ஒரு பணியைத் தொடங்க அல்லது தொடர CODIFFIA HARNESS ஐத் திறக்கவும்."</string>
     <string name="background_service_notice">"பின்னணி சேவை இயங்குகிறது"</string>
     <string name="local_gpu_download_title">"GPU ஆதரவு"</string>
-    <string name="local_gpu_runtime_repository">"ஆதாரம்: Sanuu7/AH-GPU-இயக்க நேரம்"</string>
+    <string name="local_gpu_runtime_repository">"ஆதாரம்: Konprostart/CODIFFIA-GPU-RUNTIME"</string>
     <string name="local_gpu_delivery_play">"Google Play மூலம் பாதுகாப்பாக நிறுவப்பட்டது."</string>
     <string name="local_gpu_delivery_github">"GitHub இலிருந்து இந்தப் பயன்பாடு மற்றும் சாதனத்துடன் பொருந்தக்கூடிய GPU தொகுப்பைப் பதிவிறக்குகிறது."</string>
     <string name="local_gpu_optional_download">"விருப்பமான பதிவிறக்கம். CPU அனுமானம் அது இல்லாமல் செயல்படுகிறது; நிறுவிய பின் GPU ஆதரவு ஆஃப்லைனில் இருக்கும்."</string>
@@ -1802,10 +1797,6 @@
     <string name="local_thinking_on">"சிந்தனை மாதிரி · கோரிக்கை பகுத்தறிவு"</string>
     <string name="local_thinking_direct">"சிந்திக்காத மாதிரி · நேரடியான பதில்கள்"</string>
     <string name="local_thinking_help">"மாதிரி டெம்ப்ளேட்டிலிருந்து சிந்தனை மாதிரி பகுத்தறிவைக் கோருகிறது. அரட்டையின் சிந்தனை சுவிட்சை தானியங்கு பின்பற்றுகிறது. சிந்திக்காதவர் நேரடியான பதிலைக் கோருகிறார். சில மாதிரிகள் இந்த கோரிக்கையை புறக்கணிக்கலாம்; அங்கீகரிக்கப்பட்ட சிந்தனை குறிப்பான்கள் இன்னும் தனித்தனியாக காட்டப்படுகின்றன."</string>
-    <string name="discord_join_title">"எங்கள் Discord சமூகத்தில் சேரவும்"</string>
-    <string name="discord_join_subtitle">"உதவி பெறுங்கள், கருத்துகளைப் பகிருங்கள், மற்ற பயனர்களைச் சந்தியுங்கள்"</string>
-    <string name="discord_open_invite">"Discord அழைப்பைத் திற"</string>
-    <string name="discord_no_browser">"எந்த உலாவியும் இல்லை. சேர discord.gg/NdC5K3XeWF-ஐப் பார்வையிடவும்."</string>
     <string name="lms_applies_next_reply">"மாற்றங்கள் அடுத்த பதிலுக்குப் பொருந்தும்."</string>
     <string name="lms_memory_title">"அரட்டை நினைவகம்"</string>
     <string name="lms_memory_help">"மாதிரி உரையாடலின் எவ்வளவை நினைவில் வைத்திருக்க முடியும். அதிக நினைவகம் நீண்ட அரட்டைகளைக் கையாளும் ஆனால் அதிக RAM பயன்படுத்தும்."</string>

@@ -124,7 +124,7 @@ class GitHubAuth(
         signIn = scope.launch {
                 _state.value = _state.value.copy(busy = true, message = "Requesting a sign-in code…")
                 try {
-                    check(clientId.isNotBlank()) { "This build has no GitHub Client ID. Use a personal access token, or configure GITHUB_CLIENT_ID when building the app." }
+                    check(clientId.isNotBlank()) { "This build has no GitHub Client ID. Use a personal access token, or configure GITHUB_CLIENT_ID when building the app (see the README section \"Building with your own OAuth app\")." }
                     val body = api.form("/login/device/code", mapOf("client_id" to clientId,
                         "scope" to if (workflow) "repo workflow offline_access" else "repo offline_access"))
                     check(body.string("error") == null) { oauthError(body.string("error"), body.string("error_description")) }

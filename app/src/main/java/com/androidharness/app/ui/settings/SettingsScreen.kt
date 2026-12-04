@@ -2811,16 +2811,16 @@ private fun UpdatesCard(container: AppContainer) {
 // About
 // ---------------------------------------------------------------------------
 
-private const val AUTHOR_URL = "https://github.com/Sanuu7"
-private const val REPO_URL = "https://github.com/Sanuu7/AndroidHarness"
-private const val LICENSE_URL = "https://github.com/Sanuu7/AndroidHarness/blob/main/LICENSE"
+private const val AUTHOR_URL = "https://github.com/Konprostart"
+private const val REPO_URL = "https://github.com/Konprostart/CODIFFIA-HARNESS"
+private const val LICENSE_URL = "https://github.com/Konprostart/CODIFFIA-HARNESS/blob/main/LICENSE"
 
 /** Installed version, shared by the About page and the update card. */
 private fun appVersionLabel(context: Context): String = runCatching {
     context.packageManager.getPackageInfo(context.packageName, 0).versionName
 }.getOrNull().orEmpty().ifBlank { "?" }
 
-/** A project AndroidHarness leans on, listed on the About page. */
+/** A project CODIFFIA HARNESS leans on, listed on the About page. */
 private data class Credit(val name: String, val role: String, val url: String)
 
 private val BUILT_WITH = listOf(
@@ -2885,8 +2885,8 @@ private fun AboutSection(container: AppContainer) {
     SettingsPanel(Modifier.fillMaxWidth()) {
         SettingsRow(
             leading = { GitHubMark() },
-            title = "Sanuu",
-            subtitle = "github.com/Sanuu7",
+            title = "Konprostart",
+            subtitle = "github.com/Konprostart",
             onClick = { open(AUTHOR_URL) },
             divider = true,
             trailing = { ExternalLinkIcon() },
@@ -2896,7 +2896,7 @@ private fun AboutSection(container: AppContainer) {
                 Icon(Icons.Rounded.Code, contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(22.dp))
             },
             title = stringResource(R.string.settings_about_source),
-            subtitle = "github.com/Sanuu7/AndroidHarness",
+            subtitle = "github.com/Konprostart/CODIFFIA-HARNESS",
             onClick = { open(REPO_URL) },
             trailing = { ExternalLinkIcon() },
         )

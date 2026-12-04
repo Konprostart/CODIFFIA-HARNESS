@@ -1,34 +1,26 @@
 package com.androidharness.app.ui.settings
 
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import com.androidharness.app.R
-import com.androidharness.app.ui.common.FilledTonalButton
 import com.androidharness.app.ui.common.RadioButton
-
-internal const val TRANSLATION_PROJECT_URL = "https://poeditor.com/join/project/ZPbHNa9WWc"
 
 @Composable
 internal fun LanguageSection() {
     val locales = AppCompatDelegate.getApplicationLocales()
     val selected = selectedAppLanguageTag(locales[0])
     val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
     val languages = listOf(
         "" to R.string.settings_language_system,
         "en" to R.string.settings_language_english,
@@ -101,15 +93,6 @@ internal fun LanguageSection() {
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                FilledTonalButton(onClick = {
-                    runCatching { uriHandler.openUri(TRANSLATION_PROJECT_URL) }.onFailure {
-                        Toast.makeText(context, R.string.settings_language_link_failed, Toast.LENGTH_LONG).show()
-                    }
-                }) {
-                    Icon(Icons.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.settings_language_contribute_action))
-                }
                 Text(
                     stringResource(R.string.settings_language_contribute_release_note),
                     style = MaterialTheme.typography.bodySmall,

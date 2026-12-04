@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"Hubungkan penyedia"</string>
     <string name="ui_start_with_an_idea_or_create_a">"Mulai dengan ide atau buat proyek baru."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Tambahkan kunci API OpenAI, Anthropic, atau Gemini untuk memulai."</string>
-    <string name="ui_open_buy_me_a_coffee">"Buka Buy Me a Coffee"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Tidak ada peramban. Kunjungi buymeacoffee.com/sanuj7 untuk berdonasi."</string>
-    <string name="ui_donate">"Donasi"</string>
     <string name="ui_help_us_keep_building">"Bantu kami terus mengembangkan"</string>
     <string name="ui_open_navigation">"Buka navigasi"</string>
     <string name="ui_forked_session">"Sesi hasil percabangan"</string>
@@ -1259,7 +1256,7 @@
     <string name="ui_optional_keeps_long_runs_alive_on_aggressive">"Opsional: menjaga eksekusi panjang di perangkat dengan pembatasan ketat"</string>
     <string name="ui_ready_to_begin">"Siap memulai"</string>
     <string name="ui_allow_storage_access_to_begin">"Izinkan akses penyimpanan untuk memulai"</string>
-    <string name="ui_start_harness">"Mulai harness"</string>
+    <string name="ui_start_harness">"Mulai CODIFFIA HARNESS"</string>
     <string name="ui_optional">"Opsional"</string>
     <string name="ui_model_activity_and_ai_code_changes">"Aktivitas model dan perubahan kode AI"</string>
     <string name="ui_model_activity">"AKTIVITAS MODEL"</string>
@@ -1624,8 +1621,6 @@
     <plurals name="answer_table_columns"><item quantity="other">"%1$d kolom"</item></plurals>
     <plurals name="answer_table_rows"><item quantity="other">"%1$d baris"</item></plurals>
     <string name="voice_transcribing">Mentranskripsikan…</string>
-    <string name="donate_funding_message">Dana untuk melanjutkan pengembangan CODIFFIA HARNESS mulai menipis. Dukungan Anda membantu kami terus berkarya.</string>
-    <string name="donate_dismiss_message">Tutup pesan donasi</string>
     <string name="background_settings_title">Latar belakang &amp; notifikasi</string>
     <string name="background_settings_description">Atur pekerjaan latar belakang dan notifikasi.</string>
     <string name="background_run_title">Jalankan di latar belakang</string>
@@ -1637,7 +1632,7 @@
     <string name="background_run_blocked">Proses latar belakang nonaktif. Buka CODIFFIA HARNESS untuk memulai atau melanjutkan tugas.</string>
     <string name="background_service_notice">Layanan latar belakang berjalan</string>
     <string name="local_gpu_download_title">Dukungan GPU</string>
-    <string name="local_gpu_runtime_repository">Sumber: Sanuu7/AH-GPU-Runtime</string>
+    <string name="local_gpu_runtime_repository">Sumber: Konprostart/CODIFFIA-GPU-RUNTIME</string>
     <string name="local_gpu_delivery_play">Dipasang dengan aman melalui Google Play.</string>
     <string name="local_gpu_delivery_github">Mengunduh paket GPU yang cocok dengan aplikasi dan perangkat ini dari GitHub.</string>
     <string name="local_gpu_optional_download">Unduhan opsional. Inferensi CPU tetap berfungsi tanpanya; dukungan GPU tetap tersedia secara offline setelah dipasang.</string>
@@ -1796,10 +1791,6 @@
     <string name="local_thinking_on">Model berpikir · minta penalaran</string>
     <string name="local_thinking_direct">Model non-berpikir · jawaban langsung</string>
     <string name="local_thinking_help">Model berpikir meminta penalaran melalui templat model. Otomatis mengikuti sakelar berpikir di chat. Non-berpikir meminta jawaban langsung. Sebagian model dapat mengabaikan permintaan ini; penanda penalaran yang dikenali tetap ditampilkan terpisah.</string>
-    <string name="discord_join_title">"Gabung komunitas Discord kami"</string>
-    <string name="discord_join_subtitle">"Dapatkan bantuan, bagikan masukan, dan bertemu pengguna lain"</string>
-    <string name="discord_open_invite">"Buka undangan Discord"</string>
-    <string name="discord_no_browser">"Tidak ada browser yang tersedia. Kunjungi discord.gg/NdC5K3XeWF untuk bergabung."</string>
     <string name="lms_applies_next_reply">"Perubahan berlaku pada balasan berikutnya."</string>
     <string name="lms_memory_title">"Memori obrolan"</string>
     <string name="lms_memory_help">"Seberapa banyak percakapan yang bisa diingat model. Memori lebih besar menangani obrolan lebih panjang tetapi memakai lebih banyak RAM."</string>

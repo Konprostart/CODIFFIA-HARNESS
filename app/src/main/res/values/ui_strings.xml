@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"Connect a provider"</string>
     <string name="ui_start_with_an_idea_or_create_a">"Start with an idea or create a new project."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Add an API key for OpenAI, Anthropic or Gemini to get started."</string>
-    <string name="ui_open_buy_me_a_coffee">"Open Buy Me a Coffee"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"No browser available. Visit buymeacoffee.com/sanuj7 to donate."</string>
-    <string name="ui_donate">"Donate"</string>
     <string name="ui_help_us_keep_building">"Help us keep building"</string>
     <string name="ui_open_navigation">"Open navigation"</string>
     <string name="ui_forked_session">"Forked session"</string>
@@ -1261,7 +1258,7 @@
     <string name="ui_optional_keeps_long_runs_alive_on_aggressive">"Optional: keeps long runs alive on aggressive OEMs"</string>
     <string name="ui_ready_to_begin">"Ready to begin"</string>
     <string name="ui_allow_storage_access_to_begin">"Allow storage access to begin"</string>
-    <string name="ui_start_harness">"Start harness"</string>
+    <string name="ui_start_harness">"Start CODIFFIA HARNESS"</string>
     <string name="ui_optional">"Optional"</string>
     <string name="ui_model_activity_and_ai_code_changes">"Model activity and AI code changes"</string>
     <string name="ui_model_activity">"MODEL ACTIVITY"</string>
@@ -1627,12 +1624,6 @@
     <plurals name="answer_table_columns"><item quantity="one">%1$d column</item><item quantity="other">%1$d columns</item></plurals>
     <plurals name="answer_table_rows"><item quantity="one">%1$d row</item><item quantity="other">%1$d rows</item></plurals>
     <string name="voice_transcribing">Transcribing…</string>
-    <string name="donate_funding_message">We’re short on funds to keep CODIFFIA HARNESS development going. Your support helps us keep building.</string>
-    <string name="donate_dismiss_message">Dismiss donation message</string>
-    <string name="discord_join_title">Join our Discord community</string>
-    <string name="discord_join_subtitle">Get help, share feedback, and meet other users</string>
-    <string name="discord_open_invite">Open Discord invite</string>
-    <string name="discord_no_browser">No browser available. Visit discord.gg/NdC5K3XeWF to join.</string>
     <string name="background_settings_title">Background &amp; notifications</string>
     <string name="background_settings_description">Manage background work and notifications.</string>
     <string name="background_run_title">Run in background</string>
@@ -1644,7 +1635,7 @@
     <string name="background_run_blocked">Background running is off. Open CODIFFIA HARNESS to start or continue a task.</string>
     <string name="background_service_notice">Background service is running</string>
     <string name="local_gpu_download_title">GPU support</string>
-    <string name="local_gpu_runtime_repository">Source: Sanuu7/AH-GPU-Runtime</string>
+    <string name="local_gpu_runtime_repository">Source: Konprostart/CODIFFIA-GPU-RUNTIME</string>
     <string name="local_gpu_delivery_play">Installed securely through Google Play.</string>
     <string name="local_gpu_delivery_github">Downloads the GPU package matching this app and device from GitHub.</string>
     <string name="local_gpu_optional_download">Optional download. CPU inference works without it; GPU support stays available offline after installation.</string>

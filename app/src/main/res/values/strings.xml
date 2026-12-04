@@ -771,7 +771,6 @@
     <string name="chat_prefill_ideas">Help me brainstorm ideas for</string>
     <string name="chat_prefill_draft">Help me write a clear message to</string>
     <string name="chat_prefill_think">Help me think through</string>
-    <string name="chat_support_discord">Discord</string>
     <string name="chat_switch_attachments">Send or remove attachments before switching sections. Your draft will be kept.</string>
     <string name="chat_file_requires_code">Use Code for this file. Chat can read images, text files, and PDFs with extractable text.</string>
     <string name="chat_thinking">Thinking</string>
@@ -1223,7 +1222,7 @@
     <string name="slash_env_title">Linux environment</string>
     <string name="slash_env_hint">Check, update, install or repair it</string>
     <string name="slash_doctor_title">CODIFFIA HARNESS doctor</string>
-    <string name="slash_doctor_hint">Self-test every harness tool</string>
+    <string name="slash_doctor_hint">Self-test every CODIFFIA HARNESS tool</string>
     <string name="slash_usage_skill">instructions, optional</string>
     <string name="slash_snippet_hint">Saved prompt snippet</string>
     <string name="slash_usage_snippet">text for $ARG</string>

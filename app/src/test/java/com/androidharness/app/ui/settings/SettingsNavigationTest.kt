@@ -125,7 +125,7 @@ class SettingsNavigationTest {
         val english = settingsTestStrings()
         val chinese = settingsTestStrings("values-zh-rCN")
         val anchor = R.string.settings_language_contribute_title
-        for ((query, text) in listOf("poeditor" to english, chinese(anchor) to chinese)) {
+        for ((query, text) in listOf("translation" to english, chinese(anchor) to chinese)) {
             assertTrue(matchingSettingsEntries(query, text).any {
                 it.page == SettingsPage.LANGUAGE && it.anchor == anchor
             })

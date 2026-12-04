@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"連線提供商"</string>
     <string name="ui_start_with_an_idea_or_create_a">"從一個想法開始，或建立新專案。"</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"新增 OpenAI、Anthropic 或 Gemini 的 API 金鑰以開始使用。"</string>
-    <string name="ui_open_buy_me_a_coffee">"開啟 Buy Me a Coffee"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"沒有可用的瀏覽器。請訪問 buymeacoffee.com/sanuj7 捐贈。"</string>
-    <string name="ui_donate">"捐贈"</string>
     <string name="ui_help_us_keep_building">"支援我們繼續開發"</string>
     <string name="ui_open_navigation">"開啟導航"</string>
     <string name="ui_forked_session">"分支會話"</string>
@@ -1628,8 +1625,6 @@
         <item quantity="other">"%1$d 行"</item>
     </plurals>
     <string name="voice_transcribing">"正在轉寫…"</string>
-    <string name="donate_funding_message">"我們用於持續開發 CODIFFIA HARNESS 的資金不足。您的支援能幫助我們繼續開發。"</string>
-    <string name="donate_dismiss_message">"關閉捐贈提示"</string>
     <string name="background_settings_title">"後臺與通知"</string>
     <string name="background_settings_description">"管理後臺工作和通知。"</string>
     <string name="background_run_title">"在後臺執行"</string>
@@ -1641,7 +1636,7 @@
     <string name="background_run_blocked">"後臺執行已關閉。請開啟 CODIFFIA HARNESS 以開始或繼續任務。"</string>
     <string name="background_service_notice">"後臺服務正在執行"</string>
     <string name="local_gpu_download_title">"GPU 支援"</string>
-    <string name="local_gpu_runtime_repository">"來源：Sanuu7/AH-GPU-Runtime"</string>
+    <string name="local_gpu_runtime_repository">"來源：Konprostart/CODIFFIA-GPU-RUNTIME"</string>
     <string name="local_gpu_delivery_play">"透過 Google Play 安全安裝。"</string>
     <string name="local_gpu_delivery_github">"從 GitHub 下載與此應用和裝置匹配的 GPU 軟體包。"</string>
     <string name="local_gpu_optional_download">"可選下載。沒有它 CPU 推理仍可執行；安裝後 GPU 支援可離線使用。"</string>
@@ -1800,10 +1795,6 @@
     <string name="local_thinking_on">"思考模型 · 請求推理"</string>
     <string name="local_thinking_direct">"非思考模型 · 直接回答"</string>
     <string name="local_thinking_help">"思考模型會透過模型模板請求推理。自動跟隨聊天中的思考開關。非思考則請求直接回答。部分模型可能忽略此請求；已識別的思考標記仍會單獨顯示。"</string>
-    <string name="discord_join_title">"加入我們的 Discord 社群"</string>
-    <string name="discord_join_subtitle">"取得協助、分享意見，並認識其他使用者"</string>
-    <string name="discord_open_invite">"開啟 Discord 邀請"</string>
-    <string name="discord_no_browser">"沒有可用的瀏覽器。請前往 discord.gg/NdC5K3XeWF 加入。"</string>
     <string name="lms_applies_next_reply">"變更將套用於下一則回覆。"</string>
     <string name="lms_memory_title">"聊天記憶"</string>
     <string name="lms_memory_help">"模型能記住多少對話內容。記憶越多可處理更長的聊天，但佔用更多記憶體。"</string>

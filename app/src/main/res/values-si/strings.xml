@@ -715,7 +715,6 @@
     <string name="chat_prefill_ideas">"මේ සඳහා අදහස් සොයා ගැනීමට උදව් කරන්න"</string>
     <string name="chat_prefill_draft">"පැහැදිලි පණිවිඩයක් ලිවීමට උදව් කරන්න:"</string>
     <string name="chat_prefill_think">"සිතා බැලීමට උදව් කරන්න:"</string>
-    <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"කොටස් මාරු කිරීමට පෙර ඇදවුම් යැවීම හෝ ඉවත් කරන්න.ඔබේ ව්‍යාපෘතිය ඉතිරි කරනු ඇත."</string>
     <string name="chat_file_requires_code">"මෙම ගොනු සඳහා කේතය භාවිතා කරන්න. චැට් ඡායාරූප, පෙළ ගොනු, සහ ඉවත් කළ හැකි පෙළ සමඟ PDF ගොනු කියවිය හැකිය."</string>
     <string name="chat_thinking">"සිතමින්"</string>
@@ -1257,7 +1256,7 @@
     <string name="slash_env_title">"ලිනක්ස් පරිසරය"</string>
     <string name="slash_env_hint">"පරීක්ෂා කරන්න, යාවත්කාලීන කරන්න, ස්ථාපනය කරන්න හෝ අලුත්වැඩියා කරන්න"</string>
     <string name="slash_doctor_title">"CODIFFIA HARNESS දොස්තර"</string>
-    <string name="slash_doctor_hint">"සියලු harness මෙවලම් ස්වයං පරීක්ෂා කරන්න"</string>
+    <string name="slash_doctor_hint">"සියලු CODIFFIA HARNESS මෙවලම් ස්වයං පරීක්ෂා කරන්න"</string>
     <string name="slash_usage_skill">"උපදෙස්, අත්‍යවශ්‍ය නොවේ"</string>
     <string name="slash_snippet_hint">"සුරකින ලද ප්‍රොම්ප්ට් ස්නිපට්"</string>
     <string name="slash_usage_snippet">"$ARG සඳහා පෙළ"</string>

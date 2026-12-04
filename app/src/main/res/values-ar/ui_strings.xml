@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"ربط مزوّد"</string>
     <string name="ui_start_with_an_idea_or_create_a">"ابدأ بفكرة أو أنشئ مشروعاً جديداً."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"أضف مفتاح API لـ OpenAI أو Anthropic أو Gemini للبدء."</string>
-    <string name="ui_open_buy_me_a_coffee">"فتح Buy Me a Coffee"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"لا يتوفر متصفّح. للتبرع، زر buymeacoffee.com/sanuj7."</string>
-    <string name="ui_donate">"تبرّع"</string>
     <string name="ui_help_us_keep_building">"ساعدنا على مواصلة التطوير"</string>
     <string name="ui_open_navigation">"فتح التنقّل"</string>
     <string name="ui_forked_session">"جلسة متفرّعة"</string>
@@ -1638,8 +1635,6 @@
         <item quantity="other">"%1$d صف"</item>
     </plurals>
     <string name="voice_transcribing">جارٍ تحويل الصوت إلى نص…</string>
-    <string name="donate_funding_message">نواجه نقصًا في التمويل لمواصلة تطوير CODIFFIA HARNESS. دعمك يساعدنا على الاستمرار.</string>
-    <string name="donate_dismiss_message">إخفاء رسالة التبرع</string>
     <string name="background_settings_title">الخلفية والإشعارات</string>
     <string name="background_settings_description">إدارة العمل في الخلفية والإشعارات.</string>
     <string name="background_run_title">التشغيل في الخلفية</string>
@@ -1651,7 +1646,7 @@
     <string name="background_run_blocked">التشغيل في الخلفية متوقف. افتح CODIFFIA HARNESS لبدء مهمة أو متابعتها.</string>
     <string name="background_service_notice">خدمة في الخلفية قيد التشغيل</string>
     <string name="local_gpu_download_title">دعم GPU</string>
-    <string name="local_gpu_runtime_repository">المصدر: Sanuu7/AH-GPU-Runtime</string>
+    <string name="local_gpu_runtime_repository">المصدر: Konprostart/CODIFFIA-GPU-RUNTIME</string>
     <string name="local_gpu_delivery_play">يُثبَّت بأمان عبر Google Play.</string>
     <string name="local_gpu_delivery_github">ينزّل حزمة GPU المطابقة لهذا التطبيق والجهاز من GitHub.</string>
     <string name="local_gpu_optional_download">تنزيل اختياري. يعمل الاستدلال على المعالج بدونها؛ ويظل دعم GPU متاحًا دون اتصال بعد التثبيت.</string>
@@ -1810,10 +1805,6 @@
     <string name="local_thinking_on">نموذج مفكّر · طلب الاستدلال</string>
     <string name="local_thinking_direct">نموذج غير مفكّر · ردود مباشرة</string>
     <string name="local_thinking_help">يطلب النموذج المفكّر الاستدلال عبر قالب النموذج. يتبع الإعداد التلقائي مفتاح التفكير في الدردشة. ويُطلب في الحالة غير المفكّرة رد مباشر. قد تتجاهل بعض النماذج هذا الطلب؛ وتبقى علامات التفكير المتعرّف عليها معروضة بشكل منفصل.</string>
-    <string name="discord_join_title">"انضم إلى مجتمع Discord"</string>
-    <string name="discord_join_subtitle">"احصل على المساعدة وشارك ملاحظاتك وتعرّف على مستخدمين آخرين"</string>
-    <string name="discord_open_invite">"فتح دعوة Discord"</string>
-    <string name="discord_no_browser">"لا يوجد متصفح متاح. تفضل بزيارة discord.gg/NdC5K3XeWF للانضمام."</string>
     <string name="lms_applies_next_reply">"تنطبق التغييرات على الرد التالي."</string>
     <string name="lms_memory_title">"ذاكرة الدردشة"</string>
     <string name="lms_memory_help">"مقدار المحادثة الذي يمكن للنموذج تذكره. الذاكرة الأكبر تتعامل مع محادثات أطول لكنها تستخدم ذاكرة وصول عشوائي أكثر."</string>

@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"Anbieter verbinden"</string>
     <string name="ui_start_with_an_idea_or_create_a">"Starte mit einer Idee oder erstelle ein neues Projekt."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Füge einen API-Schlüssel für OpenAI, Anthropic oder Gemini hinzu, um zu starten."</string>
-    <string name="ui_open_buy_me_a_coffee">"Buy Me a Coffee öffnen"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Kein Browser verfügbar. Besuche buymeacoffee.com/sanuj7, um zu spenden."</string>
-    <string name="ui_donate">"Spenden"</string>
     <string name="ui_help_us_keep_building">"Hilf uns weiterzubauen"</string>
     <string name="ui_open_navigation">"Navigation öffnen"</string>
     <string name="ui_forked_session">"Verzweigte Sitzung"</string>
@@ -1630,8 +1627,6 @@
         <item quantity="other">"%1$d Zeilen"</item>
     </plurals>
     <string name="voice_transcribing">"Transkription…"</string>
-    <string name="donate_funding_message">"Uns fehlen die Mittel, um CODIFFIA HARNESS weiterzuentwickeln. Deine Unterstützung hilft uns, weiterzumachen."</string>
-    <string name="donate_dismiss_message">"Spendenhinweis schließen"</string>
     <string name="background_settings_title">Hintergrund und Benachrichtigungen</string>
     <string name="background_settings_description">Hintergrundarbeit und Benachrichtigungen verwalten.</string>
     <string name="background_run_title">Im Hintergrund ausführen</string>
@@ -1643,7 +1638,7 @@
     <string name="background_run_blocked">Hintergrundausführung ist aus. Öffne CODIFFIA HARNESS, um eine Aufgabe zu starten oder fortzusetzen.</string>
     <string name="background_service_notice">Hintergrunddienst läuft</string>
     <string name="local_gpu_download_title">GPU-Unterstützung</string>
-    <string name="local_gpu_runtime_repository">Quelle: Sanuu7/AH-GPU-Runtime</string>
+    <string name="local_gpu_runtime_repository">Quelle: Konprostart/CODIFFIA-GPU-RUNTIME</string>
     <string name="local_gpu_delivery_play">Wird sicher über Google Play installiert.</string>
     <string name="local_gpu_delivery_github">Lädt das zu dieser App und diesem Gerät passende GPU-Paket von GitHub herunter.</string>
     <string name="local_gpu_optional_download">Optionaler Download. CPU-Inferenz funktioniert auch ohne; die GPU-Unterstützung bleibt nach der Installation offline verfügbar.</string>
@@ -1802,10 +1797,6 @@
     <string name="local_thinking_on">Denkmodell · Reasoning anfordern</string>
     <string name="local_thinking_direct">Kein Denkmodell · direkte Antworten</string>
     <string name="local_thinking_help">Denkmodell fordert Reasoning über das Modell-Template an. Auto folgt dem Denk-Schalter im Chat. Ohne Denken wird eine direkte Antwort angefordert. Manche Modelle ignorieren diese Anfrage; erkannte Denk-Marker werden trotzdem separat angezeigt.</string>
-    <string name="discord_join_title">"Tritt unserer Discord-Community bei"</string>
-    <string name="discord_join_subtitle">"Hol dir Hilfe, teile Feedback und triff andere Nutzer"</string>
-    <string name="discord_open_invite">"Discord-Einladung öffnen"</string>
-    <string name="discord_no_browser">"Kein Browser verfügbar. Besuche discord.gg/NdC5K3XeWF, um beizutreten."</string>
     <string name="lms_applies_next_reply">"Änderungen gelten für die nächste Antwort."</string>
     <string name="lms_memory_title">"Chat-Gedächtnis"</string>
     <string name="lms_memory_help">"Wie viel vom Gespräch das Modell im Kopf behalten kann. Mehr Gedächtnis erlaubt längere Chats, braucht aber mehr RAM."</string>

@@ -1,6 +1,6 @@
-# Contributing to AndroidHarness
+# Contributing to CODIFFIA HARNESS
 
-Thanks for helping make AndroidHarness better. Bug fixes, tests, UI improvements, and clearer documentation are all welcome. You don't need to know the whole app to make a useful change.
+Thanks for helping make CODIFFIA HARNESS better. Bug fixes, tests, UI improvements, and clearer documentation are all welcome. You don't need to know the whole app to make a useful change.
 
 ## Before you start
 
@@ -23,7 +23,7 @@ Tests live under `app/src/test` and device tests under `app/src/androidTest`. If
 
 You don't need to write code to help with translations. The app's text is translated on POEditor:
 
-**https://poeditor.com/join/project/ZPbHNa9WWc**
+the repository
 
 Join the project, pick a language, and translate as much or as little as you like. A few phrases are genuinely useful; you don't have to finish a whole language.
 

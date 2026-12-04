@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"Connecter un fournisseur"</string>
     <string name="ui_start_with_an_idea_or_create_a">"Commencez avec une idée ou créez un nouveau projet."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Ajoutez une clé API pour OpenAI, Anthropic ou Gemini pour commencer."</string>
-    <string name="ui_open_buy_me_a_coffee">"Ouvrir Achetez-moi un café"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Aucun navigateur disponible. Visitez buymeacoffee.com/sanuj7 pour faire un don."</string>
-    <string name="ui_donate">"Faire un don"</string>
     <string name="ui_help_us_keep_building">"Aidez-nous à continuer de construire"</string>
     <string name="ui_open_navigation">"Ouvrir la navigation"</string>
     <string name="ui_forked_session">"Séance fourchue"</string>
@@ -1635,8 +1632,6 @@
         <item quantity="many">"Lignes %1$d"</item>
     </plurals>
     <string name="voice_transcribing">"Transcription…"</string>
-    <string name="donate_funding_message">"Nous manquons de fonds pour poursuivre le développement de CODIFFIA HARNESS. Votre soutien nous aide à continuer à construire."</string>
-    <string name="donate_dismiss_message">"Ignorer le message de don"</string>
     <string name="background_settings_title">"Contexte et notifications"</string>
     <string name="background_settings_description">"Gérez le travail en arrière-plan et les notifications."</string>
     <string name="background_run_title">"Exécuter en arrière-plan"</string>
@@ -1648,7 +1643,7 @@
     <string name="background_run_blocked">"L\'exécution en arrière-plan est désactivée. Ouvrez CODIFFIA HARNESS pour démarrer ou poursuivre une tâche."</string>
     <string name="background_service_notice">"Le service en arrière-plan est en cours d\'exécution"</string>
     <string name="local_gpu_download_title">"Prise en charge de GPU"</string>
-    <string name="local_gpu_runtime_repository">"Source : Sanuu7/AH-GPU-Runtime"</string>
+    <string name="local_gpu_runtime_repository">"Source : Konprostart/CODIFFIA-GPU-RUNTIME"</string>
     <string name="local_gpu_delivery_play">"Installé en toute sécurité via Google Play."</string>
     <string name="local_gpu_delivery_github">"Télécharge le package GPU correspondant à cette application et à cet appareil à partir de GitHub."</string>
     <string name="local_gpu_optional_download">"Téléchargement facultatif. L\'inférence CPU fonctionne sans cela ; La prise en charge de GPU reste disponible hors ligne après l\'installation."</string>
@@ -1804,10 +1799,6 @@
     <string name="local_thinking_on">"Modèle de réflexion · raisonnement de la demande"</string>
     <string name="local_thinking_direct">"Modèle non pensant · réponses directes"</string>
     <string name="local_thinking_help">"Le modèle de réflexion demande un raisonnement à partir du modèle de modèle. Auto suit le changement de réflexion du chat. La non-pensée demande une réponse directe. Certains modèles peuvent ignorer cette demande ; les marqueurs de pensée reconnus sont toujours affichés séparément."</string>
-    <string name="discord_join_title">"Rejoignez notre communauté Discord"</string>
-    <string name="discord_join_subtitle">"Obtenez de l\'aide, donnez votre avis et rencontrez d\'autres utilisateurs"</string>
-    <string name="discord_open_invite">"Ouvrir l\'invitation Discord"</string>
-    <string name="discord_no_browser">"Aucun navigateur disponible. Visitez discord.gg/NdC5K3XeWF pour rejoindre."</string>
     <string name="lms_applies_next_reply">"Les changements s\'appliquent à la prochaine réponse."</string>
     <string name="lms_memory_title">"Mémoire du chat"</string>
     <string name="lms_memory_help">"Quelle part de la conversation le modèle garde en tête. Plus de mémoire gère des chats plus longs mais utilise plus de RAM."</string>

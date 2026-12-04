@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"Kết nối nhà cung cấp"</string>
     <string name="ui_start_with_an_idea_or_create_a">"Bắt đầu với một ý tưởng hoặc tạo một dự án mới."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Thêm API khóa cho OpenAI, Anthropic hoặc Gemini để bắt đầu."</string>
-    <string name="ui_open_buy_me_a_coffee">"Mở Mua cho tôi một ly cà phê"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Không có trình duyệt có sẵn. Hãy truy cập buymeacoffee.com/sanuj7 để quyên góp."</string>
-    <string name="ui_donate">"Đóng góp"</string>
     <string name="ui_help_us_keep_building">"Hãy giúp chúng tôi tiếp tục xây dựng"</string>
     <string name="ui_open_navigation">"Mở điều hướng"</string>
     <string name="ui_forked_session">"Phiên rẽ nhánh"</string>
@@ -1261,7 +1258,7 @@
     <string name="ui_optional_keeps_long_runs_alive_on_aggressive">"Tùy chọn: duy trì hoạt động lâu dài trên các OEM năng nổ"</string>
     <string name="ui_ready_to_begin">"Sẵn sàng để bắt đầu"</string>
     <string name="ui_allow_storage_access_to_begin">"Cho phép truy cập bộ nhớ để bắt đầu"</string>
-    <string name="ui_start_harness">"Bắt đầu harness"</string>
+    <string name="ui_start_harness">"Bắt đầu CODIFFIA HARNESS"</string>
     <string name="ui_optional">"Tùy chọn"</string>
     <string name="ui_model_activity_and_ai_code_changes">"Hoạt động của mô hình và những thay đổi của AI code"</string>
     <string name="ui_model_activity">"HOẠT ĐỘNG MÔ HÌNH"</string>
@@ -1631,8 +1628,6 @@
         <item quantity="other">"%1$d hàng"</item>
     </plurals>
     <string name="voice_transcribing">"Phiên âm…"</string>
-    <string name="donate_funding_message">"Chúng tôi đang thiếu vốn để tiếp tục phát triển CODIFFIA HARNESS. Sự hỗ trợ của bạn giúp chúng tôi tiếp tục xây dựng."</string>
-    <string name="donate_dismiss_message">"Loại bỏ tin nhắn quyên góp"</string>
     <string name="background_settings_title">"Bối cảnh và thông báo"</string>
     <string name="background_settings_description">"Quản lý công việc nền và thông báo."</string>
     <string name="background_run_title">"Chạy ở chế độ nền"</string>
@@ -1644,7 +1639,7 @@
     <string name="background_run_blocked">"Chạy nền bị tắt. Mở CODIFFIA HARNESS để bắt đầu hoặc tiếp tục một tác vụ."</string>
     <string name="background_service_notice">"Dịch vụ nền đang chạy"</string>
     <string name="local_gpu_download_title">"Hỗ trợ GPU"</string>
-    <string name="local_gpu_runtime_repository">"Nguồn: Sanuu7/AH-GPU-Runtime"</string>
+    <string name="local_gpu_runtime_repository">"Nguồn: Konprostart/CODIFFIA-GPU-RUNTIME"</string>
     <string name="local_gpu_delivery_play">"Được cài đặt an toàn thông qua Google Play."</string>
     <string name="local_gpu_delivery_github">"Tải xuống gói GPU phù hợp với ứng dụng và thiết bị này từ GitHub."</string>
     <string name="local_gpu_optional_download">"Tùy chọn tải xuống. Suy luận CPU hoạt động mà không cần nó; Hỗ trợ GPU vẫn khả dụng ngoại tuyến sau khi cài đặt."</string>
@@ -1800,10 +1795,6 @@
     <string name="local_thinking_on">"Mô hình tư duy · yêu cầu lý luận"</string>
     <string name="local_thinking_direct">"Mô hình không suy nghĩ · câu trả lời trực tiếp"</string>
     <string name="local_thinking_help">"Mô hình tư duy yêu cầu lập luận từ mẫu mô hình. Auto tuân theo công tắc tư duy của chat. Không suy nghĩ yêu cầu một câu trả lời trực tiếp. Một số mô hình có thể bỏ qua yêu cầu này; các dấu hiệu tư duy được công nhận vẫn được hiển thị riêng biệt."</string>
-    <string name="discord_join_title">"Tham gia cộng đồng Discord của chúng tôi"</string>
-    <string name="discord_join_subtitle">"Nhận trợ giúp, chia sẻ phản hồi và gặp gỡ người dùng khác"</string>
-    <string name="discord_open_invite">"Mở lời mời Discord"</string>
-    <string name="discord_no_browser">"Không có trình duyệt khả dụng. Truy cập discord.gg/NdC5K3XeWF để tham gia."</string>
     <string name="lms_applies_next_reply">"Thay đổi áp dụng cho câu trả lời tiếp theo."</string>
     <string name="lms_memory_title">"Bộ nhớ trò chuyện"</string>
     <string name="lms_memory_help">"Mô hình ghi nhớ bao nhiêu cuộc trò chuyện. Bộ nhớ lớn hơn xử lý cuộc trò chuyện dài hơn nhưng dùng nhiều RAM hơn."</string>

@@ -714,7 +714,6 @@
     <string name="chat_prefill_ideas">"Bantu saya mencari ide untuk"</string>
     <string name="chat_prefill_draft">"Bantu saya menulis pesan yang jelas untuk"</string>
     <string name="chat_prefill_think">"Bantu saya memikirkan"</string>
-    <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"Kirim atau hapus lampiran sebelum berganti bagian. Draf tetap disimpan."</string>
     <string name="chat_file_requires_code">"Gunakan Kode untuk berkas ini. Chat dapat membaca gambar, berkas teks, dan PDF dengan teks yang dapat diekstrak."</string>
     <string name="chat_thinking">"Pemikiran"</string>
@@ -1246,7 +1245,7 @@
     <string name="slash_env_title">"Lingkungan Linux"</string>
     <string name="slash_env_hint">"Periksa, perbarui, pasang, atau perbaiki"</string>
     <string name="slash_doctor_title">"CODIFFIA HARNESS doctor"</string>
-    <string name="slash_doctor_hint">"Uji-sendiri semua alat harness"</string>
+    <string name="slash_doctor_hint">"Uji-sendiri semua alat CODIFFIA HARNESS"</string>
     <string name="slash_usage_skill">"instruksi, opsional"</string>
     <string name="slash_snippet_hint">"Cuplikan prompt tersimpan"</string>
     <string name="slash_usage_snippet">"teks untuk $ARG"</string>

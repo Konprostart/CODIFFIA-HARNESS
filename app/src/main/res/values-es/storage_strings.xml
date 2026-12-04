@@ -91,7 +91,7 @@
     <string name="storage_role_canvas">Canvas</string>
     <string name="storage_role_canvas_note">Tableros de Canvas y sus imágenes</string>
     <string name="storage_role_settings">Ajustes y configuración</string>
-    <string name="storage_role_settings_note">Preferencias y configuración del harness</string>
+    <string name="storage_role_settings_note">Preferencias y configuración del CODIFFIA HARNESS</string>
     <string name="storage_role_scratch">Espacio temporal de shell</string>
     <string name="storage_role_scratch_note">Carpetas de trabajo temporales para comandos de shell</string>
     <string name="storage_role_router">9router</string>

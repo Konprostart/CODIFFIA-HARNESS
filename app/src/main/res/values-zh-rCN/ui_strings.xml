@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"连接提供商"</string>
     <string name="ui_start_with_an_idea_or_create_a">"从一个想法开始，或创建新项目。"</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"添加 OpenAI、Anthropic 或 Gemini 的 API 密钥以开始使用。"</string>
-    <string name="ui_open_buy_me_a_coffee">"打开 Buy Me a Coffee"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"没有可用的浏览器。请访问 buymeacoffee.com/sanuj7 捐赠。"</string>
-    <string name="ui_donate">"捐赠"</string>
     <string name="ui_help_us_keep_building">"支持我们继续开发"</string>
     <string name="ui_open_navigation">"打开导航"</string>
     <string name="ui_forked_session">"分支会话"</string>
@@ -1624,8 +1621,6 @@
     <plurals name="answer_table_columns"><item quantity="one">%1$d 列</item><item quantity="other">%1$d 列</item></plurals>
     <plurals name="answer_table_rows"><item quantity="one">%1$d 行</item><item quantity="other">%1$d 行</item></plurals>
     <string name="voice_transcribing">正在转写…</string>
-    <string name="donate_funding_message">我们用于持续开发 CODIFFIA HARNESS 的资金不足。您的支持能帮助我们继续开发。</string>
-    <string name="donate_dismiss_message">关闭捐赠提示</string>
     <string name="background_settings_title">后台与通知</string>
     <string name="background_settings_description">管理后台工作和通知。</string>
     <string name="background_run_title">在后台运行</string>
@@ -1637,7 +1632,7 @@
     <string name="background_run_blocked">后台运行已关闭。请打开 CODIFFIA HARNESS 以开始或继续任务。</string>
     <string name="background_service_notice">后台服务正在运行</string>
     <string name="local_gpu_download_title">GPU 支持</string>
-    <string name="local_gpu_runtime_repository">来源：Sanuu7/AH-GPU-Runtime</string>
+    <string name="local_gpu_runtime_repository">来源：Konprostart/CODIFFIA-GPU-RUNTIME</string>
     <string name="local_gpu_delivery_play">通过 Google Play 安全安装。</string>
     <string name="local_gpu_delivery_github">从 GitHub 下载与此应用和设备匹配的 GPU 软件包。</string>
     <string name="local_gpu_optional_download">可选下载。没有它 CPU 推理仍可运行；安装后 GPU 支持可离线使用。</string>
@@ -1796,10 +1791,6 @@
     <string name="local_thinking_on">思考模型 · 请求推理</string>
     <string name="local_thinking_direct">非思考模型 · 直接回答</string>
     <string name="local_thinking_help">思考模型会通过模型模板请求推理。自动跟随聊天中的思考开关。非思考则请求直接回答。部分模型可能忽略此请求；已识别的思考标记仍会单独显示。</string>
-    <string name="discord_join_title">"加入我们的 Discord 社区"</string>
-    <string name="discord_join_subtitle">"获取帮助、分享反馈，并结识其他用户"</string>
-    <string name="discord_open_invite">"打开 Discord 邀请"</string>
-    <string name="discord_no_browser">"没有可用的浏览器。请访问 discord.gg/NdC5K3XeWF 加入。"</string>
     <string name="lms_applies_next_reply">"更改将在下一条回复生效。"</string>
     <string name="lms_memory_title">"聊天记忆"</string>
     <string name="lms_memory_help">"模型能记住多少对话内容。记忆越多可处理更长的聊天，但占用更多内存。"</string>

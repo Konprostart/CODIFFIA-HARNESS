@@ -714,7 +714,6 @@
     <string name="chat_prefill_ideas">"アイデアを出してほしいテーマ："</string>
     <string name="chat_prefill_draft">"わかりやすいメッセージを書きたい相手："</string>
     <string name="chat_prefill_think">"じっくり考えたいこと："</string>
-    <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"セクションを切り替える前に添付ファイルを送信または削除してください。下書きは保持されます。"</string>
     <string name="chat_file_requires_code">"このファイルにはCodeを使用してください。Chatは画像、テキストファイル、抽出可能なテキスト付きPDFを読めます。"</string>
     <string name="chat_thinking">"思考中"</string>

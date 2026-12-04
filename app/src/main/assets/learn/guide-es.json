@@ -92,7 +92,7 @@
       "outcome": "Puedes elegir Chat para una explicación y Código para un cambio en un proyecto real.",
       "limits": [
         "Chat no puede editar silenciosamente su espacio de trabajo ni ejecutar comandos de shell. Una solicitud de trabajo de proyecto puede ofrecer un traspaso al Código.",
-        "El modelo que elija afecta la calidad, el uso de herramientas, la visión, el costo y la velocidad. La instalación de AndroidHarness no otorga acceso a todos los modelos de IA."
+        "El modelo que elija afecta la calidad, el uso de herramientas, la visión, el costo y la velocidad. La instalación de CODIFFIA HARNESS no otorga acceso a todos los modelos de IA."
       ],
       "fixes": [
         {
@@ -264,7 +264,7 @@
       "steps": [
         {
           "title": "entender la clave",
-          "body": "Una clave API es una credencial secreta. Permite a AndroidHarness enviar solicitudes a su cuenta de proveedor. La creación de una clave no significa en sí misma comprar un modelo, financiar una cuenta ni hacer solicitudes ilimitadas."
+          "body": "Una clave API es una credencial secreta. Permite a CODIFFIA HARNESS enviar solicitudes a su cuenta de proveedor. La creación de una clave no significa en sí misma comprar un modelo, financiar una cuenta ni hacer solicitudes ilimitadas."
         },
         {
           "title": "Consulta la ruta de facturación",
@@ -272,7 +272,7 @@
         },
         {
           "title": "Activar el acceso si es necesario",
-          "body": "Utilice la caja del proveedor para agregar un método de pago, comprar créditos o activar un plan adecuado. Consulta recargas automáticas y controles de gasto antes de confirmar. AndroidHarness no vende suscripciones del proveedor API."
+          "body": "Utilice la caja del proveedor para agregar un método de pago, comprar créditos o activar un plan adecuado. Consulta recargas automáticas y controles de gasto antes de confirmar. CODIFFIA HARNESS no vende suscripciones del proveedor API."
         },
         {
           "title": "Vigila el uso",
@@ -287,7 +287,7 @@
       "fixes": [
         {
           "problem": "Pagué por una aplicación de chat pero falla mi clave API",
-          "solution": "Consulte la consola del desarrollador para conocer el acceso a API, los créditos disponibles y cualquier paso de vinculación de crédito de suscripción. Como alternativa, utilice una conexión de inicio de sesión compatible en AndroidHarness."
+          "solution": "Consulte la consola del desarrollador para conocer el acceso a API, los créditos disponibles y cualquier paso de vinculación de crédito de suscripción. Como alternativa, utilice una conexión de inicio de sesión compatible en CODIFFIA HARNESS."
         }
       ],
       "related": [
@@ -392,7 +392,7 @@
       "category": "providers",
       "title": "Conecte una llave OpenAI API",
       "summary": "Configure el acceso API y elija el tipo de conexión OpenAI.",
-      "location": "Plataforma de desarrollador OpenAI → Claves y facturación API; AndroidHarness → Administrar proveedores.",
+      "location": "Plataforma de desarrollador OpenAI → Claves y facturación API; CODIFFIA HARNESS → Administrar proveedores.",
       "before": [
         "Utilice la cuenta OpenAI y la organización API con la que desea pagar."
       ],
@@ -406,7 +406,7 @@
           "body": "Cree una clave API del proyecto, asígnele un nombre reconocible y copie el secreto mientras se muestra. Mantenlo en privado."
         },
         {
-          "title": "Agréguelo a AndroidHarness",
+          "title": "Agréguelo a CODIFFIA HARNESS",
           "body": "En Administrar proveedores, elija OpenAI o OpenAI (Respuestas). Pegue la clave, continúe, seleccione un modelo disponible y guarde."
         },
         {
@@ -458,7 +458,7 @@
       "category": "providers",
       "title": "Conecte Claude a través del API",
       "summary": "Cree una clave Anthropic y verifique su financiación API.",
-      "location": "Consola Claude → Claves y Facturación API; AndroidHarness → Administrar proveedores → Anthropic.",
+      "location": "Consola Claude → Claves y Facturación API; CODIFFIA HARNESS → Administrar proveedores → Anthropic.",
       "before": [
         "Tener acceso a la organización o espacio de trabajo Claude API previsto."
       ],
@@ -477,7 +477,7 @@
         },
         {
           "title": "Guardar y probar",
-          "body": "Elija Anthropic en AndroidHarness, pegue la clave, seleccione un modelo disponible para su cuenta y guarde. Selecciónelo en Chat o Código y envíe una breve solicitud."
+          "body": "Elija Anthropic en CODIFFIA HARNESS, pegue la clave, seleccione un modelo disponible para su cuenta y guarde. Selecciónelo en Chat o Código y envíe una breve solicitud."
         }
       ],
       "outcome": "Una conexión Anthropic guardada puede responder con el modelo que seleccionó.",
@@ -488,7 +488,7 @@
       "fixes": [
         {
           "problem": "El proveedor reporta créditos bajos.",
-          "solution": "Consulte la página de facturación de la organización propietaria de esta clave. Agregar una clave a AndroidHarness no agrega fondos."
+          "solution": "Consulte la página de facturación de la organización propietaria de esta clave. Agregar una clave a CODIFFIA HARNESS no agrega fondos."
         }
       ],
       "related": [
@@ -524,7 +524,7 @@
       "category": "providers",
       "title": "Conecte una llave Gemini API",
       "summary": "Utilice Google AI Studio y elija el proyecto correcto.",
-      "location": "Google AI Studio → Teclas API; AndroidHarness → Administrar proveedores → Gemini.",
+      "location": "Google AI Studio → Teclas API; CODIFFIA HARNESS → Administrar proveedores → Gemini.",
       "before": [
         "Utilice una cuenta de Google y un proyecto elegible para Gemini API."
       ],
@@ -539,14 +539,14 @@
         },
         {
           "title": "Agregue la conexión Gemini",
-          "body": "Elija Gemini en AndroidHarness, pegue la clave, continúe con la lista de modelos y guarde un modelo ofrecido en su cuenta."
+          "body": "Elija Gemini en CODIFFIA HARNESS, pegue la clave, continúe con la lista de modelos y guarde un modelo ofrecido en su cuenta."
         },
         {
           "title": "Prueba con un mensaje corto",
           "body": "Elige el modelo en Chat o Código. Si falla, verifique que el proyecto de la clave, el API habilitado, el estado de facturación y los límites del modelo coincidan con su solicitud."
         }
       ],
-      "outcome": "AndroidHarness puede comunicarse con Gemini usando la clave adjunta al proyecto que eligió.",
+      "outcome": "CODIFFIA HARNESS puede comunicarse con Gemini usando la clave adjunta al proyecto que eligió.",
       "limits": [
         "Los niveles gratuitos y pagos tienen límites y términos diferentes. Consulte la página de facturación oficial actual antes de utilizar datos confidenciales o realizar compras.",
         "Un modelo que admite imágenes no hace que todas las funciones del proveedor estén disponibles a través de esta aplicación. Solo se exponen las capacidades de conversación y herramientas implementadas."
@@ -590,7 +590,7 @@
       "category": "providers",
       "title": "Conectar OpenRouter",
       "summary": "Utilice una conexión para elegir del catálogo de modelos de OpenRouter.",
-      "location": "OpenRouter → Configuración → Claves y Créditos; AndroidHarness → Administrar proveedores → OpenRouter.",
+      "location": "OpenRouter → Configuración → Claves y Créditos; CODIFFIA HARNESS → Administrar proveedores → OpenRouter.",
       "before": [
         "Tener una cuenta OpenRouter. Consulta el precio de cada modelo elegido y los requisitos de acceso."
       ],
@@ -675,7 +675,7 @@
         },
         {
           "title": "Guardar y seleccionar un modelo",
-          "body": "Pegue la clave en la conexión AndroidHarness correspondiente, elija un modelo ofrecido y guárdela. Seleccione ese modelo en el encabezado de la conversación y pruébelo."
+          "body": "Pegue la clave en la conexión CODIFFIA HARNESS correspondiente, elija un modelo ofrecido y guárdela. Seleccione ese modelo en el encabezado de la conversación y pruébelo."
         }
       ],
       "outcome": "El servicio elegido está disponible en tu selector de modelo.",
@@ -759,13 +759,13 @@
         },
         {
           "title": "Prueba desde el teléfono",
-          "body": "Asegúrese de que el servidor esté escuchando en una interfaz accesible y que la red permita la conexión. Guarde el proveedor y envíe una pequeña solicitud desde AndroidHarness."
+          "body": "Asegúrese de que el servidor esté escuchando en una interfaz accesible y que la red permita la conexión. Guarde el proveedor y envíe una pequeña solicitud desde CODIFFIA HARNESS."
         }
       ],
       "outcome": "El teléfono puede hablar con el servidor compatible y recibir una respuesta del modelo.",
       "limits": [
         "Un servidor de modelo de escritorio es diferente de la función de modelos locales del dispositivo de la aplicación.",
-        "AndroidHarness no inicia Ollama o LM Studio en su computadora ni crea automáticamente un túnel de red."
+        "CODIFFIA HARNESS no inicia Ollama o LM Studio en su computadora ni crea automáticamente un túnel de red."
       ],
       "fixes": [
         {
@@ -983,7 +983,7 @@
       "steps": [
         {
           "title": "Iniciar sesión",
-          "body": "Elija Agregar cuenta o la acción de inicio de sesión. Finalice la autorización oficial del navegador y regrese a AndroidHarness. Puede cancelar un inicio de sesión pendiente desde el panel de la cuenta."
+          "body": "Elija Agregar cuenta o la acción de inicio de sesión. Finalice la autorización oficial del navegador y regrese a CODIFFIA HARNESS. Puede cancelar un inicio de sesión pendiente desde el panel de la cuenta."
         },
         {
           "title": "Elija la cuenta conectada",
@@ -2475,7 +2475,7 @@
       "outcome": "La carpeta remota aparece como un espacio de trabajo y las acciones admitidas operan en el host SSH.",
       "limits": [
         "El host local de un servidor remoto no es el host local de su teléfono. Las vistas previas web remotas necesitan un URL accesible desde el teléfono o una conexión configurada por separado.",
-        "AndroidHarness no instala ni administra el servidor remoto SSH por usted."
+        "CODIFFIA HARNESS no instala ni administra el servidor remoto SSH por usted."
       ],
       "fixes": [
         {
@@ -3580,7 +3580,7 @@
       ],
       "outcome": "El ejecutable comienza como un proceso MCP local y anuncia herramientas exitosamente.",
       "limits": [
-        "Un servidor local MCP es un software ejecutable. AndroidHarness no hace que los archivos binarios de escritorio arbitrarios sean compatibles con su teléfono.",
+        "Un servidor local MCP es un software ejecutable. CODIFFIA HARNESS no hace que los archivos binarios de escritorio arbitrarios sean compatibles con su teléfono.",
         "La configuración del complemento/MCP proporcionada por el proyecto necesita una revisión de confianza en el espacio de trabajo. Workspace MCP aún no está disponible en chats de múltiples espacios de trabajo."
       ],
       "fixes": [
@@ -3621,7 +3621,7 @@
       "summary": "Revise un paquete antes de habilitar sus habilidades, ganchos y herramientas.",
       "location": "Configuración → Codificación → Complementos → Instalado / Descubrir / Agregar.",
       "before": [
-        "Utilice un complemento creado para el formato de paquete compatible con AndroidHarness.",
+        "Utilice un complemento creado para el formato de paquete compatible con CODIFFIA HARNESS.",
         "Elija si su alcance debe ser este proyecto o global."
       ],
       "steps": [
@@ -4284,10 +4284,10 @@
       "steps": [
         {
           "title": "Iniciar el proveedor",
-          "body": "Siga la configuración propia de la aplicación del proveedor para que su servicio se esté ejecutando. AndroidHarness no lo activa con solo instalarlo."
+          "body": "Siga la configuración propia de la aplicación del proveedor para que su servicio se esté ejecutando. CODIFFIA HARNESS no lo activa con solo instalarlo."
         },
         {
-          "title": "Conceder acceso a AndroidHarness",
+          "title": "Conceder acceso a CODIFFIA HARNESS",
           "body": "Abra la sección del proveedor de shell y solicite permiso. Apruebe la solicitud prevista en el proveedor y luego actualice el estado de la conexión."
         },
         {
@@ -4334,7 +4334,7 @@
       "category": "device",
       "title": "Emparejar depuración inalámbrica",
       "summary": "Conecte la ruta inalámbrica ADB de Android desde la aplicación.",
-      "location": "Android Opciones de desarrollador → Depuración inalámbrica; AndroidHarness → Terminal y dispositivo → Inalámbrico ADB.",
+      "location": "Android Opciones de desarrollador → Depuración inalámbrica; CODIFFIA HARNESS → Terminal y dispositivo → Inalámbrico ADB.",
       "before": [
         "Una versión compatible con Android con depuración inalámbrica disponible.",
         "Un estado de red/dispositivo que permite la depuración inalámbrica del Android.",
@@ -4342,7 +4342,7 @@
       ],
       "steps": [
         {
-          "title": "Iniciar el emparejamiento desde AndroidHarness",
+          "title": "Iniciar el emparejamiento desde CODIFFIA HARNESS",
           "body": "En Wireless ADB, toque el botón de emparejamiento. Permita el permiso de red local si Android lo solicita. La aplicación comienza a buscar el servicio de emparejamiento de Android."
         },
         {
@@ -4351,7 +4351,7 @@
         },
         {
           "title": "Ingrese el código a través de la notificación.",
-          "body": "Baje la pantalla de notificación, abra la notificación de emparejamiento de AndroidHarness, use su acción Ingresar código y envíe el código de seis dígitos que muestra actualmente Android. Espere el resultado del emparejamiento/conexión."
+          "body": "Baje la pantalla de notificación, abra la notificación de emparejamiento de CODIFFIA HARNESS, use su acción Ingresar código y envíe el código de seis dígitos que muestra actualmente Android. Espere el resultado del emparejamiento/conexión."
         },
         {
           "title": "Utilice el emparejamiento manual si es necesario",
@@ -4399,7 +4399,7 @@
       "summary": "Mantenga separados la conexión raíz, el permiso del proyecto y el modo de tarea.",
       "location": "Configuración → Codificación → Terminal y dispositivo → Avanzado → Acceso raíz.",
       "before": [
-        "Un dispositivo que ya tiene un administrador raíz en funcionamiento. AndroidHarness no lo rootea."
+        "Un dispositivo que ya tiene un administrador raíz en funcionamiento. CODIFFIA HARNESS no lo rootea."
       ],
       "steps": [
         {
@@ -4462,7 +4462,7 @@
       "steps": [
         {
           "title": "Verifique primero Dhizuku",
-          "body": "Abra su propia aplicación y verifique que la activación del propietario del dispositivo esté completa. La tarjeta AndroidHarness informa si el servicio está instalado, activo o esperando permiso."
+          "body": "Abra su propia aplicación y verifique que la activación del propietario del dispositivo esté completa. La tarjeta CODIFFIA HARNESS informa si el servicio está instalado, activo o esperando permiso."
         },
         {
           "title": "Conceder la conexión",
@@ -4697,7 +4697,7 @@
       "location": "Configuración → Telegram.",
       "before": [
         "Un bot que controlas, creado a través del BotFather oficial de Telegram.",
-        "Mantenga su teléfono en línea con el servicio Telegram de AndroidHarness habilitado."
+        "Mantenga su teléfono en línea con el servicio Telegram de CODIFFIA HARNESS habilitado."
       ],
       "steps": [
         {
@@ -4706,7 +4706,7 @@
         },
         {
           "title": "Empareja tu cuenta",
-          "body": "Comience a emparejar en AndroidHarness, abra el bot con el enlace/código proporcionado y revise la identidad del usuario Telegram nuevamente en la aplicación antes de aprobarla."
+          "body": "Comience a emparejar en CODIFFIA HARNESS, abra el bot con el enlace/código proporcionado y revise la identidad del usuario Telegram nuevamente en la aplicación antes de aprobarla."
         },
         {
           "title": "Elige el contexto laboral",
@@ -4719,7 +4719,7 @@
       ],
       "outcome": "Su cuenta Telegram vinculada puede enviar trabajo al proyecto/chat de la aplicación elegido y recibir progreso/resultados.",
       "limits": [
-        "El bot y su teléfono necesitan acceso a la red. Telegram no aloja la tarea AndroidHarness en su nombre.",
+        "El bot y su teléfono necesitan acceso a la red. Telegram no aloja la tarea CODIFFIA HARNESS en su nombre.",
         "Se siguen aplicando el emparejamiento, los permisos de las herramientas de la aplicación, la facturación del modelo y la configuración en segundo plano. No ejecute otro consumidor competidor del mismo token de bot."
       ],
       "fixes": [
@@ -5707,7 +5707,7 @@
     {
       "id": "honest-limits",
       "category": "help",
-      "title": "Lo que AndroidHarness puede y no puede hacer",
+      "title": "Lo que CODIFFIA HARNESS puede y no puede hacer",
       "summary": "Separe las capacidades de la aplicación de las promesas del modelo y los permisos del dispositivo.",
       "location": "Utilice esta lista de verificación antes de elegir un flujo de trabajo.",
       "before": [
@@ -5964,17 +5964,17 @@
     {
       "id": "share-to-chat",
       "category": "chat",
-      "title": "Compartir algo en AndroidHarness",
+      "title": "Compartir algo en CODIFFIA HARNESS",
       "summary": "Incorpore texto, enlaces y archivos adjuntos compatibles de otra aplicación a un chat.",
-      "location": "Otra aplicación Android → Compartir → AndroidHarness.",
+      "location": "Otra aplicación Android → Compartir → CODIFFIA HARNESS.",
       "before": [
         "La aplicación de origen debe ofrecer Android para compartir el contenido.",
         "Revisa el contenido privado y el destino del modelo antes de enviar."
       ],
       "steps": [
         {
-          "title": "Elija AndroidHarness en Compartir",
-          "body": "Utilice la hoja para compartir Android de la aplicación fuente. AndroidHarness abre una hoja de revisión del texto compartido y las vistas previas de los archivos adjuntos admitidos."
+          "title": "Elija CODIFFIA HARNESS en Compartir",
+          "body": "Utilice la hoja para compartir Android de la aplicación fuente. CODIFFIA HARNESS abre una hoja de revisión del texto compartido y las vistas previas de los archivos adjuntos admitidos."
         },
         {
           "title": "Elige la conversación",
@@ -6022,16 +6022,16 @@
       "id": "screen-assistant",
       "category": "chat",
       "title": "Pregunta sobre cualquier pantalla con el asistente",
-      "summary": "Haz que AndroidHarness sea el asistente de tu teléfono y pregunta sobre la app en la que estés.",
+      "summary": "Haz que CODIFFIA HARNESS sea el asistente de tu teléfono y pregunta sobre la app en la que estés.",
       "location": "Ajustes → Asistente sobre otras apps; luego mantén el botón de encendido o inicio, o desliza hacia arriba desde una esquina inferior.",
       "before": [
         "Elige primero un modelo de Chat y añade su clave. El asistente usa el mismo modelo y ajustes que Chat.",
-        "Android debe permitir que AndroidHarness sea la app de asistente digital. En algunos teléfonos está en Apps predeterminadas."
+        "Android debe permitir que CODIFFIA HARNESS sea la app de asistente digital. En algunos teléfonos está en Apps predeterminadas."
       ],
       "steps": [
         {
           "title": "Conviértelo en tu asistente",
-          "body": "Abre Ajustes → Asistente sobre otras apps y toca Elegir app de asistente. En la lista de Android elige AndroidHarness como app de asistente digital y vuelve. La página muestra cuándo está activo."
+          "body": "Abre Ajustes → Asistente sobre otras apps y toca Elegir app de asistente. En la lista de Android elige CODIFFIA HARNESS como app de asistente digital y vuelve. La página muestra cuándo está activo."
         },
         {
           "title": "Llámalo desde cualquier app",
@@ -6061,7 +6061,7 @@
       ],
       "fixes": [
         {
-          "problem": "AndroidHarness no aparece en la lista de asistentes",
+          "problem": "CODIFFIA HARNESS no aparece en la lista de asistentes",
           "solution": "Toca Elegir app de asistente otra vez. Si Android abre otra página, busca en Ajustes → Apps → Apps predeterminadas → App de asistente digital. Algunos teléfonos lo llaman Asistencia y entrada de voz."
         },
         {

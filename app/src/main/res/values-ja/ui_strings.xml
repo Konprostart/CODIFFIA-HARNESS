@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"プロバイダーを接続"</string>
     <string name="ui_start_with_an_idea_or_create_a">"アイデアから始めるか、新しいプロジェクトを作成してください。"</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"OpenAI、Anthropic、GeminiのAPIキーを追加して開始します。"</string>
-    <string name="ui_open_buy_me_a_coffee">"Buy Me a Coffeeを開く"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"ブラウザが利用できません。buymeacoffee.com/sanuj7 にアクセスして寄付してください。"</string>
-    <string name="ui_donate">"寄付"</string>
     <string name="ui_help_us_keep_building">"開発の継続にご協力ください"</string>
     <string name="ui_open_navigation">"ナビゲーションを開く"</string>
     <string name="ui_forked_session">"フォークされたセッション"</string>
@@ -1628,8 +1625,6 @@
         <item quantity="other">"%1$d行"</item>
     </plurals>
     <string name="voice_transcribing">"文字起こし中…"</string>
-    <string name="donate_funding_message">"CODIFFIA HARNESSの開発を続ける資金が不足しています。ご支援いただけると開発を続けられます。"</string>
-    <string name="donate_dismiss_message">"寄付メッセージを閉じる"</string>
     <string name="background_settings_title">バックグラウンドと通知</string>
     <string name="background_settings_description">バックグラウンド処理と通知を管理します。</string>
     <string name="background_run_title">バックグラウンドで実行</string>
@@ -1641,7 +1636,7 @@
     <string name="background_run_blocked">バックグラウンド実行はオフです。タスクを開始または続行するには CODIFFIA HARNESS を開いてください。</string>
     <string name="background_service_notice">バックグラウンドサービスを実行中</string>
     <string name="local_gpu_download_title">GPU サポート</string>
-    <string name="local_gpu_runtime_repository">ソース: Sanuu7/AH-GPU-Runtime</string>
+    <string name="local_gpu_runtime_repository">ソース: Konprostart/CODIFFIA-GPU-RUNTIME</string>
     <string name="local_gpu_delivery_play">Google Play から安全にインストールされます。</string>
     <string name="local_gpu_delivery_github">このアプリとデバイスに一致する GPU パッケージを GitHub からダウンロードします。</string>
     <string name="local_gpu_optional_download">任意のダウンロードです。CPU 推論はこれがなくても動作し、インストール後は GPU サポートをオフラインで利用できます。</string>
@@ -1800,10 +1795,6 @@
     <string name="local_thinking_on">思考モデル · 推論を要求</string>
     <string name="local_thinking_direct">思考なしモデル · 直接回答</string>
     <string name="local_thinking_help">思考モデルはモデルテンプレートを通じて推論を要求します。自動はチャットの思考スイッチに従います。思考なしでは直接回答を要求します。モデルによってはこの要求を無視することがあります。認識された思考マーカーは引き続き別に表示されます。</string>
-    <string name="discord_join_title">"Discord コミュニティに参加"</string>
-    <string name="discord_join_subtitle">"助けを求め、フィードバックを共有し、ほかのユーザーと交流できます"</string>
-    <string name="discord_open_invite">"Discord の招待を開く"</string>
-    <string name="discord_no_browser">"利用できるブラウザがありません。discord.gg/NdC5K3XeWF にアクセスして参加してください。"</string>
     <string name="lms_applies_next_reply">"変更は次の返信から適用されます。"</string>
     <string name="lms_memory_title">"チャットの記憶"</string>
     <string name="lms_memory_help">"モデルが会話をどこまで覚えていられるか。記憶が多いほど長いチャットを扱えますが、RAM を多く使います。"</string>

@@ -715,7 +715,6 @@
     <string name="chat_prefill_ideas">"Tulungan mo akong mag-isip ng mga ideya para sa"</string>
     <string name="chat_prefill_draft">"Tulungan mo akong sumulat ng malinaw na mensahe kay"</string>
     <string name="chat_prefill_think">"Tulungan mo akong pag-isipan ang"</string>
-    <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"Magpadala o mag-alis ng mga attachment bago lumipat ng mga seksyon. Itatago ang iyong draft."</string>
     <string name="chat_file_requires_code">"Gamitin ang Code para sa file na ito. Ang Chat ay maaaring magbasa ng mga larawan, text file, at PDF na may na-extract na text."</string>
     <string name="chat_thinking">"Nag-iisip"</string>
@@ -1257,7 +1256,7 @@
     <string name="slash_env_title">"Linux na kapaligiran"</string>
     <string name="slash_env_hint">"Suriin, i-update, i-install o ayusin ito"</string>
     <string name="slash_doctor_title">"CODIFFIA HARNESS doctor"</string>
-    <string name="slash_doctor_hint">"Sariling pagsubok sa lahat ng tool ng harness"</string>
+    <string name="slash_doctor_hint">"Sariling pagsubok sa lahat ng tool ng CODIFFIA HARNESS"</string>
     <string name="slash_usage_skill">"mga tagubilin, opsyonal"</string>
     <string name="slash_snippet_hint">"Naka-save na prompt snippet"</string>
     <string name="slash_usage_snippet">"teksto para sa $ARG"</string>

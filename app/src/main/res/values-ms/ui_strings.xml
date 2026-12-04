@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"Sambungkan pembekal"</string>
     <string name="ui_start_with_an_idea_or_create_a">"Mulakan dengan idea atau buat projek baharu."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Tambahkan kunci API untuk OpenAI, Anthropic atau Gemini untuk bermula."</string>
-    <string name="ui_open_buy_me_a_coffee">"Buka Beli Saya Kopi"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Tiada penyemak imbas tersedia. Lawati buymeacoffee.com/sanuj7 untuk menderma."</string>
-    <string name="ui_donate">"Menderma"</string>
     <string name="ui_help_us_keep_building">"Bantu kami terus membina"</string>
     <string name="ui_open_navigation">"Buka navigasi"</string>
     <string name="ui_forked_session">"Sesi bercabang"</string>
@@ -1631,8 +1628,6 @@
         <item quantity="other">"baris %1$d"</item>
     </plurals>
     <string name="voice_transcribing">"Mentranskripsi…"</string>
-    <string name="donate_funding_message">"Kami kekurangan dana untuk meneruskan pembangunan CODIFFIA HARNESS. Sokongan anda membantu kami terus membina."</string>
-    <string name="donate_dismiss_message">"Tolak mesej derma"</string>
     <string name="background_settings_title">"Latar belakang &amp; pemberitahuan"</string>
     <string name="background_settings_description">"Urus kerja latar belakang dan pemberitahuan."</string>
     <string name="background_run_title">"Jalankan di latar belakang"</string>
@@ -1644,7 +1639,7 @@
     <string name="background_run_blocked">"Latar belakang berjalan dimatikan. Buka CODIFFIA HARNESS untuk memulakan atau meneruskan tugas."</string>
     <string name="background_service_notice">"Perkhidmatan latar belakang sedang berjalan"</string>
     <string name="local_gpu_download_title">"Sokongan GPU"</string>
-    <string name="local_gpu_runtime_repository">"Sumber: Sanuu7/AH-GPU-Rtime"</string>
+    <string name="local_gpu_runtime_repository">"Sumber: Konprostart/CODIFFIA-GPU-RUNTIME"</string>
     <string name="local_gpu_delivery_play">"Dipasang dengan selamat melalui Google Play."</string>
     <string name="local_gpu_delivery_github">"Memuat turun pakej GPU yang sepadan dengan apl dan peranti ini daripada GitHub."</string>
     <string name="local_gpu_optional_download">"Muat turun pilihan. inferens CPU berfungsi tanpanya; Sokongan GPU kekal tersedia di luar talian selepas pemasangan."</string>
@@ -1800,10 +1795,6 @@
     <string name="local_thinking_on">"Model pemikiran · meminta penaakulan"</string>
     <string name="local_thinking_direct">"Model tidak berfikir · jawapan langsung"</string>
     <string name="local_thinking_help">"Model pemikiran meminta penaakulan daripada templat model. Auto mengikut suis pemikiran sembang. Tidak berfikir meminta jawapan langsung. Sesetengah model boleh mengabaikan permintaan ini; penanda pemikiran yang diiktiraf masih dipaparkan secara berasingan."</string>
-    <string name="discord_join_title">"Sertai komuniti Discord kami"</string>
-    <string name="discord_join_subtitle">"Dapatkan bantuan, kongsikan maklum balas dan kenali pengguna lain"</string>
-    <string name="discord_open_invite">"Buka jemputan Discord"</string>
-    <string name="discord_no_browser">"Tiada pelayar tersedia. Lawati discord.gg/NdC5K3XeWF untuk menyertai."</string>
     <string name="lms_applies_next_reply">"Perubahan digunakan pada jawapan seterusnya."</string>
     <string name="lms_memory_title">"Memori sembang"</string>
     <string name="lms_memory_help">"Berapa banyak perbualan yang boleh diingat oleh model. Memori lebih banyak mengendalikan sembang lebih panjang tetapi menggunakan lebih banyak RAM."</string>

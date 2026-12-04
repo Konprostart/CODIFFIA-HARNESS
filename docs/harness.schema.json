@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Sanuu7/AndroidHarness/main/docs/harness.schema.json",
-  "title": "AndroidHarness workspace configuration",
+  "$id": "https://raw.githubusercontent.com/Konprostart/CODIFFIA-HARNESS/main/docs/harness.schema.json",
+  "title": "CODIFFIA HARNESS workspace configuration",
   "type": "object",
   "properties": {
     "$schema": {

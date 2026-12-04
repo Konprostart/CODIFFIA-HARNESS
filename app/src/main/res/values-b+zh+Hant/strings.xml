@@ -714,7 +714,6 @@
     <string name="chat_prefill_ideas">"幫我腦力激盪一些想法，主題是"</string>
     <string name="chat_prefill_draft">"幫我寫一則清楚的訊息給"</string>
     <string name="chat_prefill_think">"幫我想清楚"</string>
-    <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"請先傳送或移除附件，再切換區域。草稿將保留。"</string>
     <string name="chat_file_requires_code">"請在程式碼中使用此檔案。聊天可以讀取圖片、文字檔案以及可提取文字的 PDF。"</string>
     <string name="chat_thinking">"正在思考"</string>
@@ -1246,7 +1245,7 @@
     <string name="slash_env_title">"Linux 環境"</string>
     <string name="slash_env_hint">"檢查、更新、安裝或修復"</string>
     <string name="slash_doctor_title">"CODIFFIA HARNESS 診斷"</string>
-    <string name="slash_doctor_hint">"自我檢測所有 harness 工具"</string>
+    <string name="slash_doctor_hint">"自我檢測所有 CODIFFIA HARNESS 工具"</string>
     <string name="slash_usage_skill">"指示，選填"</string>
     <string name="slash_snippet_hint">"已儲存的提示片段"</string>
     <string name="slash_usage_snippet">"$ARG 的文字"</string>

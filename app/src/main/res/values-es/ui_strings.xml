@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"Conectar un proveedor"</string>
     <string name="ui_start_with_an_idea_or_create_a">"Empieza con una idea o crea un proyecto nuevo."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Añade una clave API de OpenAI, Anthropic o Gemini para empezar."</string>
-    <string name="ui_open_buy_me_a_coffee">"Abrir Buy Me a Coffee"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"No hay navegador disponible. Visita buymeacoffee.com/sanuj7 para donar."</string>
-    <string name="ui_donate">"Donar"</string>
     <string name="ui_help_us_keep_building">"Ayúdanos a seguir creando"</string>
     <string name="ui_open_navigation">"Abrir navegación"</string>
     <string name="ui_forked_session">"Sesión derivada"</string>
@@ -1261,7 +1258,7 @@
     <string name="ui_optional_keeps_long_runs_alive_on_aggressive">"Opcional: mantiene ejecuciones largas vivas en OEMs agresivos"</string>
     <string name="ui_ready_to_begin">"Listo para comenzar"</string>
     <string name="ui_allow_storage_access_to_begin">"Permite acceso a almacenamiento para comenzar"</string>
-    <string name="ui_start_harness">"Iniciar harness"</string>
+    <string name="ui_start_harness">"Iniciar CODIFFIA HARNESS"</string>
     <string name="ui_optional">"Opcional"</string>
     <string name="ui_model_activity_and_ai_code_changes">"Actividad del modelo y cambios de código AI"</string>
     <string name="ui_model_activity">"ACTIVIDAD DEL MODELO"</string>
@@ -1630,8 +1627,6 @@
         <item quantity="other">"%1$d filas"</item>
     </plurals>
     <string name="voice_transcribing">"Transcribiendo…"</string>
-    <string name="donate_funding_message">"Nos faltan fondos para seguir desarrollando CODIFFIA HARNESS. Tu apoyo nos ayuda a continuar."</string>
-    <string name="donate_dismiss_message">"Descartar mensaje de donación"</string>
     <string name="background_settings_title">Segundo plano y notificaciones</string>
     <string name="background_settings_description">Gestiona el trabajo en segundo plano y los avisos.</string>
     <string name="background_run_title">Ejecutar en segundo plano</string>
@@ -1643,7 +1638,7 @@
     <string name="background_run_blocked">La ejecución en segundo plano está desactivada. Abre CODIFFIA HARNESS para iniciar o continuar una tarea.</string>
     <string name="background_service_notice">Servicio en segundo plano activo</string>
     <string name="local_gpu_download_title">Compatibilidad con GPU</string>
-    <string name="local_gpu_runtime_repository">Fuente: Sanuu7/AH-GPU-Runtime</string>
+    <string name="local_gpu_runtime_repository">Fuente: Konprostart/CODIFFIA-GPU-RUNTIME</string>
     <string name="local_gpu_delivery_play">Se instala de forma segura a través de Google Play.</string>
     <string name="local_gpu_delivery_github">Descarga desde GitHub el paquete de GPU correspondiente a esta aplicación y dispositivo.</string>
     <string name="local_gpu_optional_download">Descarga opcional. La inferencia en CPU funciona sin ella; la compatibilidad con GPU sigue disponible sin conexión tras la instalación.</string>
@@ -1802,10 +1797,6 @@
     <string name="local_thinking_on">Modelo de razonamiento · solicitar razonamiento</string>
     <string name="local_thinking_direct">Modelo sin razonamiento · respuestas directas</string>
     <string name="local_thinking_help">El modelo de razonamiento pide razonamiento a la plantilla del modelo. Auto sigue el interruptor de razonamiento del chat. Sin razonamiento se pide una respuesta directa. Algunos modelos pueden ignorar esta solicitud; las marcas de razonamiento reconocidas se siguen mostrando por separado.</string>
-    <string name="discord_join_title">"Únete a nuestra comunidad de Discord"</string>
-    <string name="discord_join_subtitle">"Obtén ayuda, comparte comentarios y conoce a otros usuarios"</string>
-    <string name="discord_open_invite">"Abrir invitación de Discord"</string>
-    <string name="discord_no_browser">"No hay ningún navegador disponible. Visita discord.gg/NdC5K3XeWF para unirte."</string>
     <string name="lms_applies_next_reply">"Los cambios se aplican a la próxima respuesta."</string>
     <string name="lms_memory_title">"Memoria del chat"</string>
     <string name="lms_memory_help">"Cuánto de la conversación puede tener presente el modelo. Más memoria maneja chats más largos pero usa más RAM."</string>

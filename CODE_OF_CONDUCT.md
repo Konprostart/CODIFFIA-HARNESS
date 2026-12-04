@@ -1,6 +1,6 @@
 # Code of Conduct
 
-AndroidHarness is mainly built by one person, and contributors are welcome.
+CODIFFIA HARNESS is mainly built by one person, and contributors are welcome.
 These rules apply to issues, pull requests, discussions, reviews, and anywhere
 else you speak for the project.
 
@@ -40,7 +40,7 @@ Report a behavior problem privately if you can:
   GitHub's rules.
 - Otherwise open an issue that only asks for a private contact, with no details
   in the public issue. You will get a private way to reply:
-  https://github.com/Sanuu7/AndroidHarness/issues/new
+  https://github.com/Konprostart/CODIFFIA-HARNESS/issues/new
 
 Say what happened, where, and include links or screenshots if you have them. Only
 the maintainer reads reports, and they are handled privately. Reporting in good

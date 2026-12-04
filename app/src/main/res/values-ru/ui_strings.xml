@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"Подключить провайдера"</string>
     <string name="ui_start_with_an_idea_or_create_a">"Начните с идеи или создайте новый проект."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Для начала добавьте ключ API OpenAI, Anthropic или Gemini."</string>
-    <string name="ui_open_buy_me_a_coffee">"Открыть Buy Me a Coffee"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Браузер недоступен. Для поддержки посетите buymeacoffee.com/sanuj7."</string>
-    <string name="ui_donate">"Поддержать"</string>
     <string name="ui_help_us_keep_building">"Помогите нам развивать приложение"</string>
     <string name="ui_open_navigation">"Открыть навигацию"</string>
     <string name="ui_forked_session">"Ответвлённый сеанс"</string>
@@ -1634,8 +1631,6 @@
         <item quantity="other">"%1$d строки"</item>
     </plurals>
     <string name="voice_transcribing">Преобразование в текст…</string>
-    <string name="donate_funding_message">Нам не хватает средств на дальнейшую разработку CODIFFIA HARNESS. Ваша поддержка поможет нам продолжить работу.</string>
-    <string name="donate_dismiss_message">Скрыть сообщение о поддержке</string>
     <string name="background_settings_title">Фоновая работа и уведомления</string>
     <string name="background_settings_description">Управление фоновой работой и уведомлениями.</string>
     <string name="background_run_title">Работать в фоне</string>
@@ -1647,7 +1642,7 @@
     <string name="background_run_blocked">Фоновая работа отключена. Откройте CODIFFIA HARNESS, чтобы начать или продолжить задачу.</string>
     <string name="background_service_notice">Фоновая служба работает</string>
     <string name="local_gpu_download_title">Поддержка GPU</string>
-    <string name="local_gpu_runtime_repository">Источник: Sanuu7/AH-GPU-Runtime</string>
+    <string name="local_gpu_runtime_repository">Источник: Konprostart/CODIFFIA-GPU-RUNTIME</string>
     <string name="local_gpu_delivery_play">Устанавливается безопасно через Google Play.</string>
     <string name="local_gpu_delivery_github">Загружает с GitHub пакет GPU, подходящий для этого приложения и устройства.</string>
     <string name="local_gpu_optional_download">Необязательная загрузка. Вывод на CPU работает и без неё; поддержка GPU остаётся доступной офлайн после установки.</string>
@@ -1806,10 +1801,6 @@
     <string name="local_thinking_on">Модель с рассуждениями · запрашивать рассуждения</string>
     <string name="local_thinking_direct">Модель без рассуждений · прямые ответы</string>
     <string name="local_thinking_help">Модель с рассуждениями запрашивает рассуждения через шаблон модели. Авто следует переключателю рассуждений в чате. Без рассуждений запрашивается прямой ответ. Некоторые модели могут игнорировать этот запрос; распознанные маркеры рассуждений всё равно показываются отдельно.</string>
-    <string name="discord_join_title">"Присоединяйтесь к нашему сообществу в Discord"</string>
-    <string name="discord_join_subtitle">"Получите помощь, поделитесь отзывом и познакомьтесь с другими пользователями"</string>
-    <string name="discord_open_invite">"Открыть приглашение в Discord"</string>
-    <string name="discord_no_browser">"Нет доступного браузера. Перейдите на discord.gg/NdC5K3XeWF, чтобы присоединиться."</string>
     <string name="lms_applies_next_reply">"Изменения применятся к следующему ответу."</string>
     <string name="lms_memory_title">"Память чата"</string>
     <string name="lms_memory_help">"Сколько беседы модель держит в памяти. Больше памяти — длиннее чаты, но больше ОЗУ."</string>

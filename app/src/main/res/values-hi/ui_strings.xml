@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"एक प्रदाता कनेक्ट करें"</string>
     <string name="ui_start_with_an_idea_or_create_a">"किसी विचार से शुरुआत करें या एक नया प्रोजेक्ट बनाएं।"</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"आरंभ करने के लिए OpenAI, Anthropic या Gemini के लिए एक API कुंजी जोड़ें।"</string>
-    <string name="ui_open_buy_me_a_coffee">"मेरे लिए कॉफ़ी खरीदें खोलें"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"कोई ब्राउज़र उपलब्ध नहीं है. दान करने के लिए buymeacoffee.com/sanuj7 पर जाएं।"</string>
-    <string name="ui_donate">"दान करें"</string>
     <string name="ui_help_us_keep_building">"निर्माण जारी रखने में हमारी सहायता करें"</string>
     <string name="ui_open_navigation">"नेविगेशन खोलें"</string>
     <string name="ui_forked_session">"फोर्क्ड सत्र"</string>
@@ -1633,8 +1630,6 @@
         <item quantity="other">"%1$d पंक्तियाँ"</item>
     </plurals>
     <string name="voice_transcribing">"प्रतिलेखन..."</string>
-    <string name="donate_funding_message">"CODIFFIA HARNESS के विकास को जारी रखने के लिए हमारे पास धन की कमी है। आपका समर्थन हमें निर्माण जारी रखने में मदद करता है।"</string>
-    <string name="donate_dismiss_message">"दान संदेश ख़ारिज करें"</string>
     <string name="background_settings_title">"पृष्ठभूमि और सूचनाएं"</string>
     <string name="background_settings_description">"पृष्ठभूमि कार्य और सूचनाएं प्रबंधित करें."</string>
     <string name="background_run_title">"पृष्ठभूमि में चलाएँ"</string>
@@ -1646,7 +1641,7 @@
     <string name="background_run_blocked">"बैकग्राउंड रनिंग बंद है. किसी कार्य को शुरू करने या जारी रखने के लिए CODIFFIA HARNESS खोलें।"</string>
     <string name="background_service_notice">"पृष्ठभूमि सेवा चल रही है"</string>
     <string name="local_gpu_download_title">"GPU समर्थन"</string>
-    <string name="local_gpu_runtime_repository">"स्रोत: Sanuu7/AH-GPU-रनटाइम"</string>
+    <string name="local_gpu_runtime_repository">"स्रोत: Konprostart/CODIFFIA-GPU-RUNTIME"</string>
     <string name="local_gpu_delivery_play">"Google Play के माध्यम से सुरक्षित रूप से स्थापित किया गया।"</string>
     <string name="local_gpu_delivery_github">"GitHub से इस ऐप और डिवाइस से मेल खाने वाला GPU पैकेज डाउनलोड करता है।"</string>
     <string name="local_gpu_optional_download">"वैकल्पिक डाउनलोड. CPU अनुमान इसके बिना काम करता है; स्थापना के बाद GPU समर्थन ऑफ़लाइन उपलब्ध रहता है।"</string>
@@ -1802,10 +1797,6 @@
     <string name="local_thinking_on">"सोच मॉडल · तर्क का अनुरोध करें"</string>
     <string name="local_thinking_direct">"गैर-सोच मॉडल · सीधे उत्तर"</string>
     <string name="local_thinking_help">"सोच मॉडल मॉडल टेम्पलेट से तर्क का अनुरोध करता है। ऑटो चैट के सोच स्विच का अनुसरण करता है। गैर-सोच सीधे उत्तर का अनुरोध करता है। कुछ मॉडल इस अनुरोध को अनदेखा कर सकते हैं; मान्यता प्राप्त सोच मार्कर अभी भी अलग से प्रदर्शित किए जाते हैं।"</string>
-    <string name="discord_join_title">"हमारी Discord कम्युनिटी से जुड़ें"</string>
-    <string name="discord_join_subtitle">"मदद पाएं, फ़ीडबैक साझा करें और दूसरे उपयोगकर्ताओं से मिलें"</string>
-    <string name="discord_open_invite">"Discord निमंत्रण खोलें"</string>
-    <string name="discord_no_browser">"कोई ब्राउज़र उपलब्ध नहीं है। जुड़ने के लिए discord.gg/NdC5K3XeWF पर जाएं।"</string>
     <string name="lms_applies_next_reply">"बदलाव अगले जवाब से लागू होंगे।"</string>
     <string name="lms_memory_title">"चैट मेमोरी"</string>
     <string name="lms_memory_help">"मॉडल बातचीत का कितना हिस्सा याद रख सकता है। ज़्यादा मेमोरी लंबी चैट संभालती है पर ज़्यादा RAM लेती है।"</string>

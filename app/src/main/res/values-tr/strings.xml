@@ -715,7 +715,6 @@
     <string name="chat_prefill_ideas">"Şunun için fikir üretmeme yardım et:"</string>
     <string name="chat_prefill_draft">"Şuna net bir mesaj yazmama yardım et:"</string>
     <string name="chat_prefill_think">"Şunu iyice düşünmeme yardım et:"</string>
-    <string name="chat_support_discord">"Discord"</string>
     <string name="chat_switch_attachments">"Bölümleri değiştirmeden önce ekleri gönderin veya kaldırın. Taslağınız saklanacaktır."</string>
     <string name="chat_file_requires_code">"Bu dosya için Code kullanın. Chat, görüntüleri, metin dosyalarını ve çıkarılabilir metin içeren PDF\'leri okuyabilir."</string>
     <string name="chat_thinking">"Düşünme"</string>
@@ -1257,7 +1256,7 @@
     <string name="slash_env_title">"Linux ortamı"</string>
     <string name="slash_env_hint">"Denetle, güncelle, kur veya onar"</string>
     <string name="slash_doctor_title">"CODIFFIA HARNESS doktoru"</string>
-    <string name="slash_doctor_hint">"Tüm harness araçlarını kendi kendine test et"</string>
+    <string name="slash_doctor_hint">"Tüm CODIFFIA HARNESS araçlarını kendi kendine test et"</string>
     <string name="slash_usage_skill">"talimatlar, isteğe bağlı"</string>
     <string name="slash_snippet_hint">"Kayıtlı istem parçacığı"</string>
     <string name="slash_usage_snippet">"$ARG için metin"</string>

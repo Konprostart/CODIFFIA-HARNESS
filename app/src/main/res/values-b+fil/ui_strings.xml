@@ -91,9 +91,6 @@
     <string name="ui_connect_a_provider">"Ikonekta ang isang provider"</string>
     <string name="ui_start_with_an_idea_or_create_a">"Magsimula sa isang ideya o lumikha ng isang bagong proyekto."</string>
     <string name="ui_add_an_api_key_for_openai_anthropic">"Magdagdag ng API key para sa OpenAI, Anthropic o Gemini upang makapagsimula."</string>
-    <string name="ui_open_buy_me_a_coffee">"Buksan ang Buy Me a Coffee"</string>
-    <string name="ui_no_browser_available_visit_buymeacoffee_com_sanuj7">"Walang available na browser. Bisitahin ang buymeacoffee.com/sanuj7 para mag-donate."</string>
-    <string name="ui_donate">"Mag-donate"</string>
     <string name="ui_help_us_keep_building">"Tulungan kaming magpatuloy sa pagbuo"</string>
     <string name="ui_open_navigation">"Buksan ang nabigasyon"</string>
     <string name="ui_forked_session">"Forked session"</string>
@@ -1261,7 +1258,7 @@
     <string name="ui_optional_keeps_long_runs_alive_on_aggressive">"Opsyonal: pinananatiling buhay ang matagal sa mga agresibong OEM"</string>
     <string name="ui_ready_to_begin">"Handa nang magsimula"</string>
     <string name="ui_allow_storage_access_to_begin">"Payagan ang pag-access sa storage na magsimula"</string>
-    <string name="ui_start_harness">"Simulan ang harness"</string>
+    <string name="ui_start_harness">"Simulan ang CODIFFIA HARNESS"</string>
     <string name="ui_optional">"Opsyonal"</string>
     <string name="ui_model_activity_and_ai_code_changes">"Aktibidad ng modelo at mga pagbabago sa AI code"</string>
     <string name="ui_model_activity">"MODELONG GAWAIN"</string>
@@ -1633,8 +1630,6 @@
         <item quantity="other">"%1$d na mga hilera"</item>
     </plurals>
     <string name="voice_transcribing">"Tina-transcribe..."</string>
-    <string name="donate_funding_message">"Kapos kami sa pondo para mapanatili ang pag-unlad ng CODIFFIA HARNESS. Ang iyong suporta ay tumutulong sa amin na magpatuloy sa pagbuo."</string>
-    <string name="donate_dismiss_message">"I-dismiss ang mensahe ng donasyon"</string>
     <string name="background_settings_title">"Background at mga notification"</string>
     <string name="background_settings_description">"Pamahalaan ang background work at mga notification."</string>
     <string name="background_run_title">"Tumakbo sa background"</string>
@@ -1646,7 +1641,7 @@
     <string name="background_run_blocked">"Naka-off ang background running. Buksan ang CODIFFIA HARNESS upang simulan o ipagpatuloy ang isang gawain."</string>
     <string name="background_service_notice">"Ang serbisyo sa background ay tumatakbo"</string>
     <string name="local_gpu_download_title">"Suporta sa GPU"</string>
-    <string name="local_gpu_runtime_repository">"Pinagmulan: Sanuu7/AH-GPU-Runtime"</string>
+    <string name="local_gpu_runtime_repository">"Pinagmulan: Konprostart/CODIFFIA-GPU-RUNTIME"</string>
     <string name="local_gpu_delivery_play">"Naka-install nang secure sa pamamagitan ng Google Play."</string>
     <string name="local_gpu_delivery_github">"Nagda-download ng GPU package na tumutugma sa app at device na ito mula sa GitHub."</string>
     <string name="local_gpu_optional_download">"Opsyonal na pag-download. Gumagana ang CPU inference nang wala ito; Ang suporta ng GPU ay mananatiling available offline pagkatapos ng pag-install."</string>
@@ -1802,10 +1797,6 @@
     <string name="local_thinking_on">"Modelo ng pag-iisip · humiling ng pangangatwiran"</string>
     <string name="local_thinking_direct">"Modelong walang pag-iisip · direktang sagot"</string>
     <string name="local_thinking_help">"Humihiling ng pangangatwiran ang Thinking model mula sa template ng modelo. Awtomatikong sumusunod sa switch ng pag-iisip ng chat. Ang hindi pag-iisip ay humihiling ng direktang sagot. Maaaring balewalain ng ilang modelo ang kahilingang ito; ang mga kinikilalang tanda ng pag-iisip ay ipinapakita pa rin nang hiwalay."</string>
-    <string name="discord_join_title">"Sumali sa aming komunidad sa Discord"</string>
-    <string name="discord_join_subtitle">"Humingi ng tulong, magbahagi ng feedback, at makilala ang ibang gumagamit"</string>
-    <string name="discord_open_invite">"Buksan ang imbitasyon sa Discord"</string>
-    <string name="discord_no_browser">"Walang available na browser. Bisitahin ang discord.gg/NdC5K3XeWF para sumali."</string>
     <string name="lms_applies_next_reply">"Nalalapat ang mga pagbabago sa susunod na sagot."</string>
     <string name="lms_memory_title">"Memorya ng chat"</string>
     <string name="lms_memory_help">"Kung gaano karami ng usapan ang natatandaan ng model. Mas malaking memorya ay humahawak ng mas mahabang chat pero mas maraming RAM."</string>

@@ -23,23 +23,31 @@ class AabValidateTool(
     private val linuxEnv: LinuxEnvironmentManager,
     private val router: ShellTierRouter,
 ) : Tool {
+
     override val name = "aab_validate"
+
     override val description =
         "Validate an Android App Bundle (.aab) on this phone with Google's bundletool, without " +
-            "publishing anything. Checks the archive, runs `bundletool validate`, and reports the " +
+            "publishing anything. Checks the archive, runs bundletool validate, and reports the " +
             "package name, versionName, versionCode and whether the bundle carries a signature. " +
             "Installs bundletool once on first use if it is missing. A bundle that fails any check " +
             "is reported as invalid even when it is signed. Read-only: it never uploads, never " +
             "changes the file and never touches a signing key."
+
     override val parametersSchema = Schema.obj(
-        mapOf(
-            "path" to Schema.string("Workspace path of the .aab file to validate (required)."),
-        ),
+        mapOf("path" to Schema.string("Workspace path of the .aab file to validate (required).")),
         required = listOf("path"),
     )
+
     override val isReadOnly = true
 
-    override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult = withContext(Dispatchers.IO) {
+    override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
+        return withContext(Dispatchers.IO) {
+            validate(args, ctx)
+        }
+    }
+
+    private suspend fun validate(args: JsonObject, ctx: ToolContext): ToolResult {
         val raw = args["path"]?.jsonPrimitive?.contentOrNull?.trim()
             ?: throw ToolFailure("Missing required argument: path")
         if (raw.isEmpty()) throw ToolFailure("Path must not be empty.")
@@ -55,73 +63,94 @@ class AabValidateTool(
         val jar = installBundletool(linuxEnv)
         // bundletool writes temp zips under a Termux path that does not exist here, so point
         // java.io.tmpdir at a directory this process owns.
-        val tempDir = File(linuxEnv.prefix, "tmp/bundletool").apply { mkdirs() }
+        val tempDir = File(linuxEnv.prefix, "tmp/bundletool")
+        tempDir.mkdirs()
         val tmp = "-Djava.io.tmpdir='${tempDir.absolutePath}'"
-        val command = "java $tmp -jar '${jar.absolutePath}' validate --bundle='${aab.absolutePath}'"
-        val result = router.run(command, aab.parentFile ?: root, timeoutMs = 180_000, maxOutput = 64_000)
-        val output = (result.rawOutput + result.rawStderr).trim()
-        val valid = result.exitCode == 0 && !result.timedOut
+        val where = aab.parentFile ?: root
 
-        // Read the identifiers only from a bundle that bundletool accepted.
-        val manifest = if (valid) {
+        val validate = router.run(
+            "java $tmp -jar '${jar.absolutePath}' validate --bundle='${aab.absolutePath}'",
+            where, 180_000, 64_000,
+        )
+        val valid = validate.exitCode == 0 && !validate.timedOut
+        val failureText = (validate.rawOutput + validate.rawStderr).trim()
+
+        var manifest = ""
+        if (valid) {
             val dump = router.run(
                 "java $tmp -jar '${jar.absolutePath}' dump manifest --bundle='${aab.absolutePath}'",
-                aab.parentFile ?: root,
-                timeoutMs = 120_000,
-                maxOutput = 256_000,
+                where, 120_000, 256_000,
             )
-            dump.rawOutput + dump.rawStderr
-        } else ""
+            manifest = dump.rawOutput + dump.rawStderr
+        }
 
-        val unsigned = valid && !bundleHasSignature(aab)
-        val report = buildString {
-            append(aab.name).append(if (valid) " is a valid App Bundle" else " is NOT a valid App Bundle")
-            append(".\n\n")
-            append("bundletool ").append(BundletoolRepository.VERSION).append(", ")
-            append(if (valid) "validation passed" else "validation failed")
-            append(" (exit ").append(result.exitCode)
-            if (result.timedOut) append(", timed out")
-            append(").\n")
-            manifest.manifestValue("package")?.let { append("Package: ").append(it).append('\n') }
-            manifest.manifestValue("versionName")?.let { append("versionName: ").append(it).append('\n') }
-            manifest.manifestValue("versionCode")?.let { append("versionCode: ").append(it).append('\n') }
-            if (valid) {
-                append("Signature: ")
-                append(if (unsigned) "none — this bundle is unsigned; Play needs an upload key." else "present (jar signature)")
-                append('\n')
-            }
-            if (!valid) {
-                append("\nWhy it failed:\n")
-                append(output.lineSequence().filter { it.isNotBlank() }.take(6).joinToString("\n"))
-            }
-        }.trimEnd()
-        ToolResult(valid, report)
+        val signed = valid && bundleHasSignature(aab)
+        return ToolResult(valid, buildReport(aab, valid, validate.exitCode, validate.timedOut, manifest, signed, failureText))
     }
 
+    private fun buildReport(
+        aab: File,
+        valid: Boolean,
+        exitCode: Int,
+        timedOut: Boolean,
+        manifest: String,
+        signed: Boolean,
+        failureText: String,
+    ): String {
+        val lines = mutableListOf<String>()
+        lines += aab.name + (if (valid) " is a valid App Bundle." else " is NOT a valid App Bundle.")
+        lines += ""
+        val status = if (valid) "validation passed" else "validation failed"
+        var summary = "bundletool " + BundletoolRepository.VERSION + ", " + status + " (exit " + exitCode
+        if (timedOut) summary += ", timed out"
+        summary += ")."
+        lines += summary
+        manifest.manifestValue("package")?.let { lines += "Package: $it" }
+        manifest.manifestValue("versionName")?.let { lines += "versionName: $it" }
+        manifest.manifestValue("versionCode")?.let { lines += "versionCode: $it" }
+        if (valid) {
+            lines += "Signature: " + if (signed) "present (jar signature)"
+            else "none - this bundle is unsigned; Play needs an upload key."
+        }
+        if (!valid) {
+            lines += ""
+            lines += "Why it failed:"
+            failureText.lineSequence().filter { it.isNotBlank() }.take(6).forEach { lines += it }
+        }
+        return lines.joinToString("\n").trimEnd()
+    }
 }
 
 /** Installs bundletool on first use, through the same tools directory the SDK uses. */
 private fun installBundletool(linuxEnv: LinuxEnvironmentManager): File {
     val toolsDir = File(linuxEnv.prefix, "share/java")
-    return runCatching { BundletoolInstaller(toolsDir).install() }.getOrElse { e ->
-        throw ToolFailure("Could not install bundletool: ${e.message ?: "download failed"}")
+    return try {
+        BundletoolInstaller(toolsDir).install()
+    } catch (e: Exception) {
+        throw ToolFailure("Could not install bundletool: " + (e.message ?: "download failed"))
     }
 }
 
 /** A signed bundle is a jar, so its signature lives under META-INF/*.RSA (or .DSA/.EC). */
-internal fun bundleHasSignature(aab: File): Boolean = runCatching {
-    java.util.zip.ZipFile(aab).use { zip ->
-        zip.entries().asSequence().any { entry ->
-            val name = entry.name
-            name.startsWith("META-INF/") && !name.substringAfterLast('/').contains('/') &&
-                listOf(".RSA", ".DSA", ".EC").any { name.endsWith(it, ignoreCase = true) }
+internal fun bundleHasSignature(aab: File): Boolean {
+    return try {
+        java.util.zip.ZipFile(aab).use { zip ->
+            zip.entries().asSequence().any { entry ->
+                val name = entry.name
+                name.startsWith("META-INF/") &&
+                    !name.substringAfterLast('/').contains('/') &&
+                    (name.endsWith(".RSA", true) || name.endsWith(".DSA", true) || name.endsWith(".EC", true))
+            }
         }
+    } catch (e: Exception) {
+        false
     }
-}.getOrDefault(false)
+}
 
 /** Reads one attribute from bundletool's manifest dump, tolerating the aapt2 text shape. */
 internal fun String.manifestValue(name: String): String? {
-    val match = Regex("android:$name(?:\\(0x[0-9a-fA-F]+\\))?=[\"]?([^\"\\n]+)[\"]?").find(this) ?: return null
-    return match.groupValues.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() }
+    val pattern = "android:" + name + "(?:\\(0x[0-9a-fA-F]+\\))?=[\"]?([^\"\\n]+)[\"]?"
+    val match = Regex(pattern).find(this) ?: return null
+    val value = match.groupValues.getOrNull(1)?.trim()
+    return if (value.isNullOrEmpty()) null else value
 }
-

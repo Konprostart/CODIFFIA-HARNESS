@@ -22,6 +22,10 @@ jobs:
           sudo apt-get update && sudo apt-get install -y glslc
       - name: Build matching APK and GPU packages
         env:
+          CODIFFIA_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          CODIFFIA_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          CODIFFIA_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          CODIFFIA_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           CODIFFIA_GITHUB_CLIENT_ID: ${{ secrets.CODIFFIA_GITHUB_CLIENT_ID }}
         run: ./gradlew :app:assembleRelease --no-daemon --stacktrace
       - name: Upload matching build artifacts

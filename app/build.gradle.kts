@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 import java.security.MessageDigest
 import java.util.zip.GZIPOutputStream
@@ -84,21 +85,20 @@ android {
         // committed. Without it the release build falls back to the debug
         // key so a local build still produces an installable APK.
         create("release") {
-            val encodedKeystore = System.getenv("CODIFFIA_KEYSTORE_BASE64")
-                ?: rootProject.file("signing-keys/release.jks").takeIf { it.exists() }?.let {
-                    java.util.Base64.getEncoder().encodeToString(it.readBytes())
-                }
-            val storePassword = System.getenv("CODIFFIA_STORE_PASSWORD")
-            val keyPassword = System.getenv("CODIFFIA_KEY_PASSWORD") ?: storePassword
-            val keyAlias = System.getenv("CODIFFIA_KEY_ALIAS") ?: "codiffia-harness"
-            if (!encodedKeystore.isNullOrBlank() && !storePassword.isNullOrBlank()) {
+            val encodedKeystore: String? = System.getenv("CODIFFIA_KEYSTORE_BASE64")
+                ?: rootProject.file("signing-keys/release.jks").takeIf { it.exists() }
+                    ?.let { Base64.getEncoder().encodeToString(it.readBytes()) }
+            val storePass: String? = System.getenv("CODIFFIA_STORE_PASSWORD")
+            val keyPass: String? = System.getenv("CODIFFIA_KEY_PASSWORD") ?: storePass
+            val alias: String = System.getenv("CODIFFIA_KEY_ALIAS") ?: "codiffia-harness"
+            if (!encodedKeystore.isNullOrBlank() && !storePass.isNullOrBlank()) {
                 val keystoreFile = layout.buildDirectory.file("signing/release.jks").get().asFile
                 keystoreFile.parentFile.mkdirs()
-                keystoreFile.writeBytes(java.util.Base64.getDecoder().decode(encodedKeystore))
+                keystoreFile.writeBytes(Base64.getDecoder().decode(encodedKeystore))
                 storeFile = keystoreFile
-                storePassword = storePassword
-                this.keyPassword = keyPassword
-                this.keyAlias = keyAlias
+                storePassword = storePass
+                keyPassword = keyPass
+                keyAlias = alias
             }
         }
         getByName("debug") {

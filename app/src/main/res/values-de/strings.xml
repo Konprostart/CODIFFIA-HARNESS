@@ -139,9 +139,9 @@
     <string name="settings_search_license_title">"Lizenz"</string>
     <string name="settings_search_license_desc">"Über · Die MIT-Lizenz und was sie für Forks bedeutet"</string>
     <string name="settings_search_credits_title">"Danksagungen"</string>
-    <string name="settings_search_credits_desc">"Über · Quelloffene Projekte hinter AndroidHarness"</string>
+    <string name="settings_search_credits_desc">"Über · Quelloffene Projekte hinter CODIFFIA HARNESS"</string>
     <string name="settings_search_author_title">"Autor"</string>
-    <string name="settings_search_author_desc">"Über · Wer AndroidHarness entwickelt und wo du es findest"</string>
+    <string name="settings_search_author_desc">"Über · Wer CODIFFIA HARNESS entwickelt und wo du es findest"</string>
     <string name="settings_anchor_progress_bar_style">"Stil der Fortschrittsleiste"</string>
     <string name="settings_anchor_fallbacks">"Fallbacks"</string>
     <string name="settings_anchor_continue_chatgpt">"Mit ChatGPT fortfahren"</string>
@@ -287,10 +287,10 @@
     <string name="settings_restore_reconnect_title">"Wiederhergestellte Chats neu verbinden"</string>
     <string name="settings_restore_reconnect_note">"Nur-Lese-Zugriff bleibt Nur-Lese. Chats, die mehrere Arbeitsbereiche genutzt haben, brauchen für jeden einen eigenen Ordner."</string>
     <string name="settings_accounts_using_plan">"Du nutzt deinen ChatGPT-Plan"</string>
-    <string name="settings_accounts_using_plan_desc">"Berechtigte Anfragen in AndroidHarness nutzen deinen ChatGPT-Plan oder Guthaben. Prüfe die Nutzung und verwalte den Zugriff dieser App in den ChatGPT-Einstellungen."</string>
+    <string name="settings_accounts_using_plan_desc">"Berechtigte Anfragen in CODIFFIA HARNESS nutzen deinen ChatGPT-Plan oder Guthaben. Prüfe die Nutzung und verwalte den Zugriff dieser App in den ChatGPT-Einstellungen."</string>
     <string name="settings_action_got_it">"Verstanden"</string>
     <string name="settings_accounts_signout_title">"Von diesem Konto abmelden?"</string>
-    <string name="settings_accounts_signout_message">"Das trennt das Konto von AndroidHarness und entfernt es aus der automatischen Umschaltung. Du kannst dich später erneut anmelden."</string>
+    <string name="settings_accounts_signout_message">"Das trennt das Konto von CODIFFIA HARNESS und entfernt es aus der automatischen Umschaltung. Du kannst dich später erneut anmelden."</string>
     <string name="settings_action_continue">"Weiter"</string>
     <string name="settings_progress_bar_subtitle">"Wähle, wie Fortschrittsbalken aussehen. Gilt sofort."</string>
     <string name="settings_provider_select">"Auswählen"</string>
@@ -335,7 +335,7 @@
     <string name="settings_action_disconnect">"Trennen"</string>
     <string name="settings_local_models_on_device">"Auf diesem Telefon"</string>
     <string name="settings_local_models_system_tools">"Systemanweisungen und Tools"</string>
-    <string name="settings_local_models_system_tools_desc">"Standardmäßig aus. Lokale Modelle erhalten nur deine Chat-Nachrichten. Aktiviere dies, damit sie Harness-Anweisungen und Tools nutzen können, um an deinem Projekt zu arbeiten."</string>
+    <string name="settings_local_models_system_tools_desc">"Standardmäßig aus. Lokale Modelle erhalten nur deine Chat-Nachrichten. Aktiviere dies, damit sie CODIFFIA HARNESS-Anweisungen und Tools nutzen können, um an deinem Projekt zu arbeiten."</string>
     <string name="settings_local_models_system_tools_warning">"Das Aktivieren fügt viel Eingabe hinzu, nutzt mehr Speicher und Rechenleistung und kann mehrere Minuten dauern, bevor eine Antwort beginnt. Änderungen gelten für die nächste Antwort."</string>
     <string name="settings_local_models_yours">"Deine Modelle"</string>
     <string name="settings_local_models_empty_title">"Noch keine Modelle hinzugefügt"</string>
@@ -484,7 +484,7 @@
     <string name="settings_storage_no_manifest">"Diese ältere Installation hat kein Dateimanifest. Besitz, Größe und Arbeitsbereichsnutzung sind unbekannt; die Entfernung bleibt geschützt."</string>
     <string name="settings_storage_unverified">"Einige zugehörige Dateien konnten nicht verifiziert werden. Dieses Paket bleibt geschützt."</string>
     <string name="settings_storage_release_confirm">"Anforderung freigeben"</string>
-    <string name="settings_storage_release_note">"Aufgezeichnete Nutzungen können Befehle außerhalb von Harness nicht enthalten. Behalte eine Anforderung für jeden Arbeitsbereich, der dieses Tool noch verwendet."</string>
+    <string name="settings_storage_release_note">"Aufgezeichnete Nutzungen können Befehle außerhalb von CODIFFIA HARNESS nicht enthalten. Behalte eine Anforderung für jeden Arbeitsbereich, der dieses Tool noch verwendet."</string>
     <string name="settings_storage_cleanup_skip_note">"Geänderte oder verknüpfte Dateien werden übersprungen. Quellordner, Modelle und Wiederherstellungsdaten bleiben erhalten."</string>
     <string name="settings_subagent_choose_model">"Subagent-Modell wählen"</string>
     <string name="settings_subagent_use_main">"Haupt-Agent-Modell verwenden"</string>
@@ -912,7 +912,7 @@
     <string name="chat_handoff_picker_note">"Wähle, wo gebaut wird. Dein Chat-Plan kommt mit."</string>
     <string name="chat_handoff_close">"Arbeitsbereich-Auswahl schließen"</string>
     <string name="chat_handoff_no_workspace">"Füge in Code einen Arbeitsbereich hinzu, um fortzufahren."</string>
-    <string name="chat_share_target">"AndroidHarness Chat"</string>
+    <string name="chat_share_target">"CODIFFIA HARNESS Chat"</string>
     <string name="chat_share_title">"In Chat teilen"</string>
     <string name="chat_share_review">"Prüfe deine geteilten Elemente, wähle einen Chat und füge eine Frage hinzu. Es wird nichts gesendet, bis du in Chat auf Senden tippst."</string>
     <string name="chat_share_new">"Neuer Chat"</string>
@@ -972,7 +972,7 @@
     <string name="dhizuku_denied">Zugriff verweigert · Zugriff in Dhizuku erlauben</string>
     <string name="dhizuku_error">Verbindung fehlgeschlagen · Dhizuku prüfen und erneut versuchen</string>
     <string name="settings_language_sinhala">සිංහල</string>
-    <string name="glass_title">AHarness Glass (experimentell)</string>
+    <string name="glass_title">CODIFFIA HARNESS Glass (experimentell)</string>
     <string name="glass_description">Glas-Effekte für Navigation, Bedienelemente und Karten.</string>
     <string name="glass_enable">Milchglas</string>
     <string name="glass_enable_hint">Verwende durchscheinende Flächen mit weich unscharfem Hintergrund.</string>
@@ -981,7 +981,7 @@
     <string name="glass_unsupported">Glas-Effekte benötigen Android 12 oder neuer.</string>
     <string name="glass_liquid_unsupported">Liquid Glass benötigt Android 13 oder neuer. Milchglas ist auf diesem Gerät verfügbar.</string>
     <string name="glass_preview_label">Glasvorschau</string>
-    <string name="glass_preview_title">AndroidHarness</string>
+    <string name="glass_preview_title">CODIFFIA HARNESS</string>
     <string name="glass_preview_text">Klarer Text. Ein weicherer Hintergrund.</string>
     <string name="glass_transparency">Transparenz</string>
     <string name="glass_transparency_percent">%1$d%%</string>
@@ -1017,9 +1017,9 @@
     <string name="auto_compact_saved">Dieser Chat komprimiert automatisch bei etwa %1$s Kontext-Tokens und arbeitet dann weiter. Platz für die Antwort bleibt reserviert.</string>
     <string name="auto_compact_reset">Folgt dem Standard: automatisch komprimieren bei etwa %1$s Kontext-Tokens.</string>
     <string name="tip_auto_compact">Nutze /autocompact 350K, um den Kontext bei 350.000 Tokens automatisch zusammenzufassen und diesen Chat fortzusetzen. Akzeptiert auch 258K oder 1M. /autocompact default folgt Einstellungen → Programmieren → Agent-Verhalten.</string>
-    <string name="harness_free_quota_title">Das kostenlose Harness-Kontingent ist aufgebraucht</string>
+    <string name="harness_free_quota_title">Das kostenlose CODIFFIA HARNESS-Kontingent ist aufgebraucht</string>
     <string name="harness_free_quota_body">Das kostenlose Kontingent wird von deinem Netzwerk geteilt und erneuert sich stündlich. Warte auf die Zurücksetzung oder wechsle den Anbieter, um fortzufahren.</string>
-    <string name="harness_free_rate_title">Kostenlose Harness-Modelle sind vorübergehend eingeschränkt</string>
+    <string name="harness_free_rate_title">Kostenlose CODIFFIA HARNESS-Modelle sind vorübergehend eingeschränkt</string>
     <string name="harness_free_rate_body">Dieses Modell ist vorübergehend ausgelastet oder ratenbegrenzt. Versuche es gleich noch einmal oder wechsle den Anbieter, um fortzufahren.</string>
     <string name="harness_switch_provider">Anbieter wechseln</string>
     <string name="harness_free_wait">Ich warte</string>
@@ -1110,7 +1110,7 @@
     <string name="reminders_on_time">"Pünktliche Erinnerungen"</string>
     <string name="reminders_on_time_on">"An. Erinnerungen erscheinen zur genauen Minute."</string>
     <string name="reminders_on_time_off">"Aus. Android zeigt Erinnerungen eventuell ein paar Minuten später. Tippen zum Erlauben."</string>
-    <string name="reminders_notifications_blocked">"Benachrichtigungen sind für AndroidHarness blockiert, Erinnerungen erscheinen daher nicht. Tippen zum Erlauben."</string>
+    <string name="reminders_notifications_blocked">"Benachrichtigungen sind für CODIFFIA HARNESS blockiert, Erinnerungen erscheinen daher nicht. Tippen zum Erlauben."</string>
     <string name="reminders_upcoming">"Bevorstehend"</string>
     <string name="reminders_cancel">"Erinnerung löschen"</string>
     <string name="reminders_channel">"Erinnerungen"</string>
@@ -1256,8 +1256,8 @@
     <string name="slash_init_hint">"AGENTS.md schreiben oder erneuern"</string>
     <string name="slash_env_title">"Linux-Umgebung"</string>
     <string name="slash_env_hint">"Prüfen, aktualisieren, installieren oder reparieren"</string>
-    <string name="slash_doctor_title">"Harness-Doctor"</string>
-    <string name="slash_doctor_hint">"Alle Harness-Werkzeuge selbst testen"</string>
+    <string name="slash_doctor_title">"CODIFFIA HARNESS-Doctor"</string>
+    <string name="slash_doctor_hint">"Alle CODIFFIA HARNESS-Werkzeuge selbst testen"</string>
     <string name="slash_usage_skill">"Anweisungen, optional"</string>
     <string name="slash_snippet_hint">"Gespeichertes Prompt-Snippet"</string>
     <string name="slash_usage_snippet">"Text für $ARG"</string>

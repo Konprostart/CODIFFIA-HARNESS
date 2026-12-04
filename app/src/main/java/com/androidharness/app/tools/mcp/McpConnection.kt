@@ -110,7 +110,7 @@ class McpConnection(
                     )
                     putJsonObject("capabilities") {}
                     putJsonObject("clientInfo") {
-                        put("name", "AndroidHarness")
+                        put("name", "CODIFFIA HARNESS")
                         put("version", "0.4-alpha")
                     }
                 },

@@ -486,7 +486,7 @@ class WorkspaceManager(
         const val KIND_SAF = "SAF"
         const val KIND_SHELL = "SHELL"
         const val KIND_SSH = "SSH"
-        const val SHARED_FOLDER_NAME = "AndroidHarness"
+        const val SHARED_FOLDER_NAME = "CODIFFIA HARNESS"
 
         /**
          * A mapped path alone does not grant permission to read or write it. Without the

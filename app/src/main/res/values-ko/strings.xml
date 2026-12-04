@@ -139,9 +139,9 @@
     <string name="settings_search_license_title">"라이센스"</string>
     <string name="settings_search_license_desc">"정보 · MIT 라이센스와 포크의 의미"</string>
     <string name="settings_search_credits_title">"크레딧"</string>
-    <string name="settings_search_credits_desc">"정보 · AndroidHarness 뒤에 있는 오픈 소스 프로젝트"</string>
+    <string name="settings_search_credits_desc">"정보 · CODIFFIA HARNESS 뒤에 있는 오픈 소스 프로젝트"</string>
     <string name="settings_search_author_title">"작성자"</string>
-    <string name="settings_search_author_desc">"정보 · AndroidHarness를 만든 사람과 찾을 수 있는 곳"</string>
+    <string name="settings_search_author_desc">"정보 · CODIFFIA HARNESS를 만든 사람과 찾을 수 있는 곳"</string>
     <string name="settings_anchor_progress_bar_style">"진행률 표시줄 스타일"</string>
     <string name="settings_anchor_fallbacks">"폴백"</string>
     <string name="settings_anchor_continue_chatgpt">"ChatGPT로 계속하기"</string>
@@ -287,10 +287,10 @@
     <string name="settings_restore_reconnect_title">"복원된 채팅 다시 연결"</string>
     <string name="settings_restore_reconnect_note">"읽기 전용 액세스는 읽기 전용으로 유지됩니다. 여러 작업 공간을 사용한 채팅에는 각 작업 공간마다 별도의 폴더가 필요합니다."</string>
     <string name="settings_accounts_using_plan">"ChatGPT 요금제를 사용 중입니다."</string>
-    <string name="settings_accounts_using_plan_desc">"AndroidHarness의 적격 요청에는 ChatGPT 요금제 또는 크레딧이 사용됩니다. ChatGPT 설정에서 사용량을 검토하고 이 앱의 액세스를 관리하세요."</string>
+    <string name="settings_accounts_using_plan_desc">"CODIFFIA HARNESS의 적격 요청에는 ChatGPT 요금제 또는 크레딧이 사용됩니다. ChatGPT 설정에서 사용량을 검토하고 이 앱의 액세스를 관리하세요."</string>
     <string name="settings_action_got_it">"알았어요"</string>
     <string name="settings_accounts_signout_title">"이 계정에서 로그아웃하시겠습니까?"</string>
-    <string name="settings_accounts_signout_message">"이렇게 하면 AndroidHarness에서 계정 연결이 끊어지고 자동 전환에서 제거됩니다. 나중에 다시 로그인할 수 있습니다."</string>
+    <string name="settings_accounts_signout_message">"이렇게 하면 CODIFFIA HARNESS에서 계정 연결이 끊어지고 자동 전환에서 제거됩니다. 나중에 다시 로그인할 수 있습니다."</string>
     <string name="settings_action_continue">"계속"</string>
     <string name="settings_progress_bar_subtitle">"진행률 표시줄의 모양을 선택합니다. 즉시 적용됩니다."</string>
     <string name="settings_provider_select">"선택"</string>
@@ -335,7 +335,7 @@
     <string name="settings_action_disconnect">"연결 끊기"</string>
     <string name="settings_local_models_on_device">"이 전화에서"</string>
     <string name="settings_local_models_system_tools">"시스템 지침 및 도구"</string>
-    <string name="settings_local_models_system_tools_desc">"기본적으로 꺼져 있습니다. 로컬 모델은 채팅 메시지만 받습니다. Harness 지침과 도구를 사용하여 프로젝트 작업을 수행할 수 있도록 하려면 켜십시오."</string>
+    <string name="settings_local_models_system_tools_desc">"기본적으로 꺼져 있습니다. 로컬 모델은 채팅 메시지만 받습니다. CODIFFIA HARNESS 지침과 도구를 사용하여 프로젝트 작업을 수행할 수 있도록 하려면 켜십시오."</string>
     <string name="settings_local_models_system_tools_warning">"이 기능을 활성화하면 많은 입력이 추가되고 더 많은 메모리와 처리 능력이 사용되며 응답이 시작되기까지 몇 분이 걸릴 수 있습니다. 변경사항은 다음 답변에 적용됩니다."</string>
     <string name="settings_local_models_yours">"귀하의 모델"</string>
     <string name="settings_local_models_empty_title">"아직 추가된 모델이 없습니다."</string>
@@ -484,7 +484,7 @@
     <string name="settings_storage_no_manifest">"이 이전 설치에는 파일 매니페스트가 없습니다. 소유권, 규모, 작업공간 사용량은 알 수 없습니다. 제거는 보호된 상태로 유지됩니다."</string>
     <string name="settings_storage_unverified">"소유한 일부 파일을 확인할 수 없습니다. 이 패키지는 보호된 상태로 유지됩니다."</string>
     <string name="settings_storage_release_confirm">"릴리스 요구 사항"</string>
-    <string name="settings_storage_release_note">"기록된 사용에는 Harness 외부에서 시작된 명령이 포함되지 않을 수 있습니다. 이 도구를 계속 사용하는 작업공간에 대한 요구사항을 유지하세요."</string>
+    <string name="settings_storage_release_note">"기록된 사용에는 CODIFFIA HARNESS 외부에서 시작된 명령이 포함되지 않을 수 있습니다. 이 도구를 계속 사용하는 작업공간에 대한 요구사항을 유지하세요."</string>
     <string name="settings_storage_cleanup_skip_note">"변경되거나 링크된 파일은 건너뜁니다. 소스 폴더, 모델 및 복구 데이터는 그대로 유지됩니다."</string>
     <string name="settings_subagent_choose_model">"하위 에이전트 모델 선택"</string>
     <string name="settings_subagent_use_main">"주체 모델 사용"</string>
@@ -911,7 +911,7 @@
     <string name="chat_handoff_picker_note">"빌드할 위치를 선택하세요. 귀하의 Chat 계획이 함께 제공됩니다."</string>
     <string name="chat_handoff_close">"작업공간 선택기 닫기"</string>
     <string name="chat_handoff_no_workspace">"계속하려면 Code에 작업공간을 추가하세요."</string>
-    <string name="chat_share_target">"AndroidHarness Chat"</string>
+    <string name="chat_share_target">"CODIFFIA HARNESS Chat"</string>
     <string name="chat_share_title">"Chat에 공유"</string>
     <string name="chat_share_review">"공유 항목을 검토하고 Chat를 선택한 후 질문을 추가하세요. Chat에서 보내기를 탭하기 전까지는 아무 것도 전송되지 않습니다."</string>
     <string name="chat_share_new">"새로운 Chat"</string>
@@ -989,7 +989,7 @@
     <string name="glass_unsupported">"유리 효과에는 Android 12 이상이 필요합니다."</string>
     <string name="glass_liquid_unsupported">"액체 유리에는 Android 13 이상이 필요합니다. 이 장치에서는 젖빛 유리를 사용할 수 있습니다."</string>
     <string name="glass_preview_label">"유리 미리보기"</string>
-    <string name="glass_preview_title">"AndroidHarness"</string>
+    <string name="glass_preview_title">"CODIFFIA HARNESS"</string>
     <string name="glass_preview_text">"텍스트를 지우세요. 좀 더 부드러운 배경."</string>
     <string name="glass_transparency">"투명성"</string>
     <string name="glass_transparency_percent">"%1$d%%"</string>
@@ -1016,9 +1016,9 @@
     <string name="auto_compact_saved">"이 채팅은 약 %1$s 컨텍스트 토큰에서 자동 압축한 후 계속합니다. 답변 공간은 남겨 둡니다."</string>
     <string name="auto_compact_reset">"기본값을 따릅니다: 약 %1$s 컨텍스트 토큰에서 자동 압축."</string>
     <string name="tip_auto_compact">"/autocompact 350K를 사용하면 350,000 토큰에서 컨텍스트를 자동 요약하고 이 채팅을 계속합니다. 258K 또는 1M도 사용할 수 있습니다. /autocompact default는 설정 → 코딩 → 에이전트 동작을 따릅니다."</string>
-    <string name="harness_free_quota_title">"Harness 무료 한도가 소진되었습니다"</string>
+    <string name="harness_free_quota_title">"CODIFFIA HARNESS 무료 한도가 소진되었습니다"</string>
     <string name="harness_free_quota_body">"무료 허용량은 네트워크 전체가 공유하며 매시간 갱신됩니다. 초기화될 때까지 기다리거나 공급자를 전환해 계속하세요."</string>
-    <string name="harness_free_rate_title">"Harness 무료 모델이 일시적으로 제한되었습니다"</string>
+    <string name="harness_free_rate_title">"CODIFFIA HARNESS 무료 모델이 일시적으로 제한되었습니다"</string>
     <string name="harness_free_rate_body">"이 모델은 일시적으로 혼잡하거나 속도가 제한되었습니다. 잠시 후 다시 시도하거나 공급자를 전환해 계속하세요."</string>
     <string name="harness_switch_provider">"공급자 전환"</string>
     <string name="harness_free_wait">"기다릴게요"</string>
@@ -1107,7 +1107,7 @@
     <string name="reminders_on_time">"정시 리마인더"</string>
     <string name="reminders_on_time_on">"켜짐. 리마인더가 정확한 분에 표시됩니다."</string>
     <string name="reminders_on_time_off">"꺼짐. Android가 몇 분 늦게 표시할 수 있습니다. 눌러서 허용하세요."</string>
-    <string name="reminders_notifications_blocked">"AndroidHarness 알림이 차단되어 리마인더가 표시되지 않습니다. 눌러서 허용하세요."</string>
+    <string name="reminders_notifications_blocked">"CODIFFIA HARNESS 알림이 차단되어 리마인더가 표시되지 않습니다. 눌러서 허용하세요."</string>
     <string name="reminders_upcoming">"예정"</string>
     <string name="reminders_cancel">"리마인더 취소"</string>
     <string name="reminders_channel">"리마인더"</string>
@@ -1245,7 +1245,7 @@
     <string name="slash_init_hint">"AGENTS.md 작성 또는 갱신"</string>
     <string name="slash_env_title">"리눅스 환경"</string>
     <string name="slash_env_hint">"확인, 업데이트, 설치 또는 복구"</string>
-    <string name="slash_doctor_title">"Harness 닥터"</string>
+    <string name="slash_doctor_title">"CODIFFIA HARNESS 닥터"</string>
     <string name="slash_doctor_hint">"모든 하네스 도구 자가 진단"</string>
     <string name="slash_usage_skill">"지시 사항, 선택"</string>
     <string name="slash_snippet_hint">"저장된 프롬프트 스니펫"</string>

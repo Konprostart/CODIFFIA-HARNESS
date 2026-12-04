@@ -172,7 +172,7 @@ class SecretRedactorTest {
     fun `paths and prose survive`() {
         val raw = """
             /data/data/com.androidharness.app/files/workspace/src/main/kotlin/Main.kt
-            PWD=/home/sanuu/sanukey/coding/AndroidHarness
+            PWD=/home/sanuu/sanukey/coding/CODIFFIA-HARNESS
             The quick brown fox jumps over the lazy dog and then wanders off again.
             http://127.0.0.1:8080/health
         """.trimIndent()

@@ -53,7 +53,7 @@ data class PluginContents(
     val warnings: List<String>,
     val agents: List<String> = emptyList(),
     val commandHooks: List<String> = emptyList(),
-    val format: String = "AndroidHarness",
+    val format: String = "CODIFFIA HARNESS",
     val runtimes: List<String> = emptyList(),
     val languageServers: List<String> = emptyList(),
     val settings: List<String> = emptyList(),
@@ -183,7 +183,7 @@ object PluginManifest {
                 warnings += "This package declares npm installation scripts. They are not run when the plugin installs."
         }
         return PluginContents(name, version, description, instructions, skillNames.sorted(), mcp?.fields?.keys.orEmpty().toList(),
-            hooks, needsRuntime, warnings.distinct(), agents.sorted(), commandHooks, value["format"]?.string() ?: "AndroidHarness", runtimes,
+            hooks, needsRuntime, warnings.distinct(), agents.sorted(), commandHooks, value["format"]?.string() ?: "CODIFFIA HARNESS", runtimes,
             lsp, settings)
     }
 

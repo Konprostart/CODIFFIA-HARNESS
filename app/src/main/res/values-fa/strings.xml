@@ -139,9 +139,9 @@
     <string name="settings_search_license_title">"مجوز"</string>
     <string name="settings_search_license_desc">"درباره · مجوز MIT و معنای آن برای فورک ها"</string>
     <string name="settings_search_credits_title">"اعتبارات"</string>
-    <string name="settings_search_credits_desc">"درباره · پروژه های منبع باز پشت AndroidHarness"</string>
+    <string name="settings_search_credits_desc">"درباره · پروژه های منبع باز پشت CODIFFIA HARNESS"</string>
     <string name="settings_search_author_title">"نویسنده"</string>
-    <string name="settings_search_author_desc">"درباره · چه کسی AndroidHarness را می سازد و کجا آن را پیدا کند"</string>
+    <string name="settings_search_author_desc">"درباره · چه کسی CODIFFIA HARNESS را می سازد و کجا آن را پیدا کند"</string>
     <string name="settings_anchor_progress_bar_style">"سبک نوار پیشرفت"</string>
     <string name="settings_anchor_fallbacks">"بازگشت به عقب"</string>
     <string name="settings_anchor_continue_chatgpt">"با ChatGPT ادامه دهید"</string>
@@ -287,10 +287,10 @@
     <string name="settings_restore_reconnect_title">"گفتگوهای بازیابی شده را دوباره وصل کنید"</string>
     <string name="settings_restore_reconnect_note">"دسترسی فقط خواندنی فقط خواندنی می ماند. گفتگوهایی که از چندین فضای کاری استفاده می کنند، برای هر کدام به پوشه های جداگانه نیاز دارند."</string>
     <string name="settings_accounts_using_plan">"شما از طرح ChatGPT خود استفاده می کنید"</string>
-    <string name="settings_accounts_using_plan_desc">"درخواست‌های واجد شرایط در AndroidHarness از طرح یا اعتبارات ChatGPT شما استفاده می‌کنند. استفاده را مرور کنید و دسترسی این برنامه را در تنظیمات ChatGPT مدیریت کنید."</string>
+    <string name="settings_accounts_using_plan_desc">"درخواست‌های واجد شرایط در CODIFFIA HARNESS از طرح یا اعتبارات ChatGPT شما استفاده می‌کنند. استفاده را مرور کنید و دسترسی این برنامه را در تنظیمات ChatGPT مدیریت کنید."</string>
     <string name="settings_action_got_it">"متوجه شدم"</string>
     <string name="settings_accounts_signout_title">"از این حساب خروج؟"</string>
-    <string name="settings_accounts_signout_message">"با این کار ارتباط حساب با AndroidHarness قطع می شود و آن را از تعویض خودکار حذف می کند. بعداً می توانید دوباره ورود."</string>
+    <string name="settings_accounts_signout_message">"با این کار ارتباط حساب با CODIFFIA HARNESS قطع می شود و آن را از تعویض خودکار حذف می کند. بعداً می توانید دوباره ورود."</string>
     <string name="settings_action_continue">"ادامه دهید"</string>
     <string name="settings_progress_bar_subtitle">"نحوه نمایش نوارهای پیشرفت را انتخاب کنید. بلافاصله اعمال می شود."</string>
     <string name="settings_provider_select">"انتخاب کنید"</string>
@@ -912,7 +912,7 @@
     <string name="chat_handoff_picker_note">"محل ساخت را انتخاب کنید. طرح گفتگوی شما در راه است."</string>
     <string name="chat_handoff_close">"انتخابگر فضای کاری را ببندید"</string>
     <string name="chat_handoff_no_workspace">"برای ادامه، یک فضای کاری در Code اضافه کنید."</string>
-    <string name="chat_share_target">"AndroidHarness Chat"</string>
+    <string name="chat_share_target">"CODIFFIA HARNESS Chat"</string>
     <string name="chat_share_title">"در گفتگوی به اشتراک بگذارید"</string>
     <string name="chat_share_review">"موارد به اشتراک گذاشته شده خود را مرور کنید، یک گپ انتخاب کنید و یک سوال اضافه کنید. تا زمانی که روی Send in Chat ضربه بزنید، چیزی ارسال نمی شود."</string>
     <string name="chat_share_new">"گفتگوی جدید"</string>
@@ -972,7 +972,7 @@
     <string name="dhizuku_denied">دسترسی رد شد · در Dhizuku مجوز بدهید</string>
     <string name="dhizuku_error">اتصال ناموفق · Dhizuku را بررسی و دوباره تلاش کنید</string>
     <string name="settings_language_sinhala">සිංහල</string>
-    <string name="glass_title">AHarness Glass (آزمایشی)</string>
+    <string name="glass_title">CODIFFIA HARNESS Glass (آزمایشی)</string>
     <string name="glass_description">افکت‌های شیشه‌ای برای پیمایش، کنترل‌ها و کارت‌ها.</string>
     <string name="glass_enable">شیشه مات</string>
     <string name="glass_enable_hint">از سطوح نیمه‌شفاف با پس‌زمینه‌های نرم و محو استفاده کنید.</string>
@@ -981,7 +981,7 @@
     <string name="glass_unsupported">افکت‌های شیشه‌ای به Android 12 یا جدیدتر نیاز دارند.</string>
     <string name="glass_liquid_unsupported">Liquid Glass به Android 13 یا جدیدتر نیاز دارد. شیشه مات روی این دستگاه در دسترس است.</string>
     <string name="glass_preview_label">پیش‌نمایش شیشه</string>
-    <string name="glass_preview_title">AndroidHarness</string>
+    <string name="glass_preview_title">CODIFFIA HARNESS</string>
     <string name="glass_preview_text">متن واضح. پس‌زمینه نرم‌تر.</string>
     <string name="glass_transparency">شفافیت</string>
     <string name="glass_transparency_percent">%1$d%%</string>
@@ -1017,9 +1017,9 @@
     <string name="auto_compact_saved">این گفتگو به‌طور خودکار حدود %1$s توکن زمینه فشرده می‌شود و سپس ادامه می‌دهد. جای پاسخ نگه داشته می‌شود.</string>
     <string name="auto_compact_reset">پیروی از پیش‌فرض: فشرده‌سازی خودکار حدود %1$s توکن زمینه.</string>
     <string name="tip_auto_compact">برای خلاصه کردن خودکار زمینه در 350,000 توکن و ادامه این گفتگو از /autocompact 350K استفاده کنید. 258K یا 1M هم پذیرفته می‌شود. /autocompact default از تنظیمات ← کد نویسی ← رفتار عامل پیروی می‌کند.</string>
-    <string name="harness_free_quota_title">سهمیه رایگان Harness تمام شده است</string>
+    <string name="harness_free_quota_title">سهمیه رایگان CODIFFIA HARNESS تمام شده است</string>
     <string name="harness_free_quota_body">سهمیه رایگان با شبکه شما مشترک است و در یک پنجره ساعتی تمدید می‌شود. برای ادامه منتظر بازنشانی بمانید یا ارائه‌دهنده را تغییر دهید.</string>
-    <string name="harness_free_rate_title">مدل‌های رایگان Harness موقتاً محدود شده‌اند</string>
+    <string name="harness_free_rate_title">مدل‌های رایگان CODIFFIA HARNESS موقتاً محدود شده‌اند</string>
     <string name="harness_free_rate_body">این مدل موقتاً مشغول یا محدود شده است. کمی بعد دوباره امتحان کنید یا ارائه‌دهنده را تغییر دهید.</string>
     <string name="harness_switch_provider">تغییر ارائه‌دهنده</string>
     <string name="harness_free_wait">منتظر می‌مانم</string>
@@ -1110,7 +1110,7 @@
     <string name="reminders_on_time">"یادآورهای سر وقت"</string>
     <string name="reminders_on_time_on">"روشن. یادآورها در دقیقه دقیق نمایش داده می‌شوند."</string>
     <string name="reminders_on_time_off">"خاموش. اندروید ممکن است یادآورها را چند دقیقه دیر نشان دهد. برای اجازه ضربه بزنید."</string>
-    <string name="reminders_notifications_blocked">"اعلان‌های AndroidHarness مسدود است، بنابراین یادآورها نمایش داده نمی‌شوند. برای اجازه ضربه بزنید."</string>
+    <string name="reminders_notifications_blocked">"اعلان‌های CODIFFIA HARNESS مسدود است، بنابراین یادآورها نمایش داده نمی‌شوند. برای اجازه ضربه بزنید."</string>
     <string name="reminders_upcoming">"پیش‌رو"</string>
     <string name="reminders_cancel">"لغو یادآور"</string>
     <string name="reminders_channel">"یادآورها"</string>
@@ -1256,8 +1256,8 @@
     <string name="slash_init_hint">"AGENTS.md را بنویس یا تازه کن"</string>
     <string name="slash_env_title">"محیط لینوکس"</string>
     <string name="slash_env_hint">"بررسی، به‌روزرسانی، نصب یا تعمیرش کن"</string>
-    <string name="slash_doctor_title">"پزشک Harness"</string>
-    <string name="slash_doctor_hint">"خودآزمایی همه ابزارهای Harness"</string>
+    <string name="slash_doctor_title">"پزشک CODIFFIA HARNESS"</string>
+    <string name="slash_doctor_hint">"خودآزمایی همه ابزارهای CODIFFIA HARNESS"</string>
     <string name="slash_usage_skill">"دستورها، اختیاری"</string>
     <string name="slash_snippet_hint">"قطعه درخواست ذخیره‌شده"</string>
     <string name="slash_usage_snippet">"متن برای $ARG"</string>

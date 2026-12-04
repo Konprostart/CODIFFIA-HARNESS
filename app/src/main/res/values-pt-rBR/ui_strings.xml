@@ -631,7 +631,7 @@
     <string name="ui_shizuku_is_disabled">"Shizuku está desativado"</string>
     <string name="ui_shizuku_is_no_longer_available_its_server">"Shizuku não está mais disponível. O servidor pode ter parado ou sido encerrado "</string>
     <string name="ui_in_the_background_or_this_app_s">"em segundo plano, ou o acesso deste app pode ter sido revogado. "</string>
-    <string name="ui_start_shizuku_and_allow_androidharness_access_to">"Inicie o Shizuku e permita o acesso do AndroidHarness para usá-lo novamente."</string>
+    <string name="ui_start_shizuku_and_allow_androidharness_access_to">"Inicie o Shizuku e permita o acesso do CODIFFIA HARNESS para usá-lo novamente."</string>
     <string name="ui_never_show_this_message_again">"Não mostrar esta mensagem novamente"</string>
     <string name="ui_limits_resets">"Limites e redefinições"</string>
     <string name="ui_view_live_limits_in_chatgpt">"Ver limites em tempo real no ChatGPT"</string>
@@ -1047,14 +1047,14 @@
     <string name="ui_ready">"Pronto"</string>
     <string name="ui_local_semantic_code_graph_for_symbols_callers">"Grafo de código semântico local para símbolos, chamadores, impacto e testes afetados"</string>
     <string name="ui_working">"Trabalhando…"</string>
-    <string name="ui_harness_installs_codegraph_into_its_private_linux">"O Harness instala o CodeGraph em seu ambiente Linux privado, cerca de 170 MB com o runtime Node necessário. Sem app Termux, sem Shizuku e sem configuração separada do CodeGraph para seus agentes."</string>
+    <string name="ui_harness_installs_codegraph_into_its_private_linux">"O CODIFFIA HARNESS instala o CodeGraph em seu ambiente Linux privado, cerca de 170 MB com o runtime Node necessário. Sem app Termux, sem Shizuku e sem configuração separada do CodeGraph para seus agentes."</string>
     <string name="ui_no_workspace">"Sem área de trabalho"</string>
     <string name="ui_this_workspace_does_not_expose_a_real">"Esta área de trabalho não expõe um caminho real do sistema de arquivos"</string>
     <string name="ui_indexed">"Indexado"</string>
     <string name="ui_not_indexed">"Não indexado"</string>
     <string name="ui_codegraph_needs_a_shell_capable_workspace_with">"O CodeGraph precisa de uma área de trabalho com shell e um caminho real no dispositivo."</string>
     <string name="ui_install_codegraph_first_then_enable_it_for">"Instale o CodeGraph primeiro e depois ative-o para esta área de trabalho."</string>
-    <string name="ui_when_this_workspace_is_indexed_harness_exposes">"Quando esta área de trabalho for indexada, o Harness expõe ao agente de código as ferramentas explore, node, impact, affected-tests e sync do CodeGraph. As consultas sincronizam os arquivos alterados antes de ler o grafo."</string>
+    <string name="ui_when_this_workspace_is_indexed_harness_exposes">"Quando esta área de trabalho for indexada, o CODIFFIA HARNESS expõe ao agente de código as ferramentas explore, node, impact, affected-tests e sync do CodeGraph. As consultas sincronizam os arquivos alterados antes de ler o grafo."</string>
     <string name="ui_keyless">"Sem chave"</string>
     <string name="ui_public_search_engines_no_setup">"Mecanismos de busca públicos, sem configuração"</string>
     <string name="ui_key_saved">"%1$s · chave salva"</string>
@@ -1104,7 +1104,7 @@
     <string name="ui_the_app_needs_node_python_from_the">"o app. Precisa de node/python do ambiente Linux."</string>
     <string name="ui_not_installed_optional">"Não instalado: opcional."</string>
     <string name="ui_installed_not_running">"Instalado, não em execução."</string>
-    <string name="ui_running_grant_androidharness_access">"Em execução: conceda acesso ao AndroidHarness."</string>
+    <string name="ui_running_grant_androidharness_access">"Em execução: conceda acesso ao CODIFFIA HARNESS."</string>
     <string name="ui_connected_shell_privileges_ready">"Conectado: privilégios de shell prontos."</string>
     <string name="ui_connected_in_compatibility_mode_shell_privileges_ready">"Conectado em modo de compatibilidade: privilégios de shell prontos."</string>
     <string name="ui_access_granted_connecting_to_the_shell_runner">"Acesso concedido. Conectando ao executor de shell…"</string>
@@ -1151,10 +1151,10 @@
     <string name="ui_open_source">"Abrir fonte"</string>
     <string name="ui_use_it_change_it_ship_it_even">"Use, altere, publique, até dentro de um app comercial. A única condição é que o "</string>
     <string name="ui_copyright_notice_and_the_license_text_travel">"aviso de copyright e o texto da licença acompanhem o código. Vem sem garantia."</string>
-    <string name="ui_androidharness_is_built_on_open_source_work">"AndroidHarness é construído sobre trabalho de código aberto e empresta ideias dos agentes que vieram antes."</string>
+    <string name="ui_androidharness_is_built_on_open_source_work">"CODIFFIA HARNESS é construído sobre trabalho de código aberto e empresta ideias dos agentes que vieram antes."</string>
     <string name="ui_built_with">"Construído com"</string>
     <string name="ui_inspired_by">"Inspirado por"</string>
-    <string name="ui_every_project_keeps_its_own_license_androidharness">"Cada projeto mantém sua própria licença. AndroidHarness não é afiliado a eles."</string>
+    <string name="ui_every_project_keeps_its_own_license_androidharness">"Cada projeto mantém sua própria licença. CODIFFIA HARNESS não é afiliado a eles."</string>
     <string name="ui_exported_chats_messages">"Exportados %1$s chats (%2$s mensagens, %3$s memórias)."</string>
     <string name="ui_export_failed">"Falha na exportação."</string>
     <string name="ui_export_failed_1230">"Falha na exportação: %1$s"</string>
@@ -1243,7 +1243,7 @@
     <string name="ui_status">"Status"</string>
     <string name="ui_retry_resume">"Tentar novamente / retomar"</string>
     <string name="ui_pause_telegram">"Pausar Telegram"</string>
-    <string name="ui_welcome_to_androidharness">"Bem-vindo ao AndroidHarness"</string>
+    <string name="ui_welcome_to_androidharness">"Bem-vindo ao CODIFFIA HARNESS"</string>
     <string name="ui_grant_storage_access_to_start_coding_notifications">"Conceda acesso ao armazenamento para começar a programar. Notificações e outras ferramentas são opcionais."</string>
     <string name="ui_device_storage_access_granted">"Acesso ao armazenamento do dispositivo concedido"</string>
     <string name="ui_required_allow_access_to_device_files_and">"Obrigatório: permitir acesso a arquivos e pastas do dispositivo"</string>
@@ -1581,7 +1581,7 @@
     <string name="ui_access_mode">"Modo de acesso: %1$s"</string>
     <string name="ui_scheduled_tasks">"Tarefas agendadas"</string>
     <string name="ui_project_and_chat_sidebar">"Projeto e barra lateral do chat"</string>
-    <string name="ui_androidharness_icon">"Ícone do AndroidHarness"</string>
+    <string name="ui_androidharness_icon">"Ícone do CODIFFIA HARNESS"</string>
     <string name="ui_collapse_sidebar">"Recolher barra lateral"</string>
     <string name="ui_search_chats_and_messages">"Buscar chats e mensagens"</string>
     <string name="ui_search_chats">"Buscar chats"</string>
@@ -1630,7 +1630,7 @@
         <item quantity="other">"%1$d linhas"</item>
     </plurals>
     <string name="voice_transcribing">"Transcrevendo…"</string>
-    <string name="donate_funding_message">"Estamos com poucos recursos para continuar o desenvolvimento do AndroidHarness. Seu apoio nos ajuda a seguir em frente."</string>
+    <string name="donate_funding_message">"Estamos com poucos recursos para continuar o desenvolvimento do CODIFFIA HARNESS. Seu apoio nos ajuda a seguir em frente."</string>
     <string name="donate_dismiss_message">"Fechar mensagem de doação"</string>
     <string name="background_settings_title">Segundo plano e notificações</string>
     <string name="background_settings_description">Gerencie o trabalho em segundo plano e os avisos.</string>
@@ -1640,7 +1640,7 @@
     <string name="background_notifications_description">Permitir alertas. O Android gerencia avisos de serviços.</string>
     <string name="background_android_title">Configurações de notificações do Android</string>
     <string name="background_android_description">Gerencie todas as notificações do Android.</string>
-    <string name="background_run_blocked">A execução em segundo plano está desativada. Abra o AndroidHarness para iniciar ou continuar uma tarefa.</string>
+    <string name="background_run_blocked">A execução em segundo plano está desativada. Abra o CODIFFIA HARNESS para iniciar ou continuar uma tarefa.</string>
     <string name="background_service_notice">Serviço em segundo plano ativo</string>
     <string name="local_gpu_download_title">Suporte a GPU</string>
     <string name="local_gpu_runtime_repository">Fonte: Sanuu7/AH-GPU-Runtime</string>

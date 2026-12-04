@@ -139,9 +139,9 @@
     <string name="settings_search_license_title">"الترخيص"</string>
     <string name="settings_search_license_desc">"حول · ترخيص MIT وما يعنيه للنسخ المتفرّعة"</string>
     <string name="settings_search_credits_title">"الإشادات"</string>
-    <string name="settings_search_credits_desc">"حول · المشاريع المفتوحة المصدر التي يعتمد عليها AndroidHarness"</string>
+    <string name="settings_search_credits_desc">"حول · المشاريع المفتوحة المصدر التي يعتمد عليها CODIFFIA HARNESS"</string>
     <string name="settings_search_author_title">"المطوّر"</string>
-    <string name="settings_search_author_desc">"حول · من يطوّر AndroidHarness وكيف تتواصل معه"</string>
+    <string name="settings_search_author_desc">"حول · من يطوّر CODIFFIA HARNESS وكيف تتواصل معه"</string>
     <string name="settings_anchor_progress_bar_style">"نمط شريط التقدّم"</string>
     <string name="settings_anchor_fallbacks">"البدائل"</string>
     <string name="settings_anchor_continue_chatgpt">"المتابعة باستخدام ChatGPT"</string>
@@ -287,10 +287,10 @@
     <string name="settings_restore_reconnect_title">"إعادة ربط المحادثات المستعادة"</string>
     <string name="settings_restore_reconnect_note">"يبقى الوصول المقيّد بالقراءة للقراءة فقط. تحتاج المحادثات التي استخدمت مساحات عمل متعددة إلى مجلد منفصل لكل منها."</string>
     <string name="settings_accounts_using_plan">"أنت تستخدم اشتراك ChatGPT"</string>
-    <string name="settings_accounts_using_plan_desc">"تستخدم الطلبات المؤهلة في AndroidHarness اشتراك ChatGPT أو أرصدتك. راجع الاستخدام وأدر وصول هذا التطبيق في إعدادات ChatGPT."</string>
+    <string name="settings_accounts_using_plan_desc">"تستخدم الطلبات المؤهلة في CODIFFIA HARNESS اشتراك ChatGPT أو أرصدتك. راجع الاستخدام وأدر وصول هذا التطبيق في إعدادات ChatGPT."</string>
     <string name="settings_action_got_it">"فهمت"</string>
     <string name="settings_accounts_signout_title">"تسجيل الخروج من هذا الحساب؟"</string>
-    <string name="settings_accounts_signout_message">"يفصل هذا الحساب عن AndroidHarness ويزيله من التبديل التلقائي. يمكنك تسجيل الدخول مجدداً لاحقاً."</string>
+    <string name="settings_accounts_signout_message">"يفصل هذا الحساب عن CODIFFIA HARNESS ويزيله من التبديل التلقائي. يمكنك تسجيل الدخول مجدداً لاحقاً."</string>
     <string name="settings_action_continue">"متابعة"</string>
     <string name="settings_progress_bar_subtitle">"اختر مظهر أشرطة التقدّم. يُطبّق فوراً."</string>
     <string name="settings_provider_select">"اختيار"</string>
@@ -335,7 +335,7 @@
     <string name="settings_action_disconnect">"قطع الاتصال"</string>
     <string name="settings_local_models_on_device">"على هذا الهاتف"</string>
     <string name="settings_local_models_system_tools">"تعليمات النظام والأدوات"</string>
-    <string name="settings_local_models_system_tools_desc">"متوقف افتراضياً. تتلقى النماذج المحلية رسائل محادثتك فقط. فعّله للسماح لها باستخدام تعليمات Harness وأدواته للعمل على مشروعك."</string>
+    <string name="settings_local_models_system_tools_desc">"متوقف افتراضياً. تتلقى النماذج المحلية رسائل محادثتك فقط. فعّله للسماح لها باستخدام تعليمات CODIFFIA HARNESS وأدواته للعمل على مشروعك."</string>
     <string name="settings_local_models_system_tools_warning">"يضيف التفعيل مدخلات كثيرة ويستخدم ذاكرة وقدرة معالجة أكبر، وقد يستغرق بدء الرد عدة دقائق. تُطبّق التغييرات على الرد التالي."</string>
     <string name="settings_local_models_yours">"نماذجك"</string>
     <string name="settings_local_models_empty_title">"لم تُضف نماذج بعد"</string>
@@ -484,7 +484,7 @@
     <string name="settings_storage_no_manifest">"لا يتضمن هذا التثبيت القديم قائمة ملفات. ملكيته وحجمه واستخدامه في مساحات العمل غير معروفة؛ لذا يبقى محمياً من الإزالة."</string>
     <string name="settings_storage_unverified">"تعذّر التحقّق من بعض الملفات المملوكة للحزمة. تبقى هذه الحزمة محمية."</string>
     <string name="settings_storage_release_confirm">"إزالة المتطلب"</string>
-    <string name="settings_storage_release_note">"قد لا تشمل الاستخدامات المسجّلة الأوامر التي بدأت خارج Harness. احتفظ بمتطلب لأي مساحة عمل ما زالت تستخدم هذه الأداة."</string>
+    <string name="settings_storage_release_note">"قد لا تشمل الاستخدامات المسجّلة الأوامر التي بدأت خارج CODIFFIA HARNESS. احتفظ بمتطلب لأي مساحة عمل ما زالت تستخدم هذه الأداة."</string>
     <string name="settings_storage_cleanup_skip_note">"تُتخطّى الملفات المتغيّرة أو المرتبطة. يُحتفظ بمجلدات المصدر والنماذج وبيانات الاستعادة."</string>
     <string name="settings_subagent_choose_model">"اختيار نموذج الوكيل الفرعي"</string>
     <string name="settings_subagent_use_main">"استخدام نموذج الوكيل الرئيسي"</string>
@@ -905,7 +905,7 @@
     <string name="chat_handoff_picker_note">"اختر مكان البناء. تنتقل خطة المحادثة معك."</string>
     <string name="chat_handoff_close">"إغلاق قائمة مساحات العمل"</string>
     <string name="chat_handoff_no_workspace">"أضف مساحة عمل في قسم الكود للمتابعة."</string>
-    <string name="chat_share_target">"محادثة AndroidHarness"</string>
+    <string name="chat_share_target">"محادثة CODIFFIA HARNESS"</string>
     <string name="chat_share_title">"المشاركة إلى المحادثة"</string>
     <string name="chat_share_review">"راجع العناصر المشتركة واختر محادثة وأضف سؤالاً. لا يُرسل شيء حتى تضغط إرسال في المحادثة."</string>
     <string name="chat_share_new">"محادثة جديدة"</string>
@@ -976,7 +976,7 @@
     <string name="dhizuku_denied">تم رفض الوصول · امنح الإذن في Dhizuku</string>
     <string name="dhizuku_error">فشل الاتصال · تحقق من Dhizuku وحاول مجدداً</string>
     <string name="settings_language_sinhala">සිංහල</string>
-    <string name="glass_title">AHarness Glass (تجريبي)</string>
+    <string name="glass_title">CODIFFIA HARNESS Glass (تجريبي)</string>
     <string name="glass_description">تأثيرات زجاجية للتنقل وعناصر التحكم والبطاقات.</string>
     <string name="glass_enable">زجاج مصنفر</string>
     <string name="glass_enable_hint">استخدم أسطحًا شبه شفافة مع خلفيات ضبابية ناعمة.</string>
@@ -985,7 +985,7 @@
     <string name="glass_unsupported">تتطلب التأثيرات الزجاجية Android 12 أو أحدث.</string>
     <string name="glass_liquid_unsupported">يتطلب Liquid Glass نظام Android 13 أو أحدث. الزجاج المصنفر متاح على هذا الجهاز.</string>
     <string name="glass_preview_label">معاينة الزجاج</string>
-    <string name="glass_preview_title">AndroidHarness</string>
+    <string name="glass_preview_title">CODIFFIA HARNESS</string>
     <string name="glass_preview_text">نص واضح. خلفية أنعم.</string>
     <string name="glass_transparency">الشفافية</string>
     <string name="glass_transparency_percent">%1$d%%</string>
@@ -1021,9 +1021,9 @@
     <string name="auto_compact_saved">ستضغط هذه المحادثة تلقائيًا عند نحو %1$s من رموز السياق ثم تتابع. تُترك مساحة للرد.</string>
     <string name="auto_compact_reset">اتباع الافتراضي: الضغط التلقائي عند نحو %1$s من رموز السياق.</string>
     <string name="tip_auto_compact">استخدم /autocompact 350K لتلخيص السياق تلقائيًا عند 350,000 رمز ومتابعة هذه المحادثة. يقبل أيضًا 258K أو 1M. يتبع /autocompact default الإعدادات ← برمجة ← سلوك الوكيل.</string>
-    <string name="harness_free_quota_title">تم استهلاك الحصة المجانية من Harness</string>
+    <string name="harness_free_quota_title">تم استهلاك الحصة المجانية من CODIFFIA HARNESS</string>
     <string name="harness_free_quota_body">الحصة المجانية مشتركة عبر شبكتك وتتجدد خلال نافذة زمنية كل ساعة. انتظر إعادة تعيينها، أو بدّل المزوّد للمتابعة.</string>
-    <string name="harness_free_rate_title">نماذج Harness المجانية محدودة مؤقتًا</string>
+    <string name="harness_free_rate_title">نماذج CODIFFIA HARNESS المجانية محدودة مؤقتًا</string>
     <string name="harness_free_rate_body">هذا النموذج مشغول مؤقتًا أو محدود المعدل. أعد المحاولة قريبًا، أو بدّل المزوّد للمتابعة.</string>
     <string name="harness_switch_provider">تبديل المزوّد</string>
     <string name="harness_free_wait">سأنتظر</string>
@@ -1122,7 +1122,7 @@
     <string name="reminders_on_time">"تذكيرات في الوقت المحدد"</string>
     <string name="reminders_on_time_on">"مفعّل. تظهر التذكيرات في الدقيقة المحددة."</string>
     <string name="reminders_on_time_off">"متوقف. قد يعرض Android التذكيرات متأخرة بضع دقائق. اضغط للسماح."</string>
-    <string name="reminders_notifications_blocked">"الإشعارات محظورة لتطبيق AndroidHarness، لذا لن تظهر التذكيرات. اضغط للسماح بها."</string>
+    <string name="reminders_notifications_blocked">"الإشعارات محظورة لتطبيق CODIFFIA HARNESS، لذا لن تظهر التذكيرات. اضغط للسماح بها."</string>
     <string name="reminders_upcoming">"القادمة"</string>
     <string name="reminders_cancel">"إلغاء التذكير"</string>
     <string name="reminders_channel">"التذكيرات"</string>
@@ -1300,8 +1300,8 @@
     <string name="slash_init_hint">"اكتب AGENTS.md أو حدّثه"</string>
     <string name="slash_env_title">"بيئة لينكس"</string>
     <string name="slash_env_hint">"افحصها أو حدّثها أو ثبّتها أو أصلحها"</string>
-    <string name="slash_doctor_title">"طبيب Harness"</string>
-    <string name="slash_doctor_hint">"اختبر كل أدوات Harness ذاتيًا"</string>
+    <string name="slash_doctor_title">"طبيب CODIFFIA HARNESS"</string>
+    <string name="slash_doctor_hint">"اختبر كل أدوات CODIFFIA HARNESS ذاتيًا"</string>
     <string name="slash_usage_skill">"تعليمات، اختياري"</string>
     <string name="slash_snippet_hint">"مقتطف موجه محفوظ"</string>
     <string name="slash_usage_snippet">"نص لـ $ARG"</string>

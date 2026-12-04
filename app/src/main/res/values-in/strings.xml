@@ -139,9 +139,9 @@
     <string name="settings_search_license_title">"Lisensi"</string>
     <string name="settings_search_license_desc">"Tentang · Lisensi MIT dan artinya untuk versi turunan"</string>
     <string name="settings_search_credits_title">"Kredit"</string>
-    <string name="settings_search_credits_desc">"Tentang · Proyek sumber terbuka di balik AndroidHarness"</string>
+    <string name="settings_search_credits_desc">"Tentang · Proyek sumber terbuka di balik CODIFFIA HARNESS"</string>
     <string name="settings_search_author_title">"Pembuat"</string>
-    <string name="settings_search_author_desc">"Tentang · Pengembang AndroidHarness dan tempat menemukannya"</string>
+    <string name="settings_search_author_desc">"Tentang · Pengembang CODIFFIA HARNESS dan tempat menemukannya"</string>
     <string name="settings_anchor_progress_bar_style">"Gaya bilah progres"</string>
     <string name="settings_anchor_fallbacks">"Model cadangan"</string>
     <string name="settings_anchor_continue_chatgpt">"Lanjutkan dengan ChatGPT"</string>
@@ -287,10 +287,10 @@
     <string name="settings_restore_reconnect_title">"Hubungkan ulang chat yang dipulihkan"</string>
     <string name="settings_restore_reconnect_note">"Akses hanya baca tetap hanya baca. Chat yang menggunakan beberapa ruang kerja memerlukan folder terpisah untuk masing-masing."</string>
     <string name="settings_accounts_using_plan">"Anda menggunakan paket ChatGPT"</string>
-    <string name="settings_accounts_using_plan_desc">"Permintaan yang memenuhi syarat di AndroidHarness menggunakan paket atau kredit ChatGPT. Tinjau penggunaan dan kelola akses aplikasi di setelan ChatGPT."</string>
+    <string name="settings_accounts_using_plan_desc">"Permintaan yang memenuhi syarat di CODIFFIA HARNESS menggunakan paket atau kredit ChatGPT. Tinjau penggunaan dan kelola akses aplikasi di setelan ChatGPT."</string>
     <string name="settings_action_got_it">"Mengerti"</string>
     <string name="settings_accounts_signout_title">"Logout dari akun ini?"</string>
-    <string name="settings_accounts_signout_message">"Ini memutuskan akun dari AndroidHarness dan menghapusnya dari peralihan otomatis. Anda dapat login lagi nanti."</string>
+    <string name="settings_accounts_signout_message">"Ini memutuskan akun dari CODIFFIA HARNESS dan menghapusnya dari peralihan otomatis. Anda dapat login lagi nanti."</string>
     <string name="settings_action_continue">"Lanjutkan"</string>
     <string name="settings_progress_bar_subtitle">"Pilih tampilan bilah progres. Langsung diterapkan."</string>
     <string name="settings_provider_select">"Pilih"</string>
@@ -335,7 +335,7 @@
     <string name="settings_action_disconnect">"Putuskan"</string>
     <string name="settings_local_models_on_device">"Di ponsel ini"</string>
     <string name="settings_local_models_system_tools">"Instruksi sistem dan alat"</string>
-    <string name="settings_local_models_system_tools_desc">"Nonaktif secara default. Model lokal hanya menerima pesan chat Anda. Aktifkan agar dapat menggunakan instruksi dan alat Harness untuk mengerjakan proyek."</string>
+    <string name="settings_local_models_system_tools_desc">"Nonaktif secara default. Model lokal hanya menerima pesan chat Anda. Aktifkan agar dapat menggunakan instruksi dan alat CODIFFIA HARNESS untuk mengerjakan proyek."</string>
     <string name="settings_local_models_system_tools_warning">"Mengaktifkannya menambahkan banyak masukan, memakai lebih banyak memori dan daya pemrosesan, serta dapat memerlukan beberapa menit sebelum respons dimulai. Perubahan berlaku untuk respons berikutnya."</string>
     <string name="settings_local_models_yours">"Model Anda"</string>
     <string name="settings_local_models_empty_title">"Belum ada model ditambahkan"</string>
@@ -484,7 +484,7 @@
     <string name="settings_storage_no_manifest">"Instalasi lama ini tidak memiliki manifes berkas. Kepemilikan, ukuran, dan penggunaan ruang kerja tidak diketahui; penghapusan tetap dilindungi."</string>
     <string name="settings_storage_unverified">"Sebagian berkas milik paket tidak dapat diverifikasi. Paket ini tetap dilindungi."</string>
     <string name="settings_storage_release_confirm">"Lepaskan kebutuhan"</string>
-    <string name="settings_storage_release_note">"Penggunaan tercatat mungkin tidak mencakup perintah di luar Harness. Pertahankan kebutuhan untuk ruang kerja yang masih menggunakan alat ini."</string>
+    <string name="settings_storage_release_note">"Penggunaan tercatat mungkin tidak mencakup perintah di luar CODIFFIA HARNESS. Pertahankan kebutuhan untuk ruang kerja yang masih menggunakan alat ini."</string>
     <string name="settings_storage_cleanup_skip_note">"Berkas berubah atau bertaut dilewati. Folder sumber, model, dan data pemulihan dipertahankan."</string>
     <string name="settings_subagent_choose_model">"Pilih model agen pendamping"</string>
     <string name="settings_subagent_use_main">"Gunakan model agen utama"</string>
@@ -900,7 +900,7 @@
     <string name="chat_handoff_picker_note">"Pilih tempat untuk membuatnya. Rencana Chat ikut dibawa."</string>
     <string name="chat_handoff_close">"Tutup pemilih ruang kerja"</string>
     <string name="chat_handoff_no_workspace">"Tambahkan ruang kerja di Kode untuk melanjutkan."</string>
-    <string name="chat_share_target">"AndroidHarness Chat"</string>
+    <string name="chat_share_target">"CODIFFIA HARNESS Chat"</string>
     <string name="chat_share_title">"Bagikan ke Chat"</string>
     <string name="chat_share_review">"Tinjau item yang dibagikan, pilih Chat, dan tambahkan pertanyaan. Tidak ada yang dikirim hingga Anda mengetuk Kirim di Chat."</string>
     <string name="chat_share_new">"Chat Baru"</string>
@@ -971,7 +971,7 @@
     <string name="dhizuku_denied">Akses ditolak · izinkan akses di Dhizuku</string>
     <string name="dhizuku_error">Koneksi gagal · periksa Dhizuku dan coba lagi</string>
     <string name="settings_language_sinhala">සිංහල</string>
-    <string name="glass_title">AHarness Glass (Eksperimental)</string>
+    <string name="glass_title">CODIFFIA HARNESS Glass (Eksperimental)</string>
     <string name="glass_description">Efek kaca untuk navigasi, kontrol, dan kartu.</string>
     <string name="glass_enable">Kaca buram</string>
     <string name="glass_enable_hint">Pakai permukaan tembus pandang dengan latar yang diburamkan lembut.</string>
@@ -980,7 +980,7 @@
     <string name="glass_unsupported">Efek kaca memerlukan Android 12 atau lebih baru.</string>
     <string name="glass_liquid_unsupported">Liquid Glass memerlukan Android 13 atau lebih baru. Kaca buram tersedia di perangkat ini.</string>
     <string name="glass_preview_label">Pratinjau kaca</string>
-    <string name="glass_preview_title">AndroidHarness</string>
+    <string name="glass_preview_title">CODIFFIA HARNESS</string>
     <string name="glass_preview_text">Teks jelas. Latar yang lebih lembut.</string>
     <string name="glass_transparency">Transparansi</string>
     <string name="glass_transparency_percent">%1$d%%</string>
@@ -1016,9 +1016,9 @@
     <string name="auto_compact_saved">Obrolan ini akan memadatkan otomatis sekitar %1$s token konteks lalu melanjutkan. Ruang untuk balasan disisakan.</string>
     <string name="auto_compact_reset">Mengikuti bawaan: padatkan otomatis sekitar %1$s token konteks.</string>
     <string name="tip_auto_compact">Gunakan /autocompact 350K untuk meringkas konteks otomatis pada 350.000 token dan melanjutkan obrolan ini. Menerima 258K atau 1M juga. /autocompact default mengikuti Setelan → Pemrograman → Perilaku agen.</string>
-    <string name="harness_free_quota_title">Kuota gratis Harness sudah habis</string>
+    <string name="harness_free_quota_title">Kuota gratis CODIFFIA HARNESS sudah habis</string>
     <string name="harness_free_quota_body">Jatah gratis dibagi oleh jaringanmu dan diperbarui dalam jendela per jam. Tunggu hingga direset, atau ganti penyedia untuk melanjutkan.</string>
-    <string name="harness_free_rate_title">Model gratis Harness sementara dibatasi</string>
+    <string name="harness_free_rate_title">Model gratis CODIFFIA HARNESS sementara dibatasi</string>
     <string name="harness_free_rate_body">Model ini sedang sibuk atau dibatasi sementara. Coba lagi sebentar lagi, atau ganti penyedia untuk melanjutkan.</string>
     <string name="harness_switch_provider">Ganti penyedia</string>
     <string name="harness_free_wait">Saya tunggu</string>
@@ -1107,7 +1107,7 @@
     <string name="reminders_on_time">"Pengingat tepat waktu"</string>
     <string name="reminders_on_time_on">"Aktif. Pengingat muncul pada menit yang tepat."</string>
     <string name="reminders_on_time_off">"Nonaktif. Android mungkin menampilkan pengingat beberapa menit terlambat. Ketuk untuk mengizinkan."</string>
-    <string name="reminders_notifications_blocked">"Notifikasi AndroidHarness diblokir, jadi pengingat tidak akan muncul. Ketuk untuk mengizinkan."</string>
+    <string name="reminders_notifications_blocked">"Notifikasi CODIFFIA HARNESS diblokir, jadi pengingat tidak akan muncul. Ketuk untuk mengizinkan."</string>
     <string name="reminders_upcoming">"Mendatang"</string>
     <string name="reminders_cancel">"Batalkan pengingat"</string>
     <string name="reminders_channel">"Pengingat"</string>
@@ -1245,7 +1245,7 @@
     <string name="slash_init_hint">"Tulis atau segarkan AGENTS.md"</string>
     <string name="slash_env_title">"Lingkungan Linux"</string>
     <string name="slash_env_hint">"Periksa, perbarui, pasang, atau perbaiki"</string>
-    <string name="slash_doctor_title">"Harness doctor"</string>
+    <string name="slash_doctor_title">"CODIFFIA HARNESS doctor"</string>
     <string name="slash_doctor_hint">"Uji-sendiri semua alat harness"</string>
     <string name="slash_usage_skill">"instruksi, opsional"</string>
     <string name="slash_snippet_hint">"Cuplikan prompt tersimpan"</string>

@@ -629,7 +629,7 @@
     <string name="ui_shizuku_is_disabled">"Shizuku отключён"</string>
     <string name="ui_shizuku_is_no_longer_available_its_server">"Shizuku больше недоступен. Его сервер мог остановиться или быть завершён "</string>
     <string name="ui_in_the_background_or_this_app_s">"в фоне, либо доступ приложения мог быть отозван. "</string>
-    <string name="ui_start_shizuku_and_allow_androidharness_access_to">"Запустите Shizuku и разрешите доступ AndroidHarness для повторного использования."</string>
+    <string name="ui_start_shizuku_and_allow_androidharness_access_to">"Запустите Shizuku и разрешите доступ CODIFFIA HARNESS для повторного использования."</string>
     <string name="ui_never_show_this_message_again">"Больше не показывать это сообщение"</string>
     <string name="ui_limits_resets">"Лимиты и сбросы"</string>
     <string name="ui_view_live_limits_in_chatgpt">"Посмотреть текущие лимиты в ChatGPT"</string>
@@ -1045,14 +1045,14 @@
     <string name="ui_ready">"Готово"</string>
     <string name="ui_local_semantic_code_graph_for_symbols_callers">"Локальный семантический граф кода: символы, вызовы, влияние и затронутые тесты"</string>
     <string name="ui_working">"Выполнение…"</string>
-    <string name="ui_harness_installs_codegraph_into_its_private_linux">"Harness устанавливает CodeGraph в своё закрытое окружение Linux. Вместе с нужной средой Node это около 170 МБ. Приложение Termux, Shizuku и отдельная настройка CodeGraph для агентов не нужны."</string>
+    <string name="ui_harness_installs_codegraph_into_its_private_linux">"CODIFFIA HARNESS устанавливает CodeGraph в своё закрытое окружение Linux. Вместе с нужной средой Node это около 170 МБ. Приложение Termux, Shizuku и отдельная настройка CodeGraph для агентов не нужны."</string>
     <string name="ui_no_workspace">"Нет рабочей области"</string>
     <string name="ui_this_workspace_does_not_expose_a_real">"У этой рабочей области нет прямого пути в файловой системе"</string>
     <string name="ui_indexed">"Проиндексировано"</string>
     <string name="ui_not_indexed">"Не проиндексировано"</string>
     <string name="ui_codegraph_needs_a_shell_capable_workspace_with">"Для CodeGraph нужна рабочая область с оболочкой и прямым путём на устройстве."</string>
     <string name="ui_install_codegraph_first_then_enable_it_for">"Сначала установите CodeGraph, затем включите его для этой рабочей области."</string>
-    <string name="ui_when_this_workspace_is_indexed_harness_exposes">"После индексирования Harness предоставляет агенту инструменты CodeGraph для исследования, символов, влияния, затронутых тестов и синхронизации. Перед запросом граф обновляется с учётом изменённых файлов."</string>
+    <string name="ui_when_this_workspace_is_indexed_harness_exposes">"После индексирования CODIFFIA HARNESS предоставляет агенту инструменты CodeGraph для исследования, символов, влияния, затронутых тестов и синхронизации. Перед запросом граф обновляется с учётом изменённых файлов."</string>
     <string name="ui_keyless">"Без ключа"</string>
     <string name="ui_public_search_engines_no_setup">"Открытые поисковики без настройки"</string>
     <string name="ui_key_saved">"%1$s · Ключ сохранён"</string>
@@ -1102,7 +1102,7 @@
     <string name="ui_the_app_needs_node_python_from_the">"вместе с приложением. Нужен node или python из окружения Linux."</string>
     <string name="ui_not_installed_optional">"Не установлен: необязательно."</string>
     <string name="ui_installed_not_running">"Установлен, не запущен."</string>
-    <string name="ui_running_grant_androidharness_access">"Запущен: разрешите доступ AndroidHarness."</string>
+    <string name="ui_running_grant_androidharness_access">"Запущен: разрешите доступ CODIFFIA HARNESS."</string>
     <string name="ui_connected_shell_privileges_ready">"Подключён: права оболочки готовы."</string>
     <string name="ui_connected_in_compatibility_mode_shell_privileges_ready">"Подключён в режиме совместимости: права оболочки готовы."</string>
     <string name="ui_access_granted_connecting_to_the_shell_runner">"Доступ разрешён. Подключение к оболочке…"</string>
@@ -1149,10 +1149,10 @@
     <string name="ui_open_source">"Открыть источник"</string>
     <string name="ui_use_it_change_it_ship_it_even">"Используйте, изменяйте и распространяйте, в том числе в коммерческом приложении. Единственное условие: "</string>
     <string name="ui_copyright_notice_and_the_license_text_travel">"уведомление об авторских правах и текст лицензии должны сопровождать код. Гарантии не предоставляются."</string>
-    <string name="ui_androidharness_is_built_on_open_source_work">"AndroidHarness основан на открытых проектах и идеях предшествующих агентов."</string>
+    <string name="ui_androidharness_is_built_on_open_source_work">"CODIFFIA HARNESS основан на открытых проектах и идеях предшествующих агентов."</string>
     <string name="ui_built_with">"Создано с помощью"</string>
     <string name="ui_inspired_by">"Источники вдохновения"</string>
-    <string name="ui_every_project_keeps_its_own_license_androidharness">"Каждый проект сохраняет свою лицензию. AndroidHarness не связан с их авторами."</string>
+    <string name="ui_every_project_keeps_its_own_license_androidharness">"Каждый проект сохраняет свою лицензию. CODIFFIA HARNESS не связан с их авторами."</string>
     <string name="ui_exported_chats_messages">"Экспортировано чатов: %1$s (сообщения: %2$s, записи памяти: %3$s)."</string>
     <string name="ui_export_failed">"Ошибка экспорта."</string>
     <string name="ui_export_failed_1230">"Ошибка экспорта: %1$s"</string>
@@ -1241,7 +1241,7 @@
     <string name="ui_status">"Статус"</string>
     <string name="ui_retry_resume">"Повторить / продолжить"</string>
     <string name="ui_pause_telegram">"Приостановить Telegram"</string>
-    <string name="ui_welcome_to_androidharness">"Добро пожаловать в AndroidHarness"</string>
+    <string name="ui_welcome_to_androidharness">"Добро пожаловать в CODIFFIA HARNESS"</string>
     <string name="ui_grant_storage_access_to_start_coding_notifications">"Предоставьте доступ к хранилищу для работы с кодом. Уведомления и другие инструменты необязательны."</string>
     <string name="ui_device_storage_access_granted">"Доступ к хранилищу устройства предоставлен"</string>
     <string name="ui_required_allow_access_to_device_files_and">"Обязательно: разрешите доступ к файлам и папкам устройства"</string>
@@ -1259,7 +1259,7 @@
     <string name="ui_optional_keeps_long_runs_alive_on_aggressive">"Необязательно: защита долгих задач от ограничений производителя"</string>
     <string name="ui_ready_to_begin">"Всё готово"</string>
     <string name="ui_allow_storage_access_to_begin">"Предоставьте доступ к хранилищу для начала"</string>
-    <string name="ui_start_harness">"Запустить Harness"</string>
+    <string name="ui_start_harness">"Запустить CODIFFIA HARNESS"</string>
     <string name="ui_optional">"Необязательно"</string>
     <string name="ui_model_activity_and_ai_code_changes">"Активность моделей и изменения кода ИИ"</string>
     <string name="ui_model_activity">"АКТИВНОСТЬ МОДЕЛЕЙ"</string>
@@ -1579,7 +1579,7 @@
     <string name="ui_access_mode">"Режим доступа: %1$s"</string>
     <string name="ui_scheduled_tasks">"Запланированные задачи"</string>
     <string name="ui_project_and_chat_sidebar">"Боковая панель проектов и чатов"</string>
-    <string name="ui_androidharness_icon">"Значок AndroidHarness"</string>
+    <string name="ui_androidharness_icon">"Значок CODIFFIA HARNESS"</string>
     <string name="ui_collapse_sidebar">"Свернуть боковую панель"</string>
     <string name="ui_search_chats_and_messages">"Поиск чатов и сообщений"</string>
     <string name="ui_search_chats">"Поиск чатов"</string>
@@ -1634,7 +1634,7 @@
         <item quantity="other">"%1$d строки"</item>
     </plurals>
     <string name="voice_transcribing">Преобразование в текст…</string>
-    <string name="donate_funding_message">Нам не хватает средств на дальнейшую разработку AndroidHarness. Ваша поддержка поможет нам продолжить работу.</string>
+    <string name="donate_funding_message">Нам не хватает средств на дальнейшую разработку CODIFFIA HARNESS. Ваша поддержка поможет нам продолжить работу.</string>
     <string name="donate_dismiss_message">Скрыть сообщение о поддержке</string>
     <string name="background_settings_title">Фоновая работа и уведомления</string>
     <string name="background_settings_description">Управление фоновой работой и уведомлениями.</string>
@@ -1644,7 +1644,7 @@
     <string name="background_notifications_description">Разрешить оповещения. Уведомления служб управляются Android.</string>
     <string name="background_android_title">Настройки уведомлений Android</string>
     <string name="background_android_description">Все настройки уведомлений Android.</string>
-    <string name="background_run_blocked">Фоновая работа отключена. Откройте AndroidHarness, чтобы начать или продолжить задачу.</string>
+    <string name="background_run_blocked">Фоновая работа отключена. Откройте CODIFFIA HARNESS, чтобы начать или продолжить задачу.</string>
     <string name="background_service_notice">Фоновая служба работает</string>
     <string name="local_gpu_download_title">Поддержка GPU</string>
     <string name="local_gpu_runtime_repository">Источник: Sanuu7/AH-GPU-Runtime</string>

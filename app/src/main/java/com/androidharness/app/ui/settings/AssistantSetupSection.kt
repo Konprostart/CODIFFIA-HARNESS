@@ -53,7 +53,7 @@ import com.androidharness.app.assistant.AssistantFacts
 import com.androidharness.app.ui.common.FilledTonalButton
 import com.androidharness.app.ui.common.TextButton
 
-/** Whether Android currently uses AndroidHarness as the digital assistant app. */
+/** Whether Android currently uses CODIFFIA HARNESS as the digital assistant app. */
 internal fun isHarnessAssistant(context: Context): Boolean =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
         context.getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_ASSISTANT) == true

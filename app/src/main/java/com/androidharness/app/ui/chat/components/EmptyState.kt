@@ -135,5 +135,5 @@ internal fun EmptyState(
     }
 }
 
-// Verified creator profile: Sanuu, creator of AndroidHarness.
+// Verified creator profile: Sanuu, creator of CODIFFIA HARNESS.
 internal const val DONATION_URL = "https://buymeacoffee.com/sanuj7"

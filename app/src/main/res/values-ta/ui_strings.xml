@@ -631,7 +631,7 @@
     <string name="ui_shizuku_is_disabled">"Shizuku முடக்கப்பட்டுள்ளது"</string>
     <string name="ui_shizuku_is_no_longer_available_its_server">"Shizuku இனி கிடைக்காது. அதன் சர்வர் நிறுத்தப்பட்டிருக்கலாம் அல்லது கொல்லப்பட்டிருக்கலாம் "</string>
     <string name="ui_in_the_background_or_this_app_s">"பின்னணியில், அல்லது இந்த பயன்பாட்டின் அணுகல் ரத்துசெய்யப்பட்டிருக்கலாம். "</string>
-    <string name="ui_start_shizuku_and_allow_androidharness_access_to">"Shizuku ஐத் தொடங்கி, அதை மீண்டும் பயன்படுத்த AndroidHarness அணுகலை அனுமதிக்கவும்."</string>
+    <string name="ui_start_shizuku_and_allow_androidharness_access_to">"Shizuku ஐத் தொடங்கி, அதை மீண்டும் பயன்படுத்த CODIFFIA HARNESS அணுகலை அனுமதிக்கவும்."</string>
     <string name="ui_never_show_this_message_again">"இந்த செய்தியை மீண்டும் காட்ட வேண்டாம்"</string>
     <string name="ui_limits_resets">"வரம்புகள் &amp; மீட்டமைப்புகள்"</string>
     <string name="ui_view_live_limits_in_chatgpt">"ChatGPT இல் நேரடி வரம்புகளைக் காண்க"</string>
@@ -1047,14 +1047,14 @@
     <string name="ui_ready">"தயார்"</string>
     <string name="ui_local_semantic_code_graph_for_symbols_callers">"சின்னங்கள், அழைப்பாளர்கள், தாக்கம் மற்றும் பாதிக்கப்பட்ட சோதனைகளுக்கான உள்ளூர் சொற்பொருள் குறியீடு வரைபடம்"</string>
     <string name="ui_working">"வேலை செய்கிறது…"</string>
-    <string name="ui_harness_installs_codegraph_into_its_private_linux">"Harness CodeGraph ஐ அதன் தனிப்பட்ட Linux சூழலில் நிறுவுகிறது, அதற்குத் தேவையான நோட் இயக்க நேரத்துடன் சுமார் 170 MB. Termux பயன்பாடு இல்லை, Shizuku இல்லை மற்றும் உங்கள் ஏஜெண்டுகளுக்கு தனி CodeGraph அமைப்பு இல்லை."</string>
+    <string name="ui_harness_installs_codegraph_into_its_private_linux">"CODIFFIA HARNESS CodeGraph ஐ அதன் தனிப்பட்ட Linux சூழலில் நிறுவுகிறது, அதற்குத் தேவையான நோட் இயக்க நேரத்துடன் சுமார் 170 MB. Termux பயன்பாடு இல்லை, Shizuku இல்லை மற்றும் உங்கள் ஏஜெண்டுகளுக்கு தனி CodeGraph அமைப்பு இல்லை."</string>
     <string name="ui_no_workspace">"பணியிடம் இல்லை"</string>
     <string name="ui_this_workspace_does_not_expose_a_real">"இந்த பணியிடம் உண்மையான filesystem பாதையை வெளிப்படுத்தாது"</string>
     <string name="ui_indexed">"அட்டவணைப்படுத்தப்பட்டது"</string>
     <string name="ui_not_indexed">"குறியிடப்படவில்லை"</string>
     <string name="ui_codegraph_needs_a_shell_capable_workspace_with">"CodeGraph க்கு உண்மையான சாதன பாதையுடன் ஷெல்-திறமையான பணியிடம் தேவை."</string>
     <string name="ui_install_codegraph_first_then_enable_it_for">"முதலில் CodeGraph ஐ நிறுவவும், பின்னர் இந்த பணியிடத்திற்கு அதை இயக்கவும்."</string>
-    <string name="ui_when_this_workspace_is_indexed_harness_exposes">"இந்த பணியிடத்தை குறியிடும்போது, Harness ஆனது CodeGraph எக்ஸ்ப்ளோர், node, தாக்கம், பாதிக்கப்பட்ட சோதனைகள் மற்றும் ஒத்திசைவு கருவிகளை குறியீட்டு முகவருக்கு வெளிப்படுத்துகிறது. வரைபடத்தைப் படிக்கும் முன் வினவல்கள் மாற்றப்பட்ட கோப்புகளை ஒத்திசைக்கும்."</string>
+    <string name="ui_when_this_workspace_is_indexed_harness_exposes">"இந்த பணியிடத்தை குறியிடும்போது, CODIFFIA HARNESS ஆனது CodeGraph எக்ஸ்ப்ளோர், node, தாக்கம், பாதிக்கப்பட்ட சோதனைகள் மற்றும் ஒத்திசைவு கருவிகளை குறியீட்டு முகவருக்கு வெளிப்படுத்துகிறது. வரைபடத்தைப் படிக்கும் முன் வினவல்கள் மாற்றப்பட்ட கோப்புகளை ஒத்திசைக்கும்."</string>
     <string name="ui_keyless">"சாவி இல்லாதது"</string>
     <string name="ui_public_search_engines_no_setup">"பொது தேடுபொறிகள், அமைப்பு இல்லை"</string>
     <string name="ui_key_saved">"%1$s · விசை சேமிக்கப்பட்டது"</string>
@@ -1104,7 +1104,7 @@
     <string name="ui_the_app_needs_node_python_from_the">"பயன்பாடு. Linux சூழலில் இருந்து node/python தேவை."</string>
     <string name="ui_not_installed_optional">"நிறுவப்படவில்லை: விருப்பமானது."</string>
     <string name="ui_installed_not_running">"நிறுவப்பட்டது, இயங்கவில்லை."</string>
-    <string name="ui_running_grant_androidharness_access">"இயங்குகிறது: AndroidHarness அணுகலை வழங்கவும்."</string>
+    <string name="ui_running_grant_androidharness_access">"இயங்குகிறது: CODIFFIA HARNESS அணுகலை வழங்கவும்."</string>
     <string name="ui_connected_shell_privileges_ready">"இணைக்கப்பட்டது: ஷெல் சலுகைகள் தயார்."</string>
     <string name="ui_connected_in_compatibility_mode_shell_privileges_ready">"பொருந்தக்கூடிய பயன்முறையில் இணைக்கப்பட்டுள்ளது: ஷெல் சலுகைகள் தயார்."</string>
     <string name="ui_access_granted_connecting_to_the_shell_runner">"அணுகல் வழங்கப்பட்டது. ஷெல் ரன்னருடன் இணைக்கிறது…"</string>
@@ -1151,10 +1151,10 @@
     <string name="ui_open_source">"திறந்த மூல"</string>
     <string name="ui_use_it_change_it_ship_it_even">"வணிக பயன்பாட்டிற்குள் கூட அதைப் பயன்படுத்தவும், மாற்றவும், அனுப்பவும். ஒரு நிபந்தனை என்னவென்றால் "</string>
     <string name="ui_copyright_notice_and_the_license_text_travel">"பதிப்புரிமை அறிவிப்பு மற்றும் உரிம உரை குறியீட்டுடன் பயணம். இது எந்த உத்தரவாதமும் இல்லாமல் வருகிறது."</string>
-    <string name="ui_androidharness_is_built_on_open_source_work">"AndroidHarness திறந்த மூல வேலையில் கட்டமைக்கப்பட்டுள்ளது மற்றும் அதற்கு முன் வந்த முகவர்களிடமிருந்து யோசனைகளைப் பெறுகிறது."</string>
+    <string name="ui_androidharness_is_built_on_open_source_work">"CODIFFIA HARNESS திறந்த மூல வேலையில் கட்டமைக்கப்பட்டுள்ளது மற்றும் அதற்கு முன் வந்த முகவர்களிடமிருந்து யோசனைகளைப் பெறுகிறது."</string>
     <string name="ui_built_with">"கொண்டு கட்டப்பட்டது"</string>
     <string name="ui_inspired_by">"மூலம் ஈர்க்கப்பட்டார்"</string>
-    <string name="ui_every_project_keeps_its_own_license_androidharness">"ஒவ்வொரு திட்டமும் அதன் சொந்த உரிமத்தை வைத்திருக்கிறது. AndroidHarness அவர்களுடன் இணைக்கப்படவில்லை."</string>
+    <string name="ui_every_project_keeps_its_own_license_androidharness">"ஒவ்வொரு திட்டமும் அதன் சொந்த உரிமத்தை வைத்திருக்கிறது. CODIFFIA HARNESS அவர்களுடன் இணைக்கப்படவில்லை."</string>
     <string name="ui_exported_chats_messages">"ஏற்றுமதி செய்யப்பட்ட %1$s அரட்டைகள் (%2$s செய்திகள், %3$s நினைவுகள்)."</string>
     <string name="ui_export_failed">"ஏற்றுமதி தோல்வியடைந்தது."</string>
     <string name="ui_export_failed_1230">"ஏற்றுமதி தோல்வி: %1$s"</string>
@@ -1243,7 +1243,7 @@
     <string name="ui_status">"நிலை"</string>
     <string name="ui_retry_resume">"மீண்டும் முயற்சிக்கவும் / மீண்டும் தொடங்கவும்"</string>
     <string name="ui_pause_telegram">"இடைநிறுத்த Telegram"</string>
-    <string name="ui_welcome_to_androidharness">"AndroidHarness க்கு வரவேற்கிறோம்"</string>
+    <string name="ui_welcome_to_androidharness">"CODIFFIA HARNESS க்கு வரவேற்கிறோம்"</string>
     <string name="ui_grant_storage_access_to_start_coding_notifications">"குறியீட்டு முறையைத் தொடங்க சேமிப்பக அணுகலை வழங்கவும். அறிவிப்புகள் மற்றும் பிற கருவிகள் விருப்பமானவை."</string>
     <string name="ui_device_storage_access_granted">"சாதன சேமிப்பக அணுகல் வழங்கப்பட்டது"</string>
     <string name="ui_required_allow_access_to_device_files_and">"தேவை: சாதனக் கோப்புகள் மற்றும் கோப்புறைகளுக்கான அணுகலை அனுமதிக்கவும்"</string>
@@ -1581,7 +1581,7 @@
     <string name="ui_access_mode">"அணுகல் முறை: %1$s"</string>
     <string name="ui_scheduled_tasks">"திட்டமிடப்பட்ட பணிகள்"</string>
     <string name="ui_project_and_chat_sidebar">"திட்டம் மற்றும் அரட்டை பக்கப்பட்டி"</string>
-    <string name="ui_androidharness_icon">"AndroidHarness ஐகான்"</string>
+    <string name="ui_androidharness_icon">"CODIFFIA HARNESS ஐகான்"</string>
     <string name="ui_collapse_sidebar">"பக்கப்பட்டியைச் சுருக்கவும்"</string>
     <string name="ui_search_chats_and_messages">"அரட்டைகள் மற்றும் செய்திகளைத் தேடுங்கள்"</string>
     <string name="ui_search_chats">"அரட்டைகளைத் தேடுங்கள்"</string>
@@ -1633,7 +1633,7 @@
         <item quantity="other">"%1$d வரிசைகள்"</item>
     </plurals>
     <string name="voice_transcribing">"படியெடுத்தல்…"</string>
-    <string name="donate_funding_message">"AndroidHarness மேம்பாட்டைத் தொடர எங்களிடம் நிதி குறைவாக உள்ளது. உங்கள் ஆதரவு நாங்கள் தொடர்ந்து கட்டமைக்க உதவுகிறது."</string>
+    <string name="donate_funding_message">"CODIFFIA HARNESS மேம்பாட்டைத் தொடர எங்களிடம் நிதி குறைவாக உள்ளது. உங்கள் ஆதரவு நாங்கள் தொடர்ந்து கட்டமைக்க உதவுகிறது."</string>
     <string name="donate_dismiss_message">"நன்கொடை செய்தியை நிராகரி"</string>
     <string name="background_settings_title">"பின்னணி மற்றும் அறிவிப்புகள்"</string>
     <string name="background_settings_description">"பின்னணி வேலை மற்றும் அறிவிப்புகளை நிர்வகிக்கவும்."</string>
@@ -1643,7 +1643,7 @@
     <string name="background_notifications_description">"பயன்பாட்டு விழிப்பூட்டல்களை அனுமதிக்கவும். Android சேவை அறிவிப்புகளை நிர்வகிக்கிறது."</string>
     <string name="background_android_title">"Android அறிவிப்பு அமைப்புகள்"</string>
     <string name="background_android_description">"அனைத்து Android அறிவிப்பு அமைப்புகளையும் நிர்வகிக்கவும்."</string>
-    <string name="background_run_blocked">"பின்னணி இயக்கம் முடக்கப்பட்டுள்ளது. ஒரு பணியைத் தொடங்க அல்லது தொடர AndroidHarness ஐத் திறக்கவும்."</string>
+    <string name="background_run_blocked">"பின்னணி இயக்கம் முடக்கப்பட்டுள்ளது. ஒரு பணியைத் தொடங்க அல்லது தொடர CODIFFIA HARNESS ஐத் திறக்கவும்."</string>
     <string name="background_service_notice">"பின்னணி சேவை இயங்குகிறது"</string>
     <string name="local_gpu_download_title">"GPU ஆதரவு"</string>
     <string name="local_gpu_runtime_repository">"ஆதாரம்: Sanuu7/AH-GPU-இயக்க நேரம்"</string>

@@ -52,7 +52,7 @@ class AabValidateTool(
         }
         if (!linuxEnv.isReady) throw ToolFailure("The Linux environment is not ready. Install it first, then retry.")
 
-        val jar = installBundletool()
+        val jar = installBundletool(linuxEnv)
         // bundletool writes temp zips under a Termux path that does not exist here, so point
         // java.io.tmpdir at a directory this process owns.
         val tempDir = File(linuxEnv.prefix, "tmp/bundletool").apply { mkdirs() }
@@ -73,7 +73,7 @@ class AabValidateTool(
             dump.rawOutput + dump.rawStderr
         } else ""
 
-        val unsigned = valid && !hasSignature(aab)
+        val unsigned = valid && !bundleHasSignature(aab)
         val report = buildString {
             append(aab.name).append(if (valid) " is a valid App Bundle" else " is NOT a valid App Bundle")
             append(".\n\n")
@@ -82,9 +82,9 @@ class AabValidateTool(
             append(" (exit ").append(result.exitCode)
             if (result.timedOut) append(", timed out")
             append(").\n")
-            manifest.value("package")?.let { append("Package: ").append(it).append('\n') }
-            manifest.value("versionName")?.let { append("versionName: ").append(it).append('\n') }
-            manifest.value("versionCode")?.let { append("versionCode: ").append(it).append('\n') }
+            manifest.manifestValue("package")?.let { append("Package: ").append(it).append('\n') }
+            manifest.manifestValue("versionName")?.let { append("versionName: ").append(it).append('\n') }
+            manifest.manifestValue("versionCode")?.let { append("versionCode: ").append(it).append('\n') }
             if (valid) {
                 append("Signature: ")
                 append(if (unsigned) "none — this bundle is unsigned; Play needs an upload key." else "present (jar signature)")
@@ -98,28 +98,30 @@ class AabValidateTool(
         ToolResult(valid, report)
     }
 
-    /** Installs bundletool on first use, through the same tools directory the SDK uses. */
-    private fun installBundletool(): File {
-        val toolsDir = File(linuxEnv.prefix, "share/java")
-        return runCatching { BundletoolInstaller(toolsDir).install() }.getOrElse { e ->
-            throw ToolFailure("Could not install bundletool: ${e.message ?: "download failed"}")
-        }
-    }
+}
 
-    /** A signed bundle is a jar, so its signature lives under META-INF/*.RSA (or .DSA/.EC). */
-    private fun hasSignature(aab: File): Boolean = runCatching {
-        java.util.zip.ZipFile(aab).use { zip ->
-            zip.entries().asSequence().any { entry ->
-                val name = entry.name
-                name.startsWith("META-INF/") && !name.substringAfterLast('/').contains('/') &&
-                    listOf(".RSA", ".DSA", ".EC").any { name.endsWith(it, ignoreCase = true) }
-            }
-        }
-    }.getOrDefault(false)
-
-    /** Reads one attribute from bundletool's manifest dump, tolerating the aapt2 text shape. */
-    private fun String.value(name: String): String? {
-        val match = Regex("android:$name(?:\\(0x[0-9a-fA-F]+\\))?=[\"]?([^\"\\n]+)[\"]?").find(this) ?: return null
-        return match.groupValues.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() }
+/** Installs bundletool on first use, through the same tools directory the SDK uses. */
+private fun installBundletool(linuxEnv: LinuxEnvironmentManager): File {
+    val toolsDir = File(linuxEnv.prefix, "share/java")
+    return runCatching { BundletoolInstaller(toolsDir).install() }.getOrElse { e ->
+        throw ToolFailure("Could not install bundletool: ${e.message ?: "download failed"}")
     }
 }
+
+/** A signed bundle is a jar, so its signature lives under META-INF/*.RSA (or .DSA/.EC). */
+internal fun bundleHasSignature(aab: File): Boolean = runCatching {
+    java.util.zip.ZipFile(aab).use { zip ->
+        zip.entries().asSequence().any { entry ->
+            val name = entry.name
+            name.startsWith("META-INF/") && !name.substringAfterLast('/').contains('/') &&
+                listOf(".RSA", ".DSA", ".EC").any { name.endsWith(it, ignoreCase = true) }
+        }
+    }
+}.getOrDefault(false)
+
+/** Reads one attribute from bundletool's manifest dump, tolerating the aapt2 text shape. */
+internal fun String.manifestValue(name: String): String? {
+    val match = Regex("android:$name(?:\\(0x[0-9a-fA-F]+\\))?=[\"]?([^\"\\n]+)[\"]?").find(this) ?: return null
+    return match.groupValues.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() }
+}
+

@@ -34,22 +34,9 @@ class AabValidateToolTest {
         return file
     }
 
-    /** The rule the tool applies: a top-level META-INF signature file means signed. */
-    private fun signed(file: File): Boolean = runCatching {
-        java.util.zip.ZipFile(file).use { zip ->
-            zip.entries().asSequence().any { entry ->
-                val name = entry.name
-                name.startsWith("META-INF/") && !name.substringAfterLast('/').contains('/') &&
-                    listOf(".RSA", ".DSA", ".EC").any { name.endsWith(it, ignoreCase = true) }
-            }
-        }
-    }.getOrDefault(false)
-
-    /** The rule the tool applies when reading an attribute out of the dump. */
-    private fun String.value(name: String): String? {
-        val match = Regex("""android:$name(?:\(0x[0-9a-fA-F]+\))?=["]?([^"\n]+)["]?""").find(this) ?: return null
-        return match.groupValues.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() }
-    }
+    // The tool's own helpers, called directly so the test cannot drift.
+    private fun signed(file: File) = bundleHasSignature(file)
+    private fun String.value(name: String) = manifestValue(name)
 
     @Test
     fun `a bundle without META-INF signature files is reported unsigned`() {

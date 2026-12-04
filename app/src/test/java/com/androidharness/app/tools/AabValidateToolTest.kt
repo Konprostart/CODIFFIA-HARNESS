@@ -36,7 +36,7 @@ class AabValidateToolTest {
 
     // The tool's own helpers, called directly so the test cannot drift.
     private fun signed(file: File) = bundleHasSignature(file)
-    private fun String.value(name: String) = manifestValue(name)
+    private fun String.value(name: String) = manifestAttribute(this, name)
 
     @Test
     fun `a bundle without META-INF signature files is reported unsigned`() {

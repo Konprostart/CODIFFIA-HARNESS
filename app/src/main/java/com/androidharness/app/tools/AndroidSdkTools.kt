@@ -3,6 +3,8 @@ package com.androidharness.app.tools
 import com.androidharness.app.data.env.AndroidBuildToolsSetup
 import com.androidharness.app.data.env.AndroidSdkInstaller
 import com.androidharness.app.data.env.AndroidSdkRepository
+import com.androidharness.app.data.env.BundletoolInstaller
+import com.androidharness.app.data.env.BundletoolRepository
 import com.androidharness.app.data.env.LinuxEnvironmentManager
 import com.androidharness.app.data.env.PackageInstallPhase
 import com.androidharness.app.data.env.PackageInstallStatus
@@ -29,11 +31,23 @@ class AndroidSdkInstallTool(
     private val installPlatform: suspend (Int, (Long, Long?) -> Unit) -> File,
     private val platformInstalled: (Int) -> Boolean = { false },
     private val afterInstall: () -> Unit = {},
+    private val bundletoolReport: () -> String = { "" },
 ) : Tool {
 
-    constructor(linuxEnv: LinuxEnvironmentManager) : this(AndroidBuildToolsSetup(linuxEnv), linuxEnv)
+    constructor(linuxEnv: LinuxEnvironmentManager) : this(
+        AndroidBuildToolsSetup(linuxEnv),
+        linuxEnv,
+        bundletoolReport = {
+            val jarFile = BundletoolInstaller(File(linuxEnv.prefix, "share/java")).install()
+            "bundletool ${BundletoolRepository.VERSION} at ${jarFile.absolutePath} (${jarFile.length() / 1_048_576} MB) for aab_validate with the shell: java -jar <jar> validate --bundle=<app.aab>."
+        },
+    )
 
-    private constructor(setup: AndroidBuildToolsSetup, linuxEnv: LinuxEnvironmentManager) : this(
+    private constructor(
+        setup: AndroidBuildToolsSetup,
+        linuxEnv: LinuxEnvironmentManager,
+        bundletoolReport: () -> String = { "" },
+    ) : this(
         isReady = { linuxEnv.isReady },
         installedPackages = { linuxEnv.installedPackages() },
         installPackages = { packages, owner, progress ->
@@ -46,6 +60,7 @@ class AndroidSdkInstallTool(
         },
         platformInstalled = setup::platformInstalled,
         afterInstall = { linuxEnv.invalidateExternalToolDeploy() },
+        bundletoolReport = bundletoolReport,
     )
 
     override val name = NAME
@@ -90,12 +105,22 @@ class AndroidSdkInstallTool(
             }
             afterInstall()
 
+            // bundletool is what validates an App Bundle; it is not in the SDK repository, so
+            // it comes from Google's GitHub release with a pinned SHA-256. A failed download
+            // must not fail the whole setup: the build tools above still work without it.
+            val bundletoolNote = try {
+                bundletoolReport().ifBlank { "bundletool was skipped." }
+            } catch (e: Exception) {
+                "bundletool could not be downloaded (${e.message ?: "unknown error"}); retry later, the build tools above are ready."
+            }
+
             val added = plan.packages.filter { it !in before }
             ToolResult(true, buildList {
                 if (added.isNotEmpty()) add("Installed packages: ${added.joinToString(", ")}.")
                 else add("Packages already installed: ${plan.packages.joinToString(", ")}.")
                 add(if (alreadyHadPlatform) "android.jar for API ${plan.api} was already present." else "Downloaded android.jar for API ${plan.api} from Google's SDK repository.")
                 add("ANDROID_JAR=\$HOME/$SDK_DIR_IN_HOME/platforms/android-${plan.api}/android.jar (${jar.length() / 1_048_576} MB).")
+                add(bundletoolNote)
                 add("Next: load the android-build skill, then run its build-apk.sh${if (plan.gradle) " or ./gradlew" else ""}.")
             }.joinToString(" "))
         } catch (e: CancellationException) {

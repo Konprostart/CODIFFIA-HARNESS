@@ -119,6 +119,7 @@ class ToolRegistry(private val tools: List<Tool>) {
                 ApplyPatchTool(),
                 SearchFilesTool(),
                 GrepTool(),
+                AabValidateTool(linuxEnv, shellRouter),
                 ShellTool(linuxEnv, shellRouter),
                 ShellBackgroundTool(bgStore, linuxEnv, shellRouter),
                 EnvStatusTool(shizuku, linuxEnv, shellRouter),

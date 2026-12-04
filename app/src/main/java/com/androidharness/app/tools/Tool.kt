@@ -133,6 +133,7 @@ class ToolRegistry(private val tools: List<Tool>) {
                 GitCommitTool(shellRouter, linuxEnv),
                 GitBranchTool(shellRouter, linuxEnv),
                 GitBranchManageTool(shellRouter, linuxEnv),
+                GitTagTool(shellRouter, linuxEnv),
                 GitCheckoutTool(shellRouter, linuxEnv),
                 GitPushTool(shellRouter, linuxEnv),
                 GitPullTool(shellRouter, linuxEnv),

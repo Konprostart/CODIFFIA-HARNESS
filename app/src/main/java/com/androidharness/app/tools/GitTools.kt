@@ -490,6 +490,92 @@ class GitBranchManageTool(
         }
 }
 
+class GitTagTool(
+    private val router: ShellTierRouter,
+    private val linuxEnv: LinuxEnvironmentManager,
+) : Tool {
+    override val name = "git_tag"
+    override val description =
+        "List, create, delete or push git tags in the workspace repository. " +
+        "action='list' shows local tags newest first; action='create' tags HEAD " +
+        "(annotated with message when given, lightweight otherwise) and refuses an existing " +
+        "name unless force=true; action='delete' removes a local tag; action='push' sends one " +
+        "tag to a remote and never deletes on the remote. Tag names must be a plain ref name " +
+        "(letters, digits, '.', '_', '-', '/'). Runs as a modifying operation, so the user " +
+        "approves it first."
+    override val parametersSchema = Schema.obj(
+        mapOf(
+            "action" to Schema.string("list | create | delete | push (required)."),
+            "name" to Schema.string("Tag name (required for create, delete and push)."),
+            "message" to Schema.string("create only: annotate the tag with this message (-a -m)."),
+            "ref" to Schema.string("create only: the commit to tag (default HEAD)."),
+            "force" to Schema.string("create only: pass \"true\" to replace an existing tag (-f)."),
+            "remote" to Schema.string("push only: remote name (default origin)."),
+        ),
+        required = listOf("action"),
+    )
+    override val isReadOnly = false
+
+    override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult =
+        withContext(Dispatchers.IO) {
+            val action = args["action"]?.jsonPrimitive?.content?.trim()?.lowercase()
+                ?: throw ToolFailure("Missing required argument: action")
+            val rawName = args["name"]?.jsonPrimitive?.content?.trim()
+            val command = when (action) {
+                "list" -> gitCmd("tag --sort=-creatordate --format='%(refname:strip=2)\t%(objecttype)\t%(subject)'")
+                "create" -> {
+                    val name = tagName(rawName)
+                    val message = args["message"]?.jsonPrimitive?.content?.trim().orEmpty()
+                    val ref = args["ref"]?.jsonPrimitive?.content?.trim()?.takeIf { it.isNotEmpty() } ?: "HEAD"
+                    okRef(ref)
+                    val force = args["force"]?.jsonPrimitive?.content == "true"
+                    // `rev-parse -q --verify` exits non-zero when the tag is absent, so the
+                    // guard is a real existence check rather than a text match on `git tag`.
+                    val exists = "git $GIT_BASE_ARGS rev-parse -q --verify ${"refs/tags/$name".shellQuote()} >/dev/null 2>&1"
+                    val tag = if (message.isEmpty()) gitCmd("tag ${if (force) "-f " else ""}${name.shellQuote()} ${ref.shellQuote()}")
+                    else gitCmd("tag ${if (force) "-f " else ""}-a ${name.shellQuote()} -m ${message.shellQuote()} ${ref.shellQuote()}")
+                    val guard = if (force) "" else "$exists && { echo "Tag '$name' already exists. Pass force=true to move it."; exit 1; }; "
+                    "$guard$tag"
+                }
+                "delete" -> gitCmd("tag -d ${tagName(rawName).shellQuote()}")
+                "push" -> {
+                    val name = tagName(rawName)
+                    val remote = (args["remote"]?.jsonPrimitive?.content?.trim()?.takeIf { it.isNotEmpty() } ?: "origin")
+                    okRef(remote)
+                    gitCmd("push ${remote.shellQuote()} ${"refs/tags/$name".shellQuote()}")
+                }
+                else -> throw ToolFailure("Unknown action '$action' (use list, create, delete or push)")
+            }
+            val result = runGitWithRetry(router, linuxEnv, ctx, command)
+            when (action) {
+                "list" -> if (!result.ok || !result.output.endsWith("(no output)")) result
+                    else result.copy(output = result.output.removeSuffix("(no output)") + "No tags yet.")
+                "create" -> gitQuietSuccess(result, "Created tag '${rawName?.trim()}'.")
+                "delete" -> gitQuietSuccess(result, "Deleted local tag '${rawName?.trim()}'.")
+                "push" -> gitQuietSuccess(result, "Pushed tag '${rawName?.trim()}'.")
+                else -> result
+            }
+        }
+
+    /** A tag name is one ref segment set: no spaces, no option-like leading '-', no '..'. */
+    private fun tagName(raw: String?): String {
+        val name = raw?.trim().orEmpty()
+        if (name.isEmpty()) throw ToolFailure("Missing required argument: name")
+        if (!REPO_NAME.matches(name) || name.endsWith("/") || name.contains("..")) {
+            throw ToolFailure("Invalid tag name '$name'. Use letters, digits, '.', '_', '-' or '/'.")
+        }
+        return name
+    }
+
+    private fun okRef(ref: String) {
+        if (!REPO_NAME.matches(ref) || ref.startsWith("-")) throw ToolFailure("Invalid reference '$ref'.")
+    }
+
+    private companion object {
+        val REPO_NAME = Regex("[A-Za-z0-9._/-]{1,200}")
+    }
+}
+
 class GitCheckoutTool(
     private val router: ShellTierRouter,
     private val linuxEnv: LinuxEnvironmentManager,

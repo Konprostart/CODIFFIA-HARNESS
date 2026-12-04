@@ -1,0 +1,87 @@
+name: Release build (signed)
+
+# Builds a release APK signed with the permanent CODIFFIA HARNESS release
+# key stored in repository secrets, then verifies the signature and prints
+# its certificate fingerprint. It NEVER creates a GitHub Release: the APK is
+# uploaded as a workflow artifact for manual review and approval.
+#
+# Without the signing secrets the job fails on purpose, so a release build can
+# never silently fall back to the debug key.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-signed-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle (caching)
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Install pinned NDK
+        run: "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager --install 'ndk;27.2.12479018'"
+
+      - name: Install Vulkan shader compiler
+        run: sudo apt-get update && sudo apt-get install -y glslc
+
+      - name: Require signing secrets
+        env:
+          KEYSTORE: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+        run: |
+          missing=0
+          for name in KEYSTORE STORE_PASS KEY_PASS KEY_ALIAS; do
+            if [ -z "${!name}" ]; then echo "::error::Missing signing secret for $name"; missing=1; fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Add SIGNING_KEYSTORE_BASE64, SIGNING_STORE_PASSWORD, SIGNING_KEY_PASSWORD and SIGNING_KEY_ALIAS to this repository's Actions secrets."
+            exit 1
+          fi
+
+      - name: Build signed release APK
+        env:
+          CODIFFIA_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          CODIFFIA_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          CODIFFIA_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          CODIFFIA_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+        run: ./gradlew :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Verify signature and print fingerprint
+        run: |
+          set -euo pipefail
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          BT=$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          echo "### Signing certificate" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          "$BT/apksigner" verify --print-certs "$APK" | grep -i "certificate SHA-256" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "$APK" | tee apk.sha256
+
+      - name: Upload signed APK (artifact only, no Release)
+        uses: actions/upload-artifact@v7
+        with:
+          name: codiffia-harness-release-signed
+          path: |
+            app/build/outputs/apk/release/*.apk
+            apk.sha256
+          retention-days: 30

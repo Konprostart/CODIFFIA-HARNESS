@@ -37,6 +37,7 @@ graphify-out/
 docs/*
 !docs/configuration/
 !docs/harness.schema.json
+!docs/signing.md
 screenshots/
 mock-server.js
 README.full.md
@@ -53,6 +54,9 @@ research/
 
 # --- Signing ---
 signing-keys/
+signing-keys/release.jks
+*.jks.backup
+*.p12.bak
 *.jks
 *.keystore
 *.p12

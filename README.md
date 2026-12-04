@@ -199,7 +199,7 @@ If a push automation fails, open its history to see the real cause. Common ones 
 <details>
 <summary>Building with your own OAuth app</summary>
 
-Register a [GitHub OAuth app](https://github.com/settings/developers), turn on **Enable Device Flow**, and set `GITHUB_CLIENT_ID` in the ignored `local.properties` file. Local debug and release builds include that value. The Client ID is not stored in the repository source, docs or public workflows, and no client secret or auth server is used. Builds without it still support token login. Keep a token as a backup, since GitHub rate limits Device Flow for shared OAuth apps.
+Register a [GitHub OAuth app](https://github.com/settings/developers) with the name **CODIFFIA HARNESS** and homepage `https://github.com/Konprostart/CODIFFIA-HARNESS`, turn on **Enable Device Flow**, and set `GITHUB_CLIENT_ID` in the ignored `local.properties` file. For CI builds add the same value as the `GITHUB_CLIENT_ID` repository secret. Local debug and release builds include that value. The Client ID is not stored in the repository source, docs or public workflows, and no client secret or auth server is used. Builds without it still support token login. Keep a token as a backup, since GitHub rate limits Device Flow for shared OAuth apps.
 
 </details>
 
@@ -210,6 +210,7 @@ Register a [GitHub OAuth app](https://github.com/settings/developers), turn on *
 - [Plugin guide](docs/configuration/plugin-manager.md)
 - [Developer repo wiki](https://github.com/Konprostart/CODIFFIA-HARNESS/tree/main/repowiki): architecture of the agent engine, tools, providers, MCP and workspaces
 - [CHANGELOG.md](CHANGELOG.md), [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md)
+- [docs/signing.md](docs/signing.md): the permanent release key, its fingerprints and recovery
 
 ## Contributing
 

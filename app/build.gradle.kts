@@ -79,6 +79,28 @@ android {
     }
 
     signingConfigs {
+        // Dedicated release identity. Provided by CI secrets (or the local
+        // signing store) as a base64 keystore plus its passwords; never
+        // committed. Without it the release build falls back to the debug
+        // key so a local build still produces an installable APK.
+        create("release") {
+            val encodedKeystore = System.getenv("CODIFFIA_KEYSTORE_BASE64")
+                ?: rootProject.file("signing-keys/release.jks").takeIf { it.exists() }?.let {
+                    java.util.Base64.getEncoder().encodeToString(it.readBytes())
+                }
+            val storePassword = System.getenv("CODIFFIA_STORE_PASSWORD")
+            val keyPassword = System.getenv("CODIFFIA_KEY_PASSWORD") ?: storePassword
+            val keyAlias = System.getenv("CODIFFIA_KEY_ALIAS") ?: "codiffia-harness"
+            if (!encodedKeystore.isNullOrBlank() && !storePassword.isNullOrBlank()) {
+                val keystoreFile = layout.buildDirectory.file("signing/release.jks").get().asFile
+                keystoreFile.parentFile.mkdirs()
+                keystoreFile.writeBytes(java.util.Base64.getDecoder().decode(encodedKeystore))
+                storeFile = keystoreFile
+                storePassword = storePassword
+                this.keyPassword = keyPassword
+                this.keyAlias = keyAlias
+            }
+        }
         getByName("debug") {
             // Prefer the stable debug key kept in the gitignored signing-keys/
             // folder. AGP's default path is machine-dependent (it resolved to
@@ -94,10 +116,11 @@ android {
 
     buildTypes {
         release {
-            // Local alpha distribution: signed with the debug keystore so the
-            // APK installs without a release keystore. Swap to a dedicated
-            // signing config before any public/Play distribution.
-            signingConfig = signingConfigs.getByName("debug")
+            // Sign with our permanent release identity when it is configured;
+            // otherwise keep the previous debug-key fallback for local builds.
+            val releaseKey = signingConfigs.getByName("release")
+            signingConfig = if (releaseKey.storeFile != null) releaseKey
+                else signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

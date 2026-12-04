@@ -103,6 +103,7 @@ class ToolRegistry(private val tools: List<Tool>) {
             githubReleases: (() -> com.androidharness.app.github.GitHubReleases?)? = null,
             githubRepository: (suspend (com.androidharness.app.workspace.WorkspaceFs) -> String?)? = null,
             githubToken: (suspend () -> String?)? = null,
+            apkVersion: (suspend (java.io.File) -> Pair<String, Long>?)? = null,
             sessionMessages: suspend (String) -> List<com.androidharness.app.core.ChatMessage> = { emptyList() },
             appSettings: com.androidharness.app.data.SettingsRepository? = null,
             automations: AutomationToolHost? = null,
@@ -182,7 +183,7 @@ class ToolRegistry(private val tools: List<Tool>) {
             if (dhizuku != null && deviceAccess != null) baseTools += DeviceOwnerShellTool(dhizuku, deviceAccess)
             if (pullRequests != null) baseTools += GitHubCreatePullRequestTool(pullRequests, sessionMessages)
             if (githubReleases != null && githubRepository != null && githubToken != null) {
-                baseTools += GitHubReleaseTool(githubReleases, githubRepository, githubToken)
+                baseTools += GitHubReleaseTool(githubReleases, githubRepository, githubToken, apkVersion ?: { null })
             }
             if (artifactLoader != null) {
                 baseTools.add(CreateArtifactTool(artifactLoader))

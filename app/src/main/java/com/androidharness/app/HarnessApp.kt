@@ -366,6 +366,15 @@ class AppContainer(val appContext: Context) {
             }.getOrNull()
         },
         githubToken = { runCatching { github.accessToken() }.getOrNull() },
+        // Read the version from the APK itself, so the tag is checked against the build being
+        // published rather than against this app's own Gradle value.
+        apkVersion = version@{ apk ->
+            val info = appContext.packageManager.getPackageArchiveInfo(
+                apk.absolutePath, android.content.pm.PackageManager.GET_ACTIVITIES,
+            ) ?: return@version null
+            val code = if (android.os.Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
+            info.versionName?.takeIf { it.isNotBlank() }?.let { it to code }
+        },
         sessionMessages = { sessions.messages(it) },
         appSettings = settings,
         plugins = pluginManager,

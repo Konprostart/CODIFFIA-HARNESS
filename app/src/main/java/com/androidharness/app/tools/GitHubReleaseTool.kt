@@ -22,6 +22,8 @@ class GitHubReleaseTool(
     private val service: () -> GitHubReleases?,
     private val repository: suspend (com.androidharness.app.workspace.WorkspaceFs) -> String?,
     private val token: suspend () -> String?,
+    /** Reads (versionName, versionCode) from the APK's manifest, or null when unreadable. */
+    private val apkVersion: suspend (File) -> Pair<String, Long>? = { null },
 ) : Tool {
     override val name = "github_release"
     override val description =
@@ -30,7 +32,9 @@ class GitHubReleaseTool(
             "creates a release for an ALREADY EXISTING tag (this never creates or moves a tag), " +
             "uploads the APK, and writes a matching .sha256 file next to it. A tag that already " +
             "has a release is refused rather than overwritten, so publishing twice cannot " +
-            "rewrite a published release. Build and tag first: run the APK workflow, then " +
+            "rewrite a published release. The tag must name the APK's own version: a tag such as " +
+            "v1.0 is accepted for an APK whose versionName is 1.0, and a mismatch is refused " +
+            "before anything is uploaded. Build and tag first: run the APK workflow, then " +
             "git_tag, then this. Runs as a modifying operation, so the user approves it first."
     override val parametersSchema = Schema.obj(
         mapOf(
@@ -74,6 +78,19 @@ class GitHubReleaseTool(
         }
     }
 
+    /**
+     * True when [tag] names [versionName]. Accepts a leading v, matching what `git_tag` and
+     * the release notes already use, and compares the numeric core so v1.0 == 1.0.
+     */
+    private fun tagMatchesVersion(tag: String, versionName: String): Boolean {
+        fun core(value: String): String =
+            value.trim().removePrefix("v").removePrefix("V").substringBefore('-').substringBefore('+').trim()
+        if (core(tag) == core(versionName)) return true
+        // A tag that only carries a different numeric core is a real mismatch; a tag with no
+        // parsable core (for example a codename) is left to the user.
+        return core(tag).toDoubleOrNull() == null
+    }
+
     private suspend fun publish(
         releases: GitHubReleases,
         repo: String,
@@ -90,6 +107,18 @@ class GitHubReleaseTool(
             ?: throw ToolFailure("This workspace has no filesystem path to read the APK from.")
         val apk = File(apkPath).let { if (it.isAbsolute) it else File(root, apkPath) }
         if (!apk.isFile) throw ToolFailure("APK not found: $apkPath")
+
+        // The tag must name the version inside the APK, so a stale or wrong build cannot be
+        // published under a version it does not carry. Unreadable versions stay allowed: a
+        // plain APK path outside this app still has to work.
+        apkVersion(apk)?.let { (versionName, versionCode) ->
+            if (!tagMatchesVersion(tag, versionName)) {
+                throw ToolFailure(
+                    "Tag '$tag' does not match this APK's version $versionName (versionCode $versionCode). " +
+                        "Tag the build you are publishing, for example v$versionName.",
+                )
+            }
+        }
 
         // A release for this tag is an existing publication; refuse rather than edit it.
         releases.findByTag(repo, tag, credential)?.let {

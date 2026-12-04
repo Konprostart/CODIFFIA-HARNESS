@@ -108,4 +108,11 @@
         <item quantity="many">"%1$d сохранены как копии"</item>
         <item quantity="other">"%1$d сохранены как копии"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">Пароль резервной копии</string>
+    <string name="backup_chat_password_hint">Добавьте пароль, чтобы зашифровать эту копию. Копию без шифрования может прочитать любой, кто скопирует файл.</string>
+    <string name="backup_chat_encrypted_note">Эта копия зашифрована вашим паролем. Храните его: без него восстановление невозможно.</string>
+    <string name="backup_chat_unencrypted_warning">Эта копия НЕ зашифрована. Отключите параметр изображений, чтобы включить шифрование.</string>
+    <string name="backup_chat_password_prompt_title">Зашифрованная копия</string>
+    <string name="backup_chat_password_unlock">Открыть копию</string>
 </resources>

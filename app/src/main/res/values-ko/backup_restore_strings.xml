@@ -81,4 +81,11 @@
     <plurals name="restore_chip_copies">
         <item quantity="other">"%1$d개를 사본으로 유지"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">백업 비밀번호</string>
+    <string name="backup_chat_password_hint">이 백업을 암호화하려면 비밀번호를 추가하세요. 암호화되지 않은 백업은 파일을 복사한 누구나 읽을 수 있습니다.</string>
+    <string name="backup_chat_encrypted_note">이 백업은 비밀번호로 암호화되어 있습니다. 잘 보관하세요. 없으면 복원할 수 없습니다.</string>
+    <string name="backup_chat_unencrypted_warning">이 백업은 암호화되지 않았습니다. 이미지 옵션을 끄면 암호화할 수 있습니다.</string>
+    <string name="backup_chat_password_prompt_title">암호화된 백업</string>
+    <string name="backup_chat_password_unlock">백업 잠금 해제</string>
 </resources>

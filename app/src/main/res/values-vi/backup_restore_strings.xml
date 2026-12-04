@@ -81,4 +81,11 @@
     <plurals name="restore_chip_copies">
         <item quantity="other">"%1$d được giữ làm bản sao"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">Mật khẩu sao lưu</string>
+    <string name="backup_chat_password_hint">Thêm mật khẩu để mã hóa bản sao lưu này. Bản sao lưu không mã hóa có thể bị bất kỳ ai sao chép tệp đọc được.</string>
+    <string name="backup_chat_encrypted_note">Bản sao lưu này được mã hóa bằng mật khẩu của bạn. Hãy giữ an toàn: không có nó sẽ không thể khôi phục.</string>
+    <string name="backup_chat_unencrypted_warning">Bản sao lưu này KHÔNG được mã hóa. Bỏ tùy chọn hình ảnh để bật mã hóa.</string>
+    <string name="backup_chat_password_prompt_title">Bản sao lưu đã mã hóa</string>
+    <string name="backup_chat_password_unlock">Mở khóa sao lưu</string>
 </resources>

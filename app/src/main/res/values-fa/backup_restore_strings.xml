@@ -90,4 +90,11 @@
         <item quantity="one">"%1$d به‌عنوان نسخه نگه داشته شد"</item>
         <item quantity="other">"%1$d به‌عنوان نسخه نگه داشته شد"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">رمز عبور پشتیبان</string>
+    <string name="backup_chat_password_hint">برای رمزگذاری این پشتیبان یک رمز عبور اضافه کنید. پشتیبان بدون رمز توسط هر کسی که فایل را کپی کند خوانده می‌شود.</string>
+    <string name="backup_chat_encrypted_note">این پشتیبان با رمز عبور شما رمزگذاری شده است. آن را حفظ کنید: بدون آن بازیابی ممکن نیست.</string>
+    <string name="backup_chat_unencrypted_warning">این پشتیبان رمزگذاری نشده است. گزینه تصاویر را خاموش کنید تا رمزگذاری فعال شود.</string>
+    <string name="backup_chat_password_prompt_title">پشتیبان رمزگذاری‌شده</string>
+    <string name="backup_chat_password_unlock">باز کردن پشتیبان</string>
 </resources>

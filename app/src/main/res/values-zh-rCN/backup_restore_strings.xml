@@ -90,4 +90,11 @@
         <item quantity="one">"%1$d 个保留为副本"</item>
         <item quantity="other">"%1$d 个保留为副本"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">备份密码</string>
+    <string name="backup_chat_password_hint">添加密码以加密此备份。未加密的备份任何复制该文件的人都能读取。</string>
+    <string name="backup_chat_encrypted_note">此备份已使用你的密码加密。请妥善保管：没有它将无法恢复。</string>
+    <string name="backup_chat_unencrypted_warning">此备份未加密。关闭图片选项即可启用加密。</string>
+    <string name="backup_chat_password_prompt_title">已加密的备份</string>
+    <string name="backup_chat_password_unlock">解锁备份</string>
 </resources>

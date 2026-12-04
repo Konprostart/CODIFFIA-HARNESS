@@ -90,4 +90,11 @@
         <item quantity="one">"%1$d itinago bilang kopya"</item>
         <item quantity="other">"%1$d itinago bilang mga kopya"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">Password ng backup</string>
+    <string name="backup_chat_password_hint">Magdagdag ng password para i-encrypt ang backup na ito. Ang hindi naka-encrypt na backup ay mababasa ng sinumang kumopya ng file.</string>
+    <string name="backup_chat_encrypted_note">Naka-encrypt ang backup na ito gamit ang iyong password. Itago ito: kung wala ito, hindi maibabalik ang file.</string>
+    <string name="backup_chat_unencrypted_warning">HINDI naka-encrypt ang backup na ito. Alisin ang opsyon ng mga larawan para ma-enable ang encryption.</string>
+    <string name="backup_chat_password_prompt_title">Naka-encrypt na backup</string>
+    <string name="backup_chat_password_unlock">I-unlock ang backup</string>
 </resources>

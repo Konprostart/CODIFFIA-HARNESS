@@ -360,7 +360,11 @@ class AppContainer(val appContext: Context) {
         // Declared below; resolved on each call, after construction.
         pullRequests = { githubRepositories },
         githubReleases = { com.androidharness.app.github.GitHubReleases(github.api) },
-        githubRepository = { runCatching { githubRepositories.originRepository() }.getOrNull() },
+        githubRepository = { fs ->
+            runCatching {
+                com.androidharness.app.github.gitHubRepositoryUrl(githubRepositories.inspect(fs).remoteUrl)
+            }.getOrNull()
+        },
         githubToken = { runCatching { github.accessToken() }.getOrNull() },
         sessionMessages = { sessions.messages(it) },
         appSettings = settings,

@@ -101,7 +101,7 @@ class ToolRegistry(private val tools: List<Tool>) {
             deviceAccess: com.androidharness.app.data.env.DeviceAccessManager? = null,
             pullRequests: (() -> com.androidharness.app.github.PullRequestPublisher?)? = null,
             githubReleases: (() -> com.androidharness.app.github.GitHubReleases?)? = null,
-            githubRepository: (suspend () -> String?)? = null,
+            githubRepository: (suspend (com.androidharness.app.workspace.WorkspaceFs) -> String?)? = null,
             githubToken: (suspend () -> String?)? = null,
             sessionMessages: suspend (String) -> List<com.androidharness.app.core.ChatMessage> = { emptyList() },
             appSettings: com.androidharness.app.data.SettingsRepository? = null,

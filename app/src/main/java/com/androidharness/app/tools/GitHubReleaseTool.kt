@@ -20,7 +20,7 @@ import java.security.MessageDigest
  */
 class GitHubReleaseTool(
     private val service: () -> GitHubReleases?,
-    private val repository: suspend () -> String?,
+    private val repository: suspend (com.androidharness.app.workspace.WorkspaceFs) -> String?,
     private val token: suspend () -> String?,
 ) : Tool {
     override val name = "github_release"
@@ -50,7 +50,7 @@ class GitHubReleaseTool(
         val action = args["action"]?.jsonPrimitive?.contentOrNull?.trim()?.lowercase()
             ?: throw ToolFailure("Missing required argument: action")
         val releases = service() ?: throw ToolFailure("GitHub releases are unavailable right now.")
-        val repo = repository()?.takeIf { it.contains('/') }
+        val repo = repository(ctx.workspace)?.takeIf { it.contains('/') }
             ?: throw ToolFailure("The workspace repository is not connected to GitHub. Connect a repository first.")
         val credential = token()?.takeIf { it.isNotBlank() }
             ?: throw ToolFailure("Connect a GitHub account or add a personal access token to publish a release.")

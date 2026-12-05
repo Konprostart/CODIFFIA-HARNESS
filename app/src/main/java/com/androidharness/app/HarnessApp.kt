@@ -372,6 +372,17 @@ class AppContainer(val appContext: Context) {
             appContext,
             checkpoints = { sessionIds -> fileHistory.snapshot(sessionIds) },
             sessionsForProject = { projectId -> db.dao().workProjectSessions(projectId).map { it.id } },
+            importCheckpoints = { snapshots, mapping, workspace -> fileHistory.importFrom(snapshots, mapping, workspace) },
+            chatsForProject = { projectId ->
+                db.dao().workProjectSessions(projectId).map { session ->
+                    session.toBackup(
+                        rows = db.dao().messages(session.id),
+                        usage = emptyList(),
+                        versions = db.dao().answerVersionsFor(session.id),
+                        saved = db.dao().savedAnswersFor(session.id),
+                    )
+                }
+            },
         ),
         projects = { workspace.projects.first() },
         projectFs = { project -> workspace.fsFor(project) },

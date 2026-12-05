@@ -370,7 +370,7 @@ internal fun BackupSession.asCopy(): BackupSession {
     )
 }
 
-private fun SessionEntity.toBackup(
+internal fun SessionEntity.toBackup(
     rows: List<MessageEntity>,
     usage: List<UsageEventEntity>,
     versions: List<ChatAnswerVersionEntity>,

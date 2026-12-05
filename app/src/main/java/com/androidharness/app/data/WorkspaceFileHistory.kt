@@ -63,9 +63,17 @@ class WorkspaceFileHistory(private val directory: File) {
      * The record keeps its own id, which is what `restore(versionId)` looks up, but
      * `sessionId` and `workspace` must follow the project to its new location.
      */
+    /**
+     * Writes [snapshots] under [sessionMapping], rewriting the workspace path.
+     *
+     * The version id is kept, which is what `restore(versionId)` looks up. The session id is
+     * looked up per snapshot so records from several chats of one project each land on the
+     * chat they belong to. A record whose id is already present is skipped rather than
+     * overwritten: restoring never rewrites history that already exists.
+     */
     suspend fun importFrom(
         snapshots: List<Snapshot>,
-        newSessionId: String,
+        sessionMapping: Map<String, String>,
         newWorkspace: String,
     ): Int = withContext(Dispatchers.IO) {
         lock.withLock {
@@ -73,10 +81,10 @@ class WorkspaceFileHistory(private val directory: File) {
             var written = 0
             for (snapshot in snapshots) {
                 val payload = snapshot.payload ?: continue
-                val version = snapshot.version.copy(
-                    sessionId = newSessionId,
-                    workspace = newWorkspace,
-                )
+                val oldSession = snapshot.version.sessionId
+                val newSession = sessionMapping[oldSession] ?: continue
+                if (File(directory, "${snapshot.version.id}.json").exists()) continue
+                val version = snapshot.version.copy(sessionId = newSession, workspace = newWorkspace)
                 File(directory, "${version.id}.gz").writeBytes(payload)
                 File(directory, "${version.id}.json").writeText(json.encodeToString(FileVersion.serializer(), version))
                 written++

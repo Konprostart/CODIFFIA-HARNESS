@@ -71,7 +71,7 @@ class WorkspaceFileHistoryExportTest {
         seed(sourceDir, record, "payload")
 
         val (target, targetDir) = history("target")
-        val written = target.importFrom(source.snapshot(listOf("old-session")), "new-session", "/new/phone/workspace")
+        val written = target.importFrom(source.snapshot(listOf("old-session")), mapOf("old-session" to "new-session"), "/new/phone/workspace")
         assertEquals(1, written)
 
         val stored = targetDir.resolve("v1.json").readText()
@@ -86,7 +86,7 @@ class WorkspaceFileHistoryExportTest {
         val (source, sourceDir) = history("source")
         seed(sourceDir, version("v1", "old-session", "res/strings.xml"), "x")
         val (target, _) = history("target")
-        target.importFrom(source.snapshot(listOf("old-session")), "new-session", "/new/ws")
+        target.importFrom(source.snapshot(listOf("old-session")), mapOf("old-session" to "new-session"), "/new/ws")
 
         val again = target.snapshot(listOf("new-session"))
         assertEquals(1, again.size)
@@ -104,7 +104,7 @@ class WorkspaceFileHistoryExportTest {
                 .encodeToString(FileVersion.serializer(), record),
         )
         val (target, targetDir) = history("target")
-        val written = target.importFrom(source.snapshot(listOf("old-session")), "new-session", "/new/ws")
+        val written = target.importFrom(source.snapshot(listOf("old-session")), mapOf("old-session" to "new-session"), "/new/ws")
         assertEquals(0, written)
         assertTrue(!File(targetDir, "v1.json").exists())
     }

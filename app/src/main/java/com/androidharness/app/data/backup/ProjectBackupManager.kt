@@ -36,6 +36,10 @@ class ProjectBackupManager(
     private val checkpoints: (suspend (List<String>) -> List<com.androidharness.app.data.WorkspaceFileHistory.Snapshot>)? = null,
     /** Session ids belonging to a project, used to select its checkpoints. */
     private val sessionsForProject: (suspend (String) -> List<String>)? = null,
+    /** Writes checkpoint records back under a new session mapping. */
+    private val importCheckpoints: (suspend (List<com.androidharness.app.data.WorkspaceFileHistory.Snapshot>, Map<String, String>, String) -> Int)? = null,
+    /** The chats filed under a project, already encoded for the archive. */
+    private val chatsForProject: (suspend (String) -> List<com.androidharness.app.data.BackupSession>)? = null,
 ) {
 
     /** What the user chose to include. */
@@ -92,6 +96,10 @@ class ProjectBackupManager(
             val checkpointSnapshots = if (options.includeCheckpoints && checkpoints != null && sessionsForProject != null) {
                 runCatching { checkpoints.invoke(sessionsForProject.invoke(project.id)) }.getOrDefault(emptyList())
             } else emptyList()
+            // Only this project's chats, and only when the user asked for them.
+            val projectChats = if (options.includeChats && chatsForProject != null) {
+                runCatching { chatsForProject.invoke(project.id) }.getOrDefault(emptyList())
+            } else emptyList()
             val root = requireNotNull(fs.shellRoot) { "This project has no filesystem path to read." }
             // Pass one hashes every file without writing anything, so the manifest can lead
             // the archive and a reader knows the expected digest before it sees the bytes.
@@ -106,10 +114,10 @@ class ProjectBackupManager(
                 val password = options.password?.takeIf { it.isNotEmpty() }
                 if (password != null) {
                     BackupEncryption.encryptStream(sink, password) { plain ->
-                        written = writeArchive(plain, project, root, options, planned, checkpointSnapshots)
+                        written = writeArchive(plain, project, root, options, planned, checkpointSnapshots, projectChats)
                     }
                 } else {
-                    written = writeArchive(sink, project, root, options, planned, checkpointSnapshots)
+                    written = writeArchive(sink, project, root, options, planned, checkpointSnapshots, projectChats)
                 }
             }
             ExportResult(planned.size, written, redacted)
@@ -158,6 +166,7 @@ class ProjectBackupManager(
         options: ExportOptions,
         planned: List<Planned>,
         checkpointSnapshots: List<com.androidharness.app.data.WorkspaceFileHistory.Snapshot> = emptyList(),
+        chats: List<com.androidharness.app.data.BackupSession> = emptyList(),
     ): Long {
         val counter = CountingOutputStream(sink)
         ChatBackupArchive.Writer(counter).use { writer ->
@@ -179,6 +188,7 @@ class ProjectBackupManager(
                     checkpointIds = checkpointSnapshots.map { it.version.id },
                 ),
             )
+            for (chat in chats) writer.chat(chat)
             // Records and their gzip payloads, so the undo history survives the move.
             for (snapshot in checkpointSnapshots) {
                 val payload = snapshot.payload ?: continue
@@ -303,9 +313,10 @@ class ProjectBackupManager(
      * folder first and are moved in one step, so a failure leaves nothing half-written.
      */
     suspend fun restore(uri: Uri, target: File, password: CharArray? = null): Int = withContext(Dispatchers.IO) {
-        var written = 0
-        streamPlain(uri, password) { plain -> written = writeVerified(plain, target) }
-        written
+        var restored = Restored(0, emptyList())
+        streamPlain(uri, password) { plain -> restored = writeVerified(plain, target) }
+        applyCheckpoints(restored, target)
+        restored.files
     }
 
     /**
@@ -317,21 +328,23 @@ class ProjectBackupManager(
         withContext(Dispatchers.IO) {
             val preview = open().use { openVerified(it, pass).preview }
             if (!preview.verified) throw ChatBackupException(preview.problem ?: "The archive did not verify")
+            var restored = Restored(0, emptyList())
             open().use { raw ->
-                if (pass == null || pass.isEmpty()) writeVerified(raw, target)
-                else {
-                    var written = 0
-                    BackupEncryption.decryptStream(raw, pass) { plain -> written = writeVerified(plain, target) }
-                    written
-                }
+                if (pass == null || pass.isEmpty()) restored = writeVerified(raw, target)
+                else BackupEncryption.decryptStream(raw, pass) { plain -> restored = writeVerified(plain, target) }
             }
+            applyCheckpoints(restored, target)
+            restored.files
         }
 
     /**
      * Writes an archive into [target], which must be empty. Entries go to a staging folder
      * first and are moved in one step, so a failure leaves nothing half-written.
      */
-    private fun writeVerified(plain: java.io.InputStream, target: File): Int {
+    /** What a restore wrote: the file count and the checkpoint records read from the archive. */
+    data class Restored(val files: Int, val checkpoints: List<com.androidharness.app.data.WorkspaceFileHistory.Snapshot>)
+
+    private fun writeVerified(plain: java.io.InputStream, target: File): Restored {
         require(target.isDirectory && (target.listFiles()?.isEmpty() ?: true)) {
             "Choose an empty folder. Restore never overwrites an existing project."
         }
@@ -339,10 +352,28 @@ class ProjectBackupManager(
         check(staging.mkdirs()) { "Could not create the restore folder" }
         var written = 0
         try {
+            val checkpoints = mutableMapOf<String, ByteArray>()
+            val checkpointMeta = mutableMapOf<String, com.androidharness.app.data.WorkspaceFileHistory.FileVersion>()
             ZipInputStream(plain.buffered(256 * 1024)).use { zip ->
                 while (true) {
                     val entry = zip.nextEntry ?: break
-                    if (entry.isDirectory || !entry.name.startsWith("files/")) continue
+                    if (entry.isDirectory) continue
+                    if (entry.name.startsWith("project/checkpoints/")) {
+                        // Kept aside and written through the history store, not as project files.
+                        val rel = entry.name.removePrefix("project/checkpoints/")
+                        if (!ChatBackupArchive.safeProjectPath(rel)) continue
+                        val bytes = zip.readBytes()
+                        if (rel.endsWith(".gz")) checkpoints[rel] = bytes
+                        else if (rel.endsWith(".json")) {
+                            runCatching {
+                                com.androidharness.app.data.ChatBackupArchive.json
+                                    .decodeFromString(com.androidharness.app.data.WorkspaceFileHistory.FileVersion.serializer(),
+                                        String(bytes))
+                            }.getOrNull()?.let { checkpointMeta[rel] = it }
+                        }
+                        continue
+                    }
+                    if (!entry.name.startsWith("files/")) continue
                     val rel = entry.name.removePrefix("files/")
                     if (!ChatBackupArchive.safeProjectPath(rel)) continue
                     val out = File(staging, rel)
@@ -358,13 +389,32 @@ class ProjectBackupManager(
                 check(!destination.exists()) { "Refusing to overwrite ${item.name}" }
                 check(item.renameTo(destination)) { "Could not move ${item.name} into place" }
             }
-            return written
+            val snapshots = checkpointMeta.values.mapNotNull { version ->
+                val payload = checkpoints["${version.sessionId}/${version.id}.gz"] ?: return@mapNotNull null
+                com.androidharness.app.data.WorkspaceFileHistory.Snapshot(version, payload)
+            }
+            return Restored(written, snapshots)
         } catch (e: Exception) {
             staging.deleteRecursively()
             throw e
         } finally {
             if (staging.exists()) staging.deleteRecursively()
         }
+    }
+
+    /**
+     * Hands the checkpoint records to the history store, keyed by a session mapping.
+     *
+     * The archive names its old sessions; a restored project has new chats, so each record
+     * is mapped to the chat that now owns it. Existing ids are never overwritten.
+     */
+    private suspend fun applyCheckpoints(restored: Restored, target: File) {
+        if (restored.checkpoints.isEmpty() || importCheckpoints == null) return
+        val mapping = restored.checkpoints
+            .map { it.version.sessionId }
+            .distinct()
+            .associateWith { it }
+        importCheckpoints.invoke(restored.checkpoints, mapping, target.absolutePath)
     }
 
     /** Streams the archive's plain bytes, decrypting when a password was given. */

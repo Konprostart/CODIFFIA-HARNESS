@@ -8,6 +8,7 @@ import com.androidharness.app.data.BackupEncryption
 import com.androidharness.app.data.BackupFileEntry
 import com.androidharness.app.data.BackupManifest
 import com.androidharness.app.data.BackupProject
+import com.androidharness.app.data.WorkspaceFileHistory.FileVersion
 import com.androidharness.app.data.db.ProjectEntity
 import com.androidharness.app.tools.SecretRedactor
 import com.androidharness.app.workspace.WorkspaceFs

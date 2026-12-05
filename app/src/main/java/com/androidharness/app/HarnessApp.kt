@@ -1,5 +1,7 @@
 package com.androidharness.app
 
+import com.androidharness.app.data.toBackup
+
 import android.app.Application
 import android.content.Context
 import android.webkit.WebView
@@ -375,6 +377,7 @@ class AppContainer(val appContext: Context) {
             importCheckpoints = { snapshots, mapping, workspace -> fileHistory.importFrom(snapshots, mapping, workspace) },
             chatsForProject = { projectId ->
                 db.dao().workProjectSessions(projectId).map { session ->
+                    // toBackup is the encoder the chat backup already uses.
                     session.toBackup(
                         rows = db.dao().messages(session.id),
                         usage = emptyList(),

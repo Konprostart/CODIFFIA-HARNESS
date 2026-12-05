@@ -8,7 +8,7 @@ import com.androidharness.app.data.BackupEncryption
 import com.androidharness.app.data.BackupFileEntry
 import com.androidharness.app.data.BackupManifest
 import com.androidharness.app.data.BackupProject
-import com.androidharness.app.data.WorkspaceFileHistory.FileVersion
+import com.androidharness.app.data.FileVersion
 import com.androidharness.app.data.db.ProjectEntity
 import com.androidharness.app.tools.SecretRedactor
 import com.androidharness.app.workspace.WorkspaceFs
@@ -354,7 +354,7 @@ class ProjectBackupManager(
         var written = 0
         try {
             val checkpoints = mutableMapOf<String, ByteArray>()
-            val checkpointMeta = mutableMapOf<String, com.androidharness.app.data.WorkspaceFileHistory.FileVersion>()
+            val checkpointMeta = mutableMapOf<String, FileVersion>()
             ZipInputStream(plain.buffered(256 * 1024)).use { zip ->
                 while (true) {
                     val entry = zip.nextEntry ?: break
@@ -368,7 +368,7 @@ class ProjectBackupManager(
                         else if (rel.endsWith(".json")) {
                             runCatching {
                                 com.androidharness.app.data.ChatBackupArchive.json
-                                    .decodeFromString(com.androidharness.app.data.WorkspaceFileHistory.FileVersion.serializer(),
+                                    .decodeFromString(FileVersion.serializer(),
                                         String(bytes))
                             }.getOrNull()?.let { checkpointMeta[rel] = it }
                         }

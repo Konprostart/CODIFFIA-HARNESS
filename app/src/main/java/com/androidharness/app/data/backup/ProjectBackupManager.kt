@@ -432,8 +432,9 @@ class ProjectBackupManager(
         if (restored.checkpoints.isEmpty() || importCheckpoints == null) return
         // Chats are written first, so their new ids are known. A checkpoint whose chat was
         // not restored stays out of the history store rather than pointing at a missing row.
-        val mapping = if (restored.chats.isEmpty() || restoreChats == null) emptyMap()
-            else runCatching { restoreChats.invoke(restored.chats) }.getOrDefault(emptyMap())
+        val writer = restoreChats
+        if (restored.chats.isEmpty() || writer == null) return
+        val mapping = runCatching { writer.invoke(restored.chats) }.getOrDefault(emptyMap())
         if (mapping.isEmpty()) return
         importCheckpoints.invoke(restored.checkpoints, mapping, target.absolutePath)
     }

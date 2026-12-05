@@ -324,7 +324,7 @@ class ChatBackupManager(
             snippets = file.snippets
         } else source().use { input ->
             ChatBackupArchive.read(input, object : ChatBackupArchive.Visitor {
-                override suspend fun chat(session: BackupSession) = restoreChat(session)
+                override suspend fun chat(session: BackupSession) { restoreChat(session) }
                 override suspend fun memories(found: List<BackupMemory>) { memories = found }
                 override suspend fun snippets(found: List<BackupSnippet>) { snippets = found }
                 override suspend fun image(name: String, original: Boolean, input: InputStream) {

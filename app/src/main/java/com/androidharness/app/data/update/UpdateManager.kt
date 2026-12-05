@@ -53,6 +53,11 @@ class UpdateManager(
         val apkName: String?,
         val apkBytes: Long,
         val apkSha256: String? = null,
+        /**
+         * The package the release declares it installs. Read from the release notes, or left
+         * null when the notes do not name one; the caller then checks the APK itself.
+         */
+        val packageName: String? = null,
     )
 
     sealed interface Step {
@@ -154,7 +159,11 @@ class UpdateManager(
                 }
             })
         }
-        return selectRelease(json.parseToJsonElement(body).jsonArray, android.os.Build.SUPPORTED_ABIS.toList())
+        return selectRelease(
+            json.parseToJsonElement(body).jsonArray,
+            android.os.Build.SUPPORTED_ABIS.toList(),
+            context.packageName,
+        )
     }
 
     /** Stage under a fixed name, never a filename supplied by a release asset. */
@@ -291,13 +300,39 @@ class UpdateManager(
         internal fun releaseVersion(tag: String, name: String): String =
             tag.takeIf { parseParts(it) != null } ?: name
 
-        internal fun selectRelease(roots: kotlinx.serialization.json.JsonArray, supportedAbis: List<String>): LatestRelease? {
+        /**
+         * The package an APK installs, as stated in a release's notes.
+         *
+         * Releases written by this project name it inside a sentence, for example
+         * "`com.codiffia.harness`, versionCode 2". Anything that does not look like an
+         * application id is ignored, so prose about another app cannot be mistaken for this one.
+         */
+        internal fun declarePackage(body: String): String? =
+            PACKAGE_IN_NOTES.find(body)?.value?.trim()?.takeIf { it.count { ch -> ch == '.' } >= 2 }
+
+        private val PACKAGE_IN_NOTES = Regex("[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*){2,}")
+
+        /**
+         * Picks the newest release that installs [installedPackage]. A release whose notes name
+         * a different package is skipped outright: the first build of this project shipped
+         * under the old package with a 4.x version, and without this check it always sorted
+         * above every real update and was offered forever.
+         *
+         * A release that names no package is not skipped here; the caller verifies the APK
+         * before offering it, because the notes are optional.
+         */
+        internal fun selectRelease(
+            roots: kotlinx.serialization.json.JsonArray,
+            supportedAbis: List<String>,
+            installedPackage: String? = null,
+        ): LatestRelease? {
             var best: LatestRelease? = null
             for (element in roots) {
                 val root = element as? kotlinx.serialization.json.JsonObject ?: continue
                 if (root["draft"]?.jsonPrimitive?.content == "true") continue
                 val candidate = runCatching { parseRelease(root, supportedAbis) }.getOrNull() ?: continue
                 if (candidate.apkUrl == null || parseParts(releaseVersion(candidate.tag, candidate.name)) == null) continue
+                if (installedPackage != null && candidate.packageName != null && candidate.packageName != installedPackage) continue
                 val previous = best
                 if (previous == null || isNewer(releaseVersion(candidate.tag, candidate.name), releaseVersion(previous.tag, previous.name))) best = candidate
             }
@@ -328,7 +363,8 @@ class UpdateManager(
                 }
             }
             if (tag.isBlank()) return null
-            return LatestRelease(tag, name.ifBlank { tag }, body, url, apkUrl, apkName, apkBytes, apkSha256)
+            return LatestRelease(tag, name.ifBlank { tag }, body, url, apkUrl, apkName, apkBytes, apkSha256,
+                declarePackage(body))
         }
 
 

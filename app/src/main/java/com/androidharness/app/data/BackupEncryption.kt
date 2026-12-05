@@ -36,6 +36,97 @@ object BackupEncryption {
         }
     }
 
+    /**
+     * Streaming encryption for a payload of unknown size.
+     *
+     * Same envelope as the array form: magic, salt, nonce, then AES-GCM ciphertext. Nothing
+     * is buffered, so a project archive is written as it is read and MAX_BYTES does not apply.
+     */
+    fun encryptStream(
+        output: java.io.OutputStream,
+        password: CharArray,
+        body: (java.io.OutputStream) -> Unit,
+    ): Long {
+        require(password.size in MIN_PASSWORD_LENGTH..MAX_PASSWORD_LENGTH) {
+            "Use a password between $MIN_PASSWORD_LENGTH and $MAX_PASSWORD_LENGTH characters."
+        }
+        val random = SecureRandom()
+        val salt = ByteArray(16).also(random::nextBytes)
+        val nonce = ByteArray(12).also(random::nextBytes)
+        val header = magic + salt + nonce
+        output.write(header)
+        val key = keyFor(password, header)
+        val counted = CountingOutput(output)
+        try {
+            val cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(
+                javax.crypto.Cipher.ENCRYPT_MODE,
+                SecretKeySpec(key, "AES"),
+                GCMParameterSpec(128, header.copyOfRange(21, 33)),
+            )
+            cipher.updateAAD(header)
+            java.io.BufferedOutputStream(javax.crypto.CipherOutputStream(counted, cipher), 64 * 1024).use { sink ->
+                body(sink)
+            }
+        } finally {
+            key.fill(0)
+        }
+        return counted.written
+    }
+
+    /** Reads a stream written by [encryptStream]; the ciphertext is decrypted as it arrives. */
+    fun decryptStream(
+        input: java.io.InputStream,
+        password: CharArray,
+        body: (java.io.InputStream) -> Unit,
+    ) {
+        val header = ByteArray(HEADER_SIZE)
+        var read = 0
+        while (read < HEADER_SIZE) {
+            val n = input.read(header, read, HEADER_SIZE - read)
+            if (n < 0) throw IllegalArgumentException("Incorrect password or damaged backup.")
+            read += n
+        }
+        require(header.copyOfRange(0, magic.size).contentEquals(magic)) { "Unsupported settings backup." }
+        require(password.size in MIN_PASSWORD_LENGTH..MAX_PASSWORD_LENGTH) {
+            "Incorrect password or damaged backup."
+        }
+        val key = keyFor(password, header)
+        try {
+            val cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(
+                javax.crypto.Cipher.DECRYPT_MODE,
+                SecretKeySpec(key, "AES"),
+                GCMParameterSpec(128, header.copyOfRange(21, 33)),
+            )
+            cipher.updateAAD(header)
+            try {
+                java.io.BufferedInputStream(javax.crypto.CipherInputStream(input, cipher), 64 * 1024).use { plain ->
+                    body(plain)
+                }
+            } catch (e: java.security.GeneralSecurityException) {
+                throw IllegalArgumentException("Incorrect password or damaged backup.")
+            }
+        } finally {
+            key.fill(0)
+        }
+    }
+
+    private fun keyFor(password: CharArray, header: ByteArray): ByteArray {
+        val spec = PBEKeySpec(password, header.copyOfRange(5, 21), ITERATIONS, 256)
+        return try { SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded }
+        finally { spec.clearPassword() }
+    }
+
+    private class CountingOutput(private val inner: java.io.OutputStream) : java.io.OutputStream() {
+        var written = 0L
+            private set
+        override fun write(b: Int) { inner.write(b); written++ }
+        override fun write(b: ByteArray, off: Int, len: Int) { inner.write(b, off, len); written += len }
+        override fun flush() = inner.flush()
+        override fun close() = inner.close()
+    }
+
     private fun crypt(mode: Int, input: ByteArray, password: CharArray, header: ByteArray): ByteArray {
         val spec = PBEKeySpec(password, header.copyOfRange(5, 21), ITERATIONS, 256)
         val key = try { SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded }

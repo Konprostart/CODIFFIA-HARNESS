@@ -122,10 +122,10 @@ class ToolRegistry(private val tools: List<Tool>) {
                 ApplyPatchTool(),
                 SearchFilesTool(),
                 GrepTool(),
-                if (projectBackup != null && projects != null && projectFs != null) {
-                    baseTools += ProjectBackupTool({ projectBackup }, projects, projectFs)
-                }
                 ShellTool(linuxEnv, shellRouter),
+            if (projectBackup != null && projects != null && projectFs != null) {
+                baseTools += ProjectBackupTool({ projectBackup }, projects, projectFs)
+            }
                 ShellBackgroundTool(bgStore, linuxEnv, shellRouter),
                 EnvStatusTool(shizuku, linuxEnv, shellRouter),
                 DoctorTool(linuxEnv, shizuku, shellRouter, httpClient),

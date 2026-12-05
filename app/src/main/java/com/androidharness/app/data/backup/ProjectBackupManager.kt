@@ -304,6 +304,14 @@ class ProjectBackupManager(
         raw.use { streamPlain(it, password) { plain -> writeVerified(plain, target) } }
     }
 
+    /** Restore an archive opened directly, for callers that already hold the file. */
+    suspend fun restore(input: java.io.InputStream, target: File, password: CharArray? = null): Int =
+        withContext(Dispatchers.IO) {
+            val verified = openVerified(input, password)
+            if (!verified.preview.verified) throw ChatBackupException(verified.preview.problem ?: "The archive did not verify")
+            writeVerified(input, target)
+        }
+
     /** Writes an already-verified archive into [target]; see the empty-folder rule below. */
     private fun writeVerified(plain: java.io.InputStream, target: File): Int {
         require(target.isDirectory && (target.listFiles()?.isEmpty() ?: true)) {

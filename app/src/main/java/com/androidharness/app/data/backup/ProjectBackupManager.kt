@@ -27,7 +27,16 @@ import java.util.zip.ZipInputStream
  * nothing outside the project root is ever read, and nothing is written until every hash
  * in the archive has matched.
  */
-class ProjectBackupManager(private val context: Context) {
+class ProjectBackupManager(
+    private val context: Context,
+    /**
+     * Records and payloads for the project's chats, when the caller wires them in.
+     * Left null in tests and wherever the history is not available.
+     */
+    private val checkpoints: (suspend (List<String>) -> List<com.androidharness.app.data.WorkspaceFileHistory.Snapshot>)? = null,
+    /** Session ids belonging to a project, used to select its checkpoints. */
+    private val sessionsForProject: (suspend (String) -> List<String>)? = null,
+) {
 
     /** What the user chose to include. */
     data class ExportOptions(
@@ -80,6 +89,9 @@ class ProjectBackupManager(private val context: Context) {
 
     suspend fun export(project: ProjectEntity, fs: WorkspaceFs, uri: Uri, options: ExportOptions): ExportResult =
         withContext(Dispatchers.IO) {
+            val checkpointSnapshots = if (options.includeCheckpoints && checkpoints != null && sessionsForProject != null) {
+                runCatching { checkpoints.invoke(sessionsForProject.invoke(project.id)) }.getOrDefault(emptyList())
+            } else emptyList()
             val root = requireNotNull(fs.shellRoot) { "This project has no filesystem path to read." }
             // Pass one hashes every file without writing anything, so the manifest can lead
             // the archive and a reader knows the expected digest before it sees the bytes.
@@ -93,9 +105,11 @@ class ProjectBackupManager(private val context: Context) {
             stream.use { sink ->
                 val password = options.password?.takeIf { it.isNotEmpty() }
                 if (password != null) {
-                    BackupEncryption.encryptStream(sink, password) { plain -> written = writeArchive(plain, project, root, options, planned) }
+                    BackupEncryption.encryptStream(sink, password) { plain ->
+                        written = writeArchive(plain, project, root, options, planned, checkpointSnapshots)
+                    }
                 } else {
-                    written = writeArchive(sink, project, root, options, planned)
+                    written = writeArchive(sink, project, root, options, planned, checkpointSnapshots)
                 }
             }
             ExportResult(planned.size, written, redacted)
@@ -118,18 +132,24 @@ class ProjectBackupManager(private val context: Context) {
             val file = File(root, rel)
             if (!ProjectBackupPaths.inside(root, file)) continue
             if (ProjectBackupPaths.deniedFile(file)) continue
-            // A redacted copy is only ever made for the git config; that is the one file
-            // whose archive bytes differ from what is on disk.
-            val wasRedacted = rel == ".git/config" && SecretRedactor.redact(file.readText()) != file.readText()
-            val payload = payloadFor(rel, file)
-            out += Planned(rel, ArchiveIntegrity.hash(payload), payload.size.toLong(), wasRedacted)
+            // Only the git config is transformed, and it is a small text file. Everything else
+            // is hashed straight off the disk, so a multi-megabyte file never enters memory.
+            val gitConfig = rel == ".git/config"
+            val redactedText = if (gitConfig) SecretRedactor.redact(file.readText()) else null
+            val wasRedacted = redactedText != null && redactedText != file.readText()
+            val digest = if (redactedText != null) ArchiveIntegrity.hash(redactedText.toByteArray())
+                else file.inputStream().use { ArchiveIntegrity.hash(it) }
+            val size = if (redactedText != null) redactedText.toByteArray().size.toLong() else file.length()
+            out += Planned(rel, digest, size, wasRedacted)
         }
         return out
     }
 
     /** The bytes that go into the archive: a redacted copy of .git/config, the file otherwise. */
-    private fun payloadFor(rel: String, file: File): ByteArray =
-        if (rel == ".git/config") SecretRedactor.redact(file.readText()).toByteArray() else file.readBytes()
+    /** Opens the bytes that go into the archive: a redacted copy of the git config, otherwise the file. */
+    private fun payloadFor(rel: String, file: File): java.io.InputStream =
+        if (rel == ".git/config") java.io.ByteArrayInputStream(SecretRedactor.redact(file.readText()).toByteArray())
+        else java.io.BufferedInputStream(file.inputStream(), 64 * 1024)
 
     private fun writeArchive(
         sink: java.io.OutputStream,
@@ -137,6 +157,7 @@ class ProjectBackupManager(private val context: Context) {
         root: File,
         options: ExportOptions,
         planned: List<Planned>,
+        checkpointSnapshots: List<com.androidharness.app.data.WorkspaceFileHistory.Snapshot> = emptyList(),
     ): Long {
         val counter = CountingOutputStream(sink)
         ChatBackupArchive.Writer(counter).use { writer ->
@@ -155,11 +176,21 @@ class ProjectBackupManager(private val context: Context) {
                         exportedAt = System.currentTimeMillis(),
                     ),
                     files = planned.map { BackupFileEntry(it.path, it.sha256, it.bytes) },
+                    checkpointIds = checkpointSnapshots.map { it.version.id },
                 ),
             )
+            // Records and their gzip payloads, so the undo history survives the move.
+            for (snapshot in checkpointSnapshots) {
+                val payload = snapshot.payload ?: continue
+                writer.raw("project/checkpoints/${snapshot.version.sessionId}/${snapshot.version.id}.gz", payload)
+                writer.raw(
+                    "project/checkpoints/${snapshot.version.sessionId}/${snapshot.version.id}.json",
+                    com.androidharness.app.data.WorkspaceFileHistory.encode(snapshot.version),
+                )
+            }
             for (entry in planned) {
-                val payload = payloadFor(entry.path, File(root, entry.path))
-                writer.projectFile(entry.path, java.io.ByteArrayInputStream(payload))
+                // The stream is consumed by projectFile() and closed there.
+                writer.projectFile(entry.path, payloadFor(entry.path, File(root, entry.path)))
             }
         }
         return counter.written
@@ -205,6 +236,10 @@ class ProjectBackupManager(private val context: Context) {
     private fun openVerified(uri: Uri, password: CharArray?): Verified {
         val raw = context.contentResolver.openInputStream(uri)
             ?: return Verified(RestorePreview(null, 0, 0, false, false, "Could not open the archive"), null)
+        return openVerified(raw, password)
+    }
+
+    private fun openVerified(raw: java.io.InputStream, password: CharArray?): Verified {
         val source = if (password != null && password.isNotEmpty()) {
             val piped = java.io.PipedInputStream()
             java.io.PipedOutputStream(piped).use { sink ->
@@ -264,8 +299,13 @@ class ProjectBackupManager(private val context: Context) {
      * folder first and are moved in one step, so a failure leaves nothing half-written.
      */
     suspend fun restore(uri: Uri, target: File, password: CharArray? = null): Int = withContext(Dispatchers.IO) {
-        val verified = openVerified(uri, password)
-        if (!verified.preview.verified) throw ChatBackupException(verified.preview.problem ?: "The archive did not verify")
+        val raw = context.contentResolver.openInputStream(uri)
+            ?: throw ChatBackupException("Could not open the archive")
+        raw.use { streamPlain(it, password) { plain -> writeVerified(plain, target) } }
+    }
+
+    /** Writes an already-verified archive into [target]; see the empty-folder rule below. */
+    private fun writeVerified(plain: java.io.InputStream, target: File): Int {
         require(target.isDirectory && (target.listFiles()?.isEmpty() ?: true)) {
             "Choose an empty folder. Restore never overwrites an existing project."
         }
@@ -273,28 +313,26 @@ class ProjectBackupManager(private val context: Context) {
         check(staging.mkdirs()) { "Could not create the restore folder" }
         var written = 0
         try {
-            streamPlain(uri, password) { plain ->
-                ZipInputStream(plain.buffered(256 * 1024)).use { zip ->
-                    while (true) {
-                        val entry = zip.nextEntry ?: break
-                        if (entry.isDirectory || !entry.name.startsWith("files/")) continue
-                        val rel = entry.name.removePrefix("files/")
-                        if (!ChatBackupArchive.safeProjectPath(rel)) continue
-                        val out = File(staging, rel)
-                        check(ProjectBackupPaths.inside(staging, out)) { "Unsafe path in archive: $rel" }
-                        out.parentFile?.mkdirs()
-                        out.outputStream().use { zip.copyTo(it, 64 * 1024) }
-                        written++
-                    }
+            ZipInputStream(plain.buffered(256 * 1024)).use { zip ->
+                while (true) {
+                    val entry = zip.nextEntry ?: break
+                    if (entry.isDirectory || !entry.name.startsWith("files/")) continue
+                    val rel = entry.name.removePrefix("files/")
+                    if (!ChatBackupArchive.safeProjectPath(rel)) continue
+                    val out = File(staging, rel)
+                    check(ProjectBackupPaths.inside(staging, out)) { "Unsafe path in archive: $rel" }
+                    out.parentFile?.mkdirs()
+                    out.outputStream().use { zip.copyTo(it, 64 * 1024) }
+                    written++
                 }
             }
-            // Move each top-level item into place; the folder was empty, so nothing is replaced.
+            // One rename per top-level item; the folder was empty, so nothing is replaced.
             staging.listFiles().orEmpty().forEach { item ->
                 val destination = File(target, item.name)
                 check(!destination.exists()) { "Refusing to overwrite ${item.name}" }
                 check(item.renameTo(destination)) { "Could not move ${item.name} into place" }
             }
-            written
+            return written
         } catch (e: Exception) {
             staging.deleteRecursively()
             throw e

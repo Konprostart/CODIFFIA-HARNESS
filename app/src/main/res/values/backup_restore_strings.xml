@@ -32,6 +32,24 @@
     <string name="backup_chat_unencrypted_warning">This backup is NOT encrypted. Remove the images option to enable encryption.</string>
     <string name="backup_chat_password_prompt_title">Encrypted backup</string>
     <string name="backup_chat_password_unlock">Unlock backup</string>
+
+    <!-- Project backup -->
+    <string name="project_backup_title">Save a project</string>
+    <string name="project_backup_hint">Saves one project to a file you choose, such as Google Drive or Downloads. Nothing outside the project is read.</string>
+    <string name="project_backup_no_projects">No projects yet.</string>
+    <string name="project_backup_project">Project</string>
+    <string name="project_backup_content">What to include</string>
+    <string name="project_backup_include_git">Git history and branches</string>
+    <string name="project_backup_include_git_logs">Git logs (timestamps and addresses)</string>
+    <string name="project_backup_include_checkpoints">Undo history</string>
+    <string name="project_backup_include_chats">Chats for this project</string>
+    <string name="project_backup_git_logs_warning">Git logs record when each change happened and from which device. Leave them off unless you need them.</string>
+    <string name="project_backup_working">Saving the project…</string>
+    <string name="project_backup_start">Choose location and save</string>
+    <string name="project_backup_done">Saved %1$d files.</string>
+    <string name="project_backup_redacted">A token in the git config was removed from the copy. Your file was not changed.</string>
+    <string name="project_backup_failed">The project could not be saved.</string>
+    <string name="project_backup_close">Close</string>
     <string name="backup_done_title">Backup saved</string>
     <string name="backup_done_body">Keep this file somewhere safe, like your cloud storage.</string>
     <string name="backup_share">Share</string>

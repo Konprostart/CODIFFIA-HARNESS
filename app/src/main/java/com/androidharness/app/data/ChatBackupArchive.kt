@@ -70,6 +70,8 @@ data class BackupManifest(
     val project: BackupProject? = null,
     /** Hash of every project file, checked before a restore writes anything. */
     val files: List<BackupFileEntry> = emptyList(),
+    /** Version ids whose checkpoint records travel under `project/checkpoints/`. */
+    val checkpointIds: List<String> = emptyList(),
 )
 
 @Serializable
@@ -165,6 +167,14 @@ object ChatBackupArchive {
             return digest
         }
 
+        /** Writes an entry verbatim, for payloads that are already encoded. */
+        fun raw(name: String, bytes: ByteArray) {
+            require(name.isNotBlank() && !name.startsWith("/") && !name.contains("..")) { "Unsafe entry name" }
+            zip.putNextEntry(ZipEntry(name))
+            zip.write(bytes)
+            zip.closeEntry()
+        }
+
         /** Writes the hash of `manifest.json`, so a changed file list is detectable. */
         fun manifestHash(sha256: String) {
             zip.putNextEntry(ZipEntry(MANIFEST_HASH))
@@ -194,6 +204,9 @@ object ChatBackupArchive {
 
         /** One project file. [expectedSha256] is the hash the manifest recorded. */
         suspend fun projectFile(path: String, expectedSha256: String, input: InputStream) {}
+
+        /** An entry outside the file list, such as a checkpoint record. */
+        suspend fun rawEntry(name: String, input: InputStream) {}
     }
 
     /** Throws [ChatBackupException] for anything that is not a backup this app can read. */
@@ -235,6 +248,8 @@ object ChatBackupArchive {
                     name.startsWith("images/originals/") -> name.removePrefix("images/originals/").takeIf(::safeName)
                         ?.let { visitor.image(it, true, Limited(zip, MAX_IMAGE_ENTRY)) }
                     name == MANIFEST_HASH -> Unit  // verified by the project reader, not here
+                    name.startsWith("project/checkpoints/") -> name.removePrefix("project/checkpoints/")
+                        .takeIf(::safeProjectPath)?.let { visitor.rawEntry(name, Limited(zip, MAX_PROJECT_FILE)) }
                     name.startsWith("files/") -> name.removePrefix("files/").takeIf(::safeProjectPath)
                         ?.let { visitor.projectFile(it, "", Limited(zip, MAX_PROJECT_FILE)) }
                     name.startsWith("images/") -> name.removePrefix("images/").takeIf(::safeName)

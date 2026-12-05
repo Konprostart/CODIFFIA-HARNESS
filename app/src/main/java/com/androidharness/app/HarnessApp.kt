@@ -368,6 +368,13 @@ class AppContainer(val appContext: Context) {
         githubToken = { runCatching { github.accessToken() }.getOrNull() },
         // Read the version from the APK itself, so the tag is checked against the build being
         // published rather than against this app's own Gradle value.
+        projectBackup = com.androidharness.app.data.backup.ProjectBackupManager(
+            appContext,
+            checkpoints = { sessionIds -> fileHistory.snapshot(sessionIds) },
+            sessionsForProject = { projectId -> db.dao().workProjectSessions(projectId).map { it.id } },
+        ),
+        projects = { workspace.projects.first() },
+        projectFs = { project -> workspace.fsFor(project) },
         apkVersion = version@{ apk ->
             val info = appContext.packageManager.getPackageArchiveInfo(
                 apk.absolutePath, android.content.pm.PackageManager.GET_ACTIVITIES,

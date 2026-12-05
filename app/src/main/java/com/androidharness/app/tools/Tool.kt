@@ -104,6 +104,9 @@ class ToolRegistry(private val tools: List<Tool>) {
             githubRepository: (suspend (com.androidharness.app.workspace.WorkspaceFs) -> String?)? = null,
             githubToken: (suspend () -> String?)? = null,
             apkVersion: (suspend (java.io.File) -> Pair<String, Long>?)? = null,
+            projectBackup: com.androidharness.app.data.backup.ProjectBackupManager? = null,
+            projects: (suspend () -> List<com.androidharness.app.data.db.ProjectEntity>)? = null,
+            projectFs: ((com.androidharness.app.data.db.ProjectEntity) -> com.androidharness.app.workspace.WorkspaceFs)? = null,
             sessionMessages: suspend (String) -> List<com.androidharness.app.core.ChatMessage> = { emptyList() },
             appSettings: com.androidharness.app.data.SettingsRepository? = null,
             automations: AutomationToolHost? = null,
@@ -119,6 +122,9 @@ class ToolRegistry(private val tools: List<Tool>) {
                 ApplyPatchTool(),
                 SearchFilesTool(),
                 GrepTool(),
+                if (projectBackup != null && projects != null && projectFs != null) {
+                    baseTools += ProjectBackupTool({ projectBackup }, projects, projectFs)
+                }
                 ShellTool(linuxEnv, shellRouter),
                 ShellBackgroundTool(bgStore, linuxEnv, shellRouter),
                 EnvStatusTool(shizuku, linuxEnv, shellRouter),

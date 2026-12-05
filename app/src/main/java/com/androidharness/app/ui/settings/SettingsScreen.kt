@@ -592,6 +592,7 @@ private fun SettingsScreenContent(
                         SettingsPage.BACKUP -> {
                             SettingsBackupSection(container)
                             ChatsBackupSection(container)
+                            ProjectBackupSection(container)
                         }
                         SettingsPage.UPDATES -> UpdatesCard(container)
                         SettingsPage.SYNC -> com.androidharness.app.ui.transfer.SyncSettingsSection(container)
@@ -3010,6 +3011,27 @@ private fun ExternalLinkIcon() {
         tint = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.size(18.dp),
     )
+}
+
+@Composable
+private fun ProjectBackupSection(container: AppContainer) {
+    var open by remember { mutableStateOf(false) }
+    if (open) {
+        androidx.compose.ui.window.Dialog(onDismissRequest = { open = false }) {
+            androidx.compose.material3.Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)) {
+                ProjectBackupSheet(container, onDismiss = { open = false })
+            }
+        }
+    }
+    SettingsPanel(Modifier.fillMaxWidth()) {
+        SettingsRow(
+            leading = { Icon(Icons.Rounded.FolderZip, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(22.dp)) },
+            title = stringResource(R.string.project_backup_title),
+            subtitle = stringResource(R.string.project_backup_hint),
+            onClick = { open = true },
+            trailing = { ExternalLinkIcon() },
+        )
+    }
 }
 
 @Composable

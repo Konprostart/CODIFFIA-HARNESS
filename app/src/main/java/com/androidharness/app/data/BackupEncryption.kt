@@ -56,7 +56,7 @@ object BackupEncryption {
         val header = magic + salt + nonce
         output.write(header)
         val key = keyFor(password, header)
-        val counted = CountingOutput(output)
+        val counted = CountingOutput()
         try {
             val cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding")
             cipher.init(
@@ -65,13 +65,24 @@ object BackupEncryption {
                 GCMParameterSpec(128, header.copyOfRange(21, 33)),
             )
             cipher.updateAAD(header)
-            java.io.BufferedOutputStream(javax.crypto.CipherOutputStream(counted, cipher), 64 * 1024).use { sink ->
+            val encrypted = javax.crypto.CipherOutputStream(output, cipher)
+            counted.target = encrypted
+            val sink = java.io.BufferedOutputStream(counted, 64 * 1024)
+            // On failure the streams are abandoned, not closed: closing a GCM cipher finalises
+            // it and would append a valid tag to a partial payload, making a broken archive
+            // look readable.
+            var ok = false
+            try {
                 body(sink)
+                sink.close()
+                ok = true
+            } finally {
+                if (!ok) runCatching { sink.flush() }
             }
+            return counted.written
         } finally {
             key.fill(0)
         }
-        return counted.written
     }
 
     /** Reads a stream written by [encryptStream]; the ciphertext is decrypted as it arrives. */
@@ -118,13 +129,15 @@ object BackupEncryption {
         finally { spec.clearPassword() }
     }
 
-    private class CountingOutput(private val inner: java.io.OutputStream) : java.io.OutputStream() {
+    /** Counts the plaintext the caller writes and forwards it to [target]. */
+    private class CountingOutput : java.io.OutputStream() {
+        var target: java.io.OutputStream = java.io.OutputStream.nullOutputStream()
         var written = 0L
             private set
-        override fun write(b: Int) { inner.write(b); written++ }
-        override fun write(b: ByteArray, off: Int, len: Int) { inner.write(b, off, len); written += len }
-        override fun flush() = inner.flush()
-        override fun close() = inner.close()
+        override fun write(b: Int) { target.write(b); written++ }
+        override fun write(b: ByteArray, off: Int, len: Int) { target.write(b, off, len); written += len }
+        override fun flush() = target.flush()
+        override fun close() = target.close()
     }
 
     private fun crypt(mode: Int, input: ByteArray, password: CharArray, header: ByteArray): ByteArray {

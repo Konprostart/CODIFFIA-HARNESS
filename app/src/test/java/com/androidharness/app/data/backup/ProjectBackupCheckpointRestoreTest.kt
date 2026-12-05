@@ -1,7 +1,7 @@
 package com.androidharness.app.data.backup
 
 import com.androidharness.app.data.WorkspaceFileHistory
-import com.androidharness.app.data.WorkspaceFileHistory.FileVersion
+import com.androidharness.app.data.FileVersion
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

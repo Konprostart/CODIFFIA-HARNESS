@@ -31,7 +31,6 @@ data class BackupChatInfo(
     val workspaceSelectionJson: String? = null,
 )
 
-@Serializable
 /**
  * The project an archive carries, when it is a project backup rather than a chat backup.
  *
@@ -55,6 +54,7 @@ data class BackupProject(
 @Serializable
 data class BackupFileEntry(val path: String, val sha256: String, val bytes: Long)
 
+@Serializable
 data class BackupManifest(
     val format: String = ChatBackupArchive.FORMAT,
     val version: Int = ChatBackupArchive.VERSION,

@@ -81,6 +81,12 @@ object SecretRedactor {
             Regex("""([a-zA-Z][A-Za-z0-9+.\-]{1,20}://)[^\s/@:]{1,64}:[^\s/@]{6,}@"""),
             "$1[redacted]@",
         ),
+        // Token-only userinfo, the shape git writes when a GitHub token is put in a remote
+        // URL: https://ghp_xxx@github.com/owner/repo. No colon, so the rule above misses it.
+        Rule(
+            Regex("""([a-zA-Z][A-Za-z0-9+.\-]{1,20}://)[^\s/@:]{16,}@"""),
+            "$1[redacted]@",
+        ),
     )
 
     /**

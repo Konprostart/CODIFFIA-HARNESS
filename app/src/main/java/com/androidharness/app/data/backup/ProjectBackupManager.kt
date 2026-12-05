@@ -304,50 +304,24 @@ class ProjectBackupManager(
         raw.use { streamPlain(it, password) { plain -> writeVerified(plain, target) } }
     }
 
-    /** Restore an archive opened directly, for callers that already hold the file. */
-    suspend fun restore(input: java.io.InputStream, target: File, password: CharArray? = null): Int =
+    /**
+     * Restore an archive the caller opens. [open] is called twice: once to verify, once to
+     * write, because verifying consumes the stream and nothing may be written before it
+     * passes. The caller supplies only the opening, never the bytes.
+     */
+    suspend fun restore(open: () -> java.io.InputStream, target: File, pass: CharArray? = null): Int =
         withContext(Dispatchers.IO) {
-            val verified = openVerified(input, password)
-            if (!verified.preview.verified) throw ChatBackupException(verified.preview.problem ?: "The archive did not verify")
-            writeVerified(input, target)
-        }
-
-    /** Writes an already-verified archive into [target]; see the empty-folder rule below. */
-    private fun writeVerified(plain: java.io.InputStream, target: File): Int {
-        require(target.isDirectory && (target.listFiles()?.isEmpty() ?: true)) {
-            "Choose an empty folder. Restore never overwrites an existing project."
-        }
-        val staging = File(target, ".restore-${java.util.UUID.randomUUID()}")
-        check(staging.mkdirs()) { "Could not create the restore folder" }
-        var written = 0
-        try {
-            ZipInputStream(plain.buffered(256 * 1024)).use { zip ->
-                while (true) {
-                    val entry = zip.nextEntry ?: break
-                    if (entry.isDirectory || !entry.name.startsWith("files/")) continue
-                    val rel = entry.name.removePrefix("files/")
-                    if (!ChatBackupArchive.safeProjectPath(rel)) continue
-                    val out = File(staging, rel)
-                    check(ProjectBackupPaths.inside(staging, out)) { "Unsafe path in archive: $rel" }
-                    out.parentFile?.mkdirs()
-                    out.outputStream().use { zip.copyTo(it, 64 * 1024) }
-                    written++
+            val preview = open().use { openVerified(it, pass).preview }
+            if (!preview.verified) throw ChatBackupException(preview.problem ?: "The archive did not verify")
+            open().use { raw ->
+                if (pass == null || pass.isEmpty()) writeVerified(raw, target)
+                else {
+                    var written = 0
+                    BackupEncryption.decryptStream(raw, pass) { plain -> written = writeVerified(plain, target) }
+                    written
                 }
             }
-            // One rename per top-level item; the folder was empty, so nothing is replaced.
-            staging.listFiles().orEmpty().forEach { item ->
-                val destination = File(target, item.name)
-                check(!destination.exists()) { "Refusing to overwrite ${item.name}" }
-                check(item.renameTo(destination)) { "Could not move ${item.name} into place" }
-            }
-            return written
-        } catch (e: Exception) {
-            staging.deleteRecursively()
-            throw e
-        } finally {
-            if (staging.exists()) staging.deleteRecursively()
         }
-    }
 
     /** Streams the archive's plain bytes, decrypting when a password was given. */
     private fun streamPlain(uri: Uri, password: CharArray?, body: (java.io.InputStream) -> Unit) {

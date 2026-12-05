@@ -90,7 +90,7 @@ class ProjectBackupTool(
                 if (target.listFiles()?.isNotEmpty() == true) {
                     throw ToolFailure("Target must be empty. Restore never overwrites an existing project.")
                 }
-                val written = file.inputStream().use { backup.restore(it, target) }
+                val written = backup.restore({ file.inputStream() }, target)
                 ToolResult(true, "Restored $written files into ${target.name}.")
             }
             else -> throw ToolFailure("Unknown action '$action' (use plan, verify or restore)")

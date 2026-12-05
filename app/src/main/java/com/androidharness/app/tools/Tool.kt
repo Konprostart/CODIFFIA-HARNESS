@@ -123,9 +123,6 @@ class ToolRegistry(private val tools: List<Tool>) {
                 SearchFilesTool(),
                 GrepTool(),
                 ShellTool(linuxEnv, shellRouter),
-            if (projectBackup != null && projects != null && projectFs != null) {
-                baseTools += ProjectBackupTool({ projectBackup }, projects, projectFs)
-            }
                 ShellBackgroundTool(bgStore, linuxEnv, shellRouter),
                 EnvStatusTool(shizuku, linuxEnv, shellRouter),
                 DoctorTool(linuxEnv, shizuku, shellRouter, httpClient),
@@ -187,6 +184,9 @@ class ToolRegistry(private val tools: List<Tool>) {
                 baseTools += AutomationManageTool(automations)
             }
             if (dhizuku != null && deviceAccess != null) baseTools += DeviceOwnerShellTool(dhizuku, deviceAccess)
+            if (projectBackup != null && projects != null && projectFs != null) {
+                baseTools += ProjectBackupTool({ projectBackup }, projects, projectFs)
+            }
             if (pullRequests != null) baseTools += GitHubCreatePullRequestTool(pullRequests, sessionMessages)
             if (githubReleases != null && githubRepository != null && githubToken != null) {
                 baseTools += GitHubReleaseTool(githubReleases, githubRepository, githubToken, apkVersion ?: { null })

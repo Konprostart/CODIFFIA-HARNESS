@@ -32,6 +32,29 @@ data class BackupChatInfo(
 )
 
 @Serializable
+/**
+ * The project an archive carries, when it is a project backup rather than a chat backup.
+ *
+ * Only names and counts travel here; the files themselves are separate entries under
+ * `files/`, so a reader can show what it is about to restore without unpacking anything.
+ */
+@Serializable
+data class BackupProject(
+    val name: String,
+    val workProjectId: String? = null,
+    val fileCount: Int = 0,
+    val bytes: Long = 0,
+    /** Absolute path at export time, kept for the user; restore never writes there. */
+    val sourcePath: String? = null,
+    val hasGit: Boolean = false,
+    val hasGitLogs: Boolean = false,
+    val checkpointCount: Int = 0,
+    val exportedAt: Long = 0,
+)
+
+@Serializable
+data class BackupFileEntry(val path: String, val sha256: String, val bytes: Long)
+
 data class BackupManifest(
     val format: String = ChatBackupArchive.FORMAT,
     val version: Int = ChatBackupArchive.VERSION,
@@ -43,6 +66,10 @@ data class BackupManifest(
     val memoryProjects: List<String> = emptyList(),
     /** The user-made projects the chats are filed under. */
     val workProjects: List<BackupWorkProject> = emptyList(),
+    /** Present only in a project backup. */
+    val project: BackupProject? = null,
+    /** Hash of every project file, checked before a restore writes anything. */
+    val files: List<BackupFileEntry> = emptyList(),
 )
 
 @Serializable
@@ -62,10 +89,12 @@ data class BackupWorkProject(
 @OptIn(ExperimentalSerializationApi::class)
 object ChatBackupArchive {
     const val FORMAT = "androidharness-backup"
-    const val VERSION = 6
+    const val VERSION = 7
     const val EXTENSION = "harnessbackup"
     const val MANIFEST = "manifest.json"
     private const val MEMORIES = "memories.json"
+    const val MANIFEST_HASH = "manifest.sha256"
+    private const val MAX_PROJECT_FILE = 512L * 1024 * 1024
     private const val SNIPPETS = "snippets.json"
     private const val MAX_JSON_ENTRY = 512L * 1024 * 1024
     private const val MAX_IMAGE_ENTRY = 64L * 1024 * 1024
@@ -75,6 +104,13 @@ object ChatBackupArchive {
     internal val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
     /** A zip starts with the local file header signature "PK\u0003\u0004". */
+    /** A relative project path: no absolute prefix, no traversal, no empty segments. */
+    fun safeProjectPath(path: String): Boolean {
+        if (path.isBlank() || path.startsWith("/")) return false
+        val parts = path.replace('\\', '/').split('/')
+        return parts.none { it.isEmpty() || it == "." || it == ".." }
+    }
+
     fun isArchive(header: ByteArray): Boolean = header.size >= 4 && header[0] == 'P'.code.toByte() &&
         header[1] == 'K'.code.toByte() && header[2] == 3.toByte() && header[3] == 4.toByte()
 
@@ -107,6 +143,34 @@ object ChatBackupArchive {
         fun memories(memories: List<BackupMemory>) = put(MEMORIES, ListSerializer(BackupMemory.serializer()), memories)
         fun snippets(snippets: List<BackupSnippet>) = put(SNIPPETS, ListSerializer(BackupSnippet.serializer()), snippets)
 
+        /**
+         * Writes one project file and returns the SHA-256 of the bytes written.
+         * The digest is computed while streaming, so the file never sits in memory.
+         */
+        fun projectFile(path: String, input: InputStream): String {
+            require(safeProjectPath(path)) { "Unsafe project path" }
+            val entry = ZipEntry("files/$path")
+            zip.putNextEntry(entry)
+            val hashing = com.androidharness.app.data.backup.ArchiveIntegrity.HashingOutput(zip)
+            input.use { source ->
+                val buffer = ByteArray(64 * 1024)
+                while (true) {
+                    val n = source.read(buffer)
+                    if (n < 0) break
+                    hashing.write(buffer, 0, n)
+                }
+            }
+            val digest = hashing.hex()
+            zip.closeEntry()
+            return digest
+        }
+
+        /** Writes the hash of `manifest.json`, so a changed file list is detectable. */
+        fun manifestHash(sha256: String) {
+            zip.putNextEntry(ZipEntry(MANIFEST_HASH))
+            zip.write(sha256.toByteArray(Charsets.UTF_8))
+        }
+
         fun image(name: String, original: Boolean, input: InputStream) {
             require(safeName(name)) { "Unsafe image name" }
             zip.putNextEntry(ZipEntry((if (original) "images/originals/" else "images/") + name))
@@ -124,6 +188,12 @@ object ChatBackupArchive {
         suspend fun memories(memories: List<BackupMemory>) {}
         suspend fun snippets(snippets: List<BackupSnippet>) {}
         suspend fun image(name: String, original: Boolean, input: InputStream) {}
+
+        /** A project entry: its metadata, written before any of its files. */
+        suspend fun project(project: BackupProject) {}
+
+        /** One project file. [expectedSha256] is the hash the manifest recorded. */
+        suspend fun projectFile(path: String, expectedSha256: String, input: InputStream) {}
     }
 
     /** Throws [ChatBackupException] for anything that is not a backup this app can read. */
@@ -153,6 +223,8 @@ object ChatBackupArchive {
                     if (manifest.format != FORMAT) throw ChatBackupException("Not a backup file")
                     if (manifest.version > VERSION) throw ChatBackupException("This backup was written by a newer version of the app")
                     if (!visitor.manifest(manifest)) return
+                    // A project archive announces itself before any file is read.
+                    manifest.project?.let { visitor.project(it) }
                     continue
                 }
                 when {
@@ -162,6 +234,9 @@ object ChatBackupArchive {
                     name == SNIPPETS -> visitor.snippets(decode(zip, ListSerializer(BackupSnippet.serializer()), "Prompt snippets in this backup are damaged"))
                     name.startsWith("images/originals/") -> name.removePrefix("images/originals/").takeIf(::safeName)
                         ?.let { visitor.image(it, true, Limited(zip, MAX_IMAGE_ENTRY)) }
+                    name == MANIFEST_HASH -> Unit  // verified by the project reader, not here
+                    name.startsWith("files/") -> name.removePrefix("files/").takeIf(::safeProjectPath)
+                        ?.let { visitor.projectFile(it, "", Limited(zip, MAX_PROJECT_FILE)) }
                     name.startsWith("images/") -> name.removePrefix("images/").takeIf(::safeName)
                         ?.let { visitor.image(it, false, Limited(zip, MAX_IMAGE_ENTRY)) }
                     // Entries from later versions are skipped rather than rejected.

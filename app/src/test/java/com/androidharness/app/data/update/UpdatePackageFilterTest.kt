@@ -83,10 +83,17 @@ class UpdatePackageFilterTest {
     }
 
     @Test
-    fun `prose about another app is not read as this app's package`() {
-        // A sentence naming two packages must not make the release ambiguous.
-        val body = "Requires `com.google.android.webview` and replaces `com.androidharness.app`."
-        assertEquals("com.google.android.webview", UpdateManager.declarePackage(body))
+    fun `an asset file name is never read as a package`() {
+        // Real notes list "CODIFFIA-HARNESS-1.1-v2.apk.sha256", whose tail looks dotted.
+        val body = "sha256sum CODIFFIA-HARNESS-1.1-v2.apk\n# 4af85d76..."
+        assertNull(UpdateManager.declarePackage(body))
+    }
+
+    @Test
+    fun `the package is read even when an asset name comes first`() {
+        // The 1.1 notes open with the download list, then the package line.
+        val body = "sha256sum CODIFFIA-HARNESS-1.1-v2.apk.sha256\n\n### Package\n\n`com.codiffia.harness`, versionCode 2"
+        assertEquals("com.codiffia.harness", UpdateManager.declarePackage(body))
     }
 
     @Test

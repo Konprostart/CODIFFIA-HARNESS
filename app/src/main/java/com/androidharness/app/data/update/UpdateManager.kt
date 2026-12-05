@@ -308,9 +308,20 @@ class UpdateManager(
          * application id is ignored, so prose about another app cannot be mistaken for this one.
          */
         internal fun declarePackage(body: String): String? =
-            PACKAGE_IN_NOTES.find(body)?.value?.trim()?.takeIf { it.count { ch -> ch == '.' } >= 2 }
+            PACKAGE_IN_NOTES.findAll(body)
+                // A file name such as "app-v2.apk.sha256" matches the same shape; only a
+                // last segment that is not a file extension can be an application id.
+                .map { it.value }
+                .firstOrNull { candidate ->
+                    val last = candidate.substringAfterLast('.')
+                    last !in FILE_EXTENSIONS
+                }
 
-        private val PACKAGE_IN_NOTES = Regex("[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*){2,}")
+        /** Asset and file extensions that end a dotted name in release notes. */
+        private val FILE_EXTENSIONS = setOf("apk", "aab", "sha256", "jar", "gz", "zip", "txt", "md", "json")
+
+        /** At least three dot-separated segments, each one starting with a letter. */
+        private val PACKAGE_IN_NOTES = Regex("[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)+\\.[a-z][a-z0-9_]*")
 
         /**
          * Picks the newest release that installs [installedPackage]. A release whose notes name

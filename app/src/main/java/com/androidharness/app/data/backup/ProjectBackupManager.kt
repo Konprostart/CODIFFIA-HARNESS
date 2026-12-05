@@ -305,7 +305,9 @@ class ProjectBackupManager(
     suspend fun restore(uri: Uri, target: File, password: CharArray? = null): Int = withContext(Dispatchers.IO) {
         val raw = context.contentResolver.openInputStream(uri)
             ?: throw ChatBackupException("Could not open the archive")
-        raw.use { streamPlain(it, password) { plain -> writeVerified(plain, target) } }
+        var written = 0
+        raw.use { streamPlain(it, password) { plain -> written = writeVerified(plain, target) } }
+        written
     }
 
     /**

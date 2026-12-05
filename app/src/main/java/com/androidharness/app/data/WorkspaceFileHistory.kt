@@ -85,12 +85,6 @@ class WorkspaceFileHistory(private val directory: File) {
         }
     }
 
-    companion object {
-        /** The on-disk JSON for a record, used when moving one between phones. */
-        fun encode(version: FileVersion): ByteArray =
-            Json { encodeDefaults = true }.encodeToString(FileVersion.serializer(), version).toByteArray()
-    }
-
     /** A record and its stored bytes, as exported and imported. */
     data class Snapshot(val version: FileVersion, val payload: ByteArray?) {
         override fun equals(other: Any?) = other is Snapshot && other.version == version && other.payload === payload
@@ -215,6 +209,10 @@ class WorkspaceFileHistory(private val directory: File) {
 
     companion object {
         private const val MAX_BYTES = 32 * 1024 * 1024
+
+        /** The on-disk JSON for a record, used when moving one between phones. */
+        fun encode(version: FileVersion): ByteArray =
+            Json { encodeDefaults = true }.encodeToString(FileVersion.serializer(), version).toByteArray()
         fun hash(data: ByteArray): String = MessageDigest.getInstance("SHA-256").digest(data)
             .joinToString("") { "%02x".format(it) }
     }

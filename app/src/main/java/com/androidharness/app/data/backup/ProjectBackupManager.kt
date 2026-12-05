@@ -323,6 +323,46 @@ class ProjectBackupManager(
             }
         }
 
+    /**
+     * Writes an archive into [target], which must be empty. Entries go to a staging folder
+     * first and are moved in one step, so a failure leaves nothing half-written.
+     */
+    private fun writeVerified(plain: java.io.InputStream, target: File): Int {
+        require(target.isDirectory && (target.listFiles()?.isEmpty() ?: true)) {
+            "Choose an empty folder. Restore never overwrites an existing project."
+        }
+        val staging = File(target, ".restore-${java.util.UUID.randomUUID()}")
+        check(staging.mkdirs()) { "Could not create the restore folder" }
+        var written = 0
+        try {
+            ZipInputStream(plain.buffered(256 * 1024)).use { zip ->
+                while (true) {
+                    val entry = zip.nextEntry ?: break
+                    if (entry.isDirectory || !entry.name.startsWith("files/")) continue
+                    val rel = entry.name.removePrefix("files/")
+                    if (!ChatBackupArchive.safeProjectPath(rel)) continue
+                    val out = File(staging, rel)
+                    check(ProjectBackupPaths.inside(staging, out)) { "Unsafe path in archive: $rel" }
+                    out.parentFile?.mkdirs()
+                    out.outputStream().use { zip.copyTo(it, 64 * 1024) }
+                    written++
+                }
+            }
+            // One rename per top-level item; the folder was empty, so nothing is replaced.
+            staging.listFiles().orEmpty().forEach { item ->
+                val destination = File(target, item.name)
+                check(!destination.exists()) { "Refusing to overwrite ${item.name}" }
+                check(item.renameTo(destination)) { "Could not move ${item.name} into place" }
+            }
+            return written
+        } catch (e: Exception) {
+            staging.deleteRecursively()
+            throw e
+        } finally {
+            if (staging.exists()) staging.deleteRecursively()
+        }
+    }
+
     /** Streams the archive's plain bytes, decrypting when a password was given. */
     private fun streamPlain(uri: Uri, password: CharArray?, body: (java.io.InputStream) -> Unit) {
         val raw = context.contentResolver.openInputStream(uri)

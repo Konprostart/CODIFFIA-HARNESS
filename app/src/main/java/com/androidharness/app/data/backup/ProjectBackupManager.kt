@@ -303,10 +303,8 @@ class ProjectBackupManager(
      * folder first and are moved in one step, so a failure leaves nothing half-written.
      */
     suspend fun restore(uri: Uri, target: File, password: CharArray? = null): Int = withContext(Dispatchers.IO) {
-        val raw = context.contentResolver.openInputStream(uri)
-            ?: throw ChatBackupException("Could not open the archive")
         var written = 0
-        raw.use { streamPlain(it, password) { plain -> written = writeVerified(plain, target) } }
+        streamPlain(uri, password) { plain -> written = writeVerified(plain, target) }
         written
     }
 

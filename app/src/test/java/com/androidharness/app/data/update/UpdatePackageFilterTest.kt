@@ -55,7 +55,7 @@ class UpdatePackageFilterTest {
         val json = release("v1.1", "CODIFFIA-HARNESS-1.1-v2.apk", v11Notes)
         val picked = pick(json)
         assertNotNull(picked)
-        assertEquals("v1.1", picked?.tag)
+        assertEquals("1.1", picked?.tag)
         assertEquals(codiffia, picked?.packageName)
     }
 
@@ -63,7 +63,7 @@ class UpdatePackageFilterTest {
     fun `a newer compatible release wins over an older one`() {
         val older = release("v1.1", "CODIFFIA-HARNESS-1.1-v2.apk", v11Notes)
         val newer = release("v1.2", "CODIFFIA-HARNESS-1.2-v3.apk", "`com.codiffia.harness`, versionCode 3")
-        assertEquals("v1.2", pick("$older,$newer")?.tag)
+        assertEquals("1.2", pick("$older,$newer")?.tag)
     }
 
     @Test
@@ -71,14 +71,14 @@ class UpdatePackageFilterTest {
         // The exact regression: 4.1 sorts above 1.1 but must not be offered.
         val compatible = release("v1.1", "CODIFFIA-HARNESS-1.1-v2.apk", v11Notes)
         val wrongPackage = release("v9.9", "CODIFFIA-HARNESS-9.9.apk", "`com.androidharness.app`, versionCode 99")
-        assertEquals("v1.1", pick("$compatible,$wrongPackage")?.tag)
+        assertEquals("1.1", pick("$compatible,$wrongPackage")?.tag)
     }
 
     @Test
     fun `notes that name no package are kept and left for the APK check`() {
         // The notes are optional, so an unnamed package must not silently drop a release.
         val json = release("v1.2", "CODIFFIA-HARNESS-1.2-v3.apk", "Bug fixes and performance.")
-        assertEquals("v1.2", pick(json)?.tag)
+        assertEquals("1.2", pick(json)?.tag)
         assertNull(pick(json)?.packageName)
     }
 
@@ -99,6 +99,6 @@ class UpdatePackageFilterTest {
     fun `without an installed package the guard does not apply`() {
         // Existing callers that pass nothing keep the old behaviour.
         val json = release("v4.1", "CODIFFIA-HARNESS-4.1-v41.apk", v41Notes)
-        assertEquals("v4.1", pick(json, installed = null)?.tag)
+        assertEquals("4.1", pick(json, installed = null)?.tag)
     }
 }

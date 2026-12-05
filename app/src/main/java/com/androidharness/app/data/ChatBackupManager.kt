@@ -216,7 +216,6 @@ class ChatBackupManager(
         policy: DuplicatePolicy = DuplicatePolicy.SKIP,
         onProgress: (BackupProgress) -> Unit = {},
     ): Map<String, String> = withContext(Dispatchers.IO) {
-        val wanted = sessions.map { it.id }.toSet()
         val written = linkedMapOf<String, String>()
         for (incoming in sessions) {
             val exists = db.dao().session(incoming.id) != null
@@ -398,6 +397,26 @@ internal fun SessionEntity.info(messages: Int) = BackupChatInfo(id, title, creat
 internal fun BackupSession.info() = BackupChatInfo(id, title, createdAt, updatedAt, messages.size, projectId, workspaceSelectionJson)
 
 /** A second copy beside a chat already on this phone: fresh ids, so nothing collides or overwrites. */
+/**
+ * How a restored chat gets its id: kept when nothing is in the way, a fresh copy when a row
+ * with that id already exists and the policy allows a duplicate, and nothing at all when the
+ * policy says skip.
+ *
+ * Split out of the Room loop so the rule can be tested without a database.
+ */
+internal object ChatRestoreIds {
+    sealed interface Decision {
+        data class Write(val id: String) : Decision
+        data object Skip : Decision
+    }
+
+    fun decide(incomingId: String, exists: Boolean, policy: DuplicatePolicy): Decision = when {
+        !exists -> Decision.Write(incomingId)
+        policy == DuplicatePolicy.SKIP -> Decision.Skip
+        else -> Decision.Write(java.util.UUID.randomUUID().toString())
+    }
+}
+
 internal fun BackupSession.asCopy(): BackupSession {
     val ids = messages.associate { it.id to UUID.randomUUID().toString() }
     return copy(

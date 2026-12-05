@@ -39,6 +39,58 @@ class WorkspaceFileHistory(private val directory: File) {
     private fun entries(): List<FileVersion> = directory.listFiles().orEmpty()
         .filter { it.extension == "json" }.map { json.decodeFromString<FileVersion>(it.readText()) }
 
+    /**
+     * Every recorded version for the given sessions, as a stable snapshot.
+     *
+     * The caller has already resolved sessions to a project; this keeps the object shape
+     * so an export can carry the records and their gzip payloads together.
+     */
+    suspend fun snapshot(sessionIds: Collection<String>): List<Snapshot> = withContext(Dispatchers.IO) {
+        lock.withLock {
+            entries()
+                .filter { it.sessionId in sessionIds }
+                .map { version ->
+                    val payload = File(directory, "${version.id}.gz").takeIf { it.isFile }?.readBytes()
+                    Snapshot(version, payload)
+                }
+        }
+    }
+
+    /**
+     * Writes [snapshots] under [newSessionId] and rewrites the workspace path, so the
+     * versions are visible through `file_history` in their new home.
+     *
+     * The record keeps its own id, which is what `restore(versionId)` looks up, but
+     * `sessionId` and `workspace` must follow the project to its new location.
+     */
+    suspend fun importFrom(
+        snapshots: List<Snapshot>,
+        newSessionId: String,
+        newWorkspace: String,
+    ): Int = withContext(Dispatchers.IO) {
+        lock.withLock {
+            check(directory.isDirectory || directory.mkdirs()) { "Could not create file history" }
+            var written = 0
+            for (snapshot in snapshots) {
+                val payload = snapshot.payload ?: continue
+                val version = snapshot.version.copy(
+                    sessionId = newSessionId,
+                    workspace = newWorkspace,
+                )
+                File(directory, "${version.id}.gz").writeBytes(payload)
+                File(directory, "${version.id}.json").writeText(json.encodeToString(FileVersion.serializer(), version))
+                written++
+            }
+            written
+        }
+    }
+
+    /** A record and its stored bytes, as exported and imported. */
+    data class Snapshot(val version: FileVersion, val payload: ByteArray?) {
+        override fun equals(other: Any?) = other is Snapshot && other.version == version && other.payload === payload
+        override fun hashCode() = version.hashCode()
+    }
+
     suspend fun missingFiles(sessionId: String, fs: WorkspaceFs): List<String> = withContext(Dispatchers.IO) {
         lock.withLock {
             entries().filter { it.sessionId == sessionId }

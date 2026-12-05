@@ -229,6 +229,10 @@ class ProjectBackupManager(
         openVerified(uri, password).preview
     }
 
+    /** Verify an archive opened directly, for callers that already hold the file. */
+    suspend fun verify(input: java.io.InputStream, password: CharArray? = null): RestorePreview =
+        withContext(Dispatchers.IO) { openVerified(input, password).preview }
+
     /**
      * Streams the archive once and checks every digest. Reading stops at the first mismatch,
      * and nothing is written: this is the whole point of verifying before restoring.

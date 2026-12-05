@@ -3025,7 +3025,7 @@ private fun ProjectBackupSection(container: AppContainer) {
     }
     SettingsPanel(Modifier.fillMaxWidth()) {
         SettingsRow(
-            leading = { Icon(Icons.Rounded.FolderZip, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(22.dp)) },
+            leading = { Icon(Icons.Rounded.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(22.dp)) },
             title = stringResource(R.string.project_backup_title),
             subtitle = stringResource(R.string.project_backup_hint),
             onClick = { open = true },

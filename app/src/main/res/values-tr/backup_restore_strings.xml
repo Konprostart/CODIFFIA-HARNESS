@@ -90,4 +90,11 @@
         <item quantity="one">"%1$d kopya olarak tutuldu"</item>
         <item quantity="other">"%1$d kopya olarak tutuldu"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">Yedek parolası</string>
+    <string name="backup_chat_password_hint">Bu yedeği şifrelemek için bir parola ekleyin. Şifrelenmemiş yedekleri dosyayı kopyalayan herkes okuyabilir.</string>
+    <string name="backup_chat_encrypted_note">Bu yedek parolanızla şifrelenmiştir. Güvenle saklayın: parola olmadan geri yüklenemez.</string>
+    <string name="backup_chat_unencrypted_warning">Bu yedek şifrelenmemiştir. Şifrelemeyi açmak için görseller seçeneğini kaldırın.</string>
+    <string name="backup_chat_password_prompt_title">Şifrelenmiş yedek</string>
+    <string name="backup_chat_password_unlock">Yedeğin kilidini aç</string>
 </resources>

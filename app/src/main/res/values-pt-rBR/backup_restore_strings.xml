@@ -90,4 +90,11 @@
         <item quantity="one">"%1$d mantido como cópia"</item>
         <item quantity="other">"%1$d mantidos como cópias"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">Senha do backup</string>
+    <string name="backup_chat_password_hint">Adicione uma senha para criptografar este backup. Um backup sem criptografia pode ser lido por qualquer pessoa que copie o arquivo.</string>
+    <string name="backup_chat_encrypted_note">Este backup está criptografado com sua senha. Guarde-a: sem ela não é possível restaurar.</string>
+    <string name="backup_chat_unencrypted_warning">Este backup NÃO está criptografado. Desative a opção de imagens para ativar a criptografia.</string>
+    <string name="backup_chat_password_prompt_title">Backup criptografado</string>
+    <string name="backup_chat_password_unlock">Desbloquear backup</string>
 </resources>

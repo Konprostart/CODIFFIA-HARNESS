@@ -24,6 +24,14 @@
     <string name="backup_keep_open">Keep the app open until this finishes.</string>
     <string name="backup_cancel">Cancel</string>
     <string name="backup_cancelled">Backup cancelled. No file was left behind.</string>
+
+    <!-- Chat backup encryption (optional; images cannot be encrypted) -->
+    <string name="backup_chat_password_label">Backup password</string>
+    <string name="backup_chat_password_hint">Add a password to encrypt this backup. Unencrypted backups can be read by anyone who copies the file.</string>
+    <string name="backup_chat_encrypted_note">This backup is encrypted with your password. Keep it safe: without it the file cannot be restored.</string>
+    <string name="backup_chat_unencrypted_warning">This backup is NOT encrypted. Remove the images option to enable encryption.</string>
+    <string name="backup_chat_password_prompt_title">Encrypted backup</string>
+    <string name="backup_chat_password_unlock">Unlock backup</string>
     <string name="backup_done_title">Backup saved</string>
     <string name="backup_done_body">Keep this file somewhere safe, like your cloud storage.</string>
     <string name="backup_share">Share</string>

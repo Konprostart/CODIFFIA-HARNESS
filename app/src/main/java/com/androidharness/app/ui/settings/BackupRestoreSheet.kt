@@ -46,7 +46,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Archive
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.rounded.Unarchive
 import com.androidharness.app.ui.common.Button
 import androidx.compose.material3.Checkbox
@@ -54,6 +58,7 @@ import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
@@ -85,12 +90,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.androidharness.app.AppContainer
 import com.androidharness.app.R
 import com.androidharness.app.data.BackupChatInfo
 import com.androidharness.app.data.BackupProgress
 import com.androidharness.app.data.BackupWorkspace
+import com.androidharness.app.data.BackupEncryption
 import com.androidharness.app.data.ChatBackupArchive
 import com.androidharness.app.data.ChatBackupManager
 import com.androidharness.app.data.ChatImportPreview
@@ -159,6 +168,8 @@ private fun ExportFlow(container: AppContainer, onWorking: (Boolean) -> Unit, on
     var error by remember { mutableStateOf("") }
     var notice by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
+    var password by remember { mutableStateOf("") }
+    var showPassword by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         chats = runCatching { container.chatBackup.chatsForExport() }.getOrElse { e ->
@@ -181,7 +192,10 @@ private fun ExportFlow(container: AppContainer, onWorking: (Boolean) -> Unit, on
         onWorking(true)
         job = scope.launch {
             try {
-                result = container.chatBackup.exportTo(uri, options) { progress = it }
+                val chars = password.toCharArray()
+                try {
+                    result = container.chatBackup.exportTo(uri, options, chars.takeIf { it.isNotEmpty() }) { progress = it }
+                } finally { chars.fill('\u0000') }
                 savedUri = uri
                 phase = Phase.DONE
             } catch (e: CancellationException) {
@@ -234,6 +248,32 @@ private fun ExportFlow(container: AppContainer, onWorking: (Boolean) -> Unit, on
                 }
                 notice?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 val extrasOnly = selected.isEmpty() && (memories || snippets)
+                OutlinedTextField(
+                    password, { if (it.length <= BackupEncryption.MAX_PASSWORD_LENGTH) password = it },
+                    label = { Text(stringResource(R.string.backup_chat_password_label)) },
+                    singleLine = true,
+                    visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        IconButton(onClick = { showPassword = !showPassword }) {
+                            Icon(if (showPassword) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility, contentDescription = null)
+                        }
+                    },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    enabled = !images,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Text(
+                    stringResource(
+                        when {
+                            images -> R.string.backup_chat_unencrypted_warning
+                            password.length < BackupEncryption.MIN_PASSWORD_LENGTH -> R.string.backup_chat_password_hint
+                            else -> R.string.backup_chat_encrypted_note
+                        },
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (images || password.length < BackupEncryption.MIN_PASSWORD_LENGTH)
+                        MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+                )
                 Button(
                     onClick = { createFile.launch(suggestedName) },
                     enabled = selected.isNotEmpty() || extrasOnly,
@@ -305,6 +345,32 @@ private fun RestoreFlow(
     var error by remember { mutableStateOf("") }
     var notice by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
+    var password by remember { mutableStateOf("") }
+    var needsPassword by remember { mutableStateOf(false) }
+    var passwordError by remember { mutableStateOf("") }
+
+    suspend fun loadPreview() {
+        try {
+            val chars = password.toCharArray()
+            val loaded = try {
+                container.chatBackup.prepareImport(uri, chars.takeIf { it.isNotEmpty() })
+            } finally { chars.fill('\u0000') }
+            preview = loaded
+            selected = loaded.chats.map { it.info.id }.toSet()
+            needsPassword = false
+            passwordError = ""
+            phase = Phase.PICK
+        } catch (e: CancellationException) { throw e } catch (e: Exception) {
+            if (container.chatBackup.isEncrypted(uri)) {
+                needsPassword = true
+                passwordError = if (password.isBlank()) "" else e.message ?: ""
+                phase = Phase.PICK
+            } else {
+                error = e.message ?: context.getString(R.string.backup_unknown_error)
+                phase = Phase.FAILED
+            }
+        }
+    }
 
     LaunchedEffect(uri) {
         try {
@@ -325,7 +391,10 @@ private fun RestoreFlow(
         onWorking(true)
         job = scope.launch {
             try {
-                val done = container.chatBackup.importPrepared(source, mapping, selected, policy, extras) { progress = it }
+                val chars = password.toCharArray()
+                val done = try {
+                    container.chatBackup.importPrepared(source, mapping, selected, policy, extras, chars.takeIf { it.isNotEmpty() }) { progress = it }
+                } finally { chars.fill('\u0000') }
                 result = done
                 onRestored(done)
                 phase = Phase.DONE
@@ -346,7 +415,24 @@ private fun RestoreFlow(
         val source = preview
         when (current) {
             Phase.LOADING -> CenteredLoading(stringResource(R.string.restore_reading))
-            Phase.PICK -> if (source != null) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Phase.PICK -> if (needsPassword) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                SheetHeader(Icons.Rounded.Lock, stringResource(R.string.backup_chat_password_prompt_title), null)
+                OutlinedTextField(
+                    password, { password = it },
+                    label = { Text(stringResource(R.string.backup_chat_password_label)) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    isError = passwordError.isNotBlank(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                if (passwordError.isNotBlank()) Text(passwordError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                Button(
+                    onClick = { scope.launch { onWorking(true); try { loadPreview() } finally { onWorking(false) } } },
+                    enabled = password.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                ) { Text(stringResource(R.string.backup_chat_password_unlock)) }
+            } else if (source != null) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 val date = remember(source.exportedAt) {
                     if (source.exportedAt > 0) java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
                         .format(java.util.Date(source.exportedAt)) else null

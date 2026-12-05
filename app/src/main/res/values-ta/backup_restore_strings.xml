@@ -90,4 +90,11 @@
         <item quantity="one">"%1$d நகலாக வைக்கப்பட்டது"</item>
         <item quantity="other">"%1$d நகல்களாக வைக்கப்பட்டன"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">காப்புப்பிரதி கடவுச்சொல்</string>
+    <string name="backup_chat_password_hint">இந்தக் காப்புப்பிரதியை மறையாக்க கடவுச்சொல்லைச் சேர்க்கவும். மறையாக்கப்படாத பிரதியை கோப்பை நகலெடுக்கும் எவரும் படிக்கலாம்.</string>
+    <string name="backup_chat_encrypted_note">இந்தப் பிரதி உங்கள் கடவுச்சொல்லால் மறையாக்கப்பட்டுள்ளது. பாதுகாப்பாக வைத்திருங்கள்: அது இல்லாமல் மீட்க முடியாது.</string>
+    <string name="backup_chat_unencrypted_warning">இந்தப் பிரதி மறையாக்கப்படவில்லை. மறையாக்கத்தை இயக்க படங்கள் விருப்பத்தை நீக்கவும்.</string>
+    <string name="backup_chat_password_prompt_title">மறையாக்கப்பட்ட பிரதி</string>
+    <string name="backup_chat_password_unlock">பிரதியைத் திறக்கவும்</string>
 </resources>

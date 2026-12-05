@@ -81,4 +81,11 @@
     <plurals name="restore_chip_copies">
         <item quantity="other">"%1$d 件をコピーとして保持"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">バックアップのパスワード</string>
+    <string name="backup_chat_password_hint">このバックアップを暗号化するにはパスワードを追加してください。暗号化されていないバックアップは、ファイルをコピーした誰でも読めます。</string>
+    <string name="backup_chat_encrypted_note">このバックアップはパスワードで暗号化されています。大切に保管してください。失うと復元できません。</string>
+    <string name="backup_chat_unencrypted_warning">このバックアップは暗号化されていません。画像オプションを外すと暗号化できます。</string>
+    <string name="backup_chat_password_prompt_title">暗号化されたバックアップ</string>
+    <string name="backup_chat_password_unlock">バックアップを開く</string>
 </resources>

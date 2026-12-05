@@ -126,4 +126,11 @@
         <item quantity="many">"%1$d محفوظة كنسخة"</item>
         <item quantity="other">"%1$d محفوظة كنسخة"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">كلمة مرور النسخة الاحتياطية</string>
+    <string name="backup_chat_password_hint">أضف كلمة مرور لتشفير هذه النسخة. النسخ غير المشفرة يمكن قراءتها من أي شخص ينسخ الملف.</string>
+    <string name="backup_chat_encrypted_note">هذه النسخة مشفرة بكلمة المرور الخاصة بك. احتفظ بها: بدونها لا يمكن الاستعادة.</string>
+    <string name="backup_chat_unencrypted_warning">هذه النسخة غير مشفرة. أزل خيار الصور لتفعيل التشفير.</string>
+    <string name="backup_chat_password_prompt_title">نسخة مشفرة</string>
+    <string name="backup_chat_password_unlock">فتح النسخة</string>
 </resources>

@@ -81,4 +81,11 @@
     <plurals name="restore_chip_copies">
         <item quantity="other">"%1$d 個保留為副本"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">備份密碼</string>
+    <string name="backup_chat_password_hint">新增密碼以加密此備份。未加密的備份任何複製檔案的人都能讀取。</string>
+    <string name="backup_chat_encrypted_note">此備份已用你的密碼加密。請妥善保管：沒有它將無法還原。</string>
+    <string name="backup_chat_unencrypted_warning">此備份未加密。請關閉圖片選項以啟用加密。</string>
+    <string name="backup_chat_password_prompt_title">加密備份</string>
+    <string name="backup_chat_password_unlock">解鎖備份</string>
 </resources>

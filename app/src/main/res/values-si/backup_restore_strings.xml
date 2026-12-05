@@ -90,4 +90,11 @@
         <item quantity="one">"%1$d පිටපතක් ලෙස තබා ඇත"</item>
         <item quantity="other">"%1$d පිටපත් ලෙස තබා ඇත"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">උපස්ථ පසුවදන</string>
+    <string name="backup_chat_password_hint">මෙම උපස්ථය සංකේතනය කිරීමට මුරපදයක් එක් කරන්න. සංකේතනය නොකළ උපස්ථය ගොනුව පිටපත් කරන ඕනෑම කෙනෙකුට කියවිය හැක.</string>
+    <string name="backup_chat_encrypted_note">මෙම උපස්ථය ඔබේ මුරපදයෙන් සංකේතනය කර ඇත. එය ආරක්ෂිතව තබන්න: එය නොමැතිව ප්‍රතිසාධනය කළ නොහැක.</string>
+    <string name="backup_chat_unencrypted_warning">මෙම උපස්ථය සංකේතනය කර නැත. සංකේතනය සක්‍රිය කිරීමට රූප විකල්පය ඉවත් කරන්න.</string>
+    <string name="backup_chat_password_prompt_title">සංකේතිත උපස්ථය</string>
+    <string name="backup_chat_password_unlock">උපස්ථය අගුළු හරින්න</string>
 </resources>

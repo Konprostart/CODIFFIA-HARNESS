@@ -90,4 +90,11 @@
         <item quantity="one">"%1$d guardado como copia"</item>
         <item quantity="other">"%1$d guardados como copias"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">Contraseña de la copia</string>
+    <string name="backup_chat_password_hint">Añade una contraseña para cifrar esta copia. Cualquiera que copie el archivo puede leer una copia sin cifrar.</string>
+    <string name="backup_chat_encrypted_note">Esta copia está cifrada con tu contraseña. Guárdala: sin ella no se puede restaurar.</string>
+    <string name="backup_chat_unencrypted_warning">Esta copia NO está cifrada. Desactiva la opción de imágenes para activar el cifrado.</string>
+    <string name="backup_chat_password_prompt_title">Copia cifrada</string>
+    <string name="backup_chat_password_unlock">Desbloquear copia</string>
 </resources>

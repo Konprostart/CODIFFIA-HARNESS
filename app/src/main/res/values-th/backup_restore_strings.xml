@@ -81,4 +81,11 @@
     <plurals name="restore_chip_copies">
         <item quantity="other">"%1$d เก็บเป็นสำเนา"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">รหัสผ่านสำรองข้อมูล</string>
+    <string name="backup_chat_password_hint">เพิ่มรหัสผ่านเพื่อเข้ารหัสข้อมูลสำรองนี้ ข้อมูลสำรองที่ไม่เข้ารหัสสามารถอ่านได้โดยใครก็ตามที่คัดลอกไฟล์</string>
+    <string name="backup_chat_encrypted_note">ข้อมูลสำรองนี้เข้ารหัสด้วยรหัสผ่านของคุณ โปรดเก็บให้ปลอดภัย: หากไม่มีจะกู้คืนไม่ได้</string>
+    <string name="backup_chat_unencrypted_warning">ข้อมูลสำรองนี้ไม่ได้เข้ารหัส ปิดตัวเลือกรูปภาพเพื่อเปิดใช้การเข้ารหัส</string>
+    <string name="backup_chat_password_prompt_title">ข้อมูลสำรองที่เข้ารหัส</string>
+    <string name="backup_chat_password_unlock">ปลดล็อกข้อมูลสำรอง</string>
 </resources>

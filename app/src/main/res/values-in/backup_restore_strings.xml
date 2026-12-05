@@ -81,4 +81,11 @@
     <plurals name="restore_chip_copies">
         <item quantity="other">"%1$d disimpan sebagai salinan"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">Kata sandi cadangan</string>
+    <string name="backup_chat_password_hint">Tambahkan kata sandi untuk mengenkripsi cadangan ini. Cadangan tanpa enkripsi dapat dibaca siapa pun yang menyalin file.</string>
+    <string name="backup_chat_encrypted_note">Cadangan ini terenkripsi dengan kata sandi Anda. Simpan dengan aman: tanpa itu file tidak dapat dipulihkan.</string>
+    <string name="backup_chat_unencrypted_warning">Cadangan ini TIDAK terenkripsi. Hapus opsi gambar untuk mengaktifkan enkripsi.</string>
+    <string name="backup_chat_password_prompt_title">Cadangan terenkripsi</string>
+    <string name="backup_chat_password_unlock">Buka cadangan</string>
 </resources>

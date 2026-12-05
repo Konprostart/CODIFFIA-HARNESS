@@ -100,6 +100,10 @@ class ToolRegistry(private val tools: List<Tool>) {
             dhizuku: com.androidharness.app.data.env.DhizukuManager? = null,
             deviceAccess: com.androidharness.app.data.env.DeviceAccessManager? = null,
             pullRequests: (() -> com.androidharness.app.github.PullRequestPublisher?)? = null,
+            githubReleases: (() -> com.androidharness.app.github.GitHubReleases?)? = null,
+            githubRepository: (suspend (com.androidharness.app.workspace.WorkspaceFs) -> String?)? = null,
+            githubToken: (suspend () -> String?)? = null,
+            apkVersion: (suspend (java.io.File) -> Pair<String, Long>?)? = null,
             sessionMessages: suspend (String) -> List<com.androidharness.app.core.ChatMessage> = { emptyList() },
             appSettings: com.androidharness.app.data.SettingsRepository? = null,
             automations: AutomationToolHost? = null,
@@ -133,6 +137,7 @@ class ToolRegistry(private val tools: List<Tool>) {
                 GitCommitTool(shellRouter, linuxEnv),
                 GitBranchTool(shellRouter, linuxEnv),
                 GitBranchManageTool(shellRouter, linuxEnv),
+                GitTagTool(shellRouter, linuxEnv),
                 GitCheckoutTool(shellRouter, linuxEnv),
                 GitPushTool(shellRouter, linuxEnv),
                 GitPullTool(shellRouter, linuxEnv),
@@ -177,6 +182,9 @@ class ToolRegistry(private val tools: List<Tool>) {
             }
             if (dhizuku != null && deviceAccess != null) baseTools += DeviceOwnerShellTool(dhizuku, deviceAccess)
             if (pullRequests != null) baseTools += GitHubCreatePullRequestTool(pullRequests, sessionMessages)
+            if (githubReleases != null && githubRepository != null && githubToken != null) {
+                baseTools += GitHubReleaseTool(githubReleases, githubRepository, githubToken, apkVersion ?: { null })
+            }
             if (artifactLoader != null) {
                 baseTools.add(CreateArtifactTool(artifactLoader))
                 baseTools.add(ReadArtifactTool(artifactLoader))

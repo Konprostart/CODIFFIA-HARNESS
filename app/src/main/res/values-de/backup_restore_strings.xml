@@ -90,4 +90,11 @@
         <item quantity="one">"%1$d als Kopie behalten"</item>
         <item quantity="other">"%1$d als Kopien behalten"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">Backup-Passwort</string>
+    <string name="backup_chat_password_hint">Füge ein Passwort hinzu, um dieses Backup zu verschlüsseln. Unverschlüsselte Backups kann jeder lesen, der die Datei kopiert.</string>
+    <string name="backup_chat_encrypted_note">Dieses Backup ist mit deinem Passwort verschlüsselt. Bewahre es auf: ohne es lässt sich die Datei nicht wiederherstellen.</string>
+    <string name="backup_chat_unencrypted_warning">Dieses Backup ist NICHT verschlüsselt. Entferne die Bilderoption, um die Verschlüsselung zu aktivieren.</string>
+    <string name="backup_chat_password_prompt_title">Verschlüsseltes Backup</string>
+    <string name="backup_chat_password_unlock">Backup entsperren</string>
 </resources>

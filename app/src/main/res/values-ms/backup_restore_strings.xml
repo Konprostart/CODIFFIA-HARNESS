@@ -81,4 +81,11 @@
     <plurals name="restore_chip_copies">
         <item quantity="other">"%1$d disimpan sebagai salinan"</item>
     </plurals>
+
+    <string name="backup_chat_password_label">Kata laluan sandaran</string>
+    <string name="backup_chat_password_hint">Tambah kata laluan untuk menyulitkan sandaran ini. Sandaran tidak disulitkan boleh dibaca oleh sesiapa yang menyalin fail.</string>
+    <string name="backup_chat_encrypted_note">Sandaran ini disulitkan dengan kata laluan anda. Simpan dengan baik: tanpanya fail tidak boleh dipulihkan.</string>
+    <string name="backup_chat_unencrypted_warning">Sandaran ini TIDAK disulitkan. Buang pilihan imej untuk mendayakan penyulitan.</string>
+    <string name="backup_chat_password_prompt_title">Sandaran disulitkan</string>
+    <string name="backup_chat_password_unlock">Buka kunci sandaran</string>
 </resources>

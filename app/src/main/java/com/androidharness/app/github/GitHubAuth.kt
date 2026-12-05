@@ -9,8 +9,10 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.*
 import okhttp3.FormBody
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.util.concurrent.TimeUnit
 
@@ -55,6 +57,46 @@ class GitHubApi(
             .header("X-GitHub-Api-Version", "2022-11-28").header("Authorization", "Bearer $token")
             .post(body.toString().toRequestBody("application/json".toMediaType())).build(),
     )
+
+    /**
+     * Streams one file to a release as a binary asset on uploads.github.com.
+     *
+     * The APK is far larger than anything the JSON helpers carry, so this builds a
+     * request body straight from the file and uses its own client with a longer
+     * timeout. The token never appears in the URL or the body.
+     */
+    suspend fun uploadAsset(
+        uploadUrl: String,
+        token: String,
+        fileName: String,
+        mimeType: String,
+        file: java.io.File,
+    ): JsonElement = withContext(Dispatchers.IO) {
+        require(file.isFile) { "Asset to upload is missing." }
+        val uploadClient = client.newBuilder()
+            .callTimeout(30, TimeUnit.MINUTES)
+            .writeTimeout(30, TimeUnit.MINUTES)
+            .readTimeout(60, TimeUnit.SECONDS)
+            .build()
+        val separator = if (uploadUrl.contains("?")) "&" else "?"
+        val url = uploadUrl + separator + "name=" + java.net.URLEncoder.encode(fileName, "UTF-8")
+        val request = Request.Builder().url(url)
+            .header("Accept", "application/vnd.github+json")
+            .header("X-GitHub-Api-Version", "2022-11-28")
+            .header("Authorization", "Bearer $token")
+            .post(file.asRequestBody(mimeType.toMediaTypeOrNull()))
+            .build()
+        uploadClient.newCall(request).execute().use { response ->
+            val text = response.body?.string().orEmpty()
+            val parsed = runCatching { Json.parseToJsonElement(text) }.getOrNull()
+            if (!response.isSuccessful) {
+                val message = (parsed as? JsonObject)?.get("message")?.jsonPrimitive?.contentOrNull
+                    ?: "GitHub rejected the upload (HTTP ${response.code})."
+                error(message)
+            }
+            parsed ?: error("GitHub returned an unreadable upload response.")
+        }
+    }
 
     private suspend fun request(request: Request): JsonObject = requestElement(request).jsonObject
     private suspend fun requestElement(request: Request): JsonElement = withContext(Dispatchers.IO) {

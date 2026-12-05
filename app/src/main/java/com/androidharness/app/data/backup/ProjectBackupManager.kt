@@ -41,6 +41,11 @@ class ProjectBackupManager(
     private val importCheckpoints: (suspend (List<com.androidharness.app.data.WorkspaceFileHistory.Snapshot>, Map<String, String>, String) -> Int)? = null,
     /** The chats filed under a project, already encoded for the archive. */
     private val chatsForProject: (suspend (String) -> List<com.androidharness.app.data.BackupSession>)? = null,
+    /**
+     * Writes the archive's chats and returns old id to new id. Checkpoints follow this map,
+     * because a restored chat does not keep the id it had on the other phone.
+     */
+    private val restoreChats: (suspend (List<com.androidharness.app.data.BackupSession>) -> Map<String, String>)? = null,
 ) {
 
     /** What the user chose to include. */
@@ -343,7 +348,12 @@ class ProjectBackupManager(
      * first and are moved in one step, so a failure leaves nothing half-written.
      */
     /** What a restore wrote: the file count and the checkpoint records read from the archive. */
-    data class Restored(val files: Int, val checkpoints: List<com.androidharness.app.data.WorkspaceFileHistory.Snapshot>)
+    data class Restored(
+        val files: Int,
+        val checkpoints: List<com.androidharness.app.data.WorkspaceFileHistory.Snapshot>,
+        /** Chats found in the archive, by their id there. */
+        val chats: List<com.androidharness.app.data.BackupSession> = emptyList(),
+    )
 
     private fun writeVerified(plain: java.io.InputStream, target: File): Restored {
         require(target.isDirectory && (target.listFiles()?.isEmpty() ?: true)) {
@@ -355,6 +365,7 @@ class ProjectBackupManager(
         try {
             val checkpoints = mutableMapOf<String, ByteArray>()
             val checkpointMeta = mutableMapOf<String, FileVersion>()
+            val archiveChats = mutableListOf<com.androidharness.app.data.BackupSession>()
             ZipInputStream(plain.buffered(256 * 1024)).use { zip ->
                 while (true) {
                     val entry = zip.nextEntry ?: break
@@ -372,6 +383,14 @@ class ProjectBackupManager(
                                         String(bytes))
                             }.getOrNull()?.let { checkpointMeta[rel] = it }
                         }
+                        continue
+                    }
+                    if (entry.name.startsWith("chats/") && entry.name.endsWith(".json")) {
+                        runCatching {
+                            com.androidharness.app.data.ChatBackupArchive.json
+                                .decodeFromString(com.androidharness.app.data.BackupSession.serializer(),
+                                    String(zip.readBytes()))
+                        }.getOrNull()?.let { archiveChats += it }
                         continue
                     }
                     if (!entry.name.startsWith("files/")) continue
@@ -394,7 +413,7 @@ class ProjectBackupManager(
                 val payload = checkpoints["${version.sessionId}/${version.id}.gz"] ?: return@mapNotNull null
                 com.androidharness.app.data.WorkspaceFileHistory.Snapshot(version, payload)
             }
-            return Restored(written, snapshots)
+            return Restored(written, snapshots, archiveChats)
         } catch (e: Exception) {
             staging.deleteRecursively()
             throw e
@@ -411,10 +430,11 @@ class ProjectBackupManager(
      */
     private suspend fun applyCheckpoints(restored: Restored, target: File) {
         if (restored.checkpoints.isEmpty() || importCheckpoints == null) return
-        val mapping = restored.checkpoints
-            .map { it.version.sessionId }
-            .distinct()
-            .associateWith { it }
+        // Chats are written first, so their new ids are known. A checkpoint whose chat was
+        // not restored stays out of the history store rather than pointing at a missing row.
+        val mapping = if (restored.chats.isEmpty() || restoreChats == null) emptyMap()
+            else runCatching { restoreChats.invoke(restored.chats) }.getOrDefault(emptyMap())
+        if (mapping.isEmpty()) return
         importCheckpoints.invoke(restored.checkpoints, mapping, target.absolutePath)
     }
 

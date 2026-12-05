@@ -375,6 +375,7 @@ class AppContainer(val appContext: Context) {
             checkpoints = { sessionIds -> fileHistory.snapshot(sessionIds) },
             sessionsForProject = { projectId -> db.dao().workProjectSessions(projectId).map { it.id } },
             importCheckpoints = { snapshots, mapping, workspace -> fileHistory.importFrom(snapshots, mapping, workspace) },
+            restoreChats = { sessions -> chatBackup.importSessions(sessions) },
             chatsForProject = { projectId ->
                 db.dao().workProjectSessions(projectId).map { session ->
                     // toBackup is the encoder the chat backup already uses.

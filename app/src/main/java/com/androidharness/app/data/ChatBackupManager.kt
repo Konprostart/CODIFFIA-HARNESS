@@ -48,6 +48,8 @@ class ChatBackupManager(
         val snippets: Int = 0,
         val images: Int = 0,
         val copies: Int = 0,
+        /** Old session id to the id it was written under, for rows that point at a chat. */
+        val sessionIds: Map<String, String> = emptyMap(),
     )
 
     private val dao get() = db.dao()
@@ -204,6 +206,33 @@ class ChatBackupManager(
             }
     }
 
+    /**
+     * Writes already-decoded chats, for a project backup whose archive was read elsewhere.
+     * Returns old id to the id each chat was written under, so related rows can follow it.
+     */
+    suspend fun importSessions(
+        sessions: List<BackupSession>,
+        workspaceMapping: Map<String, String> = emptyMap(),
+        policy: DuplicatePolicy = DuplicatePolicy.SKIP,
+        onProgress: (BackupProgress) -> Unit = {},
+    ): Map<String, String> = withContext(Dispatchers.IO) {
+        val wanted = sessions.map { it.id }.toSet()
+        val written = linkedMapOf<String, String>()
+        for (incoming in sessions) {
+            val exists = db.dao().session(incoming.id) != null
+            if (exists && policy == DuplicatePolicy.SKIP) { onProgress(BackupProgress(0, sessions.size, incoming.title)); continue }
+            val remapped = ChatRestoreMapping.remap(if (exists) incoming.asCopy() else incoming, workspaceMapping)
+            db.withTransaction {
+                db.dao().insertSession(remapped.toEntity())
+                remapped.messages.map { it.toEntity(remapped.id) }.takeIf { it.isNotEmpty() }
+                    ?.chunked(500)?.forEach { db.dao().insertImportedMessages(it) }
+            }
+            written[incoming.id] = remapped.id
+            onProgress(BackupProgress(written.size, sessions.size, incoming.title))
+        }
+        written.toMap()
+    }
+
     suspend fun importPrepared(
         preview: ChatImportPreview,
         workspaceMapping: Map<String, String>,
@@ -243,12 +272,19 @@ class ChatBackupManager(
             }.getOrNull()
         }
 
-        suspend fun restoreChat(incoming: BackupSession) {
+        /**
+         * Restores one chat and reports the id it was written under, so callers that hold
+         * related rows (checkpoints, in a project backup) can follow the chat to its new id.
+         * Null means nothing was written: not selected, skipped as a duplicate, or cancelled.
+         */
+        val restoredIds = linkedMapOf<String, String>()
+
+        suspend fun restoreChat(incoming: BackupSession): String? {
             job?.ensureActive()
-            if (incoming.id !in selected) return
+            if (incoming.id !in selected) return null
             onProgress(BackupProgress(done, total, incoming.title))
             val exists = dao.session(incoming.id) != null
-            if (exists && policy == DuplicatePolicy.SKIP) { skipped++; done++; return }
+            if (exists && policy == DuplicatePolicy.SKIP) { skipped++; done++; return null }
             val remapped = ChatRestoreMapping.remap(if (exists) incoming.asCopy() else incoming, workspaceMapping)
             val session = remapped.copy(workProjectId = remapped.workProjectId?.let { workProject(it) })
             require(ChatRestoreMapping.referenced(session).all { it in available }) {
@@ -272,6 +308,10 @@ class ChatBackupManager(
             messages += session.messages.size
             if (exists) copies++
             done++
+            // A copy has a fresh id, an in-place restore keeps its own; either way the caller
+            // follows the chat through this map rather than guessing.
+            restoredIds[incoming.id] = session.id
+            return session.id
         }
 
         val uri = preview.uri
@@ -317,7 +357,7 @@ class ChatBackupManager(
             snippetPlan.forEach { dao.insertSnippet(SnippetBackupMerge.entity(it)) }
             restoredSnippets = snippetPlan.size
         }
-        ImportResult(sessions, messages, skipped, restoredMemories, restoredSnippets, images, copies)
+        ImportResult(sessions, messages, skipped, restoredMemories, restoredSnippets, images, copies, restoredIds.toMap())
     }
 
     private fun open(uri: Uri): InputStream =

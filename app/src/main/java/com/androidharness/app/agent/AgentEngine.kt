@@ -542,7 +542,7 @@ class AgentEngine(
             // replySettings equals nextReplySettings here: the check above copied it over when they differed.
             val round = roundRequest(runRegistry, conversation, visionAvailable, runContext, projectConfig, effectiveMode,
                 replySettings, agentContextEnabled, mode, execWorkspace, sandboxOff, sessionId, workspace, config, options,
-                turnImages, working, systemPrompt, roundsWithoutTodoUpdate, fileBlocksDeclined)
+                turnImages, working, systemPrompt, roundsWithoutTodoUpdate, fileBlocksDeclined, registeredProjects)
             var roundRegistry = round.registry
             var tools = round.tools
             var requestSystemPrompt = round.systemPrompt
@@ -1010,6 +1010,7 @@ class AgentEngine(
         systemPrompt: String,
         roundsWithoutTodoUpdate: Int,
         fileBlocksDeclined: Boolean,
+        registeredProjects: () -> List<com.androidharness.app.tools.ProjectRoots>,
     ): RoundRequest {
         val roundRegistry = settingsTools((if (conversation.isChat && !visionAvailable)
             runRegistry.without(setOf("view_chat_image", "zoom_chat_image")) else runRegistry)

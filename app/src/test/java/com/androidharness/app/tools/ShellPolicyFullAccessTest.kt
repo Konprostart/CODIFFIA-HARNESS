@@ -117,9 +117,9 @@ class ShellPolicyFullAccessTest {
     @Test
     fun `the normal sandbox still refuses escapes and now also protects credentials`() {
         val root = tmp()
-        File(root, ".ssh").apply { mkdirs() }
-        File(root, ".ssh", "id_rsa").writeText("key")
-        File(root, ".ssh", "config").writeText("Host x")
+        val sshDir = File(root, ".ssh").apply { mkdirs() }
+        File(sshDir, "id_rsa").writeText("key")
+        File(sshDir, "config").writeText("Host x")
         val sshReason = ShellPolicy.denyReason("cat .ssh/id_rsa", root, root)
         assertNotNull(sshReason)
         assertNotNull(ShellPolicy.denyReason("cat ../outside.txt", root, root))

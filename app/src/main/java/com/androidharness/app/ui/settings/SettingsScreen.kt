@@ -570,7 +570,10 @@ private fun SettingsScreenContent(
                         SettingsPage.APPEARANCE -> AppearanceSection(container, settings, scope)
                         SettingsPage.RUMBLE -> RumbleSection(settings, container.settings)
                         SettingsPage.PRIVACY -> PrivacySection(container, settings, scope)
-                        SettingsPage.GITHUB -> GitHubIntegrationSection(container)
+                        SettingsPage.GITHUB -> {
+                            GitHubIntegrationSection(container)
+                            GitRemoteServersSection(container)
+                        }
                         SettingsPage.SEARCH -> WebSearchSettingsSection(container)
                         SettingsPage.MCP -> McpSection(container, onOpenPlugins = { openPage(SettingsPage.PLUGINS) },
                             onOpenConfiguration = { openPage(SettingsPage.CONFIGURATION) })

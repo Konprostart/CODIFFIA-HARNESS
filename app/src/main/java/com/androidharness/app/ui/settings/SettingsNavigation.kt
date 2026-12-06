@@ -72,6 +72,12 @@ internal enum class SettingsPage(
         R.string.settings_group_integrations,
         "oauth login git pat token scopes import commit push preset automation",
     ),
+    GIT_SERVERS(
+        R.string.settings_page_git_servers_title,
+        R.string.settings_page_git_servers_desc,
+        R.string.settings_group_integrations,
+        "git server gitea gitlab custom ssh https token key remote self hosted clone push pull branch",
+    ),
     CONNECTED_ACCOUNTS(
         R.string.settings_page_accounts_title,
         R.string.settings_page_accounts_desc,

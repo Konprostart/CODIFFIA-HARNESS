@@ -63,12 +63,10 @@ internal fun ProjectBackupSheet(container: AppContainer, onDismiss: () -> Unit) 
     val manager = remember {
         ProjectBackupManager(
             container.appContext,
-            excludedRoots = { other ->
-                runCatching {
-                    projects.filter { it.id != other.id }.mapNotNull {
-                        container.workspace.fsFor(it).shellRoot?.canonicalPath
-                    }
-                }.getOrDefault(emptyList())
+            excludedRoots = { exported ->
+                projects.filter { it.id != exported.id }.mapNotNull {
+                    runCatching { container.workspace.fsFor(it).shellRoot?.canonicalPath }.getOrNull()
+                }
             },
         )
     }

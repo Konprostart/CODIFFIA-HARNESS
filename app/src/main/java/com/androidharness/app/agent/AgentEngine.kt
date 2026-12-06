@@ -51,6 +51,10 @@ enum class PermissionMode(val label: String) {
     FULL_ACCESS("Full access"),
 }
 
+/** The registered projects as the path guards read them. */
+internal fun projectsOf(roots: List<com.androidharness.app.tools.ProjectRoots>): List<com.androidharness.app.tools.AccessGuard.Project> =
+    roots.map { com.androidharness.app.tools.AccessGuard.Project(it.name, it.roots) }
+
 /** ACT executes tools; PLAN only allows inspection and must end with a plan. */
 enum class AgentMode { ACT, PLAN }
 
@@ -348,10 +352,10 @@ class AgentEngine(
          * Every registered project with its folders. Full access keeps the current
          * project, this app's private state and the other projects apart with it.
          */
-        registeredProjects: () -> List<com.androidharness.app.tools.ProjectRoots> = { emptyList() },
+        registeredProjects: () -> List<com.androidharness.app.tools.ProjectRoots>,
     ): Flow<AgentEvent> = channelFlow {
         // Same list for the whole run; a project added mid-run applies next time.
-        val guardProjects = { registeredProjects().map { com.androidharness.app.tools.AccessGuard.Project(it.name, it.roots) } }
+        val guardProjects = { projectsOf(registeredProjects()) }
         val loadedConfig = if (conversation.isChat) com.androidharness.app.config.HarnessConfig()
             else projectConfiguration ?: configuration(workspace)
         val projectConfig = if (pluginsApproved) loadedConfig

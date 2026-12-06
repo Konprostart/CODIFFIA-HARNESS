@@ -40,11 +40,11 @@ class ProjectBackupManager(
     /** Writes checkpoint records back under a new session mapping. */
     private val importCheckpoints: (suspend (List<com.androidharness.app.data.WorkspaceFileHistory.Snapshot>, Map<String, String>, String) -> Int)? = null,
     /**
-     * Folders owned by other registered projects. A walk never enters them, so an
-     * archive of one project can never carry another project's files, even when the
-     * two folders are nested.
+     * Folders owned by other registered projects, given the project being exported
+     * or scanned. A walk never enters them, so an archive of one project can never
+     * carry another project's files, even when the two folders are nested.
      */
-    private val excludedRoots: () -> List<String> = { emptyList() },
+    private val excludedRoots: (suspend (ProjectEntity) -> List<String>)? = null,
     /** The chats filed under a project, already encoded for the archive. */
     private val chatsForProject: (suspend (String) -> List<com.androidharness.app.data.BackupSession>)? = null,
     /**
@@ -95,7 +95,7 @@ class ProjectBackupManager(
                 if (!include(rel, options)) continue
                 val file = File(root, rel)
                 if (!ProjectBackupPaths.inside(root, file)) { denied += rel; continue }
-                if (ProjectBackupPaths.insideOtherProject(file, excludedRoots())) { denied += rel; continue }
+                if (ProjectBackupPaths.insideOtherProject(file, excludedNow(project))) { denied += rel; continue }
                 if (ProjectBackupPaths.deniedFile(file)) { denied += rel; continue }
                 if (rel == ".git/config") secrets += countSecrets(file)
                 files++
@@ -116,7 +116,7 @@ class ProjectBackupManager(
             val root = requireNotNull(fs.shellRoot) { "This project has no filesystem path to read." }
             // Pass one hashes every file without writing anything, so the manifest can lead
             // the archive and a reader knows the expected digest before it sees the bytes.
-            val planned = plan(root, fs, options, excludedRoots())
+            val planned = plan(root, fs, options, excludedNow(project))
             var redacted = planned.count { it.redacted }
             var written = 0L
 
@@ -135,6 +135,12 @@ class ProjectBackupManager(
             }
             ExportResult(planned.size, written, redacted)
         }
+
+    /** Other projects' folders for this run; nothing excluded when none is registered. */
+    private suspend fun excludedNow(project: ProjectEntity): List<String> {
+        val resolver = excludedRoots ?: return emptyList()
+        return try { resolver(project) } catch (_: Exception) { emptyList() }
+    }
 
     /** One file selected for export, with the digest computed in pass one. */
     private data class Planned(

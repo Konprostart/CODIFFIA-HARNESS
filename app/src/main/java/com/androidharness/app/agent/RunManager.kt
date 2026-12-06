@@ -684,6 +684,8 @@ class RunManager(
                 val projectConfiguration = if (conversation.isChat || mcp == null) loadedConfiguration else
                     kotlinx.coroutines.withContext(Dispatchers.IO) { mcp.approvedConfiguration(runWorkspace, loadedConfiguration) }
                 val projectToolsApproved = conversation.isChat || mcp != null
+                // Read before the run starts: the guard needs a suspend read, the run needs a plain list.
+                val projectEntities = workspace.projects.first()
                 engine.run(
                     sessionId = sid,
                     turnId = turnId,
@@ -717,7 +719,7 @@ class RunManager(
                     pluginsApproved = projectToolsApproved,
                     // Full access keeps private app state and the other projects out of reach.
                     registeredProjects = {
-                        workspace.projects.first().mapNotNull { entity ->
+                        projectEntities.mapNotNull { entity ->
                             val root = runCatching { workspace.fsFor(entity).shellRoot?.canonicalPath }.getOrNull()
                             root?.let { com.androidharness.app.tools.ProjectRoots(entity.name, listOf(it)) }
                         }

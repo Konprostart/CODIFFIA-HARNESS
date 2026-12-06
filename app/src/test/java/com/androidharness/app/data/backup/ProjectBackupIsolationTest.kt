@@ -1,7 +1,6 @@
 package com.androidharness.app.data.backup
 
 import java.io.File
-import java.nio.file.Files
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -10,11 +9,7 @@ import org.junit.Test
 class ProjectBackupIsolationTest {
 
         /** Shared-storage scratch: the app-private temp dir is itself a protected folder. */
-    private fun tmp(): File {
-        val base = File("/storage/emulated/0/Android/data/com.androidharness.app/files/.harness-test")
-        return runCatching { base.mkdirs(); Files.createTempDirectory(base.toPath(), "guard").toFile() }
-            .getOrElse { Files.createTempDirectory("guard").toFile() }
-    }
+    private fun tmp(): File = com.androidharness.app.tools.guardTmp("backup-isolation")
 
     @Test
     fun `a file inside another project is excluded`() {

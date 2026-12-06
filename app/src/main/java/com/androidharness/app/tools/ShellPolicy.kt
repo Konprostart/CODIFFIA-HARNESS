@@ -65,11 +65,12 @@ object ShellPolicy {
      */
     private fun guardReason(cmd: String, activeRoot: File?, projects: List<AccessGuard.Project>): String? {
         val candidates = LinkedHashSet<String>()
+        // The whole command first: every absolute path in it is judged, including the
+        // ones inside a substitution or a quoted word. Full access drops the workspace
+        // boundary but keeps no path options, so nothing has to be classified away.
+        candidates += absolutePaths(cmd)
         for (sub in extractSubshells(cmd)) candidates += sub
         for ((_, value) in extractVariableAssignments(cmd)) candidates += value.trim('\'', '"', ' ')
-        candidates += extractTokens(cmd).map { it.trim('\'', '"', '`') }
-        // `cat $(echo /path)` names its file inside the substitution.
-        candidates += absolutePaths(cmd)
         for (token in candidates) {
             for (path in absolutePaths(token)) {
                 AccessGuard.denial(path, activeRoot, projects)?.let { return it.message }
@@ -127,8 +128,21 @@ object ShellPolicy {
         if (expanded != cmd) {
             val expandedCheck = checkSandbox(expanded, workspaceRoot, effectiveCwd, skill)
             if (expandedCheck != null) return expandedCheck
+            // A path that only appears after substitution (cat /data/app/files/x) is
+            // still private app data or another project's folder.
+            expandedSandboxGuard(expanded, workspaceRoot)?.let { return it }
         }
+        // Same rule for a path no command token ever named, such as `cat $(echo /p)`.
+        expandedSandboxGuard(cmd, workspaceRoot)?.let { return it }
 
+        return null
+    }
+
+    /** Private app data and other projects are refused even inside a workspace. */
+    private fun expandedSandboxGuard(cmd: String, activeRoot: File?): String? {
+        for (path in absolutePaths(expandVariables(cmd, activeRoot, activeRoot))) {
+            AccessGuard.denial(path, activeRoot)?.let { return it.message }
+        }
         return null
     }
 

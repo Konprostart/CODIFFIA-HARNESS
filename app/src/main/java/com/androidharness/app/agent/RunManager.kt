@@ -715,6 +715,13 @@ class RunManager(
                     extraTools = if (conversation.isChat || runWorkspace is ChatWorkspaceFs) emptyList() else mcp?.activeTools(runWorkspace, loadedConfiguration, settings.settings.first().permissionMode, "$sid:$turnId").orEmpty(),
                     projectConfiguration = projectConfiguration,
                     pluginsApproved = projectToolsApproved,
+                    // Full access keeps private app state and the other projects out of reach.
+                    registeredProjects = {
+                        workspace.projects.first().mapNotNull { entity ->
+                            val root = runCatching { workspace.fsFor(entity).shellRoot?.canonicalPath }.getOrNull()
+                            root?.let { com.androidharness.app.tools.ProjectRoots(entity.name, listOf(it)) }
+                        }
+                    },
                     resolveSubagentModel = modelResolver::resolve,
                     repoMapEnabled = repoMapOn,
                     pinnedInstructions = record.pins,

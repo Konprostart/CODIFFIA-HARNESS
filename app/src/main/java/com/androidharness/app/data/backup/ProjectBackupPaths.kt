@@ -39,6 +39,20 @@ object ProjectBackupPaths {
         target.startsWith(base)
     }.getOrDefault(false)
 
+    /**
+     * True when [candidate] is inside one of [roots], which belong to other projects.
+     * Compared on canonical paths, so a nested project is never read by the outer
+     * project's backup and a symlinked path cannot fake its way in.
+     */
+    fun insideOtherProject(candidate: File, roots: Collection<String>): Boolean {
+        if (roots.isEmpty()) return false
+        val path = runCatching { candidate.canonicalPath }.getOrElse { return false }
+        return roots.any { root ->
+            val base = runCatching { File(root).canonicalPath }.getOrElse { root }.trimEnd('/')
+            base.isNotEmpty() && (path == base || path.startsWith("$base/"))
+        }
+    }
+
     /** True when the file itself must never be archived, whatever folder it is in. */
     fun deniedFile(file: File): Boolean {
         val name = file.name.lowercase()

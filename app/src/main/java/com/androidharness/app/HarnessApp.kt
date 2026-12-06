@@ -376,6 +376,11 @@ class AppContainer(val appContext: Context) {
             sessionsForProject = { projectId -> db.dao().workProjectSessions(projectId).map { it.id } },
             importCheckpoints = { snapshots, mapping, workspace -> fileHistory.importFrom(snapshots, mapping, workspace) },
             restoreChats = { sessions -> chatBackup.importSessions(sessions) },
+            // Another project's folder is never read, however the two are nested.
+            excludedRoots = { other -> workspace.projects.first().mapNotNull { entity ->
+                if (entity.id == other.id) null
+                else runCatching { workspace.fsFor(entity).shellRoot?.canonicalPath }.getOrNull()
+            } },
             chatsForProject = { projectId ->
                 db.dao().workProjectSessions(projectId).map { session ->
                     // toBackup is the encoder the chat backup already uses.

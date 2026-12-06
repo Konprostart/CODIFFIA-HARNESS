@@ -267,7 +267,7 @@ class FileFsNode(val file: File, private val rootPath: java.nio.file.Path) : FsN
  * the model's everyday read_file("src/x.kt") calls land where they always
  * did; only the guard is gone. The shell root stays the original workspace.
  */
-class UnboundedFileFs(root: File) : WorkspaceFs {
+class UnboundedFileFs(root: File, private val guardDenial: ((String) -> String?)? = null) : WorkspaceFs {
     private val delegate = FileFs(root)
     private val rootPath: java.nio.file.Path = root.canonicalFile.toPath()
 
@@ -290,15 +290,20 @@ class UnboundedFileFs(root: File) : WorkspaceFs {
         com.androidharness.app.data.env.StorageGate.requireFiles("This file tool", it)
     }
 
-    override fun resolve(path: String): FsNode =
-        FileFsNode(gated(path), rootPath)
+    override fun resolve(path: String): FsNode {
+        val file = gated(path)
+        guardDenial?.invoke(file.path)?.let { throw ToolFailure(it) }
+        return FileFsNode(file, rootPath)
+    }
 
     override fun walk(path: String): Sequence<FsNode> {
         val file = gated(path)
+        guardDenial?.invoke(file.path)?.let { throw ToolFailure(it) }
         if (!file.exists()) throw ToolFailure("Path does not exist: $path")
         if (file.isFile) return sequenceOf(FileFsNode(file, rootPath))
         return file.walkTopDown()
-            .onEnter { dir -> !WorkspaceIgnore.shouldSkipEnter(path, dir.name) }
+            // A walk may step into private app state or another project; refuse to enter it.
+            .onEnter { dir -> guardDenial?.invoke(dir.path) == null && !WorkspaceIgnore.shouldSkipEnter(path, dir.name) }
             .asSequence()
             .map { f -> FileFsNode(f, rootPath) }
             // An entry the app cannot even stat (system folders in Full access) is left out

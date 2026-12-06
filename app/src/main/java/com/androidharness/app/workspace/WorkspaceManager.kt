@@ -274,6 +274,8 @@ class WorkspaceManager(
         val name = treeUri.lastPathSegment
             ?.substringAfterLast(':')
             ?.ifBlank { null } ?: "Picked folder"
+        // A picked folder may map to a real path; the nesting rule applies there too.
+        writablePickedFolder(treeUri)?.let { requireNestedFree(it.path, null) }
         val project = ProjectEntity(
             id = UUID.randomUUID().toString(),
             name = name,
@@ -402,6 +404,9 @@ class WorkspaceManager(
         if (existing != null) {
             return reactivate(existing, activate)
         }
+        // Two projects may not sit inside one another: a backup, a walk or a search of
+        // the outer one would read the inner one. Refuse before writing anything.
+        requireNestedFree(path, null)
         val project = ProjectEntity(
             id = java.util.UUID.randomUUID().toString(),
             name = path.substringAfterLast('/').ifBlank { path },
@@ -481,6 +486,11 @@ class WorkspaceManager(
         }
     }
 
+    /** Throws a plain-language reason when [path] would nest inside another project. */
+    private suspend fun requireNestedFree(path: String, ignoreId: String?) {
+        nestingConflict(projects.first(), path, ignoreId)?.let { throw IllegalArgumentException(it) }
+    }
+
     companion object {
         const val KIND_APP = "APP"
         const val KIND_SAF = "SAF"
@@ -499,6 +509,35 @@ class WorkspaceManager(
                     it.isDirectory && it.canRead() && it.canWrite()
             }
         }.getOrNull()
+
+        /**
+         * The registered project whose folder contains [path], or that [path]
+         * contains, so two projects can never be nested. [ignoreId] skips the
+         * project being re-registered. Returns the reason to show, or null.
+         */
+        fun nestingConflict(
+            projects: List<ProjectEntity>,
+            path: String,
+            ignoreId: String? = null,
+        ): String? {
+            val candidate = runCatching { File(path).canonicalPath }.getOrElse { File(path).absolutePath }
+            for (other in projects) {
+                if (other.id == ignoreId || other.kind == KIND_SSH || other.uri == null) continue
+                val existing = runCatching {
+                    if (other.kind == KIND_SAF) SafPathResolver.resolve(other.uri.toUri()) else File(other.uri).canonicalPath
+                }.getOrNull() ?: continue
+                val a = candidate.trimEnd('/')
+                val b = existing.trimEnd('/')
+                if (a.isEmpty() || b.isEmpty() || a == b) continue
+                if (a.startsWith("$b/")) {
+                    return "This folder is inside the project \"${other.name}\". Add each project at its own top-level folder, so a backup of \"${other.name}\" never includes this one."
+                }
+                if (b.startsWith("$a/")) {
+                    return "The project \"${other.name}\" is inside this folder. Add each project at its own top-level folder, so one backup never includes the other."
+                }
+            }
+            return null
+        }
 
         /**
          * The existing project pointing at the same folder as [kind]/[uri].

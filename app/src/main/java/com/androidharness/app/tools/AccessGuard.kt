@@ -1,0 +1,182 @@
+package com.androidharness.app.tools
+
+import java.io.File
+
+/**
+ * What Full access must never reach, however wide its path scope is.
+ *
+ * Full access deliberately lifts the workspace boundary: the user asked for one
+ * project and the tools can work anywhere on the device. It must not lift the
+ * boundary around the app's own private state and around the other projects the
+ * user registered, because those hold signing keys, SSH keys, tokens, chat
+ * history and somebody else's work. This is the single rule every path-taking
+ * layer consults (shell, background shell, file tools, shell cwd), so the mode
+ * has one boundary instead of several slightly different ones.
+ *
+ * Rules are checked on canonical paths, so `..`, a symlink, a different spelling
+ * of the same folder and a renamed copy all resolve to the same answer. When a
+ * path cannot be canonicalized the raw absolute form is checked instead, and a
+ * rule that cannot be evaluated denies rather than allows.
+ */
+object AccessGuard {
+
+    /** The folders of this app's own package. */
+    private val APP_FILES = listOf("/data/data", "/data/user/0", "/data/user_de/0")
+
+    /** Credential stores that are never readable by a tool, in any mode. */
+    val SECRET_DIRS = listOf(".ssh", ".gnupg", ".aws", ".config/gh", ".config/gcloud")
+
+    /** One reason a path is refused. */
+    sealed class Denial {
+        abstract val message: String
+
+        /** This app's private state: signing material, keys, tokens, chats, databases. */
+        data class AppPrivate(val path: String) : Denial() {
+            override val message =
+                "Blocked: $path is private app data (signing keys, tokens and chat history). " +
+                    "Full access covers the device, never this app's own credentials."
+        }
+
+        /** A registered project other than the one this call runs in. */
+        data class OtherProject(val path: String, val project: String) : Denial() {
+            override val message =
+                "Blocked: $path belongs to the project \"$project\", not the active project. " +
+                    "Switch to that project, or ask the user to, instead of reaching into it from here."
+        }
+
+        /** A project root nested inside another project root. */
+        data class ProjectOverlap(val inner: String, val outer: String) : Denial() {
+            override val message =
+                "Blocked: project \"$inner\" is inside project \"$outer\". Back up and edit one project at a " +
+                    "time; remove one of the two projects first, then add it again at a separate folder."
+        }
+
+        /** A credential directory such as ~/.ssh. */
+        data class SecretDirectory(val path: String) : Denial() {
+            override val message =
+                "Blocked: $path holds credentials (SSH or signing keys). File tools may not read it; " +
+                    "use git and ssh, which only ever see the key they need."
+        }
+    }
+
+    /** A registered project as the guard needs it: a label and the folders it owns. */
+    data class Project(val name: String, val roots: List<String>)
+
+    /**
+     * Canonical form of [path], resolving `..` and symlinks. A path that does not
+     * exist yet still resolves as far as the filesystem allows, and falls back to
+     * the normalized absolute form, so a write into a missing folder is judged by
+     * where it would land.
+     */
+    fun canonical(path: String): String = runCatching { File(path).canonicalPath }
+        .getOrElse { runCatching { File(path).absoluteFile.normalize().path }.getOrDefault(path) }
+
+    fun under(child: String, parent: String): Boolean {
+        val base = parent.trimEnd('/')
+        if (base.isEmpty()) return true
+        return child == base || child.startsWith("$base/")
+    }
+
+    /** True when [canonicalPath] is this app's own package data. */
+    fun isAppPrivate(canonicalPath: String): Boolean {
+        val segments = canonicalPath.trim('/').split('/')
+        if (segments.size < 4) return false
+        val root = "/${segments[0]}/${segments[1]}"
+        if (root !in APP_FILES) return false
+        val pkg = segments[2]
+        // Debug builds share the release user id and carry a .debug suffix.
+        return pkg.startsWith("com.androidharness.app") || pkg.startsWith("com.codiffia.harness")
+    }
+
+    fun isSecretDirectory(canonicalPath: String): Boolean {
+        if (homeMarkers.none { under(canonicalPath, it) }) return false
+        return SECRET_DIRS.any { dir ->
+            val suffix = "/$dir"
+            val index = canonicalPath.indexOf(suffix)
+            if (index <= 0) return@any false
+            val rest = canonicalPath.substring(index + suffix.length)
+            rest.isEmpty() || rest.startsWith("/")
+        }
+    }
+
+    /** Home folders where a `.ssh` folder really means the user's keys. */
+    private val homeMarkers = listOf(
+        "/files/linux/home", "/files/home", "/data/local/tmp/androidharness", "/root", "/home",
+    )
+
+    /**
+     * The project an absolute path belongs to, or null when it belongs to no
+     * registered project. [active] is the project this call runs in; a project
+     * counts as active when any of its folders contains the call's cwd.
+     */
+    fun projectOf(path: String, projects: List<Project>): Project? =
+        projects.firstOrNull { project -> project.roots.any { under(path, canonical(it)) } }
+
+    /**
+     * The reason a tool call must not touch [rawPath], or null when it may.
+     *
+     * @param activeRoot folder the current call is scoped to, if any. A path inside it
+     *   is part of the user's current work and is never refused for a sibling project.
+     * @param projects registered projects, used to keep one project out of another.
+     */
+    fun denial(
+        rawPath: String,
+        activeRoot: File? = null,
+        projects: List<Project> = emptyList(),
+    ): Denial? {
+        if (rawPath.isBlank()) return null
+        val path = canonical(rawPath)
+        val active = activeRoot?.let { canonical(it.path) }
+        if (active != null && under(path, active)) return null
+
+        if (isAppPrivate(path)) return Denial.AppPrivate(path)
+
+        val owner = projectOf(path, projects) ?: return null
+        val insideActiveProject = active != null && owner.roots.any { under(active, canonical(it)) }
+        if (insideActiveProject) return null
+        return Denial.OtherProject(path, owner.name)
+    }
+
+    /** Root-level version of [denial] for a shell cwd: the cwd must be usable. */
+    fun cwdDenial(cwd: File, activeRoot: File?, projects: List<Project>): Denial? =
+        denial(cwd.path, activeRoot, projects)
+
+    /**
+     * Project roots that overlap, longest first, as pairs. A nested project can
+     * never be backed up, edited or exported safely: walking the outer one would
+     * read the inner one, and vice versa. Only exact nesting is reported, so two
+     * sibling folders and two spellings of one folder stay valid.
+     */
+    fun overlaps(projects: List<Project>): List<Pair<Project, Project>> {
+        val result = mutableListOf<Pair<Project, Project>>()
+        for (a in projects) {
+            for (b in projects) {
+                if (a === b) continue
+                for (ra in a.roots.map(::canonical)) {
+                    for (rb in b.roots.map(::canonical)) {
+                        val inner = ra.trimEnd('/')
+                        val outer = rb.trimEnd('/')
+                        if (inner.isEmpty() || outer.isEmpty() || inner == outer) continue
+                        if (inner.startsWith("$outer/")) result += a to b
+                    }
+                }
+            }
+        }
+        return result.distinct()
+    }
+
+    /**
+     * Resolves [path] for a file tool and refuses it when the tool would reach
+     * private app state or another registered project.
+     *
+     * Skipped on a SAF workspace, which has no real filesystem path and already
+     * refuses `..` on its own.
+     */
+    fun forTool(ctx: com.androidharness.app.tools.ToolContext, rawPath: String, canonical: String): Denial? {
+        if (ctx.workspace.isSaf) return null
+        val root = ctx.workspace.shellRoot
+        val projects = ctx.projects().map { Project(it.name, it.roots) }
+        val insideActive = root != null && under(canonical, canonical(root.path))
+        return denial(rawPath, activeRoot = if (insideActive) root else null, projects = projects)
+    }
+}

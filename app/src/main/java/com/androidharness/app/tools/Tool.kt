@@ -23,7 +23,22 @@ data class ToolContext(
     val imageInputAllowed: Boolean = true,
     val configuration: com.androidharness.app.config.HarnessConfig? = null,
     val skills: com.androidharness.app.skills.SkillStore? = null,
+    /**
+     * Every registered project (label plus its folders), read at call time. Used to
+     * keep one project out of another during a walk, a shell command or a backup,
+     * and to keep those apart from this app's own private state.
+     */
+    val projects: () -> List<ProjectRoots> = { emptyList() },
+    /**
+     * What may leave the device through scp, sftp, ftp, curl or wget for this
+     * command: null when nothing protected is involved, a decision otherwise.
+     * Routes and tests may replace it; the default is the real screen.
+     */
+    val secretDecisions: (String) -> TransferGuard.Decision? = { TransferGuard.decision(it) },
 )
+
+/** A registered project as the guards need it: what to call it and which folders it owns. */
+data class ProjectRoots(val name: String, val roots: List<String>)
 
 data class ToolResult(
     val ok: Boolean,

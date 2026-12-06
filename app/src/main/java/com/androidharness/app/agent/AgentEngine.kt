@@ -43,7 +43,11 @@ enum class PermissionMode(val label: String) {
     CONFIRM_ALL("Confirm everything"),
     CONFIRM_RISKY("Confirm risky actions"),
     FULL_AUTO("Full auto"),
-    /** Every sandbox layer off: no approvals, no shell denylist, no path containment. */
+    /**
+     * No approvals and no workspace containment. Host-safety rules, the transfer
+     * screen and the guard around this app's private state and other projects
+     * still apply (see AccessGuard, TransferGuard, ShellPolicy.fullAccessDenyReason).
+     */
     FULL_ACCESS("Full access"),
 }
 
@@ -340,7 +344,14 @@ class AgentEngine(
         pluginsApproved: Boolean = false,
         /** Live per-chat override or app default, re-read between model requests. */
         autoCompactTokens: suspend () -> Int = { 0 },
+        /**
+         * Every registered project with its folders. Full access keeps the current
+         * project, this app's private state and the other projects apart with it.
+         */
+        registeredProjects: () -> List<com.androidharness.app.tools.ProjectRoots> = { emptyList() },
     ): Flow<AgentEvent> = channelFlow {
+        // Same list for the whole run; a project added mid-run applies next time.
+        val guardProjects = { registeredProjects().map { com.androidharness.app.tools.AccessGuard.Project(it.name, it.roots) } }
         val loadedConfig = if (conversation.isChat) com.androidharness.app.config.HarnessConfig()
             else projectConfiguration ?: configuration(workspace)
         val projectConfig = if (pluginsApproved) loadedConfig
@@ -514,7 +525,12 @@ class AgentEngine(
             // SAF has no shell root and stays inside its picked tree.
             val execWorkspace =
                 if (sandboxOff && !workspace.isSaf && workspace.shellRoot != null) {
-                    UnboundedFileFs(workspace.shellRoot!!)
+                    val activeRoot = workspace.shellRoot!!
+                    // Full access lifts the workspace boundary, never the boundary around
+                    // this app's own state or the other projects the user registered.
+                    UnboundedFileFs(activeRoot) { path ->
+                        com.androidharness.app.tools.AccessGuard.denial(path, activeRoot, guardProjects())?.message
+                    }
                 } else {
                     workspace
                 }
@@ -997,7 +1013,10 @@ class AgentEngine(
         val searchConfiguration = (roundRegistry.get("web_search") as? com.androidharness.app.tools.WebSearchTool)?.configurationNote()
         val tools = if (!agentContextEnabled) emptyList() else roundRegistry.schemas(
             readOnlyOnly = mode == AgentMode.PLAN,
-            context = ToolContext(execWorkspace, sandboxOff, sessionId, configuration = projectConfig, skills = runContext.skills),
+            context = ToolContext(
+                execWorkspace, sandboxOff, sessionId, configuration = projectConfig, skills = runContext.skills,
+                projects = registeredProjects,
+            ),
         )
         val environment = if (agentContextEnabled)
             runtimeEnvironment(workspace, sessionId, mode, effectiveMode, tools, conversation.isChat) +
@@ -2713,7 +2732,7 @@ ${if (appSettings.subagentsEnabled) "- For broad exploration whose raw output wo
         sb.append("- For Android APK builds, load the android-build skill when available. General Linux readiness is not proof of a Java/D8/SDK installation; when the tools are missing, call android_sdk_install (one approval card) instead of installing packages one by one, and verify the actual compiler/build results.\n")
         if (fullAccess && !multiWorkspace && !workspace.isSaf && workspace !is com.androidharness.app.workspace.SshFs) {
             sb.append(
-                "- FULL ACCESS MODE is active: the workspace sandbox is lifted. File tools may read and write ANY path on the device (absolute paths work), the shell has no command denylist, and cwd may be any directory. The user chose this deliberately; no permission prompts will appear. Work outside the workspace only when the task requires it, and stay careful with system directories (/system, /data/system, /vendor): a mistake there can break the device.\n",
+                "- FULL ACCESS MODE is active: the workspace boundary is lifted. File tools may read and write paths anywhere on the device (absolute paths work) and cwd may be any directory. The user chose this deliberately; no permission prompts will appear. Four things still refuse: this app's own private data (keys, tokens, chats), the other registered projects, files that hold credentials (scp/sftp/curl of a key or .env), and the host-safety rules (root wipe, mkfs, dd onto a block device). Work outside the workspace only when the task requires it, and stay careful with system directories (/system, /data/system, /vendor): a mistake there can break the device.\n",
             )
         }
         sb.append("- After tool calls complete, either continue with more tool calls or give the user the actual outcome. Lead with the result, not process narration. Mention only meaningful progress.\n")

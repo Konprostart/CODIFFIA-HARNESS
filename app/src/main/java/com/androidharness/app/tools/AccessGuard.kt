@@ -130,21 +130,23 @@ object AccessGuard {
         projects: List<Project> = emptyList(),
     ): Denial? {
         if (rawPath.isBlank()) return null
+        // The rules are evaluated in this order on purpose: private app state first,
+        // then ownership, then the folder scope, so removing one of them cannot hide
+        // the others.
         val path = canonical(rawPath)
-        val active = activeRoot?.let { canonical(it.path) }
-        val insideActive = active != null && under(path, active)
 
         // Private app state is refused even when it is the folder the call runs in.
         if (isAppPrivate(path)) return Denial.AppPrivate(path)
 
-        // Work inside the project this call runs in is never refused for a sibling
-        // project: the user picked that folder and the guard is not here to narrow it.
-        if (insideActive) return null
-
-        val owner = projectOf(path, projects) ?: return null
-        val insideActiveProject = active != null && projectOf(active, projects)?.roots?.any { under(active, canonical(it)) } == true
-        if (insideActiveProject) return null
-        return Denial.OtherProject(path, owner.name)
+        val owner = projectOf(path, projects)
+        if (owner != null) {
+            // Work inside the project this call runs in is never refused for a sibling
+            // project: the user picked that folder and the guard is not here to narrow it.
+            val active = activeRoot?.let { canonical(it.path) }
+            val workingInside = active != null && projectOf(active, projects)?.name == owner.name
+            if (!workingInside) return Denial.OtherProject(path, owner.name)
+        }
+        return null
     }
 
     /** Root-level version of [denial] for a shell cwd: the cwd must be usable. */

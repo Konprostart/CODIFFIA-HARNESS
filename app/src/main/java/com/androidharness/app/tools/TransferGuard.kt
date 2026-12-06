@@ -220,10 +220,12 @@ object TransferGuard {
         // send is the user's call. A private key or a signing store is never the user's
         // call through a shell command, and a credentials folder decides for its contents.
         val consent = name in CONSENT_NAMES || name.startsWith(".env") || name.endsWith(".env") ||
-            extension == "env" || name.startsWith("id_")
+            extension == "env"
         if (consent) return Source(canonical, Kind.Consent)
         val why = when {
             name in SECRET_NAMES -> "a credential file"
+            // id_rsa, id_ed25519, id_ecdsa and any other id_* key the ssh client makes.
+            name.startsWith("id_") -> "a private key"
             extension in SECRET_EXTENSIONS -> "a private key or signing store"
             underSecretDir(canonical) -> "inside a credentials folder"
             else -> null

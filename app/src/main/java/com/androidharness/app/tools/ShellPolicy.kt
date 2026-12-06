@@ -367,7 +367,9 @@ object ShellPolicy {
             val sources = TransferGuard.localSources(sub)
             val denied = TransferGuard.sources(sub.joinToString(" "), cwd)
                 ?.firstOrNull { it.kind == TransferGuard.Kind.Secret }
-            if (denied != null) return TransferGuard.Decision.Denied(denied.path, "a protected secret").message
+            if (denied != null) {
+                return TransferGuard.Decision.Denied(denied.path, "a protected credential or signing store").message
+            }
         }
 
         return null

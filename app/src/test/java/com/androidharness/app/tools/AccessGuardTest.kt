@@ -35,21 +35,18 @@ class AccessGuardTest {
 
     @Test
     fun `private app data is refused in both package names`() {
-        // The rule runs on the real device path. A host JVM does not resolve Android's
-        // /data/user/N symlink, so a spelling that only exists there proves nothing.
-        val onDevice = java.io.File("/data/user/0").isDirectory
-        for (path in if (onDevice) listOf(
+        for (path in listOf(
             "/data/data/com.androidharness.app/files/linux/home",
             "/data/user/0/com.androidharness.app/files/regions.json",
             "/data/user/0/com.codiffia.harness/files/signing.p12",
             "/data/user/0/com.codiffia.harness.debug/files/databases/app.db",
-        ) else emptyList()) {
+            "/data/user_de/0/com.codiffia.harness/files/x",
+            "/data/data/com.codiffia.harness/files/token",
+            "/data/data/com.androidharness.app/files/regions.json",
+        )) {
             val denial = AccessGuard.denial(path)
             assertTrue("$path should be private", denial is AccessGuard.Denial.AppPrivate)
         }
-        // /data/data is a real directory on both the device and CI, so this half always runs.
-        assertTrue(AccessGuard.denial("/data/data/com.codiffia.harness/files/token") is AccessGuard.Denial.AppPrivate)
-        assertTrue(AccessGuard.denial("/data/data/com.androidharness.app/files/regions.json") is AccessGuard.Denial.AppPrivate)
     }
 
     @Test
@@ -73,10 +70,15 @@ class AccessGuardTest {
             AccessGuard.Project("One", listOf(one.path)),
             AccessGuard.Project("Two", listOf(two.path)),
         )
-        assertNull(AccessGuard.denial(File(two, "a.kt").path, one, projects))
-        val denial = AccessGuard.denial(File(one, "a.kt").path, two, projects)
-        assertTrue(denial is AccessGuard.Denial.OtherProject)
-        assertTrue(denial!!.message.contains("One"))
+        // Working in One: its own files are reachable, the other project's are not.
+        assertNull(AccessGuard.denial(File(one, "src.kt").path, one, projects))
+        val intoOther = AccessGuard.denial(File(two, "a.kt").path, one, projects)
+        assertTrue(intoOther is AccessGuard.Denial.OtherProject)
+        assertTrue(intoOther!!.message.contains("Two"))
+
+        // The same is true from the other side, and no active folder means no exception.
+        assertTrue(AccessGuard.denial(File(one, "a.kt").path, two, projects) is AccessGuard.Denial.OtherProject)
+        assertTrue(AccessGuard.denial(File(one, "a.kt").path, null, projects) is AccessGuard.Denial.OtherProject)
     }
 
     @Test

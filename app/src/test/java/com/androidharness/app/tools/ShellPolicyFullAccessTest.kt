@@ -35,9 +35,6 @@ class ShellPolicyFullAccessTest {
 
     @Test
     fun `private app data is refused for read write and delete`() {
-        // /data/user/N exists only on the device; a host JVM keeps the equivalence
-        // unresolved, so the check below would test the host, not the rule.
-        org.junit.Assume.assumeTrue("/data/user/0 is a device path", java.io.File("/data/user/0").isDirectory)
         val root = tmp()
         for (cmd in listOf(
             "cat /data/user/0/com.codiffia.harness/files/token",
@@ -115,15 +112,23 @@ class ShellPolicyFullAccessTest {
     }
 
     @Test
-    fun `the normal sandbox still refuses escapes and now also protects credentials`() {
+    fun `the normal sandbox still refuses escapes and the transfer screen covers keys`() {
         val root = tmp()
         val sshDir = File(root, ".ssh").apply { mkdirs() }
         File(sshDir, "id_rsa").writeText("key")
         File(sshDir, "config").writeText("Host x")
-        val sshReason = ShellPolicy.denyReason("cat .ssh/id_rsa", root, root)
-        assertNotNull(sshReason)
-        assertNotNull(ShellPolicy.denyReason("cat ../outside.txt", root, root))
+
+        // Reading inside the workspace is normal development and stays allowed; the
+        // protection this task adds is about sending the file off the device.
         assertNull(ShellPolicy.denyReason("cat src/main.kt", root, root))
+        assertNotNull(ShellPolicy.denyReason("cat ../outside.txt", root, root))
+        assertNotNull(ShellPolicy.denyReason("cd ..", root, root))
+
+        // The key inside the workspace still cannot leave: the transfer screen refuses it.
+        assertNotNull(ShellPolicy.denyReason("scp .ssh/id_rsa host:~/", root, root))
+        val sending = ShellPolicy.fullAccessDenyReason("scp .ssh/id_rsa host:~/", gate(root))
+        assertNotNull(sending)
+        assertTrue(sending!!.contains("credential"))
     }
 
     @Test

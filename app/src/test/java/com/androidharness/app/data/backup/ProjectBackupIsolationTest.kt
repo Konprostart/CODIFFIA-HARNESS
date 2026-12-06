@@ -18,8 +18,12 @@ class ProjectBackupIsolationTest {
         val outer = File(base, "outer").apply { mkdirs() }
         val inner = File(outer, "inner").apply { mkdirs() }
         val file = File(inner, "src.kt").apply { writeText("x") }
+        // A nested project root is excluded, and so is any root that contains the file.
         assertTrue(ProjectBackupPaths.insideOtherProject(file, listOf(inner.canonicalPath)))
-        assertFalse(ProjectBackupPaths.insideOtherProject(file, listOf(outer.canonicalPath)))
+        assertTrue(ProjectBackupPaths.insideOtherProject(file, listOf(outer.canonicalPath)))
+        // A sibling whose name merely starts with the same letters is a different folder.
+        val sibling = File(base, "outer-notes").apply { mkdirs() }
+        assertFalse(ProjectBackupPaths.insideOtherProject(file, listOf(sibling.canonicalPath)))
         assertFalse(ProjectBackupPaths.insideOtherProject(file, emptyList()))
     }
 

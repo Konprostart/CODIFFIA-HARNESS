@@ -20,9 +20,6 @@ import java.io.File
  */
 object AccessGuard {
 
-    /** The folders of this app's own package. */
-    private val APP_FILES = listOf("/data/data", "/data/user/0", "/data/user_de/0")
-
     /** Credential stores that are never readable by a tool, in any mode. */
     val SECRET_DIRS = listOf(".ssh", ".gnupg", ".aws", ".config/gh", ".config/gcloud")
 
@@ -77,13 +74,22 @@ object AccessGuard {
         return child == base || child.startsWith("$base/")
     }
 
-    /** True when [canonicalPath] is this app's own package data. */
+    /**
+     * True when [canonicalPath] is this app's own package data.
+     *
+     * Android writes the same app as `/data/data/<pkg>` and `/data/user/<n>/<pkg>`
+     * (`/data/user_de/<n>/<pkg>` for device-encrypted storage). The package is the
+     * third segment in the first form and the fourth in the others, so reading a
+     * fixed index would silently miss a whole spelling.
+     */
     fun isAppPrivate(canonicalPath: String): Boolean {
         val segments = canonicalPath.trim('/').split('/')
-        if (segments.size < 4) return false
-        val root = "/${segments[0]}/${segments[1]}"
-        if (root !in APP_FILES) return false
-        val pkg = segments[2]
+        if (segments.size < 4 || segments[0] != "data") return false
+        val pkg = when (segments[1]) {
+            "data" -> segments.getOrNull(2)
+            "user", "user_de" -> segments.getOrNull(3)
+            else -> null
+        } ?: return false
         // Debug builds share the release user id and carry a .debug suffix.
         return pkg.startsWith("com.androidharness.app") || pkg.startsWith("com.codiffia.harness")
     }

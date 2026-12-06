@@ -35,15 +35,21 @@ class AccessGuardTest {
 
     @Test
     fun `private app data is refused in both package names`() {
-        for (path in listOf(
+        // The rule runs on the real device path. A host JVM does not resolve Android's
+        // /data/user/N symlink, so a spelling that only exists there proves nothing.
+        val onDevice = java.io.File("/data/user/0").isDirectory
+        for (path in if (onDevice) listOf(
             "/data/data/com.androidharness.app/files/linux/home",
             "/data/user/0/com.androidharness.app/files/regions.json",
             "/data/user/0/com.codiffia.harness/files/signing.p12",
             "/data/user/0/com.codiffia.harness.debug/files/databases/app.db",
-        )) {
+        ) else emptyList()) {
             val denial = AccessGuard.denial(path)
             assertTrue("$path should be private", denial is AccessGuard.Denial.AppPrivate)
         }
+        // /data/data is a real directory on both the device and CI, so this half always runs.
+        assertTrue(AccessGuard.denial("/data/data/com.codiffia.harness/files/token") is AccessGuard.Denial.AppPrivate)
+        assertTrue(AccessGuard.denial("/data/data/com.androidharness.app/files/regions.json") is AccessGuard.Denial.AppPrivate)
     }
 
     @Test

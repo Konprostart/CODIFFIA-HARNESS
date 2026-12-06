@@ -141,23 +141,33 @@ object AccessGuard {
         projects: List<Project> = emptyList(),
     ): Denial? {
         if (rawPath.isBlank()) return null
-        // The rules are evaluated in this order on purpose: private app state first,
-        // then ownership, then the folder scope, so removing one of them cannot hide
-        // the others.
         val path = canonical(rawPath)
+        val active = activeRoot?.let { canonical(it.path) }
 
-        // Private app state is refused even when it is the folder the call runs in.
+        // Rule 1: this app's own private state, even when it is the folder the call runs in.
         if (isAppPrivate(path)) return Denial.AppPrivate(path)
 
+        // Rule 2: a folder owned by another registered project. The exception is the
+        // project this call works in: its own files stay reachable from inside it.
         val owner = projectOf(path, projects)
-        if (owner != null) {
-            // Work inside the project this call runs in is never refused for a sibling
-            // project: the user picked that folder and the guard is not here to narrow it.
-            val active = activeRoot?.let { canonical(it.path) }
-            val workingInside = active != null && projectOf(active, projects)?.name == owner.name
-            if (!workingInside) return Denial.OtherProject(path, owner.name)
+        if (owner != null && !worksIn(active, owner, projects)) {
+            return Denial.OtherProject(path, owner.name)
         }
+
+        // Rule 3: nothing else is refused. Full access keeps the rest of the device open.
         return null
+    }
+
+    /**
+     * True when the call runs inside [owner]: [active] is the folder it runs in, so
+     * the owner is the project whose root contains it (or is it), spelling aside.
+     */
+    private fun worksIn(active: String?, owner: Project, projects: List<Project>): Boolean {
+        if (active == null) return false
+        if (owner.roots.any { under(active, canonical(it)) }) return true
+        // The folder itself may be a project root, described with another spelling.
+        val activeOwner = projectOf(active, projects)
+        return activeOwner != null && activeOwner.name == owner.name
     }
 
     /** Root-level version of [denial] for a shell cwd: the cwd must be usable. */

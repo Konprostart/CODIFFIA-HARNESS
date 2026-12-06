@@ -35,6 +35,9 @@ class ShellPolicyFullAccessTest {
 
     @Test
     fun `private app data is refused for read write and delete`() {
+        // /data/user/N exists only on the device; a host JVM keeps the equivalence
+        // unresolved, so the check below would test the host, not the rule.
+        org.junit.Assume.assumeTrue("/data/user/0 is a device path", java.io.File("/data/user/0").isDirectory)
         val root = tmp()
         for (cmd in listOf(
             "cat /data/user/0/com.codiffia.harness/files/token",
@@ -51,7 +54,7 @@ class ShellPolicyFullAccessTest {
     fun `a command substitution cannot smuggle a private path`() {
         val root = tmp()
         val reason = ShellPolicy.fullAccessDenyReason(
-            "cat \$(echo /data/user/0/com.codiffia.harness/files/keys)",
+            "cat \$(echo /data/data/com.codiffia.harness/files/keys)",
             gate(root),
         )
         assertNotNull(reason)
@@ -61,8 +64,8 @@ class ShellPolicyFullAccessTest {
     fun `a variable holding a private path is caught before it runs`() {
         val root = tmp()
         for (cmd in listOf(
-            "P=/data/user/0/com.codiffia.harness/files; cat \$P/token",
-            "cat \$P/x; P=/data/user/0/com.codiffia.harness/files",
+            "K=/data/data/com.codiffia.harness/files; cat \$K/token",
+            "cat \$K/x; K=/data/data/com.codiffia.harness/files",
         )) {
             assertNotNull(cmd, ShellPolicy.fullAccessDenyReason(cmd, gate(root)))
         }
@@ -115,6 +118,8 @@ class ShellPolicyFullAccessTest {
     fun `the normal sandbox still refuses escapes and now also protects credentials`() {
         val root = tmp()
         File(root, ".ssh").apply { mkdirs() }
+        File(root, ".ssh", "id_rsa").writeText("key")
+        File(root, ".ssh", "config").writeText("Host x")
         val sshReason = ShellPolicy.denyReason("cat .ssh/id_rsa", root, root)
         assertNotNull(sshReason)
         assertNotNull(ShellPolicy.denyReason("cat ../outside.txt", root, root))

@@ -9,6 +9,9 @@ import java.util.UUID
 /** A new id for a profile that has never been saved. */
 internal fun newGitRemoteId(): String = UUID.randomUUID().toString()
 
+/** The same id rule, reachable from the tool layer without depending on the form. */
+fun newGitServerId(): String = newGitRemoteId()
+
 /**
  * What the Git server dialog edits, and the checks that decide whether it may be
  * saved.

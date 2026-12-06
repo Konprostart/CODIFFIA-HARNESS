@@ -499,6 +499,14 @@ class AppContainer(val appContext: Context) {
             com.androidharness.app.tools.GitHubFileTool(fetchClient) { github.accessToken() }) +
             // Resolved on each call: the manager is declared below.
             com.androidharness.app.tools.ReminderTools.all({ reminders }, { clockAlarms }),
+        // Registered Git servers, read from the encrypted store on every call.
+        gitProviders = object : com.androidharness.app.tools.GitProviderHost {
+            override fun servers() = keys.gitRemoteProfiles()
+            override fun token(id: String) = keys.gitRemoteToken(id)
+            override suspend fun resolve(server: String) =
+                com.androidharness.app.tools.resolveGitServer(keys.gitRemoteProfiles(), server)
+        },
+        httpClient = fetchClient,
         remindersEnabled = { settings.settings.first().chatRemindersEnabled },
         imageText = imageText,
         imageTextEnabled = { settings.settings.first().readImageText },

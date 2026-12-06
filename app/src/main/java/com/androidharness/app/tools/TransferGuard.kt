@@ -281,7 +281,7 @@ object TransferGuard {
         if (values.isEmpty()) return command
         var expanded = command
         for ((name, value) in values.entries.sortedByDescending { it.key.length }) {
-            expanded = expanded.replace('$' + '{' + name + '}', value).replace('$' + name, value)
+            expanded = expanded.replace("${'$'}{$name}", value).replace("${'$'}$name", value)
         }
         return expanded
     }

@@ -31,9 +31,9 @@ object AccessGuard {
         abstract val message: String
 
         /** This app's private state: signing material, keys, tokens, chats, databases. */
-        data class AppPrivate(val path: String) : Denial() {
+        data class AppPrivate(val path: String, val why: String = "") : Denial() {
             override val message =
-                "Blocked: $path is private app data (signing keys, tokens and chat history). " +
+                "Blocked: $path is private app data [$why] (signing keys, tokens and chat history). " +
                     "Full access covers the device, never this app's own credentials."
         }
 
@@ -136,7 +136,7 @@ object AccessGuard {
         val path = canonical(rawPath)
 
         // Private app state is refused even when it is the folder the call runs in.
-        if (isAppPrivate(path)) return Denial.AppPrivate(path)
+        if (isAppPrivate(path)) return Denial.AppPrivate(path, "private")
 
         val owner = projectOf(path, projects)
         if (owner != null) {

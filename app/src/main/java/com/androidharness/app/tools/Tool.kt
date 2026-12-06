@@ -122,8 +122,6 @@ class ToolRegistry(private val tools: List<Tool>) {
             githubToken: (suspend () -> String?)? = null,
             /** Registered Git servers (Settings → Git servers) for the provider API tools. */
             gitProviders: GitProviderHost? = null,
-            /** Shared client for those tools; the container's own, never a second one. */
-            httpClient: OkHttpClient? = null,
             apkVersion: (suspend (java.io.File) -> Pair<String, Long>?)? = null,
             projectBackup: com.androidharness.app.data.backup.ProjectBackupManager? = null,
             projects: (suspend () -> List<com.androidharness.app.data.db.ProjectEntity>)? = null,
@@ -211,7 +209,7 @@ class ToolRegistry(private val tools: List<Tool>) {
             if (pullRequests != null) baseTools += GitHubCreatePullRequestTool(pullRequests, sessionMessages)
             // Provider tools for the servers registered in Settings: GitHub, Gitea, GitLab.
             // Custom servers have no API, so these refuse them and git tools do the work.
-            if (gitProviders != null && httpClient != null) {
+            if (gitProviders != null) {
                 val api = com.androidharness.app.git.GitProviderApi(httpClient)
                 baseTools += GitListRepositoriesTool(gitProviders, api)
                 baseTools += GitCreatePullRequestTool(gitProviders, api)

@@ -506,7 +506,6 @@ class AppContainer(val appContext: Context) {
             override suspend fun resolve(server: String) =
                 com.androidharness.app.tools.resolveGitServer(keys.gitRemoteProfiles(), server)
         },
-        httpClient = fetchClient,
         remindersEnabled = { settings.settings.first().chatRemindersEnabled },
         imageText = imageText,
         imageTextEnabled = { settings.settings.first().readImageText },

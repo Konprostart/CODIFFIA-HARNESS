@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -155,7 +158,7 @@ internal fun GitRemoteServersSection(container: AppContainer) {
                 runCatching {
                     val useToken = form.token.takeIf { it.isNotBlank() }
                         ?: container.keys.gitRemoteToken(saved.id)
-                    val api = GitProviderApi(container.fetchClient)
+                    val api = GitProviderApi(container.httpClient)
                     when {
                         !api.supports(saved) -> "This server has no API to check against. Clone still works over git."
                         useToken.isNullOrBlank() -> "Add a token first."
@@ -261,8 +264,7 @@ private fun GitRemoteDialog(
                         trailingIcon = {
                             IconButton(onClick = { showToken = !showToken }) {
                                 Icon(
-                                    if (showToken) androidx.compose.material.icons.Icons.Rounded.VisibilityOff
-                                    else androidx.compose.material.icons.Icons.Rounded.Visibility,
+                                    if (showToken) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
                                     contentDescription = null,
                                 )
                             }

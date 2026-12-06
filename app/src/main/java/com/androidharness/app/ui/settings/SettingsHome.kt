@@ -282,6 +282,7 @@ internal fun settingsIcon(page: SettingsPage): ImageVector = when (page) {
     SettingsPage.MEMORY -> Icons.Rounded.Memory
     SettingsPage.CODING -> Icons.Rounded.Code
     SettingsPage.NINE_ROUTER -> Icons.Rounded.AccountTree
+    SettingsPage.GIT_SERVERS -> Icons.Rounded.Storage
     SettingsPage.CONNECTED_ACCOUNTS -> Icons.Rounded.AccountCircle
     SettingsPage.MODELS -> ProviderGlyph
     SettingsPage.SUBAGENT -> Icons.Rounded.AccountTree

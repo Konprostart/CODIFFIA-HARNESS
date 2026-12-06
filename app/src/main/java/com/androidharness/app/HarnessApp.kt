@@ -242,6 +242,9 @@ class AppContainer(val appContext: Context) {
     val todoStore = TodoStore()
     val repoMap = com.androidharness.app.repomap.RepoMapCache()
     private val fetchClient = OkHttpClient()
+
+    /** The same client the tools use, for settings screens that talk to a provider API. */
+    val httpClient: OkHttpClient get() = fetchClient
     val linuxEnv =
         com.androidharness.app.data.env.LinuxEnvironmentManager(
             appContext,

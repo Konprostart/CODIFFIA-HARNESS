@@ -58,7 +58,7 @@ class ShellBackgroundTool(
                         rawCommand,
                         ShellPolicy.Gate(
                             workspaceRoot = cwd,
-                            projects = ctx.projects.map { com.androidharness.app.tools.AccessGuard.Project(it.name, it.roots) },
+                            projects = ctx.projects().map { com.androidharness.app.tools.AccessGuard.Project(it.name, it.roots) },
                             secretDecisions = ctx.secretDecisions,
                         ),
                     )

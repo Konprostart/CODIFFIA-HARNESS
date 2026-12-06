@@ -66,7 +66,7 @@ class ShellTool(
                         rawCommand,
                         ShellPolicy.Gate(
                             workspaceRoot = root,
-                            projects = ctx.projects.map { com.androidharness.app.tools.AccessGuard.Project(it.name, it.roots) },
+                            projects = ctx.projects().map { com.androidharness.app.tools.AccessGuard.Project(it.name, it.roots) },
                             secretDecisions = ctx.secretDecisions,
                         ),
                     )

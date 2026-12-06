@@ -60,11 +60,12 @@ class ShellPolicyFullAccessTest {
     @Test
     fun `a variable holding a private path is caught before it runs`() {
         val root = tmp()
-        val reason = ShellPolicy.fullAccessDenyReason(
+        for (cmd in listOf(
             "P=/data/user/0/com.codiffia.harness/files; cat \$P/token",
-            gate(root),
-        )
-        assertNotNull(reason)
+            "cat \$P/x; P=/data/user/0/com.codiffia.harness/files",
+        )) {
+            assertNotNull(cmd, ShellPolicy.fullAccessDenyReason(cmd, gate(root)))
+        }
     }
 
     @Test

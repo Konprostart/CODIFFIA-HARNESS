@@ -206,10 +206,10 @@ object TransferGuard {
             underSecretDir(canonical) -> "inside a credentials folder"
             else -> null
         }
-        if (why != null) return Source(canonical, Secret)
+        if (why != null) return Source(canonical, Kind.Secret)
         val consent = name in CONSENT_NAMES || name.startsWith(".env.") || name.endsWith(".env") ||
             name.startsWith("id_") || extension == "env" || name.startsWith(".env")
-        return Source(canonical, if (consent) Consent else Ordinary)
+        return Source(canonical, if (consent) Kind.Consent else Kind.Ordinary)
     }
 
     enum class Kind { Ordinary, Consent, Secret }

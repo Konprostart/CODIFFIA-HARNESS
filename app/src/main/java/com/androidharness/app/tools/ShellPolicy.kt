@@ -61,6 +61,7 @@ object ShellPolicy {
         for (sub in extractSubshells(cmd)) candidates += sub
         for ((_, value) in extractVariableAssignments(cmd)) candidates += value.trim('\'', '"', ' ')
         candidates += extractTokens(cmd).map { it.trim('\'', '"', '`') }
+        candidates += absolutePaths(expandVariables(cmd, activeRoot, activeRoot))
         for (token in candidates) {
             for (path in absolutePaths(token)) {
                 AccessGuard.denial(path, activeRoot, projects)?.let { return it.message }
@@ -185,21 +186,23 @@ object ShellPolicy {
     }
 
     /**
-     * `ln -s` is only safe when the link target, once resolved, stays where the
-     * command is allowed to point. A link to private app data or to another project
-     * would hand that tree back under a harmless name.
+     * `ln -s` is only safe when the link target, once resolved, stays in a folder
+     * the command could already reach, and is not private app data or another
+     * project. Out-of-workspace targets are still decided by the sandbox below, so
+     * the skill and scratch carve-outs keep working; the link text is not a path
+     * anything gets written to, which is why only the target is judged here.
      */
     private fun symlinkTargetReason(tokens: List<String>, workspaceRoot: File?, cwd: File?): String? {
         val args = tokens.drop(1).filter { !it.startsWith("-") }
         if (args.isEmpty()) return null
+        if (isScratchOnlySymlink(tokens)) return null
         val targets = if (args.size >= 2) args.dropLast(1) else args
         for (target in targets) {
-            val resolved = resolveRelative(target.trim('\'', '"', '`'), workspaceRoot, cwd) ?: continue
-            AccessGuard.denial(resolved, workspaceRoot)?.let { return it.message }
-            if (workspaceRoot != null) {
-                val rootPath = runCatching { workspaceRoot.canonicalPath }.getOrNull() ?: continue
-                if (!AccessGuard.under(resolved, rootPath)) {
-                    return "Blocked: symlink target is outside the workspace sandbox: $target (symlink not supported/allowed)"
+            val raw = target.trim('\'', '"', '`')
+            AccessGuard.denial(raw)?.let { return it.message }
+            AccessGuard.SECRET_DIRS.forEach { dir ->
+                if (raw.contains("/$dir") || raw.startsWith("$dir/")) {
+                    return AccessGuard.Denial.SecretDirectory(AccessGuard.canonical(raw)).message
                 }
             }
         }

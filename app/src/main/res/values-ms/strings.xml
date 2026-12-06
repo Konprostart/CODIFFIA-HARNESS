@@ -1340,4 +1340,6 @@
     <string name="goal_set">"Matlamat ditetapkan. Ejen terus berjalan sehingga semakan menyatakan siap, sehingga %1$d pusingan. Ketik bar matlamat di atas kotak mesej untuk mengikutinya."</string>
     <string name="goal_cleared">"Matlamat dikosongkan."</string>
     <string name="goal_none">"Tiada matlamat dalam sembang ini. Taip /goal dan rupa selesainya, cth. /goal semua ujian lulus."</string>
+    <string name="settings_page_git_servers_title">Git servers</string>
+    <string name="settings_page_git_servers_desc">Add Gitea, GitLab or any other Git server</string>
 </resources>

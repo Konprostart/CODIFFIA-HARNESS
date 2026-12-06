@@ -1353,4 +1353,6 @@
     <string name="goal_set">"Objetivo fijado. El agente sigue hasta que una comprobación diga que está hecho, hasta %1$d turnos. Toca la barra del objetivo sobre el cuadro de mensaje para seguirlo."</string>
     <string name="goal_cleared">"Objetivo eliminado."</string>
     <string name="goal_none">"No hay objetivo en este chat. Escribe /goal y cómo se ve terminado, p. ej. /goal que pasen todas las pruebas."</string>
+    <string name="settings_page_git_servers_title">Servidores Git</string>
+    <string name="settings_page_git_servers_desc">Añade Gitea, GitLab o cualquier otro servidor Git</string>
 </resources>

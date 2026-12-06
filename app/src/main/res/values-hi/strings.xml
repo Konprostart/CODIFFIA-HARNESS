@@ -1353,4 +1353,6 @@
     <string name="goal_set">"लक्ष्य सेट हो गया। एजेंट तब तक चलता रहेगा जब तक कोई जाँच न कहे कि यह पूरा हो गया, अधिकतम %1$d बारियाँ। इसे ट्रैक करने के लिए संदेश बॉक्स के ऊपर लक्ष्य पट्टी दबाएँ।"</string>
     <string name="goal_cleared">"लक्ष्य हटा दिया गया।"</string>
     <string name="goal_none">"इस चैट में कोई लक्ष्य नहीं है। /goal और पूरा होने का मतलब लिखें, जैसे /goal सभी टेस्ट पास हों।"</string>
+    <string name="settings_page_git_servers_title">Git सर्वर</string>
+    <string name="settings_page_git_servers_desc">Gitea, GitLab या कोई अन्य Git सर्वर जोड़ें</string>
 </resources>

@@ -1379,4 +1379,6 @@
     <string name="goal_set">"Цель задана. Агент продолжает, пока проверка не скажет, что всё сделано, до %1$d ходов. Нажмите полосу цели над полем сообщения, чтобы следить за ней."</string>
     <string name="goal_cleared">"Цель удалена."</string>
     <string name="goal_none">"В этом чате нет цели. Введите /goal и что значит «готово», например /goal все тесты проходят."</string>
+    <string name="settings_page_git_servers_title">Серверы Git</string>
+    <string name="settings_page_git_servers_desc">Добавьте Gitea, GitLab или любой другой Git-сервер</string>
 </resources>

@@ -90,6 +90,9 @@ object AccessGuard {
 
     /** True for a credentials folder itself and for anything inside it. */
     fun isSecretDirectory(canonicalPath: String): Boolean {
+        // The app's own private folders are already refused as a whole; this rule is for
+        // the user's Linux home, where the shell and the ssh client keep their keys.
+        if (isAppPrivate(canonicalPath)) return true
         if (homeMarkers.none { under(canonicalPath, it) }) return false
         val segments = canonicalPath.trim('/').split('/')
         return SECRET_DIRS.any { dir ->
@@ -129,17 +132,18 @@ object AccessGuard {
         if (rawPath.isBlank()) return null
         val path = canonical(rawPath)
         val active = activeRoot?.let { canonical(it.path) }
-        if (active != null && under(path, active)) return null
+        val insideActive = active != null && under(path, active)
 
+        // Private app state is refused even when it is the folder the call runs in.
         if (isAppPrivate(path)) return Denial.AppPrivate(path)
 
         // Work inside the project this call runs in is never refused for a sibling
         // project: the user picked that folder and the guard is not here to narrow it.
-        if (active != null && projectOf(active, projects)?.let { owner -> owner.roots.any { under(active, canonical(it)) } } == true) {
-            return null
-        }
+        if (insideActive) return null
 
         val owner = projectOf(path, projects) ?: return null
+        val insideActiveProject = active != null && projectOf(active, projects)?.roots?.any { under(active, canonical(it)) } == true
+        if (insideActiveProject) return null
         return Denial.OtherProject(path, owner.name)
     }
 
@@ -180,9 +184,10 @@ object AccessGuard {
      */
     fun forTool(ctx: com.androidharness.app.tools.ToolContext, rawPath: String, canonical: String): Denial? {
         if (ctx.workspace.isSaf) return null
-        val root = ctx.workspace.shellRoot
-        val projects = ctx.projects().map { Project(it.name, it.roots) }
-        val insideActive = root != null && under(canonical, canonical(root.path))
-        return denial(rawPath, activeRoot = if (insideActive) root else null, projects = projects)
+        return denial(rawPath, activeRoot = ctx.workspace.shellRoot, projects = projects(ctx.projects()))
     }
+
+    /** Registers [roots] as project entries, keeping the ownership list the guard reads. */
+    fun projects(roots: List<com.androidharness.app.tools.ProjectRoots>): List<Project> =
+        roots.map { Project(it.name, it.roots) }
 }

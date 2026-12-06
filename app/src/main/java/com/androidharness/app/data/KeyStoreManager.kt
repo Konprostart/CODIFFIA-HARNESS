@@ -289,6 +289,73 @@ class KeyStoreManager(context: Context) {
         check(editor.commit()) { "Could not securely save Telegram setup." }
     }
 
+    // --- Git remotes: profiles are not secret, their credentials are separate keys ---
+
+    /** Saved Git servers. A profile carries no token and no key. */
+    fun gitRemoteProfiles(): List<com.androidharness.app.data.env.GitRemoteProfile> =
+        com.androidharness.app.data.env.GitRemoteProfiles.decode(prefs.getString("git_remotes", null))
+
+    @Synchronized
+    fun putGitRemoteProfiles(profiles: List<com.androidharness.app.data.env.GitRemoteProfile>) {
+        val body = com.androidharness.app.data.env.GitRemoteProfiles.encode(profiles)
+        check(prefs.edit().putString("git_remotes", body).commit()) { "Could not save the Git server list." }
+    }
+
+    /** The token for one saved server, or null. Never shared between servers. */
+    fun gitRemoteToken(id: String): String? = prefs.getString("git_remote_token:$id", null)?.takeIf { it.isNotBlank() }
+
+    @Synchronized
+    fun putGitRemoteToken(id: String, token: String?) {
+        val editor = prefs.edit()
+        if (token.isNullOrBlank()) editor.remove("git_remote_token:$id") else editor.putString("git_remote_token:$id", token.trim())
+        check(editor.commit()) { "Could not save the token for this Git server." }
+    }
+
+    /** The OpenSSH private key for one saved server, or null. */
+    fun gitRemoteKey(id: String): String? = prefs.getString("git_remote_key:$id", null)?.takeIf { it.isNotBlank() }
+
+    @Synchronized
+    fun putGitRemoteKey(id: String, key: String?) {
+        val editor = prefs.edit()
+        if (key.isNullOrBlank()) editor.remove("git_remote_key:$id") else editor.putString("git_remote_key:$id", key.trim() + "\n")
+        check(editor.commit()) { "Could not save the SSH key for this Git server." }
+    }
+
+    /** The host key lines the user checked for one server. */
+    fun gitRemoteKnownHosts(id: String): String? = prefs.getString("git_remote_known_hosts:$id", null)?.takeIf { it.isNotBlank() }
+
+    @Synchronized
+    fun putGitRemoteKnownHosts(id: String, lines: String?) {
+        val editor = prefs.edit()
+        if (lines.isNullOrBlank()) editor.remove("git_remote_known_hosts:$id") else editor.putString("git_remote_known_hosts:$id", lines.trim())
+        check(editor.commit()) { "Could not save the host key for this Git server." }
+    }
+
+    /** Removes a server and every credential filed under it. */
+    @Synchronized
+    fun removeGitRemote(id: String) {
+        val remaining = gitRemoteProfiles().filterNot { it.id == id }
+        check(
+            prefs.edit()
+                .putString("git_remotes", com.androidharness.app.data.env.GitRemoteProfiles.encode(remaining))
+                .remove("git_remote_token:$id")
+                .remove("git_remote_key:$id")
+                .remove("git_remote_known_hosts:$id")
+                .commit(),
+        ) { "Could not remove this Git server." }
+    }
+
+    /** Profiles joined with their own credentials, for the provisioner. */
+    fun gitRemoteAuth(): List<com.androidharness.app.data.env.GitRemoteProfiles.GitRemoteAuth> =
+        gitRemoteProfiles().map { profile ->
+            com.androidharness.app.data.env.GitRemoteProfiles.GitRemoteAuth(
+                profile = profile,
+                token = gitRemoteToken(profile.id),
+                privateKey = gitRemoteKey(profile.id),
+                knownHosts = gitRemoteKnownHosts(profile.id),
+            )
+        }
+
     private object McpServerNameSanitizer {
         fun sanitize(raw: String): String =
             raw.trim().lowercase().replace(Regex("[^a-z0-9_]+"), "_")

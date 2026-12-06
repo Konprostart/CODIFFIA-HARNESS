@@ -243,7 +243,11 @@ class AppContainer(val appContext: Context) {
     val repoMap = com.androidharness.app.repomap.RepoMapCache()
     private val fetchClient = OkHttpClient()
     val linuxEnv =
-        com.androidharness.app.data.env.LinuxEnvironmentManager(appContext) { keys.githubToken() }
+        com.androidharness.app.data.env.LinuxEnvironmentManager(
+            appContext,
+            githubTokenProvider = { keys.githubToken() },
+            gitRemotesProvider = { keys.gitRemoteAuth() },
+        )
     val wirelessAdb = com.androidharness.app.data.env.adb.WirelessAdbManager(appContext)
     val shizuku = com.androidharness.app.data.env.ShizukuManager(appContext, wireless = wirelessAdb)
     val dhizuku = com.androidharness.app.data.env.DhizukuManager(appContext)

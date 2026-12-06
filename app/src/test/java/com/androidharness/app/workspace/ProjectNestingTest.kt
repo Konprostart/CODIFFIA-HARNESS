@@ -3,6 +3,7 @@ package com.androidharness.app.workspace
 import com.androidharness.app.data.db.ProjectEntity
 import com.androidharness.app.tools.guardTmp
 import java.io.File
+import java.nio.file.Files
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test

@@ -56,9 +56,24 @@ class ShellTool(
                 if (remote != null) File(remote.commandPath(args["cwd"]?.jsonPrimitive?.content ?: "."))
                 else resolveShellWorkingDirectory(args["cwd"]?.jsonPrimitive?.content, root, ctx.sandboxOff)
 
-            // Full access skips the denylist re-check; the engine already
-            // gated this call against the same policy.
-            val deny = if (ctx.sandboxOff) null else ShellPolicy.denyReason(rawCommand, root, cwd, ctx.skills?.folders().orEmpty())
+            // Full access lifts the workspace boundary, not the host-safety rules,
+            // the transfer screen or the guard around private state and other
+            // projects. Both modes reach a decision here; the full-access one just
+            // starts from a wider scope.
+            val deny =
+                if (ctx.sandboxOff) {
+                    ShellPolicy.fullAccessDenyReason(
+                        rawCommand,
+                        ShellPolicy.Gate(
+                            workspaceRoot = root,
+                            projects = ctx.projects().map { com.androidharness.app.tools.AccessGuard.Project(it.name, it.roots) },
+                            secretDecisions = ctx.secretDecisions,
+                        ),
+                    )
+                } else {
+                    ShellPolicy.denyReason(rawCommand, root, cwd, ctx.skills?.folders().orEmpty())
+                        ?: ctx.secretDecisions(rawCommand)?.message
+                }
             if (deny != null) {
                 return@withContext ToolResult(false, deny)
             }
@@ -138,6 +153,10 @@ internal fun resolveShellWorkingDirectory(raw: String?, root: File, sandboxOff: 
     val canonical = (if (path.startsWith('/')) File(path) else File(root, path)).canonicalFile
     if (!sandboxOff && !canonical.toPath().startsWith(root.canonicalFile.toPath())) {
         throw ToolFailure("cwd is outside the workspace and was blocked: $path")
+    }
+    // Full access widens cwd, it does not hand over private app state or another project.
+    if (sandboxOff) {
+        com.androidharness.app.tools.AccessGuard.denial(canonical.path, root)?.let { throw ToolFailure(it.message) }
     }
     if (!canonical.exists()) throw ToolFailure("cwd does not exist: $path")
     if (!canonical.isDirectory) throw ToolFailure("cwd is not a directory: $path")

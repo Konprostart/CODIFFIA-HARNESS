@@ -36,7 +36,10 @@ class ShellBackgroundTool(
             val remote = ctx.workspace as? com.androidharness.app.workspace.SshFs
             validateShellAccess(args["access"]?.jsonPrimitive?.content, remote != null)
             if (remote != null) {
-                val deny = if (ctx.sandboxOff) null else ShellPolicy.denyReason(rawCommand, java.io.File(remote.root), java.io.File(remote.root))
+                val deny =
+                    if (ctx.sandboxOff) ShellPolicy.fullAccessDenyReason(rawCommand, ShellPolicy.Gate(secretDecisions = ctx.secretDecisions))
+                    else ShellPolicy.denyReason(rawCommand, java.io.File(remote.root), java.io.File(remote.root))
+                        ?: ctx.secretDecisions(rawCommand)?.message
                 if (deny != null) return@withContext ToolResult(false, deny)
                 return@withContext com.androidharness.app.workspace.SshJobs.start(remote, rawCommand)
             }
@@ -46,9 +49,23 @@ class ShellBackgroundTool(
                         "start here. Switch to a device folder or the app workspace.",
                 )
 
-            // Full access skips the denylist re-check; the engine already
-            // gated this call against the same policy.
-            val deny = if (ctx.sandboxOff) null else ShellPolicy.denyReason(rawCommand, cwd, cwd, ctx.skills?.folders().orEmpty())
+            // Full access lifts the workspace boundary only. Background processes
+            // get the same screen as foreground ones: host-safety rules, the
+            // transfer screen and the guard around private state and other projects.
+            val deny =
+                if (ctx.sandboxOff) {
+                    ShellPolicy.fullAccessDenyReason(
+                        rawCommand,
+                        ShellPolicy.Gate(
+                            workspaceRoot = cwd,
+                            projects = ctx.projects().map { com.androidharness.app.tools.AccessGuard.Project(it.name, it.roots) },
+                            secretDecisions = ctx.secretDecisions,
+                        ),
+                    )
+                } else {
+                    ShellPolicy.denyReason(rawCommand, cwd, cwd, ctx.skills?.folders().orEmpty())
+                        ?: ctx.secretDecisions(rawCommand)?.message
+                }
             if (deny != null) {
                 return@withContext ToolResult(false, deny)
             }

@@ -17,6 +17,82 @@ object ShellPolicy {
     fun denyReason(command: String, workspaceRoot: File? = null, cwd: File? = null, skillFolders: Collection<File> = emptyList()): String? =
         deny(command, workspaceRoot, cwd, SkillFolders(skillFolders))
 
+    /** Answers for one tool call: does this command reach a file the user may not send, in either mode. */
+    class Gate(
+        val workspaceRoot: File? = null,
+        val projects: List<AccessGuard.Project> = emptyList(),
+        val secretDecisions: (String) -> TransferGuard.Decision? = { TransferGuard.decision(it) },
+    )
+
+    /**
+     * Full access: no workspace boundary, but the boundary around this app's own
+     * state, the other registered projects and the device itself stays.
+     *
+     * The dangerous-command rules (filesystem root wipe, download piped into a
+     * shell, mkfs, dd onto a block device, fork bomb), the transfer screen and the
+     * protected-path screen still run. Only the workspace containment checks are
+     * skipped, which is exactly what the mode is for.
+     */
+    fun fullAccessDenyReason(command: String, gate: Gate = Gate()): String? {
+        val raw = command.trim()
+        if (raw.isEmpty()) return null
+        val cwd = gate.workspaceRoot
+        // Variable values and $( ) substitutions are how a private path normally
+        // gets hidden, so the same command is judged again fully expanded.
+        val expanded = expandVariables(raw, cwd, cwd)
+        for (cmd in if (expanded == raw) listOf(raw) else listOf(raw, expanded)) {
+            dangerousReason(cmd)?.let { return it }
+            gate.secretDecisions(cmd)?.let { return it.message }
+            guardReason(cmd, gate.workspaceRoot, gate.projects)?.let { return it }
+        }
+        return null
+    }
+
+    /** The host-safety rules that hold in every mode, including Full access. */
+    private fun dangerousReason(cmd: String): String? {
+        if (isRmRoot(cmd)) return "Blocked: recursive delete of the filesystem root is never allowed."
+        if (PIPE_TO_SHELL.containsMatchIn(cmd)) return "Blocked: piping a download straight into a shell is never allowed."
+        if (MKFS.containsMatchIn(cmd)) return "Blocked: formatting a block device is never allowed."
+        if (DD_DEV.containsMatchIn(cmd)) return "Blocked: writing directly to a block device is never allowed."
+        if (FORK_BOMB.containsMatchIn(cmd)) return "Blocked: a fork bomb is never allowed."
+        if (CHMOD_ROOT.containsMatchIn(cmd)) return "Blocked: chmod on the filesystem root is never allowed."
+        return null
+    }
+
+    /**
+     * Absolute paths in [cmd] that [AccessGuard] refuses, checked on their
+     * command substitutions, variable values and quoted words as well.
+     */
+    private fun guardReason(cmd: String, activeRoot: File?, projects: List<AccessGuard.Project>): String? {
+        val candidates = LinkedHashSet<String>()
+        // The whole command first: every absolute path in it is judged, including the
+        // ones inside a substitution or a quoted word. Full access drops the workspace
+        // boundary but keeps no path options, so nothing has to be classified away.
+        candidates += absolutePaths(cmd)
+        for (sub in extractSubshells(cmd)) candidates += sub
+        for ((_, value) in extractVariableAssignments(cmd)) candidates += value.trim('\'', '"', ' ')
+        for (token in candidates) {
+            for (path in absolutePaths(token)) {
+                AccessGuard.denial(path, activeRoot, projects)?.let { return it.message }
+            }
+        }
+        return null
+    }
+
+    /** Absolute paths in one shell word: the bare argument and anything inside a subshell. */
+    private fun absolutePaths(text: String): List<String> {
+        if (text.isEmpty()) return emptyList()
+        val found = mutableListOf<String>()
+        ABS_PATH_REGEX.findAll(text).forEach { found += it.value }
+        val unquoted = text.trim('\'', '"', '`')
+        if (unquoted.startsWith("/") && unquoted.contains(' ')) {
+            found += unquoted.split(' ').filter { it.startsWith("/") && it.length > 1 }
+        } else if (unquoted.startsWith("/")) {
+            found += unquoted
+        }
+        return found
+    }
+
     private fun deny(command: String, workspaceRoot: File?, cwd: File?, skill: SkillFolders): String? {
         val cmd = command.trim()
         if (cmd.isEmpty()) return null
@@ -52,8 +128,21 @@ object ShellPolicy {
         if (expanded != cmd) {
             val expandedCheck = checkSandbox(expanded, workspaceRoot, effectiveCwd, skill)
             if (expandedCheck != null) return expandedCheck
+            // A path that only appears after substitution (cat /data/app/files/x) is
+            // still private app data or another project's folder.
+            expandedSandboxGuard(expanded, workspaceRoot)?.let { return it }
         }
+        // Same rule for a path no command token ever named, such as `cat $(echo /p)`.
+        expandedSandboxGuard(cmd, workspaceRoot)?.let { return it }
 
+        return null
+    }
+
+    /** Private app data and other projects are refused even inside a workspace. */
+    private fun expandedSandboxGuard(cmd: String, activeRoot: File?): String? {
+        for (path in absolutePaths(expandVariables(cmd, activeRoot, activeRoot))) {
+            AccessGuard.denial(path, activeRoot)?.let { return it.message }
+        }
         return null
     }
 
@@ -103,14 +192,48 @@ object ShellPolicy {
                 val t = m.value.trim('\'', '"', '`', '(', ')', '{', '}', ';', '&', '|')
                 val check = checkRelativePath(t, workspaceRoot, cwd, isSymlink = false, isRedirection = false)
                 if (check != null) return check
+                resolveRelative(t, workspaceRoot, cwd)?.let { resolved ->
+                    AccessGuard.denial(resolved, workspaceRoot)?.let { return it.message }
+                }
             }
         }
 
         return null
     }
 
+    /** Where a relative path lands, so the guard sees the folder it really names. */
+    private fun resolveRelative(path: String, workspaceRoot: File?, cwd: File?): String? {
+        val base = cwd ?: workspaceRoot ?: return null
+        return runCatching { File(base, path).canonicalPath }.getOrNull()
+    }
+
+    /**
+     * `ln -s` is only safe when the link target, once resolved, stays in a folder
+     * the command could already reach, and is not private app data or another
+     * project. Out-of-workspace targets are still decided by the sandbox below, so
+     * the skill and scratch carve-outs keep working; the link text is not a path
+     * anything gets written to, which is why only the target is judged here.
+     */
+    private fun symlinkTargetReason(tokens: List<String>, workspaceRoot: File?, cwd: File?): String? {
+        val args = tokens.drop(1).filter { !it.startsWith("-") }
+        if (args.isEmpty()) return null
+        if (isScratchOnlySymlink(tokens)) return null
+        val targets = if (args.size >= 2) args.dropLast(1) else args
+        for (target in targets) {
+            val raw = target.trim('\'', '"', '`')
+            AccessGuard.denial(raw)?.let { return it.message }
+            AccessGuard.SECRET_DIRS.forEach { dir ->
+                if (raw.contains("/$dir") || raw.startsWith("$dir/")) {
+                    return AccessGuard.Denial.SecretDirectory(AccessGuard.canonical(raw)).message
+                }
+            }
+        }
+        return null
+    }
+
     private fun checkCommandTokens(tokens: List<String>, workspaceRoot: File?, cwd: File?, skill: SkillFolders): String? {
         val isSymlinkCmd = isSymlinkCreation(tokens)
+        if (isSymlinkCmd) symlinkTargetReason(tokens, workspaceRoot, cwd)?.let { return it }
         if (isSymlinkCmd && cwd != null && isSharedStorage(cwd) && !isScratchOnlySymlink(tokens)) {
             return "Blocked: symlinks are not supported on Android shared storage (/storage/emulated/0). (symlink not supported/allowed)"
         }
@@ -238,6 +361,17 @@ object ShellPolicy {
             if (check != null) return check
         }
 
+        // A transfer command is judged by the files it would read, not only by its
+        // words: scp report.txt host: and scp ~/.ssh/id_rsa host: look identical.
+        if (cmdName != null && TransferGuard.isTransferCommand(cmdName)) {
+            val sources = TransferGuard.localSources(sub)
+            val denied = TransferGuard.sources(sub.joinToString(" "), cwd)
+                ?.firstOrNull { it.kind == TransferGuard.Kind.Secret }
+            if (denied != null) {
+                return TransferGuard.Decision.Denied(denied.path, "a protected credential or signing store").message
+            }
+        }
+
         return null
     }
 
@@ -296,6 +430,8 @@ object ShellPolicy {
         if (workspaceRoot != null) {
             val rootCanon = workspaceRoot.canonicalPath
             if (canon == rootCanon || canon.startsWith("$rootCanon/")) {
+                // A nested project or a credential file can sit inside the workspace.
+                AccessGuard.denial(canon, workspaceRoot)?.let { return it.message }
                 return null // In workspace
             }
         }
@@ -305,6 +441,9 @@ object ShellPolicy {
         if (isAllowedSystemPath(canon)) {
             return null // Allowed system/toolchain path
         }
+        // Credentials, this app's private state and other projects are refused even
+        // when the path is inside the workspace (a nested project, `../project2/.env`).
+        AccessGuard.denial(path, workspaceRoot)?.let { return it.message }
         if (isSymlink) {
             return "Blocked: symlink target is outside the workspace sandbox: $path (symlink not supported/allowed)"
         }

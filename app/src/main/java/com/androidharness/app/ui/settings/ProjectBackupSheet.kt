@@ -59,7 +59,17 @@ internal fun ProjectBackupSheet(container: AppContainer, onDismiss: () -> Unit) 
     var status by remember { mutableStateOf<String?>(null) }
     var failed by remember { mutableStateOf(false) }
 
-    val manager = remember { ProjectBackupManager(container.appContext) }
+    // An archive of one project never carries another project's files.
+    val manager = remember {
+        ProjectBackupManager(
+            container.appContext,
+            excludedRoots = { exported ->
+                projects.filter { it.id != exported.id }.mapNotNull {
+                    runCatching { container.workspace.fsFor(it).shellRoot?.canonicalPath }.getOrNull()
+                }
+            },
+        )
+    }
 
     LaunchedEffect(projects) { if (selected == null) selected = projects.firstOrNull() }
 

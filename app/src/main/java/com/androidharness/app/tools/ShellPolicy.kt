@@ -34,11 +34,18 @@ object ShellPolicy {
      * skipped, which is exactly what the mode is for.
      */
     fun fullAccessDenyReason(command: String, gate: Gate = Gate()): String? {
-        val cmd = command.trim()
-        if (cmd.isEmpty()) return null
-        dangerousReason(cmd)?.let { return it }
-        gate.secretDecisions(cmd)?.let { return it.message }
-        return guardReason(cmd, gate.workspaceRoot, gate.projects)
+        val raw = command.trim()
+        if (raw.isEmpty()) return null
+        val cwd = gate.workspaceRoot
+        // Variable values and $( ) substitutions are how a private path normally
+        // gets hidden, so the same command is judged again fully expanded.
+        val expanded = expandVariables(raw, cwd, cwd)
+        for (cmd in if (expanded == raw) listOf(raw) else listOf(raw, expanded)) {
+            dangerousReason(cmd)?.let { return it }
+            gate.secretDecisions(cmd)?.let { return it.message }
+            guardReason(cmd, gate.workspaceRoot, gate.projects)?.let { return it }
+        }
+        return null
     }
 
     /** The host-safety rules that hold in every mode, including Full access. */
@@ -61,7 +68,8 @@ object ShellPolicy {
         for (sub in extractSubshells(cmd)) candidates += sub
         for ((_, value) in extractVariableAssignments(cmd)) candidates += value.trim('\'', '"', ' ')
         candidates += extractTokens(cmd).map { it.trim('\'', '"', '`') }
-        candidates += absolutePaths(expandVariables(cmd, activeRoot, activeRoot))
+        // `cat $(echo /path)` names its file inside the substitution.
+        candidates += absolutePaths(cmd)
         for (token in candidates) {
             for (path in absolutePaths(token)) {
                 AccessGuard.denial(path, activeRoot, projects)?.let { return it.message }

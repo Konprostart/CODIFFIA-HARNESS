@@ -88,14 +88,16 @@ object AccessGuard {
         return pkg.startsWith("com.androidharness.app") || pkg.startsWith("com.codiffia.harness")
     }
 
+    /** True for a credentials folder itself and for anything inside it. */
     fun isSecretDirectory(canonicalPath: String): Boolean {
         if (homeMarkers.none { under(canonicalPath, it) }) return false
+        val segments = canonicalPath.trim('/').split('/')
         return SECRET_DIRS.any { dir ->
-            val suffix = "/$dir"
-            val index = canonicalPath.indexOf(suffix)
-            if (index <= 0) return@any false
-            val rest = canonicalPath.substring(index + suffix.length)
-            rest.isEmpty() || rest.startsWith("/")
+            val parts = dir.split('/')
+            segments.indices.drop(1).any { start ->
+                start + parts.size <= segments.size &&
+                    parts.indices.all { offset -> segments[start + offset] == parts[offset] }
+            }
         }
     }
 
@@ -131,9 +133,13 @@ object AccessGuard {
 
         if (isAppPrivate(path)) return Denial.AppPrivate(path)
 
+        // Work inside the project this call runs in is never refused for a sibling
+        // project: the user picked that folder and the guard is not here to narrow it.
+        if (active != null && projectOf(active, projects)?.let { owner -> owner.roots.any { under(active, canonical(it)) } } == true) {
+            return null
+        }
+
         val owner = projectOf(path, projects) ?: return null
-        val insideActiveProject = active != null && owner.roots.any { under(active, canonical(it)) }
-        if (insideActiveProject) return null
         return Denial.OtherProject(path, owner.name)
     }
 

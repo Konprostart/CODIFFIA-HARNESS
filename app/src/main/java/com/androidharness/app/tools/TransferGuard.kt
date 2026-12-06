@@ -164,14 +164,25 @@ object TransferGuard {
 
     /** `curl -T file`, `-d @file` and `wget --post-file file` read a local file. */
     private fun uploadTarget(name: String, token: String, next: String?): Pair<String, Boolean>? {
-        fun clean(raw: String): String? = raw.removePrefix("@").takeIf { it.isNotEmpty() && !it.startsWith("-") && it != "-" }
+        fun clean(raw: String): String? {
+            val path = raw.removePrefix("@").takeIf { it.isNotEmpty() && !it.startsWith("-") && it != "-" } ?: return null
+            // A word that is clearly a URL is not a local file to read.
+            return path.takeUnless { it.contains("://") || it.startsWith("data:") }
+        }
         return when {
             name == "curl" && (token == "-T" || token == "--upload-file") ->
                 next?.let(::clean)?.let { it to true }
             name == "curl" && (token.startsWith("-T") && token.length > 2) -> clean(token.substring(2))?.let { it to false }
             name == "curl" && token.startsWith("--upload-file=") ->
                 clean(token.substringAfter('='))?.let { it to false }
-            name == "curl" && (token == "--data" || token == "--data-raw" || token == "--data-binary" || token == "--data-urlencode") ->
+            // `-d @file` and `-F name=@file` in their glued forms.
+            name == "curl" && token.startsWith("--data") && '=' in token && token.substringAfter('=').startsWith("@") ->
+                clean(token.substringAfter('='))?.let { it to false }
+            name == "curl" && token.startsWith("-d") && token.length > 2 && token[2] == '@' ->
+                clean(token.substring(2))?.let { it to false }
+            name == "curl" && token.startsWith("-F") && token.length > 2 && token.substring(2).substringAfter('=', "").startsWith("@") ->
+                clean(token.substring(2).substringAfter('='))?.let { it to false }
+            name == "curl" && (token == "--data" || token == "--data-raw" || token == "--data-binary" || token == "--data-urlencode" || token == "-d") ->
                 next?.takeIf { it.startsWith("@") }?.let(::clean)?.let { it to true }
             name == "curl" && (token == "-F" || token == "--form") ->
                 next?.let { value ->
@@ -237,7 +248,8 @@ object TransferGuard {
      * A secret anywhere in the command wins over consent for the rest.
      */
     fun decision(command: String, cwd: File? = null): Decision? {
-        val sources = sources(command, cwd) ?: return null
+        // `F=.env; scp $F host:` names the same file as `scp .env host:`.
+        val sources = sources(expandVariables(command), cwd) ?: return null
         val secret = sources.firstOrNull { it.kind == Kind.Secret }
         if (secret != null) return Decision.Denied(secret.path, secretReason(secret.path))
         val consent = sources.filter { it.kind == Kind.Consent }
@@ -254,15 +266,25 @@ object TransferGuard {
         }
     }
 
-    private fun underSecretDir(canonical: String): Boolean =
-        AccessGuard.SECRET_DIRS.any { dir ->
-            val suffix = "/$dir"
-            val index = canonical.indexOf(suffix)
-            index > 0 && run {
-                val rest = canonical.substring(index + suffix.length)
-                rest.isEmpty() || rest.startsWith("/")
-            }
+    private fun underSecretDir(canonical: String): Boolean = AccessGuard.isSecretDirectory(canonical)
+
+    /**
+     * Applies the command's own `NAME=value` assignments to `$NAME` and `${NAME}`
+     * so a path passed through a variable is judged as written.
+     */
+    fun expandVariables(command: String): String {
+        val values = mutableMapOf<String, String>()
+        val assignment = Regex("""(?:^|[\s;&|])([A-Za-z_][A-Za-z0-9_]*)=("[^"]*"|'[^']*'|[^\s;&|]+)""")
+        assignment.findAll(command).forEach { match ->
+            values[match.groupValues[1]] = match.groupValues[2].trim('"', '\'')
         }
+        if (values.isEmpty()) return command
+        var expanded = command
+        for ((name, value) in values.entries.sortedByDescending { it.key.length }) {
+            expanded = expanded.replace('$' + '{' + name + '}', value).replace('$' + name, value)
+        }
+        return expanded
+    }
 
     /** Shell words, honouring single and double quotes. Good enough to name operands. */
     private fun tokenize(segment: String): List<String> {

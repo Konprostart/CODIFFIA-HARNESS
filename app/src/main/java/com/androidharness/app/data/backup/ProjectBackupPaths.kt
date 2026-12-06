@@ -46,10 +46,10 @@ object ProjectBackupPaths {
      */
     fun insideOtherProject(candidate: File, roots: Collection<String>): Boolean {
         if (roots.isEmpty()) return false
-        val path = runCatching { candidate.canonicalPath }.getOrElse { return false }
+        val path = runCatching { candidate.canonicalPath }.getOrElse { candidate.absoluteFile.normalize().path }
         return roots.any { root ->
-            val base = runCatching { File(root).canonicalPath }.getOrElse { root }.trimEnd('/')
-            base.isNotEmpty() && (path == base || path.startsWith("$base/"))
+            val base = runCatching { File(root).canonicalPath }.getOrElse { File(root).absoluteFile.normalize().path }.trimEnd('/')
+            base.isNotEmpty() && base != "/" && (path == base || path.startsWith("$base/"))
         }
     }
 

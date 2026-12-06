@@ -1,5 +1,7 @@
 package com.androidharness.app.tools
 
+import okhttp3.OkHttpClient
+
 import com.androidharness.app.workspace.WorkspaceFs
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.JsonObject
@@ -118,6 +120,8 @@ class ToolRegistry(private val tools: List<Tool>) {
             githubReleases: (() -> com.androidharness.app.github.GitHubReleases?)? = null,
             githubRepository: (suspend (com.androidharness.app.workspace.WorkspaceFs) -> String?)? = null,
             githubToken: (suspend () -> String?)? = null,
+            /** Registered Git servers (Settings → Git servers) for the provider API tools. */
+            gitProviders: GitProviderHost? = null,
             apkVersion: (suspend (java.io.File) -> Pair<String, Long>?)? = null,
             projectBackup: com.androidharness.app.data.backup.ProjectBackupManager? = null,
             projects: (suspend () -> List<com.androidharness.app.data.db.ProjectEntity>)? = null,
@@ -203,6 +207,13 @@ class ToolRegistry(private val tools: List<Tool>) {
                 baseTools += ProjectBackupTool({ projectBackup }, projects, projectFs)
             }
             if (pullRequests != null) baseTools += GitHubCreatePullRequestTool(pullRequests, sessionMessages)
+            // Provider tools for the servers registered in Settings: GitHub, Gitea, GitLab.
+            // Custom servers have no API, so these refuse them and git tools do the work.
+            if (gitProviders != null) {
+                val api = com.androidharness.app.git.GitProviderApi(httpClient)
+                baseTools += GitListRepositoriesTool(gitProviders, api)
+                baseTools += GitCreatePullRequestTool(gitProviders, api)
+            }
             if (githubReleases != null && githubRepository != null && githubToken != null) {
                 baseTools += GitHubReleaseTool(githubReleases, githubRepository, githubToken, apkVersion ?: { null })
             }

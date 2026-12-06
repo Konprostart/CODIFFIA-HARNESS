@@ -1340,4 +1340,6 @@
     <string name="goal_set">"Tujuan ditetapkan. Agen terus berjalan sampai pemeriksaan menyatakan selesai, hingga %1$d putaran. Ketuk bilah tujuan di atas kotak pesan untuk mengikutinya."</string>
     <string name="goal_cleared">"Tujuan dihapus."</string>
     <string name="goal_none">"Tidak ada tujuan di obrolan ini. Ketik /goal dan seperti apa selesainya, mis. /goal semua tes lulus."</string>
+    <string name="settings_page_git_servers_title">Server Git</string>
+    <string name="settings_page_git_servers_desc">Tambahkan Gitea, GitLab, atau server Git lainnya</string>
 </resources>

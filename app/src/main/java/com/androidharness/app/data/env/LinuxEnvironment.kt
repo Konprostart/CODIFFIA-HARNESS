@@ -302,6 +302,11 @@ class LinuxEnvironmentManager(
     private val packageHttpClient: OkHttpClient? = null,
     /** Master GitHub token from the app's encrypted settings (never stored in the prefix). */
     private val githubTokenProvider: () -> String? = { null },
+    /**
+     * The other registered Git servers with their own credentials. Read on every
+     * provision, so saving a token applies without reinstalling anything.
+     */
+    private val gitRemotesProvider: () -> List<GitRemoteProfiles.GitRemoteAuth> = { emptyList() },
 ) {
 
     val prefix: File = File(context.filesDir, "linux")
@@ -1119,7 +1124,7 @@ class LinuxEnvironmentManager(
 
     fun gitGlobalConfig(): File {
         val f = File(prefix, "etc/gitconfig")
-        val desired = GitHubProvision.gitConfigBody(githubToken())
+        val desired = gitAuthConfigBody()
         if (!f.exists() || f.readText() != desired) {
             f.parentFile?.mkdirs()
             f.writeText(desired)
@@ -1158,12 +1163,25 @@ class LinuxEnvironmentManager(
         systemAttributes = File(SYSTEM_GITATTRIBUTES),
     )
 
-    /** Re-writes the toolchain copies of the GitHub auth state. Idempotent. */
+    /**
+     * The global git config body: the GitHub token rewrite the app has always written,
+     * plus one rewrite block per other saved host, each carrying only its own token.
+     */
+    fun gitAuthConfigBody(): String =
+        GitHubProvision.gitConfigBody(githubToken(), GitRemoteProfiles.httpsCredentials(savedGitRemotes()))
+
+    /** Saved remotes, read defensively: a broken store must not stop the toolchain. */
+    private fun savedGitRemotes(): List<GitRemoteProfiles.GitRemoteAuth> =
+        runCatching { gitRemotesProvider() }.getOrDefault(emptyList())
+
+    /** Re-writes the toolchain copies of the Git auth state. Idempotent. */
     fun materializeGitHub() {
         val token = githubToken()
         GitHubProvision.materializeTokenFile(prefix, token)
         GitHubProvision.materializeGhHosts(prefix, token)
         gitGlobalConfig()
+        // SSH remotes keep their key material next to the config, never in a project.
+        runCatching { GitHostProvision.materialize(prefix, savedGitRemotes()) }
     }
 
     /**
@@ -1201,7 +1219,7 @@ class LinuxEnvironmentManager(
     private suspend fun syncShellTierAuth(shizuku: ShizukuManager) {
         if (!shizuku.isTmpPrefixDeployed(deployedTag())) return
         val token = githubToken()
-        val gitconfig = GitHubProvision.gitConfigBody(token)
+        val gitconfig = gitAuthConfigBody()
         val hosts = GitHubProvision.ghHostsYaml(token)
         val script = buildString {
             fun writeB64(path: String, content: String) {

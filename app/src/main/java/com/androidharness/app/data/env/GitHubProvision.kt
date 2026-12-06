@@ -37,7 +37,17 @@ object GitHubProvision {
      * everything except the rewrite is still written, so HTTPS clones of
      * public repos keep working anonymously.
      */
-    fun gitConfigBody(token: String?): String = buildString {
+    fun gitConfigBody(token: String?): String = gitConfigBody(token, emptyList())
+
+    /**
+     * The same body, plus one rewrite block per other registered host.
+     *
+     * @param remotes hosts that carry their own token. Only a host is rewritten with
+     *   its own token, so a token saved for one server is never offered to another.
+     *   An empty list produces exactly the earlier body, which keeps every existing
+     *   GitHub setup working unchanged.
+     */
+    fun gitConfigBody(token: String?, remotes: List<GitHttpsCredential>): String = buildString {
         append("[safe]\n\tdirectory = *\n")
         append("[user]\n\tname = Android Harness\n\temail = harness@android.local\n")
         append("[init]\n\tdefaultBranch = main\n")
@@ -45,6 +55,7 @@ object GitHubProvision {
             append("[url \"https://x-access-token:").append(token).append("@github.com/\"]\n")
             append("\tinsteadOf = https://github.com/\n")
         }
+        append(GitRemoteProfiles.urlRewriteSections(remotes))
     }
 
     /** Writes (or removes) the token file inside the toolchain HOME. Idempotent. */

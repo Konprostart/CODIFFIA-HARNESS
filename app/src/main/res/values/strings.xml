@@ -23,6 +23,8 @@
 
     <string name="settings_page_github_title">GitHub</string>
     <string name="settings_page_github_desc">Sign in, import repositories and publish changes</string>
+    <string name="settings_page_git_servers_title">Git servers</string>
+    <string name="settings_page_git_servers_desc">Add Gitea, GitLab or any other Git server</string>
     <string name="settings_page_accounts_title">Connected accounts</string>
     <string name="settings_page_accounts_desc">Connect your ChatGPT account</string>
     <string name="settings_page_models_title">Models &amp; providers</string>

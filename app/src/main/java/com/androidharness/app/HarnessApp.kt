@@ -242,8 +242,15 @@ class AppContainer(val appContext: Context) {
     val todoStore = TodoStore()
     val repoMap = com.androidharness.app.repomap.RepoMapCache()
     private val fetchClient = OkHttpClient()
+
+    /** The same client the tools use, for settings screens that talk to a provider API. */
+    val httpClient: OkHttpClient get() = fetchClient
     val linuxEnv =
-        com.androidharness.app.data.env.LinuxEnvironmentManager(appContext) { keys.githubToken() }
+        com.androidharness.app.data.env.LinuxEnvironmentManager(
+            appContext,
+            githubTokenProvider = { keys.githubToken() },
+            gitRemotesProvider = { keys.gitRemoteAuth() },
+        )
     val wirelessAdb = com.androidharness.app.data.env.adb.WirelessAdbManager(appContext)
     val shizuku = com.androidharness.app.data.env.ShizukuManager(appContext, wireless = wirelessAdb)
     val dhizuku = com.androidharness.app.data.env.DhizukuManager(appContext)
@@ -419,6 +426,13 @@ class AppContainer(val appContext: Context) {
             },
             manager = { automation },
         ),
+        // Registered Git servers, read from the encrypted store on every call.
+        gitProviders = object : com.androidharness.app.tools.GitProviderHost {
+            override fun servers() = keys.gitRemoteProfiles()
+            override fun token(id: String) = keys.gitRemoteToken(id)
+            override suspend fun resolve(server: String) =
+                com.androidharness.app.tools.resolveGitServer(keys.gitRemoteProfiles(), server)
+        },
     )
     val mcp = com.androidharness.app.tools.mcp.McpManager(appContext, linuxEnv, keys, codeGraph, configuration)
     val github = com.androidharness.app.github.GitHubAuth(BuildConfig.GITHUB_CLIENT_ID,

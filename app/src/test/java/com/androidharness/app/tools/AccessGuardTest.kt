@@ -16,7 +16,7 @@ import org.junit.Test
  */
 class AccessGuardTest {
 
-    private fun tmp(): File = Files.createTempDirectory("access-guard").toFile()
+    private fun tmp(): File = guardTmp("access-guard")
 
     @Test
     fun `path prefix matching is a folder boundary, not a string prefix`() {

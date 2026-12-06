@@ -1,7 +1,6 @@
 package com.androidharness.app.tools
 
 import java.io.File
-import java.nio.file.Files
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -15,7 +14,7 @@ import org.junit.Test
  */
 class TransferGuardTest {
 
-    private fun cwd(): File = Files.createTempDirectory("transfer-guard").toFile()
+    private fun cwd(): File = guardTmp("transfer-guard")
 
     @Test
     fun `a private key is refused for scp sftp ftp curl and wget`() {

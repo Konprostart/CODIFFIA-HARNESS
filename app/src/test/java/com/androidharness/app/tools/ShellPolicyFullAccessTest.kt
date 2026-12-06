@@ -10,7 +10,7 @@ import org.junit.Test
 /** Full access widens the workspace scope; these rules hold anyway. */
 class ShellPolicyFullAccessTest {
 
-    private fun tmp(): File = Files.createTempDirectory("full-access").toFile()
+    private fun tmp(): File = guardTmp("full-access")
 
     private fun gate(root: File, others: List<File> = emptyList()) = ShellPolicy.Gate(
         workspaceRoot = root,

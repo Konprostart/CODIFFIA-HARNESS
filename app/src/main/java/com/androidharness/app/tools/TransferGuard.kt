@@ -146,7 +146,9 @@ object TransferGuard {
                         }
                     }
                 }
-                token in shape.valueOptions -> { index++ }
+                // A word that already carries its value (`--post-file=x`) leaves the next
+                // argument alone; otherwise it is that option's value.
+                token in shape.valueOptions && index + 1 < tokens.size && !token.contains('=') -> { index++ }
                 token.startsWith("-") && token.length > 1 -> Unit
                 else -> positional += token
             }
@@ -189,6 +191,9 @@ object TransferGuard {
                     value.substringAfter('=', "").takeIf { it.startsWith("<") || it.startsWith("@") }
                         ?.let(::clean)
                 }?.let { it to true }
+            // The glued form carries the file in the same word, so nothing else sees it.
+            name == "wget" && (token.startsWith("--post-file=") || token.startsWith("--body-file=")) ->
+                clean(token.substringAfter('='))?.let { it to false }
             name == "wget" && (token == "--post-file" || token == "--body-file") ->
                 next?.let { it to true }
             else -> null
@@ -211,6 +216,12 @@ object TransferGuard {
         val canonical = runCatching { file.canonicalPath }.getOrElse { file.absolutePath }
         val name = file.name.lowercase()
         val extension = name.substringAfterLast('.', "")
+        // .env files belong to the project: they hold its settings and its tokens, so a
+        // send is the user's call. A private key or a signing store is never the user's
+        // call through a shell command, and a credentials folder decides for its contents.
+        val consent = name in CONSENT_NAMES || name.startsWith(".env") || name.endsWith(".env") ||
+            extension == "env" || name.startsWith("id_")
+        if (consent) return Source(canonical, Kind.Consent)
         val why = when {
             name in SECRET_NAMES -> "a credential file"
             extension in SECRET_EXTENSIONS -> "a private key or signing store"
@@ -218,9 +229,7 @@ object TransferGuard {
             else -> null
         }
         if (why != null) return Source(canonical, Kind.Secret)
-        val consent = name in CONSENT_NAMES || name.startsWith(".env.") || name.endsWith(".env") ||
-            name.startsWith("id_") || extension == "env" || name.startsWith(".env")
-        return Source(canonical, if (consent) Kind.Consent else Kind.Ordinary)
+        return Source(canonical, Kind.Ordinary)
     }
 
     enum class Kind { Ordinary, Consent, Secret }

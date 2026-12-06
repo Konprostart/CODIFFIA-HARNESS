@@ -9,7 +9,12 @@ import org.junit.Test
 /** A backup of one project never reads another project's folder. */
 class ProjectBackupIsolationTest {
 
-    private fun tmp(): File = Files.createTempDirectory("backup-isolation").toFile()
+        /** Shared-storage scratch: the app-private temp dir is itself a protected folder. */
+    private fun tmp(): File {
+        val base = File("/storage/emulated/0/Android/data/com.androidharness.app/files/.harness-test")
+        return runCatching { base.mkdirs(); Files.createTempDirectory(base.toPath(), "guard").toFile() }
+            .getOrElse { Files.createTempDirectory("guard").toFile() }
+    }
 
     @Test
     fun `a file inside another project is excluded`() {

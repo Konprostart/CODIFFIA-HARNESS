@@ -13,7 +13,12 @@ import org.junit.Test
  */
 class ProjectNestingTest {
 
-    private fun tmp(): File = Files.createTempDirectory("project-nesting").toFile()
+        /** Shared-storage scratch: the app-private temp dir is itself a protected folder. */
+    private fun tmp(): File {
+        val base = File("/storage/emulated/0/Android/data/com.androidharness.app/files/.harness-test")
+        return runCatching { base.mkdirs(); Files.createTempDirectory(base.toPath(), "guard").toFile() }
+            .getOrElse { Files.createTempDirectory("guard").toFile() }
+    }
 
     private fun project(id: String, path: String) =
         ProjectEntity(id = id, name = id, kind = WorkspaceManager.KIND_SHELL, uri = path, lastUsedAt = 0)

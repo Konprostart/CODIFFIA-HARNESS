@@ -31,9 +31,9 @@ object AccessGuard {
         abstract val message: String
 
         /** This app's private state: signing material, keys, tokens, chats, databases. */
-        data class AppPrivate(val path: String, val why: String = "") : Denial() {
+        data class AppPrivate(val path: String) : Denial() {
             override val message =
-                "Blocked: $path is private app data [$why] (signing keys, tokens and chat history). " +
+                "Blocked: $path is private app data (signing keys, tokens and chat history). " +
                     "Full access covers the device, never this app's own credentials."
         }
 
@@ -88,21 +88,32 @@ object AccessGuard {
         return pkg.startsWith("com.androidharness.app") || pkg.startsWith("com.codiffia.harness")
     }
 
-    /** True for a credentials folder itself and for anything inside it. */
+    /**
+     * True for a credentials folder, anything inside it, and the key files
+     * themselves. The folder name means the same thing wherever it sits
+     * (`~/.ssh`, `/home/data/.ssh`, the Linux home of another build), so the name
+     * decides, and the one exception is a folder that only shares the prefix
+     * (`.ssh-tests` is a project, not a key store).
+     */
     fun isSecretDirectory(canonicalPath: String): Boolean {
-        // The app's own private folders are already refused as a whole; this rule is for
-        // the user's Linux home, where the shell and the ssh client keep their keys.
         if (isAppPrivate(canonicalPath)) return true
-        if (homeMarkers.none { under(canonicalPath, it) }) return false
         val segments = canonicalPath.trim('/').split('/')
-        return SECRET_DIRS.any { dir ->
+        val inSecretFolder = SECRET_DIRS.any { dir ->
             val parts = dir.split('/')
             segments.indices.drop(1).any { start ->
                 start + parts.size <= segments.size &&
                     parts.indices.all { offset -> segments[start + offset] == parts[offset] }
             }
         }
+        if (inSecretFolder) return true
+        // A bare key file the shell would send: an id_* key or a private key suffix.
+        val name = segments.lastOrNull().orEmpty().lowercase()
+        if (name.startsWith("id_") && name.substringAfter("id_").substringBefore('.').isNotEmpty()) return true
+        return KEY_SUFFIXES.any { name.endsWith(it) }
     }
+
+    /** Private key and certificate-store suffixes that are credentials wherever they are. */
+    private val KEY_SUFFIXES = listOf(".pem", ".key", ".ppk", ".p12", ".pfx", ".jks", ".keystore")
 
     /** Home folders where a `.ssh` folder really means the user's keys. */
     private val homeMarkers = listOf(
@@ -136,7 +147,7 @@ object AccessGuard {
         val path = canonical(rawPath)
 
         // Private app state is refused even when it is the folder the call runs in.
-        if (isAppPrivate(path)) return Denial.AppPrivate(path, "private")
+        if (isAppPrivate(path)) return Denial.AppPrivate(path)
 
         val owner = projectOf(path, projects)
         if (owner != null) {

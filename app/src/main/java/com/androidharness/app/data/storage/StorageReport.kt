@@ -32,6 +32,8 @@ enum class StorageRole(val category: StorageCategory, val named: Boolean = false
     SKILL_BUNDLED(StorageCategory.SKILLS, named = true),
 
     WORKSPACE(StorageCategory.WORKSPACES, named = true),
+    /** Build output inside a project, old enough that no build is writing it. */
+    STALE_BUILD(StorageCategory.WORKSPACES, named = true),
     OTHER_REPOSITORIES(StorageCategory.WORKSPACES),
 
     LINUX_PACKAGE(StorageCategory.LINUX_PACKAGES, named = true),

@@ -16,7 +16,7 @@ import org.junit.Test
 class ProjectStatsTest {
 
     private fun session(id: String, projectId: String?) =
-        SessionEntity(id = id, projectId = projectId)
+        SessionEntity(id = id, title = id, createdAt = 0, updatedAt = 0, projectId = projectId)
 
     private fun row(sessionId: String, model: String, input: Long, output: Long, cached: Long = 0) =
         StatsUsagePojo(

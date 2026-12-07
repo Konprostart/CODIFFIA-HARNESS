@@ -176,4 +176,6 @@
     <string name="storage_role_cache_model_catalog_note">models.dev adresinden model adları, sınırlar ve fiyatlar. Gerektiğinde yeniden indirilir.</string>
     <string name="storage_role_cache_other">Diğer uygulama önbelleği</string>
     <string name="storage_role_cache_other_note">Android\'in uygulamanın silmesine izin verdiği diğer her şey</string>
+    <string name="storage_cleanup_effect_build">Eski derleme çıktısı kaldırılıyor. Sonraki derleme bunu yeniden oluşturur: zaman alır ama kaynak dosya kaybolmaz.</string>
+    <string name="storage_role_stale_build_note">30 gündür değişmeyen bir projedeki derleme çıktısı. Sonraki derlemede yeniden oluşur.</string>
 </resources>

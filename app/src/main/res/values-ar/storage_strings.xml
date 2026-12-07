@@ -188,4 +188,6 @@
     <string name="storage_role_cache_model_catalog_note">أسماء النماذج وحدودها وأسعارها من models.dev. يُنزّل مرة أخرى عند الحاجة.</string>
     <string name="storage_role_cache_other">ذاكرة تطبيق أخرى مؤقتة</string>
     <string name="storage_role_cache_other_note">أي شيء آخر يسمح Android للتطبيق بمسحه</string>
+    <string name="storage_cleanup_effect_build">إزالة مخرجات بناء قديمة. ستعيد عملية البناء التالية إنشاءها، وهو ما يستغرق وقتاً دون فقدان ملفات المصدر.</string>
+    <string name="storage_role_stale_build_note">مخرجات بناء داخل مشروع لم يتغير منذ 30 يوماً. تُعاد بالبناء التالي.</string>
 </resources>

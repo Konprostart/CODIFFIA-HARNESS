@@ -173,4 +173,6 @@
     <string name="storage_role_cache_model_catalog_note">Nama model, batas, dan harga dari models.dev. Diunduh lagi saat diperlukan.</string>
     <string name="storage_role_cache_other">Cache aplikasi lainnya</string>
     <string name="storage_role_cache_other_note">Apa pun yang Android izinkan untuk dibersihkan aplikasi</string>
+    <string name="storage_cleanup_effect_build">Menghapus hasil build lama. Build berikutnya akan membuatnya lagi: butuh waktu, tetapi tidak ada berkas sumber yang hilang.</string>
+    <string name="storage_role_stale_build_note">Hasil build di proyek yang tidak berubah selama 30 hari. Dibuat ulang oleh build berikutnya.</string>
 </resources>

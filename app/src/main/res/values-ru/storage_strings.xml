@@ -182,4 +182,6 @@
     <string name="storage_role_cache_model_catalog_note">Названия моделей, лимиты и цены с models.dev. Загружается снова при необходимости.</string>
     <string name="storage_role_cache_other">Другой кэш приложения</string>
     <string name="storage_role_cache_other_note">Всё остальное, что Android позволяет очистить приложению</string>
+    <string name="storage_cleanup_effect_build">Удаляется старая сборка. Следующая сборка создаст её заново: это займёт время, но исходные файлы не пострадают.</string>
+    <string name="storage_role_stale_build_note">Результат сборки в проекте, который не менялся 30 дней. Пересоздаётся следующей сборкой.</string>
 </resources>

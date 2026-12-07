@@ -12,6 +12,14 @@ import androidx.datastore.preferences.core.edit
 import com.androidharness.app.data.settingsStore
 import java.io.File
 
+/** The device readings the Storage screen shows, all of them measured on demand. */
+data class DeviceHealth(
+    val memory: MemoryReading,
+    val space: SpaceReading,
+    val staleBuilds: List<StaleBuild>,
+    val findings: List<HealthFinding>,
+)
+
 /** The full inventory plus what cleanup may remove. No SAF traversal or SSH connection is started by a scan. */
 data class StorageInventory(
     val report: StorageReport,
@@ -32,6 +40,10 @@ data class CleanupOutcome(val freedBytes: Long, val cleaned: List<CleanupEntry>,
 
 class StorageManager(private val container: AppContainer) {
     private val context get() = container.appContext
+    /** Build folders the most recent scan proved stale; empty until a scan runs. */
+    private val _staleBuilds = kotlinx.coroutines.flow.MutableStateFlow<List<StaleBuild>>(emptyList())
+
+
     private val env get() = container.linuxEnv
     private fun canonical(file: File) = file.canonicalFile
     // Resolve Android's app-data aliases, but never turn a managed-folder symlink into a scan root.
@@ -96,8 +108,11 @@ class StorageManager(private val container: AppContainer) {
 
     /** Measures everything off the main thread. Cancel the calling job to stop; nothing is kept from a stopped scan. */
     suspend fun scan(onProgress: (StorageProgress) -> Unit = {}): StorageInventory = withContext(Dispatchers.IO) {
-        val (layout, _) = layout()
-        val report = StorageScanner(layout).scan { onProgress(it.copy(total = it.total + 1)) }
+        val (layout, roots) = layout()
+        val stale = measureStaleBuilds(roots)
+        _staleBuilds.value = stale
+        val base = StorageScanner(layout).scan { onProgress(it.copy(total = it.total + 1)) }
+        val report = if (stale.isEmpty()) base else withBuilds(base, stale)
         // Serialize with package installs so a preview never sees a half-written package.
         val (protections, candidates) = env.withPackageStorageLock { env.packageCleanup() }
         StorageInventory(report, env.managedTools(), protections, candidates).also { _last.value = it }
@@ -113,6 +128,69 @@ class StorageManager(private val container: AppContainer) {
      * Folders cleanup never touches, whatever an entry claims. Linux caches and temp files are the only
      * exceptions inside the Linux environment.
      */
+    /**
+     * Everything the Storage screen shows about the phone itself: RAM, device space,
+     * the stale builds found by the last scan, and the warnings that follow from them.
+     *
+     * Nothing is polled. This runs when the screen asks, once, and returns.
+     */
+    suspend fun health(): DeviceHealth = withContext(Dispatchers.IO) {
+        val reader = DeviceResourceReader(context)
+        val memory = reader.memory()
+        val space = reader.space()
+        val stale = _staleBuilds.value
+        val cache = _last.value?.report?.items?.filter {
+            it.role.category == StorageCategory.CACHES
+        }?.sumOf { it.bytes ?: 0L } ?: 0L
+        val scratch = _last.value?.report?.items?.filter {
+            it.role == StorageRole.SCRATCH || it.role == StorageRole.LINUX_TMP
+        }?.sumOf { it.bytes ?: 0L } ?: 0L
+        val findings = ResourceHealthRules.ordered(
+            ResourceHealthRules.spaceFindings(space) +
+                ResourceHealthRules.memoryFindings(memory) +
+                ResourceHealthRules.cacheFindings(cache, scratch),
+        )
+        DeviceHealth(memory, space, stale, findings)
+    }
+
+    /** Stale build folders for the projects that have a real folder right now. */
+    private suspend fun measureStaleBuilds(roots: Map<String, File>): List<StaleBuild> {
+        if (roots.isEmpty()) return emptyList()
+        // No task may be writing into a project while its build folders are judged.
+        return runCatching {
+            withIdle {
+                val projects = roots.map { (id, file) -> id to (file.name to file) }
+                DeviceResourceReader(context).staleBuilds(projects)
+            }
+        }.getOrDefault(emptyList())
+    }
+
+    /** Adds one item per stale build, beside the project it belongs to. */
+    private fun withBuilds(report: StorageReport, stale: List<StaleBuild>): StorageReport {
+        val existing = report.items.map { it.path }.toSet()
+        val added = stale.mapNotNull { build ->
+            if (build.path in existing) return@mapNotNull null
+            StorageItem(
+                role = StorageRole.STALE_BUILD,
+                key = build.path,
+                name = "${build.projectName} · ${build.path.substringAfterLast('/')}",
+                path = build.path,
+                bytes = build.bytes,
+                files = build.files,
+            )
+        }
+        if (added.isEmpty()) return report
+        // total is derived from items, so adding the items is enough.
+        return report.copy(items = report.items + added)
+    }
+
+    /**
+     * Build folders the last scan proved stale. Each one is an absolute path that
+     * BuildArtifactRules accepted, so the guard's exception list can name exactly the
+     * folder and nothing around it.
+     */
+    private fun staleBuildFolders(): List<File> = _staleBuilds.value.map { File(it.path) }
+
     private suspend fun guard(): StorageGuard {
         val home = File(env.prefix, "home")
         val workspaces = container.workspace.projects.first().mapNotNull { project ->
@@ -131,7 +209,7 @@ class StorageManager(private val container: AppContainer) {
         val exceptions = listOf(
             File(env.prefix, "tmp"), File(home, ".cache"), File(home, ".npm"), File(home, ".gradle/caches"),
             File(home, ".gradle/wrapper/dists"), File(env.prefix, "var/cache/apt"),
-        )
+        ) + staleBuildFolders()
         return StorageGuard(protectedRoots, exceptions)
     }
 
@@ -196,6 +274,13 @@ class StorageManager(private val container: AppContainer) {
                 val folder = File(File(context.filesDir, "skills"), item.key)
                 require(guard.allows(folder)) { "This skill is protected." }
                 check(container.skills.deleteUser(item.key) || !folder.exists()) { "Could not delete the skill." }
+            }
+            CleanupKind.BUILD_OUTPUT -> {
+                // The path comes from a proven stale entry, and the guard re-checks it.
+                val folder = File(requireNotNull(item.path) { "This build folder has no path." })
+                require(folder.isDirectory) { "This build folder no longer exists." }
+                StorageDelete.tree(folder, guard)
+                check(!folder.exists()) { "Could not remove the build folder." }
             }
             CleanupKind.LINUX_PACKAGE -> {
                 // A fresh preview, made under the package lock, so nothing changed since it was checked.

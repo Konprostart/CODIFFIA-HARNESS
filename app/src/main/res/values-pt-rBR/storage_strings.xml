@@ -176,4 +176,6 @@
     <string name="storage_role_cache_model_catalog_note">Nomes, limites e preços de modelos do models.dev. Baixado de novo quando necessário.</string>
     <string name="storage_role_cache_other">Outro cache do app</string>
     <string name="storage_role_cache_other_note">Qualquer outra coisa que o Android permita ao app limpar</string>
+    <string name="storage_cleanup_effect_build">Removendo resultado de build antigo. A próxima build vai recriá-lo: leva tempo, mas nenhum arquivo-fonte é perdido.</string>
+    <string name="storage_role_stale_build_note">Resultado de build em um projeto sem mudanças há 30 dias. Recriado na próxima build.</string>
 </resources>

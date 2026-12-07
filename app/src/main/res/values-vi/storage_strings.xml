@@ -173,4 +173,6 @@
     <string name="storage_role_cache_model_catalog_note">Tên, giới hạn và giá mô hình từ models.dev. Sẽ tải lại khi cần.</string>
     <string name="storage_role_cache_other">Bộ nhớ đệm ứng dụng khác</string>
     <string name="storage_role_cache_other_note">Mọi thứ khác Android cho phép ứng dụng xóa</string>
+    <string name="storage_cleanup_effect_build">Đang xóa kết quả build cũ. Lần build tiếp theo sẽ tạo lại: tốn thời gian nhưng không mất tệp nguồn.</string>
+    <string name="storage_role_stale_build_note">Kết quả build trong dự án không thay đổi 30 ngày. Lần build tiếp theo sẽ tạo lại.</string>
 </resources>

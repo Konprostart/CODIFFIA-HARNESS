@@ -48,6 +48,7 @@ private fun effectText(kind: CleanupKind): Int = when (kind) {
     CleanupKind.SETTINGS -> R.string.storage_cleanup_effect_settings
     CleanupKind.PLUGIN -> R.string.storage_cleanup_effect_plugin
     CleanupKind.SKILL -> R.string.storage_cleanup_effect_skill
+    CleanupKind.BUILD_OUTPUT -> R.string.storage_cleanup_effect_build
     CleanupKind.LINUX_PACKAGE -> R.string.storage_cleanup_effect_package
 }
 

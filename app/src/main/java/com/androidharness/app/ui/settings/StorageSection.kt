@@ -70,6 +70,9 @@ internal fun StorageSection(container: AppContainer) {
     val uiContext = LocalContext.current
     val scope = rememberCoroutineScope()
     val inventory by container.storage.last.collectAsState()
+    // Measured when this screen opens and when the user asks again; never polled.
+    var health by remember { mutableStateOf<com.androidharness.app.data.storage.DeviceHealth?>(null) }
+    var healthError by remember { mutableStateOf<String?>(null) }
     var scanJob by remember { mutableStateOf<Job?>(null) }
     var progress by remember { mutableStateOf<StorageProgress?>(null) }
     var stopped by remember { mutableStateOf(false) }
@@ -103,10 +106,20 @@ internal fun StorageSection(container: AppContainer) {
     fun stop() { scanJob?.cancel(); scanJob = null; progress = null; stopped = true }
 
     LaunchedEffect(Unit) { rescan() }
+    LaunchedEffect(Unit) {
+        healthError = null
+        runCatching { container.storage.health() }
+            .onSuccess { health = it }
+            .onFailure { healthError = it.message }
+    }
     val busy = scanning || cleaning
     val heading = remember { BringIntoViewRequester() }
     LaunchedEffect(view, reviewing) { withFrameNanos { }; heading.bringIntoView() }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        health?.let { ResourceHealthCards(it) }
+        healthError?.let {
+            Text("Could not read memory or free space: $it", style = MaterialTheme.typography.bodySmall)
+        }
         Row(Modifier.fillMaxWidth().bringIntoViewRequester(heading), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f)) {

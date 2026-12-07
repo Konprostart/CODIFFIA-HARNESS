@@ -173,4 +173,6 @@
     <string name="storage_role_cache_model_catalog_note">models.dev의 모델 이름, 한도 및 가격. 필요할 때 다시 다운로드합니다.</string>
     <string name="storage_role_cache_other">기타 앱 캐시</string>
     <string name="storage_role_cache_other_note">Android가 앱에 지우도록 허용하는 기타 항목</string>
+    <string name="storage_cleanup_effect_build">오래된 빌드 출력을 삭제합니다. 다음 빌드에서 다시 생성되며, 시간이 걸리지만 소스 파일은 사라지지 않습니다.</string>
+    <string name="storage_role_stale_build_note">30일 동안 변경되지 않은 프로젝트의 빌드 출력입니다. 다음 빌드에서 다시 생성됩니다.</string>
 </resources>

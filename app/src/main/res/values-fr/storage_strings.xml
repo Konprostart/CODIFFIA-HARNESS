@@ -179,4 +179,6 @@
     <string name="storage_role_cache_model_catalog_note">"Noms, limites et prix des modèles depuis models.dev. Téléchargé de nouveau si nécessaire."</string>
     <string name="storage_role_cache_other">"Autre cache de l\'application"</string>
     <string name="storage_role_cache_other_note">"Tout ce qu\'Android permet à l\'application de nettoyer"</string>
+    <string name="storage_cleanup_effect_build">Suppression d\'anciens résultats de compilation. La prochaine compilation les recréera : cela coûte du temps, mais aucun fichier source n\'est perdu.</string>
+    <string name="storage_role_stale_build_note">Résultats de compilation d\'un projet inchangé depuis 30 jours. Recréés à la prochaine compilation.</string>
 </resources>

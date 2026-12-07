@@ -173,4 +173,6 @@
     <string name="storage_role_cache_model_catalog_note">models.dev からのモデル名、上限、価格。必要に応じて再ダウンロードされます。</string>
     <string name="storage_role_cache_other">その他のアプリキャッシュ</string>
     <string name="storage_role_cache_other_note">Android がアプリに消去を許可するその他すべて</string>
+    <string name="storage_cleanup_effect_build">古いビルド出力を削除します。次回のビルドで再生成されます。時間はかかりますが、ソースファイルは失われません。</string>
+    <string name="storage_role_stale_build_note">30 日間変更のないプロジェクトのビルド出力です。次回のビルドで再生成されます。</string>
 </resources>

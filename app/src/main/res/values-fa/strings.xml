@@ -1355,4 +1355,6 @@
     <string name="goal_none">"در این چت هدفی نیست. /goal و شکل تمام شدن را بنویسید، مثلاً /goal همه تست‌ها قبول شوند."</string>
     <string name="settings_page_git_servers_title">سرورهای Git</string>
     <string name="settings_page_git_servers_desc">افزودن Gitea، GitLab یا هر سرور Git دیگر</string>
+    <string name="storage_cleanup_effect_build">خروجی بیلد قدیمی حذف می‌شود. بیلد بعدی آن را دوباره می‌سازد؛ زمان می‌برد اما فایلی از کد از دست نمی‌رود.</string>
+    <string name="storage_role_stale_build_note">خروجی بیلد در پروژه‌ای که ۳۰ روز تغییری نکرده. با بیلد بعدی بازسازی می‌شود.</string>
 </resources>

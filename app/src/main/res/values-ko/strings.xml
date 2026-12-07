@@ -1342,4 +1342,6 @@
     <string name="goal_none">"이 채팅에는 목표가 없습니다. /goal 뒤에 완료의 모습을 적으세요. 예: /goal 모든 테스트 통과"</string>
     <string name="settings_page_git_servers_title">Git 서버</string>
     <string name="settings_page_git_servers_desc">Gitea, GitLab 또는 다른 Git 서버 추가</string>
+    <string name="storage_cleanup_effect_build">오래된 빌드 출력을 삭제합니다. 다음 빌드에서 다시 생성되며, 시간이 걸리지만 소스 파일은 사라지지 않습니다.</string>
+    <string name="storage_role_stale_build_note">30일 동안 변경되지 않은 프로젝트의 빌드 출력입니다. 다음 빌드에서 다시 생성됩니다.</string>
 </resources>

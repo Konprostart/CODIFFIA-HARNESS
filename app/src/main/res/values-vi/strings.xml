@@ -1342,4 +1342,6 @@
     <string name="goal_none">"Không có mục tiêu trong cuộc trò chuyện này. Nhập /goal và thế nào là xong, ví dụ /goal tất cả bài kiểm tra đều qua."</string>
     <string name="settings_page_git_servers_title">Máy chủ Git</string>
     <string name="settings_page_git_servers_desc">Thêm Gitea, GitLab hoặc máy chủ Git khác</string>
+    <string name="storage_cleanup_effect_build">Đang xóa kết quả build cũ. Lần build tiếp theo sẽ tạo lại: tốn thời gian nhưng không mất tệp nguồn.</string>
+    <string name="storage_role_stale_build_note">Kết quả build trong dự án không thay đổi 30 ngày. Lần build tiếp theo sẽ tạo lại.</string>
 </resources>

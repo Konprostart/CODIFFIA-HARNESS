@@ -12,6 +12,7 @@ import com.jcraft.jsch.JSch
 import com.jcraft.jsch.Session
 import java.io.File
 import java.nio.file.Files
+import java.util.concurrent.TimeUnit
 import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

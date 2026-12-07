@@ -1865,6 +1865,29 @@ class AgentEngine(
                 emitEvent(AgentEvent.ApprovalNeeded(request))
                 request.response.await()
             }
+            tool is com.androidharness.app.tools.ServerApplyPlanTool -> {
+                // A remote plan changes a server the user does not see. It asks in every
+                // mode, including full access, and the card shows the exact commands.
+                val plan = (workspace as? com.androidharness.app.workspace.SshFs)
+                    ?.let { com.androidharness.app.tools.remotePlanForApproval(parsedArgs, it) }
+                val preview = plan?.approvalText()
+                    ?: parsedArgs["steps"]?.let { it.toString().take(1500) }
+                    ?: call.argumentsJson.take(800)
+                val label = when {
+                    plan == null -> "Run a plan on the SSH server"
+                    plan.hasDestructive -> "Run a plan that can destroy data on the SSH server"
+                    else -> "Change the SSH server (${plan.steps.size} step${if (plan.steps.size == 1) "" else "s"})"
+                }
+                val request = ApprovalRequest(
+                    call,
+                    label,
+                    preview,
+                    // Keyed to this exact call: approving one plan never approves the next.
+                    "server-plan:${route.label ?: "ssh"}:${call.id}",
+                )
+                emitEvent(AgentEvent.ApprovalNeeded(request))
+                request.response.await()
+            }
             isPkgInstall -> {
                 // Mandatory confirmation: even in FULL_ACCESS or FULL_AUTO mode,
                 // package installation ALWAYS requires explicit user confirmation (Decline or Allow).

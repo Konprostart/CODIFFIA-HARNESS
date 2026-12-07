@@ -428,8 +428,17 @@ class WorkspaceManager(
         val shellCapable: Boolean
         when (project.kind) {
             KIND_SSH -> {
+                // Name the server and the remote folder, so the user never has to guess
+                // which machine and which directory a project is connected to.
+                val location = project.uri?.let {
+                    runCatching { kotlinx.serialization.json.Json.decodeFromString(SshLocation.serializer(), it) }.getOrNull()
+                }
+                val connection = location?.let { loc -> runCatching { sshConnections?.load(loc.connectionId) }.getOrNull() }
                 kindLabel = "SSH workspace"
-                kindSub = "Files, terminal and Git on the connected host"
+                kindSub = when {
+                    connection == null -> "Files, terminal and Git on a connected host"
+                    else -> "${connection.username}@${connection.host}:${connection.port} · ${location.root}"
+                }
                 shellCapable = true
             }
             KIND_APP -> {

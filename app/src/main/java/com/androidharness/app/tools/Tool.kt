@@ -208,6 +208,8 @@ class ToolRegistry(private val tools: List<Tool>) {
                 baseTools += AutomationManageTool(automations)
             }
             if (dhizuku != null && deviceAccess != null) baseTools += DeviceOwnerShellTool(dhizuku, deviceAccess)
+            // Driving the phone needs the device access route; without it the tool stays hidden.
+            if (deviceAccess != null) baseTools += AppTestRunnerTool(shellRouter, deviceAccess)
             if (projectBackup != null && projects != null && projectFs != null) {
                 baseTools += ProjectBackupTool({ projectBackup }, projects, projectFs)
             }

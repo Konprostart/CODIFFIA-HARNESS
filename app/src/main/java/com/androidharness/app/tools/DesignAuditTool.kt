@@ -16,8 +16,8 @@ import kotlinx.serialization.json.intOrNull
  * never fixes anything and never blocks a build: the agent reads the report and proposes
  * changes like it would for any other finding.
  *
- * Only UI files are read — `res/layout/*.xml` and `*.kt` — and the walk stays inside the
- * project root.
+ * Only UI files are read: layout XML and Kotlin, and the walk stays inside the project
+ * root.
  */
 class DesignAuditTool : Tool {
     override val name = "design_audit"

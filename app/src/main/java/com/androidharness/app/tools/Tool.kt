@@ -142,6 +142,10 @@ class ToolRegistry(private val tools: List<Tool>) {
                 SearchFilesTool(),
                 GrepTool(),
                 ShellTool(linuxEnv, shellRouter),
+                // The SSH server of the active project: probe, read-only run, approved plan.
+                ServerProbeTool(),
+                ServerRunReadOnlyTool(),
+                ServerApplyPlanTool(),
                 ShellBackgroundTool(bgStore, linuxEnv, shellRouter),
                 EnvStatusTool(shizuku, linuxEnv, shellRouter),
                 DoctorTool(linuxEnv, shizuku, shellRouter, httpClient),

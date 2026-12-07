@@ -63,6 +63,9 @@ class SshConnections(private val keys: KeyStoreManager) {
         sessions.remove(id)?.disconnect()
         statuses.update { it + (id to SshStatus(message = "Disconnected. Reconnect to continue.")) }
     }
+    /** True when a live session exists for this connection, without opening a new one. */
+    fun isConnected(id: String): Boolean = sessions[id]?.isConnected == true
+
     fun acknowledge(id: String) { statuses.update { it + (id to (it[id] ?: SshStatus()).copy(uncertain = false)) } }
     fun reconnect(id: String) {
         paused.remove(id)

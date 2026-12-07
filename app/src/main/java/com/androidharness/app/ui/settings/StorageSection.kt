@@ -71,7 +71,7 @@ internal fun StorageSection(container: AppContainer) {
     val scope = rememberCoroutineScope()
     val inventory by container.storage.last.collectAsState()
     // Measured when this screen opens and when the user asks again; never polled.
-    var health by remember { mutableStateOf<com.androidharness.app.data.storage.StorageManager.DeviceHealth?>(null) }
+    var health by remember { mutableStateOf<com.androidharness.app.data.storage.DeviceHealth?>(null) }
     var healthError by remember { mutableStateOf<String?>(null) }
     var scanJob by remember { mutableStateOf<Job?>(null) }
     var progress by remember { mutableStateOf<StorageProgress?>(null) }

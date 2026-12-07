@@ -12,6 +12,14 @@ import androidx.datastore.preferences.core.edit
 import com.androidharness.app.data.settingsStore
 import java.io.File
 
+/** The device readings the Storage screen shows, all of them measured on demand. */
+data class DeviceHealth(
+    val memory: MemoryReading,
+    val space: SpaceReading,
+    val staleBuilds: List<StaleBuild>,
+    val findings: List<HealthFinding>,
+)
+
 /** The full inventory plus what cleanup may remove. No SAF traversal or SSH connection is started by a scan. */
 data class StorageInventory(
     val report: StorageReport,
@@ -35,13 +43,7 @@ class StorageManager(private val container: AppContainer) {
     /** Build folders the most recent scan proved stale; empty until a scan runs. */
     private val _staleBuilds = kotlinx.coroutines.flow.MutableStateFlow<List<StaleBuild>>(emptyList())
 
-    /** The device readings the Storage screen shows, all of it measured on demand. */
-    data class DeviceHealth(
-        val memory: MemoryReading,
-        val space: SpaceReading,
-        val staleBuilds: List<StaleBuild>,
-        val findings: List<HealthFinding>,
-    )
+
     private val env get() = container.linuxEnv
     private fun canonical(file: File) = file.canonicalFile
     // Resolve Android's app-data aliases, but never turn a managed-folder symlink into a scan root.
@@ -277,7 +279,7 @@ class StorageManager(private val container: AppContainer) {
                 // The path comes from a proven stale entry, and the guard re-checks it.
                 val folder = File(requireNotNull(item.path) { "This build folder has no path." })
                 require(folder.isDirectory) { "This build folder no longer exists." }
-                tree(folder, guard)
+                StorageDelete.tree(folder, guard)
                 check(!folder.exists()) { "Could not remove the build folder." }
             }
             CleanupKind.LINUX_PACKAGE -> {

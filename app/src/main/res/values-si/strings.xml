@@ -1357,4 +1357,11 @@
     <string name="settings_page_git_servers_desc">Add Gitea, GitLab or any other Git server</string>
     <string name="settings_agent_context_unlimited">සීමා රහිත</string>
     <string name="settings_agent_context_unlimited_detail">යෙදුමෙන් සීමාවක් නැත. ආකෘතියේ සහ සැපයුම්කරුගේ කවුළුව තවමත් බලපායි.</string>
+    <string name="stats_by_project">ව්‍යාපෘතිය අනුව</string>
+    <string name="stats_by_project_empty">මෙම කාලය තුළ කිසිදු ව්‍යාපෘතියක් භාවිතය වාර්තා කර නැත.</string>
+    <string name="stats_project_input">ආදානය</string>
+    <string name="stats_project_output">ප්‍රතිදානය</string>
+    <string name="stats_project_total">එකතුව</string>
+    <string name="stats_project_sessions">සැසි</string>
+    <string name="stats_project_cached">%1$s හැඹිලි ආදානය</string>
 </resources>

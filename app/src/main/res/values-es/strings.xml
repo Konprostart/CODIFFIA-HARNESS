@@ -1357,4 +1357,11 @@
     <string name="settings_page_git_servers_desc">Añade Gitea, GitLab o cualquier otro servidor Git</string>
     <string name="settings_agent_context_unlimited">Sin límite</string>
     <string name="settings_agent_context_unlimited_detail">La app no impone un límite. El ventana del modelo y del proveedor sigue aplicándose.</string>
+    <string name="stats_by_project">Por proyecto</string>
+    <string name="stats_by_project_empty">Ningún proyecto ha registrado uso en este periodo.</string>
+    <string name="stats_project_input">Entrada</string>
+    <string name="stats_project_output">Salida</string>
+    <string name="stats_project_total">Total</string>
+    <string name="stats_project_sessions">Sesiones</string>
+    <string name="stats_project_cached">%1$s de entrada en caché</string>
 </resources>

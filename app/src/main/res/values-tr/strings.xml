@@ -1357,4 +1357,11 @@
     <string name="settings_page_git_servers_desc">Gitea, GitLab veya başka bir Git sunucusu ekle</string>
     <string name="settings_agent_context_unlimited">Sınırsız</string>
     <string name="settings_agent_context_unlimited_detail">Uygulamadan sınır yok. Model ve sağlayıcı penceresi hâlâ geçerli.</string>
+    <string name="stats_by_project">Projeye göre</string>
+    <string name="stats_by_project_empty">Bu dönemde henüz hiçbir proje kullanım kaydetmedi.</string>
+    <string name="stats_project_input">Girdi</string>
+    <string name="stats_project_output">Çıktı</string>
+    <string name="stats_project_total">Toplam</string>
+    <string name="stats_project_sessions">Oturumlar</string>
+    <string name="stats_project_cached">%1$s önbellekli girdi</string>
 </resources>

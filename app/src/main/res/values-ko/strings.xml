@@ -1344,4 +1344,11 @@
     <string name="settings_page_git_servers_desc">Gitea, GitLab 또는 다른 Git 서버 추가</string>
     <string name="settings_agent_context_unlimited">무제한</string>
     <string name="settings_agent_context_unlimited_detail">앱의 상한은 없습니다. 모델과 공급자의 창은 그대로 적용됩니다.</string>
+    <string name="stats_by_project">프로젝트별</string>
+    <string name="stats_by_project_empty">이 기간에 사용량을 기록한 프로젝트가 아직 없습니다.</string>
+    <string name="stats_project_input">입력</string>
+    <string name="stats_project_output">출력</string>
+    <string name="stats_project_total">합계</string>
+    <string name="stats_project_sessions">세션</string>
+    <string name="stats_project_cached">%1$s 캐시 입력</string>
 </resources>

@@ -1377,4 +1377,11 @@
     <string name="settings_page_git_servers_desc">添加 Gitea、GitLab 或其他 Git 服务器</string>
     <string name="settings_agent_context_unlimited">无限制</string>
     <string name="settings_agent_context_unlimited_detail">应用不设上限。模型和提供商的窗口仍然生效。</string>
+    <string name="stats_by_project">按项目</string>
+    <string name="stats_by_project_empty">此期间还没有项目记录用量。</string>
+    <string name="stats_project_input">输入</string>
+    <string name="stats_project_output">输出</string>
+    <string name="stats_project_total">总计</string>
+    <string name="stats_project_sessions">会话</string>
+    <string name="stats_project_cached">%1$s 缓存输入</string>
 </resources>

@@ -38,7 +38,14 @@ import kotlinx.coroutines.flow.combine
 import com.androidharness.app.ui.common.TextButton
 
 private enum class StatsSort(val label: String) { TOKENS("Tokens"), PRICE("Price"), REQUESTS("Requests") }
-private data class UsageView(val stats: StatsSnapshot = StatsSnapshot(), val code: CodeActivityTotals = CodeActivityTotals())
+private data class UsageView(
+    val stats: StatsSnapshot = StatsSnapshot(),
+    val code: CodeActivityTotals = CodeActivityTotals(),
+    /** The usage rows behind [stats], kept so a per-project rollup needs no second query. */
+    val usageRows: List<StatsUsagePojo> = emptyList(),
+    /** Sessions behind the same window, which carry each row's project id. */
+    val sessionRows: List<SessionEntity> = emptyList(),
+)
 
 @Composable
 fun StatsScreen(container: AppContainer, onBack: () -> Unit) = StatsScreen(container.sessions, onBack)
@@ -59,10 +66,22 @@ internal fun StatsScreen(repository: SessionRepository, onBack: () -> Unit) {
     val window = range.window(now)
     val flow = remember(repository, window, range) {
         combine(repository.sessions, repository.statsUsageBetween(window.since, window.until), repository.codeActivityBetween(window.since, window.until)) { sessions, usage, code ->
-            UsageView(statsSnapshot(usage, sessions.takeIf { range == StatsRange.LIFETIME }), code)
+            UsageView(statsSnapshot(usage, sessions.takeIf { range == StatsRange.LIFETIME }), code, usage, sessions)
         }
     }
     val view = key(window, range) { flow.collectAsStateWithLifecycle(initialValue = UsageView()).value }
+    // Projects come from the workspace list the container already holds; usage rows are
+    // the same ones the cards above read, joined by the session's project id.
+    val projects by remember(container) {
+        container.workspace.projects
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
+    val projectRows = remember(view.usageRows, view.sessionRows, projects) {
+        projectStats(
+            rows = view.usageRows,
+            sessions = view.sessionRows,
+            projects = projects.map { it.id to it.name },
+        )
+    }
     val bundle = view.stats.bundle
     val models = view.stats.byModel.map { row -> row to com.androidharness.app.llm.ModelPrices.estimateSplit(
         model = row.model, totalInputTokens = row.inputTokens, outputTokens = row.outputTokens,
@@ -180,6 +199,56 @@ internal fun StatsScreen(repository: SessionRepository, onBack: () -> Unit) {
                             Text(price?.let { "≈ $${"%.2f".format(it)}" } ?: uiContext.getString(R.string.ui_price_unavailable), style = MaterialTheme.typography.bodySmall)
                         }
                         LinearProgressIndicator(progress = { model.totalTokens.toFloat() / max }, modifier = Modifier.fillMaxWidth().height(4.dp))
+                    }
+                }
+            }
+            UsageCard {
+                Text(stringResource(R.string.stats_by_project), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                if (projectRows.isEmpty()) {
+                    // Nothing invented: a project with no usage in this window is simply not listed.
+                    Text(
+                        stringResource(R.string.stats_by_project_empty),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant,
+                    )
+                } else {
+                    for (project in projectRows) {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.fillMaxWidth()) {
+                            Text(project.projectName, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                                UsageMetric(stringResource(R.string.stats_project_input), formatTokenCount(project.bundle.input), Modifier.weight(1f))
+                                UsageMetric(stringResource(R.string.stats_project_output), formatTokenCount(project.bundle.output), Modifier.weight(1f))
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                                UsageMetric(
+                                    stringResource(R.string.stats_project_total),
+                                    formatTokenCount(project.bundle.input + project.bundle.output),
+                                    Modifier.weight(1f),
+                                )
+                                UsageMetric(
+                                    stringResource(R.string.stats_project_sessions),
+                                    project.bundle.sessionCount.toString(),
+                                    Modifier.weight(1f),
+                                )
+                            }
+                            if (project.bundle.cached > 0) {
+                                Text(
+                                    stringResource(R.string.stats_project_cached, formatTokenCount(project.bundle.cached)),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = scheme.onSurfaceVariant,
+                                )
+                            }
+                            if (project.byModel.isNotEmpty()) {
+                                Text(
+                                    project.byModel.take(3).joinToString(" · ") { "${it.model} ${formatTokenCount(it.totalTokens)}" },
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = scheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                        HorizontalDivider(color = scheme.outlineVariant.copy(alpha = .5f))
                     }
                 }
             }

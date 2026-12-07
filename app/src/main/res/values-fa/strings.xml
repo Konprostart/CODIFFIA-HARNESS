@@ -1357,4 +1357,11 @@
     <string name="settings_page_git_servers_desc">افزودن Gitea، GitLab یا هر سرور Git دیگر</string>
     <string name="settings_agent_context_unlimited">بی‌محدود</string>
     <string name="settings_agent_context_unlimited_detail">هیچ سقفی از سوی برنامه اعمال نمی‌شود. پنجره مدل و ارائه‌دهنده همچنان اعمال می‌شود.</string>
+    <string name="stats_by_project">بر اساس پروژه</string>
+    <string name="stats_by_project_empty">هیچ پروژه‌ای در این بازه هنوز مصرفی ثبت نکرده است.</string>
+    <string name="stats_project_input">ورودی</string>
+    <string name="stats_project_output">خروجی</string>
+    <string name="stats_project_total">مجموع</string>
+    <string name="stats_project_sessions">نشست‌ها</string>
+    <string name="stats_project_cached">%1$s ورودی کش‌شده</string>
 </resources>

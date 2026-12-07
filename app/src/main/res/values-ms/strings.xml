@@ -1344,4 +1344,11 @@
     <string name="settings_page_git_servers_desc">Add Gitea, GitLab or any other Git server</string>
     <string name="settings_agent_context_unlimited">Tanpa had</string>
     <string name="settings_agent_context_unlimited_detail">Tiada had daripada apl. Tetingkap model dan pembekal masih terpakai.</string>
+    <string name="stats_by_project">Mengikut projek</string>
+    <string name="stats_by_project_empty">Tiada projek merekod penggunaan dalam tempoh ini lagi.</string>
+    <string name="stats_project_input">Input</string>
+    <string name="stats_project_output">Output</string>
+    <string name="stats_project_total">Jumlah</string>
+    <string name="stats_project_sessions">Sesi</string>
+    <string name="stats_project_cached">%1$s input cache</string>
 </resources>

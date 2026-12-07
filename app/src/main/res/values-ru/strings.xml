@@ -1383,4 +1383,11 @@
     <string name="settings_page_git_servers_desc">Добавьте Gitea, GitLab или любой другой Git-сервер</string>
     <string name="settings_agent_context_unlimited">Без ограничений</string>
     <string name="settings_agent_context_unlimited_detail">Приложение не ставит ограничение. Окно модели и провайдера по-прежнему действует.</string>
+    <string name="stats_by_project">По проектам</string>
+    <string name="stats_by_project_empty">Ни один проект ещё не зафиксировал использование за этот период.</string>
+    <string name="stats_project_input">Вход</string>
+    <string name="stats_project_output">Выход</string>
+    <string name="stats_project_total">Всего</string>
+    <string name="stats_project_sessions">Сессии</string>
+    <string name="stats_project_cached">%1$s входных токенов из кэша</string>
 </resources>

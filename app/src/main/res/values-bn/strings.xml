@@ -1357,4 +1357,11 @@
     <string name="settings_page_git_servers_desc">Gitea, GitLab বা অন্য যেকোনো Git সার্ভার যোগ করুন</string>
     <string name="settings_agent_context_unlimited">সীমাহীন</string>
     <string name="settings_agent_context_unlimited_detail">অ্যাপের দিক থেকে কোনো সীমা নেই। মডেল ও প্রদানকারীর উইন্ডো এখনও প্রযোজ্য।</string>
+    <string name="stats_by_project">প্রকল্প অনুযায়ী</string>
+    <string name="stats_by_project_empty">এই সময়ে কোনো প্রকল্প এখনও ব্যবহার রেকর্ড করেনি।</string>
+    <string name="stats_project_input">ইনপুট</string>
+    <string name="stats_project_output">আউটপুট</string>
+    <string name="stats_project_total">মোট</string>
+    <string name="stats_project_sessions">সেশন</string>
+    <string name="stats_project_cached">%1$s ক্যাশ করা ইনপুট</string>
 </resources>

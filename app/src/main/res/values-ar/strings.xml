@@ -1409,4 +1409,11 @@
     <string name="settings_page_git_servers_desc">أضِف Gitea أو GitLab أو أي خادم Git آخر</string>
     <string name="settings_agent_context_unlimited">غير محدود</string>
     <string name="settings_agent_context_unlimited_detail">لا يوجد حد من التطبيق. يبقى حد النموذج ومقدم الخدمة ساريًا.</string>
+    <string name="stats_by_project">حسب المشروع</string>
+    <string name="stats_by_project_empty">لم يسجّل أي مشروع استخدامًا في هذه الفترة بعد.</string>
+    <string name="stats_project_input">المدخل</string>
+    <string name="stats_project_output">المخرج</string>
+    <string name="stats_project_total">الإجمالي</string>
+    <string name="stats_project_sessions">الجلسات</string>
+    <string name="stats_project_cached">%1$s مدخل مخزّن مؤقتًا</string>
 </resources>

@@ -1344,4 +1344,11 @@
     <string name="settings_page_git_servers_desc">เพิ่ม Gitea, GitLab หรือเซิร์ฟเวอร์ Git อื่น</string>
     <string name="settings_agent_context_unlimited">ไม่จำกัด</string>
     <string name="settings_agent_context_unlimited_detail">แอปไม่กำหนดเพดาน หน้าต่างของโมเดลและผู้ให้บริการยังคงมีผล</string>
+    <string name="stats_by_project">ตามโปรเจกต์</string>
+    <string name="stats_by_project_empty">ยังไม่มีโปรเจกต์ที่บันทึกการใช้งานในช่วงนี้</string>
+    <string name="stats_project_input">อินพุต</string>
+    <string name="stats_project_output">เอาต์พุต</string>
+    <string name="stats_project_total">รวม</string>
+    <string name="stats_project_sessions">เซสชัน</string>
+    <string name="stats_project_cached">%1$s อินพุตแคช</string>
 </resources>

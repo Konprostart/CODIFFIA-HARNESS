@@ -1344,4 +1344,11 @@
     <string name="settings_page_git_servers_desc">Add Gitea, GitLab or any other Git server</string>
     <string name="settings_agent_context_unlimited">Unlimited</string>
     <string name="settings_agent_context_unlimited_detail">No cap from the app. The model and provider window still applies.</string>
+    <string name="stats_by_project">By project</string>
+    <string name="stats_by_project_empty">No project has recorded usage in this period yet.</string>
+    <string name="stats_project_input">Input</string>
+    <string name="stats_project_output">Output</string>
+    <string name="stats_project_total">Total</string>
+    <string name="stats_project_sessions">Sessions</string>
+    <string name="stats_project_cached">%1$s cached input</string>
 </resources>

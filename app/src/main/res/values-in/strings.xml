@@ -1344,4 +1344,11 @@
     <string name="settings_page_git_servers_desc">Tambahkan Gitea, GitLab, atau server Git lainnya</string>
     <string name="settings_agent_context_unlimited">Tanpa batas</string>
     <string name="settings_agent_context_unlimited_detail">Tidak ada batas dari aplikasi. Jendela model dan penyedia tetap berlaku.</string>
+    <string name="stats_by_project">Per proyek</string>
+    <string name="stats_by_project_empty">Belum ada proyek yang mencatat pemakaian pada periode ini.</string>
+    <string name="stats_project_input">Masukan</string>
+    <string name="stats_project_output">Keluaran</string>
+    <string name="stats_project_total">Total</string>
+    <string name="stats_project_sessions">Sesi</string>
+    <string name="stats_project_cached">%1$s masukan di-cache</string>
 </resources>

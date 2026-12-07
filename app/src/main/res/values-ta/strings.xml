@@ -1357,4 +1357,11 @@
     <string name="settings_page_git_servers_desc">Add Gitea, GitLab or any other Git server</string>
     <string name="settings_agent_context_unlimited">வரம்பற்றது</string>
     <string name="settings_agent_context_unlimited_detail">செயலியிலிருந்து வரம்பு இல்லை. மாடல் மற்றும் வழங்குநரின் சாளரம் இன்னும் பொருந்தும்.</string>
+    <string name="stats_by_project">திட்டம் வாரியாக</string>
+    <string name="stats_by_project_empty">இந்தக் காலத்தில் எந்தத் திட்டமும் இன்னும் பயன்பாட்டைப் பதிவு செய்யவில்லை.</string>
+    <string name="stats_project_input">உள்ளீடு</string>
+    <string name="stats_project_output">வெளியீடு</string>
+    <string name="stats_project_total">மொத்தம்</string>
+    <string name="stats_project_sessions">அமர்வுகள்</string>
+    <string name="stats_project_cached">%1$s தற்காலிக உள்ளீடு</string>
 </resources>

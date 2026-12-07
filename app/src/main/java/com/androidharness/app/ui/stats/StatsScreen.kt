@@ -29,6 +29,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.androidharness.app.AppContainer
 import com.androidharness.app.data.SessionRepository
 import com.androidharness.app.data.db.CodeActivityTotals
+import com.androidharness.app.data.db.SessionEntity
+import com.androidharness.app.data.db.StatsUsagePojo
 import com.androidharness.app.ui.common.AppHeader
 import com.androidharness.app.ui.common.formatTokenCount
 import com.androidharness.app.ui.theme.HarnessMono
@@ -48,11 +50,17 @@ private data class UsageView(
 )
 
 @Composable
-fun StatsScreen(container: AppContainer, onBack: () -> Unit) = StatsScreen(container.sessions, onBack)
+fun StatsScreen(container: AppContainer, onBack: () -> Unit) =
+    StatsScreen(container.sessions, container.workspace.projects, onBack)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun StatsScreen(repository: SessionRepository, onBack: () -> Unit) {
+internal fun StatsScreen(
+    repository: SessionRepository,
+    /** Saved projects, so usage can be rolled up per project without a second query. */
+    projectList: kotlinx.coroutines.flow.Flow<List<com.androidharness.app.data.db.ProjectEntity>>,
+    onBack: () -> Unit,
+) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     var range by rememberSaveable { mutableStateOf(StatsRange.WEEK) }
     var sort by rememberSaveable { mutableStateOf(StatsSort.TOKENS) }
@@ -72,9 +80,7 @@ internal fun StatsScreen(repository: SessionRepository, onBack: () -> Unit) {
     val view = key(window, range) { flow.collectAsStateWithLifecycle(initialValue = UsageView()).value }
     // Projects come from the workspace list the container already holds; usage rows are
     // the same ones the cards above read, joined by the session's project id.
-    val projects by remember(container) {
-        container.workspace.projects
-    }.collectAsStateWithLifecycle(initialValue = emptyList())
+    val projects by projectList.collectAsStateWithLifecycle(initialValue = emptyList())
     val projectRows = remember(view.usageRows, view.sessionRows, projects) {
         projectStats(
             rows = view.usageRows,

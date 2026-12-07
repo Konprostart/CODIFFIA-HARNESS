@@ -59,6 +59,8 @@ object RemoteProbeParser {
         }
 
         return RemoteEnvironment(
+            disks = readDisks(sections["resources"].orEmpty()),
+            memory = readMemory(sections["resources"].orEmpty()),
             osName = os ?: if (android) "Android" + (androidVersion?.let { " $it" } ?: "") else null,
             kernel = kernel,
             arch = arch,
@@ -73,6 +75,40 @@ object RemoteProbeParser {
             sudo = sudo,
             root = uid == 0,
         )
+    }
+
+    /**
+     * `DISK <mount> <totalKiB> <availKiB>` lines, in the order the probe asked.
+     *
+     * A line without two plain numbers is dropped: a partial answer must not become a
+     * number on screen, and an empty result is what the card renders as "unknown".
+     */
+    internal fun readDisks(lines: List<String>): List<RemoteDiskUsage> = lines
+        .filter { it.startsWith("DISK ") }
+        .mapNotNull { line ->
+            val parts = line.removePrefix("DISK ").trim().split(' ').filter { it.isNotEmpty() }
+            if (parts.size < 3) return@mapNotNull null
+            val total = parts[1].toLongOrNull() ?: return@mapNotNull null
+            val available = parts[2].toLongOrNull() ?: return@mapNotNull null
+            if (total < 0 || available < 0) return@mapNotNull null
+            RemoteDiskUsage(mountPoint = parts[0], totalBytes = total * 1024, availableBytes = available * 1024)
+        }
+        .distinctBy { it.mountPoint }
+
+    /**
+     * `MEM <totalKiB> <usedKiB> <availKiB>` from `free -k`.
+     *
+     * The total and the available number must be present; a partial line is treated as
+     * missing rather than reported as zero used memory.
+     */
+    internal fun readMemory(lines: List<String>): RemoteMemoryReading? {
+        val line = lines.firstOrNull { it.startsWith("MEM ") } ?: return null
+        val parts = line.removePrefix("MEM ").trim().split(' ').filter { it.isNotEmpty() }
+        if (parts.size < 3) return null
+        val total = parts[0].toLongOrNull() ?: return null
+        val available = parts[2].toLongOrNull() ?: return null
+        if (total <= 0 || available < 0) return null
+        return RemoteMemoryReading(totalBytes = total * 1024, availableBytes = available * 1024)
     }
 
     /**

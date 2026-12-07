@@ -18,6 +18,8 @@ data class DeviceHealth(
     val space: SpaceReading,
     val staleBuilds: List<StaleBuild>,
     val findings: List<HealthFinding>,
+    /** The connected SSH server's own numbers, or null when no SSH project is active. */
+    val remote: RemoteDeviceHealth? = null,
 )
 
 /** The full inventory plus what cleanup may remove. No SAF traversal or SSH connection is started by a scan. */
@@ -150,7 +152,26 @@ class StorageManager(private val container: AppContainer) {
                 ResourceHealthRules.memoryFindings(memory) +
                 ResourceHealthRules.cacheFindings(cache, scratch),
         )
-        DeviceHealth(memory, space, stale, findings)
+        DeviceHealth(memory, space, stale, findings, remote = remoteHealth())
+    }
+
+    /**
+     * Reads the active SSH project's server, and nothing when the project is local.
+     *
+     * The reading is tied to the connection and folder it came from, so a card can
+     * never show one server's numbers under another server's name: a changed project
+     * produces a new reading instead of reusing the old one.
+     */
+    suspend fun remoteHealth(): RemoteDeviceHealth? {
+        val project = runCatching { container.workspace.currentProjectOnce() }.getOrNull() ?: return null
+        if (project.kind != WorkspaceManager.KIND_SSH) return null
+        val fs = runCatching { container.workspace.fsFor(project) as? SshFs }.getOrNull() ?: return null
+        val connection = runCatching { container.sshConnections.load(fs.location.connectionId) }.getOrNull()
+        val label = if (connection == null) fs.displayPath
+        else RemoteHealth.label(connection.username, connection.host, connection.port)
+        return withIdle {
+            RemoteHealth.read(fs, label, projectPath = fs.root)
+        }
     }
 
     /** Stale build folders for the projects that have a real folder right now. */

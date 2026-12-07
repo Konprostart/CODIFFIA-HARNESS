@@ -1,13 +1,17 @@
 package com.androidharness.app.ui.settings
 
+import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,13 +32,79 @@ import java.util.Date
  * actions live in the existing cleanup review below them, which already asks per item.
  */
 @Composable
-internal fun ResourceHealthCards(health: DeviceHealth, remoteNote: String? = null) {
+internal fun ResourceHealthCards(
+    health: DeviceHealth,
+    onRefreshRemote: (() -> Unit)? = null,
+    refreshingRemote: Boolean = false,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Local first, and labelled as local, so a server's numbers are never mistaken for the phone's.
+        Text("This phone", style = MaterialTheme.typography.labelLarge)
         MemoryCard(health.memory)
         SpaceCard(health.space)
         for (finding in health.findings) FindingRow(finding.level, finding.title, finding.detail, finding.advice)
         if (health.staleBuilds.isNotEmpty()) StaleBuildNotice(health)
-        remoteNote?.let { FindingRow(HealthLevel.INFO, "Remote server", it, "This is the SSH server's own reading, not this phone.") }
+        health.remote?.let { remote ->
+            Spacer(Modifier.height(6.dp))
+            Text("Connected SSH server", style = MaterialTheme.typography.labelLarge)
+            RemoteServerCard(remote, onRefresh = onRefreshRemote, refreshing = refreshingRemote)
+        }
+    }
+}
+
+/**
+ * The server's own numbers, or its own refusal.
+ *
+ * Every value prints "unknown" when the server did not report it, and an old reading
+ * says how old it is instead of looking current. Nothing here can clean a remote file.
+ */
+@Composable
+private fun RemoteServerCard(
+    remote: com.androidharness.app.data.storage.RemoteDeviceHealth,
+    onRefresh: (() -> Unit)?,
+    refreshing: Boolean,
+) {
+    ResourceCard("${remote.serverLabel} · ${remote.projectPath}") {
+        Text(
+            "Read " + DateUtils.getRelativeTimeSpanString(
+                remote.readAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS,
+            ).toString() + if (com.androidharness.app.data.storage.RemoteHealth.isStale(remote)) " — read again for current numbers" else "",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        remote.failure?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+        if (remote.failure == null) {
+            val memory = remote.memory
+            Text(
+                if (memory?.totalBytes == null && memory?.availableBytes == null) "Memory: unknown"
+                else "Memory: ${memory.usedBytes?.let(ResourceHealthRules::formatBytes) ?: "unknown"} used of " +
+                    "${memory.totalBytes?.let(ResourceHealthRules::formatBytes) ?: "unknown"}" +
+                    (memory.usedPercent?.let { " ($it%)" } ?: ""),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            val disk = remote.projectDisk
+            Text(
+                if (disk == null) "Disk: unknown"
+                else "Disk ${disk.mountPoint}: ${disk.availableBytes?.let(ResourceHealthRules::formatBytes) ?: "unknown"} free of " +
+                    "${disk.totalBytes?.let(ResourceHealthRules::formatBytes) ?: "unknown"}" +
+                    (disk.usedPercent?.let { " ($it% used)" } ?: ""),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            if (remote.disks.size > 1) {
+                for (extra in remote.disks.drop(1).take(3)) {
+                    Text(
+                        "${extra.mountPoint}: ${extra.availableBytes?.let(ResourceHealthRules::formatBytes) ?: "unknown"} free",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        onRefresh?.let {
+            TextButton(onClick = it, enabled = !refreshing) {
+                Text(if (refreshing) "Reading…" else "Read again")
+            }
+        }
     }
 }
 

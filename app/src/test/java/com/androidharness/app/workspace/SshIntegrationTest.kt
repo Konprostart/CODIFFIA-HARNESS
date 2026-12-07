@@ -385,6 +385,44 @@ class SshIntegrationTest {
         }
     }
 
+    // --- the remote resource reading ------------------------------------------
+
+    @Test
+    fun `the probe returns memory and disk numbers a screen can show`() {
+        skipIfUnavailable()
+        session().use { s ->
+            val (code, out, _) = exec(s, RemoteProbe.script())
+            assertEquals(0, code)
+            val parsed = RemoteProbeParser.parseResult(out)
+            assertTrue("probe must be trustworthy: ${out.take(200)}", parsed.trustworthy)
+            val env = parsed.environment
+            // A Linux runner answers df for /; memory may be absent in a container, which
+            // is exactly the "unknown" case the card must render as unknown.
+            assertTrue("df must report at least one mount", env.disks.isNotEmpty())
+            val root = env.disks.first { it.mountPoint == "/" }
+            assertNotNull("total bytes for / must be known", root.totalBytes)
+            assertNotNull("available bytes for / must be known", root.availableBytes)
+            assertTrue(root.totalBytes!! > 0)
+            if (env.memory != null) {
+                assertTrue(env.memory!!.totalBytes!! > 0)
+            }
+        }
+    }
+
+    @Test
+    fun `a wrong pinned host key stops the client before it runs anything`() {
+        skipIfUnavailable()
+        // The reading goes through this same client, so a refused host must fail before a
+        // single command runs, instead of returning numbers from an unverified server.
+        try {
+            session(pin = "SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA").use {
+                fail("an unverified host must not give a session")
+            }
+        } catch (e: Exception) {
+            assertNotNull(e.message)
+        }
+    }
+
     // --- SFTP -----------------------------------------------------------------
 
     @Test

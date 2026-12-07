@@ -122,6 +122,37 @@ object RemoteOpClassifier {
  * What a remote server turned out to be, and what that means for the steps that
  * depend on it. One value object, so every screen and tool says the same thing.
  */
+/**
+ * Free and total space on one mounted folder of a remote server, in bytes.
+ *
+ * Null fields mean the server did not report them; they are never filled with zero,
+ * because "no space left" and "did not say" are different things to a person deciding
+ * whether a build can run.
+ */
+data class RemoteDiskUsage(
+    val mountPoint: String,
+    val totalBytes: Long?,
+    val availableBytes: Long?,
+) {
+    val usedBytes: Long?
+        get() = if (totalBytes != null && availableBytes != null) (totalBytes - availableBytes).coerceAtLeast(0) else null
+    val usedPercent: Int?
+        get() = if (totalBytes == null || totalBytes <= 0 || availableBytes == null) null
+        else (((totalBytes - availableBytes).coerceAtLeast(0) * 100) / totalBytes).toInt()
+}
+
+/** Memory the remote server reported, in bytes. */
+data class RemoteMemoryReading(
+    val totalBytes: Long?,
+    val availableBytes: Long?,
+) {
+    val usedBytes: Long?
+        get() = if (totalBytes != null && availableBytes != null) (totalBytes - availableBytes).coerceAtLeast(0) else null
+    val usedPercent: Int?
+        get() = if (totalBytes == null || totalBytes <= 0 || availableBytes == null) null
+        else (((totalBytes - availableBytes).coerceAtLeast(0) * 100) / totalBytes).toInt()
+}
+
 data class RemoteEnvironment(
     val osName: String? = null,
     val kernel: String? = null,
@@ -136,6 +167,10 @@ data class RemoteEnvironment(
     val webServers: List<String> = emptyList(),
     val sudo: Boolean = false,
     val root: Boolean = false,
+    /** Exact space per mount point the probe asked about, empty when none was reported. */
+    val disks: List<RemoteDiskUsage> = emptyList(),
+    /** Null when the server did not answer the memory probe. */
+    val memory: RemoteMemoryReading? = null,
 ) {
     /** True when a service manager is available, so a service can be installed as one. */
     val hasServiceManager: Boolean get() = systemd
@@ -249,8 +284,12 @@ object RemoteProbe {
         )),
         Section("resources", listOf(
             "nproc 2>/dev/null || getconf _NPROCESSORS_ONLN 2>/dev/null || true",
-            "free -m 2>/dev/null | awk 'NR<=2' || true",
-            "df -P -h / /home /var /tmp 2>/dev/null | awk 'NR==1 || !seen[\$6]++ {printf \"DISK %s %s %s %s\\n\", \$6, \$2, \$4, \$5}' || true",
+            // One explicit line, so a parser never has to guess which numbers are memory.
+            // Values are KiB, which is what `free -k` prints; grep keeps the Mem: row.
+            "free -k 2>/dev/null | awk '/^Mem:/ {printf \"MEM %s %s %s\\n\", \$2, \$3, \$7}' || true",
+            // df -P -k prints exact 1K blocks: -h rounds and would make a number wrong.
+            // Fields: 2 total, 4 available, 6 mount point.
+            "df -P -k / /home /var /tmp 2>/dev/null | awk 'NR>1 && !seen[\$6]++ {printf \"DISK %s %s %s\\n\", \$6, \$2, \$4}' || true",
         )),
         Section("packageManagers", listOf(
             "for p in apt-get dnf yum pacman apk brew pkg zypper opkg; do if command -v \$p >/dev/null 2>&1; then echo \"PKG=\$p\"; fi; done",

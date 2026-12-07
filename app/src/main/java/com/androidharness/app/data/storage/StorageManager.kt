@@ -4,6 +4,7 @@ import com.androidharness.app.AppContainer
 import kotlinx.coroutines.Dispatchers
 import com.androidharness.app.skills.SkillSource
 import com.androidharness.app.workspace.WorkspaceManager
+import com.androidharness.app.workspace.SshFs
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
@@ -165,7 +166,7 @@ class StorageManager(private val container: AppContainer) {
     suspend fun remoteHealth(): RemoteDeviceHealth? {
         val project = runCatching { container.workspace.currentProjectOnce() }.getOrNull() ?: return null
         if (project.kind != WorkspaceManager.KIND_SSH) return null
-        val fs = runCatching { container.workspace.fsFor(project) as? SshFs }.getOrNull() ?: return null
+        val fs = runCatching<SshFs?> { container.workspace.fsFor(project) as? SshFs }.getOrNull() ?: return null
         val connection = runCatching { container.sshConnections.load(fs.location.connectionId) }.getOrNull()
         val label = if (connection == null) fs.displayPath
         else RemoteHealth.label(connection.username, connection.host, connection.port)

@@ -134,6 +134,7 @@ class ToolRegistry(private val tools: List<Tool>) {
             val baseTools = mutableListOf<Tool>(
                 ListDirTool(),
                 ReadFileTool(),
+                DesignAuditTool(),
                 FileInfoTool(),
                 WriteFileTool(),
                 EditFileTool(),

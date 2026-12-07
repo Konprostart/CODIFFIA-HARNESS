@@ -106,17 +106,48 @@ internal fun StorageSection(container: AppContainer) {
     fun stop() { scanJob?.cancel(); scanJob = null; progress = null; stopped = true }
 
     LaunchedEffect(Unit) { rescan() }
+    // A different active project means a different server; drop the old reading at once.
+    val activeProject by container.workspace.currentProject.collectAsState(initial = null)
+    LaunchedEffect(activeProject?.id) {
+        if (health?.remote != null) {
+            // Clear it first so no frame shows the previous server's numbers.
+            health = health?.copy(remote = null)
+            val remote = runCatching { container.storage.remoteHealth() }.getOrNull()
+            health = health?.copy(remote = remote)
+        }
+    }
     LaunchedEffect(Unit) {
         healthError = null
         runCatching { container.storage.health() }
             .onSuccess { health = it }
             .onFailure { healthError = it.message }
     }
+    var refreshingRemote by remember { mutableStateOf(false) }
+    fun refreshRemote() {
+        if (refreshingRemote) return
+        refreshingRemote = true
+        scope.launch {
+            try {
+                val remote = container.storage.remoteHealth()
+                // Only the remote part is replaced; the phone's own numbers stay as they were.
+                health = health?.copy(remote = remote)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                healthError = e.message
+            } finally {
+                refreshingRemote = false
+            }
+        }
+    }
     val busy = scanning || cleaning
     val heading = remember { BringIntoViewRequester() }
     LaunchedEffect(view, reviewing) { withFrameNanos { }; heading.bringIntoView() }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        health?.let { ResourceHealthCards(it) }
+        health?.let {
+            ResourceHealthCards(it, onRefreshRemote = if (it.remote != null) ::refreshRemote else null,
+                refreshingRemote = refreshingRemote)
+        }
         healthError?.let {
             Text("Could not read memory or free space: $it", style = MaterialTheme.typography.bodySmall)
         }

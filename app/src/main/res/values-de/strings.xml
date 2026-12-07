@@ -1355,6 +1355,4 @@
     <string name="goal_none">"Kein Ziel in diesem Chat. Gib /goal und wie „fertig“ aussieht ein, z. B. /goal alle Tests bestehen."</string>
     <string name="settings_page_git_servers_title">Git-Server</string>
     <string name="settings_page_git_servers_desc">Gitea, GitLab oder einen anderen Git-Server hinzufügen</string>
-    <string name="storage_cleanup_effect_build">Alte Build-Ausgabe wird entfernt. Der nächste Build erstellt sie neu, was Zeit kostet, aber keine Quelldateien verliert.</string>
-    <string name="storage_role_stale_build_note">Build-Ausgabe in einem Projekt, in dem sich seit 30 Tagen nichts geändert hat. Wird beim nächsten Build neu erstellt.</string>
 </resources>

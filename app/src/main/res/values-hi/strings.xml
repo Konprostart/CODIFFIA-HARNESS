@@ -1355,6 +1355,4 @@
     <string name="goal_none">"इस चैट में कोई लक्ष्य नहीं है। /goal और पूरा होने का मतलब लिखें, जैसे /goal सभी टेस्ट पास हों।"</string>
     <string name="settings_page_git_servers_title">Git सर्वर</string>
     <string name="settings_page_git_servers_desc">Gitea, GitLab या कोई अन्य Git सर्वर जोड़ें</string>
-    <string name="storage_cleanup_effect_build">पुराना बिल्ड आउटपुट हटाया जा रहा है। अगला बिल्ड इसे फिर बनाएगा: समय लगेगा, पर स्रोत फ़ाइलें नहीं जाएँगी।</string>
-    <string name="storage_role_stale_build_note">किसी प्रोजेक्ट का बिल्ड आउटपुट जो 30 दिनों से नहीं बदला। अगला बिल्ड इसे फिर बनाता है।</string>
 </resources>

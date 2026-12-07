@@ -1355,6 +1355,4 @@
     <string name="goal_none">"এই চ্যাটে কোনো লক্ষ্য নেই। /goal লিখে শেষ হওয়ার মানে জানান, যেমন /goal সব টেস্ট পাস।"</string>
     <string name="settings_page_git_servers_title">Git সার্ভার</string>
     <string name="settings_page_git_servers_desc">Gitea, GitLab বা অন্য যেকোনো Git সার্ভার যোগ করুন</string>
-    <string name="storage_cleanup_effect_build">পুরোনো বিল্ড আউটপুট সরানো হচ্ছে। পরের বিল্ড এটি আবার বানাবে: সময় লাগবে, তবে সোর্স ফাইল হারাবে না।</string>
-    <string name="storage_role_stale_build_note">৩০ দিন অপরিবর্তিত প্রকল্পের বিল্ড আউটপুট। পরের বিল্ডে আবার তৈরি হবে।</string>
 </resources>

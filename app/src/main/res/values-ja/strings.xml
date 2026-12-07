@@ -1342,6 +1342,4 @@
     <string name="goal_none">"このチャットにゴールはありません。/goal の後に完了の条件を書きます。例: /goal すべてのテストに合格"</string>
     <string name="settings_page_git_servers_title">Git サーバー</string>
     <string name="settings_page_git_servers_desc">Gitea、GitLab などの Git サーバーを追加</string>
-    <string name="storage_cleanup_effect_build">古いビルド出力を削除します。次回のビルドで再生成されます。時間はかかりますが、ソースファイルは失われません。</string>
-    <string name="storage_role_stale_build_note">30 日間変更のないプロジェクトのビルド出力です。次回のビルドで再生成されます。</string>
 </resources>

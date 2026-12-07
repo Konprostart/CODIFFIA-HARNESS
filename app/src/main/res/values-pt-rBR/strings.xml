@@ -1355,6 +1355,4 @@
     <string name="goal_none">"Não há objetivo neste chat. Digite /goal e como é o resultado final, por exemplo /goal todos os testes passam."</string>
     <string name="settings_page_git_servers_title">Servidores Git</string>
     <string name="settings_page_git_servers_desc">Adicionar Gitea, GitLab ou qualquer outro servidor Git</string>
-    <string name="storage_cleanup_effect_build">Removendo resultado de build antigo. A próxima build vai recriá-lo: leva tempo, mas nenhum arquivo-fonte é perdido.</string>
-    <string name="storage_role_stale_build_note">Resultado de build em um projeto sem mudanças há 30 dias. Recriado na próxima build.</string>
 </resources>

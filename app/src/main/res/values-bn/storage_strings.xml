@@ -176,4 +176,6 @@
     <string name="storage_role_cache_model_catalog_note">models.dev থেকে মডেলের নাম, সীমা ও দাম। প্রয়োজন হলে আবার ডাউনলোড হয়।</string>
     <string name="storage_role_cache_other">অন্যান্য অ্যাপ ক্যাশ</string>
     <string name="storage_role_cache_other_note">Android অ্যাপকে মুছতে দেওয়া অন্য সবকিছু</string>
+    <string name="storage_cleanup_effect_build">পুরোনো বিল্ড আউটপুট সরানো হচ্ছে। পরের বিল্ড এটি আবার বানাবে: সময় লাগবে, তবে সোর্স ফাইল হারাবে না।</string>
+    <string name="storage_role_stale_build_note">৩০ দিন অপরিবর্তিত প্রকল্পের বিল্ড আউটপুট। পরের বিল্ডে আবার তৈরি হবে।</string>
 </resources>

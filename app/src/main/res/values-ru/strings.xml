@@ -1381,6 +1381,4 @@
     <string name="goal_none">"В этом чате нет цели. Введите /goal и что значит «готово», например /goal все тесты проходят."</string>
     <string name="settings_page_git_servers_title">Серверы Git</string>
     <string name="settings_page_git_servers_desc">Добавьте Gitea, GitLab или любой другой Git-сервер</string>
-    <string name="storage_cleanup_effect_build">Удаляется старая сборка. Следующая сборка создаст её заново: это займёт время, но исходные файлы не пострадают.</string>
-    <string name="storage_role_stale_build_note">Результат сборки в проекте, который не менялся 30 дней. Пересоздаётся следующей сборкой.</string>
 </resources>

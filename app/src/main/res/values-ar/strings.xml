@@ -1407,6 +1407,4 @@
     <string name="goal_none">"لا هدف في هذه الدردشة. اكتب /goal وما يعنيه الانتهاء، مثل /goal نجاح كل الاختبارات."</string>
     <string name="settings_page_git_servers_title">خوادم Git</string>
     <string name="settings_page_git_servers_desc">أضِف Gitea أو GitLab أو أي خادم Git آخر</string>
-    <string name="storage_cleanup_effect_build">إزالة مخرجات بناء قديمة. ستعيد عملية البناء التالية إنشاءها، وهو ما يستغرق وقتاً دون فقدان ملفات المصدر.</string>
-    <string name="storage_role_stale_build_note">مخرجات بناء داخل مشروع لم يتغير منذ 30 يوماً. تُعاد بالبناء التالي.</string>
 </resources>

@@ -1342,6 +1342,4 @@
     <string name="goal_none">"Tidak ada tujuan di obrolan ini. Ketik /goal dan seperti apa selesainya, mis. /goal semua tes lulus."</string>
     <string name="settings_page_git_servers_title">Server Git</string>
     <string name="settings_page_git_servers_desc">Tambahkan Gitea, GitLab, atau server Git lainnya</string>
-    <string name="storage_cleanup_effect_build">Menghapus hasil build lama. Build berikutnya akan membuatnya lagi: butuh waktu, tetapi tidak ada berkas sumber yang hilang.</string>
-    <string name="storage_role_stale_build_note">Hasil build di proyek yang tidak berubah selama 30 hari. Dibuat ulang oleh build berikutnya.</string>
 </resources>

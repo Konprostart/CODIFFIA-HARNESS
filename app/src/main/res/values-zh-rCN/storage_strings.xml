@@ -173,4 +173,6 @@
     <string name="storage_role_cache_model_catalog_note">来自 models.dev 的模型名称、限制和价格。需要时会重新下载。</string>
     <string name="storage_role_cache_other">其他应用缓存</string>
     <string name="storage_role_cache_other_note">Android 允许应用清除的其他内容</string>
+    <string name="storage_cleanup_effect_build">正在删除旧的构建输出。下次构建会重新生成，虽然耗时，但不会丢失源文件。</string>
+    <string name="storage_role_stale_build_note">30 天没有变化的项目中的构建输出。下次构建会重新生成。</string>
 </resources>

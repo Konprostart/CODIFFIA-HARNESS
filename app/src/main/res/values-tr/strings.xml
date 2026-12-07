@@ -1355,6 +1355,4 @@
     <string name="goal_none">"Bu sohbette hedef yok. /goal ve bittiğinin nasıl anlaşılacağını yazın, örn. /goal tüm testler geçsin."</string>
     <string name="settings_page_git_servers_title">Git sunucuları</string>
     <string name="settings_page_git_servers_desc">Gitea, GitLab veya başka bir Git sunucusu ekle</string>
-    <string name="storage_cleanup_effect_build">Eski derleme çıktısı kaldırılıyor. Sonraki derleme bunu yeniden oluşturur: zaman alır ama kaynak dosya kaybolmaz.</string>
-    <string name="storage_role_stale_build_note">30 gündür değişmeyen bir projedeki derleme çıktısı. Sonraki derlemede yeniden oluşur.</string>
 </resources>

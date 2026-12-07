@@ -1342,6 +1342,4 @@
     <string name="goal_none">"ไม่มีเป้าหมายในแชทนี้ พิมพ์ /goal และสิ่งที่หมายถึงเสร็จ เช่น /goal การทดสอบทั้งหมดผ่าน"</string>
     <string name="settings_page_git_servers_title">เซิร์ฟเวอร์ Git</string>
     <string name="settings_page_git_servers_desc">เพิ่ม Gitea, GitLab หรือเซิร์ฟเวอร์ Git อื่น</string>
-    <string name="storage_cleanup_effect_build">กำลังลบผลลัพธ์บิลด์เก่า บิลด์ครั้งถัดไปจะสร้างใหม่ ใช้เวลาแต่ไม่มีไฟล์ต้นฉบับสูญหาย</string>
-    <string name="storage_role_stale_build_note">ผลลัพธ์บิลด์ในโปรเจกต์ที่ไม่มีการเปลี่ยนแปลง 30 วัน บิลด์ถัดไปจะสร้างใหม่</string>
 </resources>

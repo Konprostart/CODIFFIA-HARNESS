@@ -1368,6 +1368,4 @@
     <string name="goal_none">"Aucun objectif dans ce chat. Écrivez /goal et ce que « terminé » signifie, par ex. /goal tous les tests passent."</string>
     <string name="settings_page_git_servers_title">Serveurs Git</string>
     <string name="settings_page_git_servers_desc">Ajouter Gitea, GitLab ou tout autre serveur Git</string>
-    <string name="storage_cleanup_effect_build">Suppression d'anciens résultats de compilation. La prochaine compilation les recréera : cela coûte du temps, mais aucun fichier source n'est perdu.</string>
-    <string name="storage_role_stale_build_note">Résultats de compilation d'un projet inchangé depuis 30 jours. Recréés à la prochaine compilation.</string>
 </resources>

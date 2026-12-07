@@ -169,6 +169,13 @@ class SshIntegrationTest {
         return sshFingerprint(java.util.Base64.getDecoder().decode(blob))
     }
 
+    /** The SSH fingerprint of a public key file: the blob is what a client hashes. */
+    private fun fingerprintOf(pub: File): String {
+        val line = pub.readText().trim().split(' ')
+        val blob = line.first { it.length > 20 && it.all { c -> c in 'A'..'Z' || c in 'a'..'z' || c in '0'..'9' || c == '+' || c == '/' || c == '=' } }
+        return sshFingerprint(java.util.Base64.getDecoder().decode(blob))
+    }
+
     /** One client factory mirroring exactly what SshConnections.connect does. */
     private fun session(
         privateKey: File? = clientKey,
@@ -252,9 +259,7 @@ class SshIntegrationTest {
     @Test
     fun `the first connection sees the real host fingerprint`() {
         skipIfUnavailable()
-        val observed = sshFingerprint(
-            java.util.Base64.getDecoder().decode(File("${hostKey.absolutePath}.pub").readText().split(' ')[2]),
-        )
+        val observed = fingerprintOf(File("${hostKey.absolutePath}.pub"))
         assertTrue(observed.startsWith("SHA256:"))
         assertEquals(hostFingerprint(), observed)
         session(pin = observed).use { assertTrue(it.isConnected) }
@@ -281,9 +286,7 @@ class SshIntegrationTest {
         // Reproduce a server whose key changed: the pinned value no longer matches.
         val other = File(root, "other_host")
         gen("-t", "ed25519", "-f", other.absolutePath, "-N", "")
-        val otherFp = sshFingerprint(
-            java.util.Base64.getDecoder().decode(File("${other.absolutePath}.pub").readText().split(' ')[2]),
-        )
+        val otherFp = fingerprintOf(File("${other.absolutePath}.pub"))
         assertNotEquals(hostFingerprint(), otherFp)
         try {
             session(pin = otherFp).use { fail("a changed host key must be refused") }

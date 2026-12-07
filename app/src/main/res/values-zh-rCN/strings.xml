@@ -1375,4 +1375,6 @@
     <string name="goal_none">"此聊天没有目标。输入 /goal 和完成的样子，例如 /goal 所有测试通过。"</string>
     <string name="settings_page_git_servers_title">Git 服务器</string>
     <string name="settings_page_git_servers_desc">添加 Gitea、GitLab 或其他 Git 服务器</string>
+    <string name="settings_agent_context_unlimited">无限制</string>
+    <string name="settings_agent_context_unlimited_detail">应用不设上限。模型和提供商的窗口仍然生效。</string>
 </resources>

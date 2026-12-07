@@ -1355,4 +1355,6 @@
     <string name="goal_none">"Kein Ziel in diesem Chat. Gib /goal und wie „fertig“ aussieht ein, z. B. /goal alle Tests bestehen."</string>
     <string name="settings_page_git_servers_title">Git-Server</string>
     <string name="settings_page_git_servers_desc">Gitea, GitLab oder einen anderen Git-Server hinzufügen</string>
+    <string name="settings_agent_context_unlimited">Unbegrenzt</string>
+    <string name="settings_agent_context_unlimited_detail">Keine Obergrenze von der App. Das Fenster des Modells und Anbieters gilt weiterhin.</string>
 </resources>

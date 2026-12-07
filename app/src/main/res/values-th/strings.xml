@@ -1342,4 +1342,6 @@
     <string name="goal_none">"ไม่มีเป้าหมายในแชทนี้ พิมพ์ /goal และสิ่งที่หมายถึงเสร็จ เช่น /goal การทดสอบทั้งหมดผ่าน"</string>
     <string name="settings_page_git_servers_title">เซิร์ฟเวอร์ Git</string>
     <string name="settings_page_git_servers_desc">เพิ่ม Gitea, GitLab หรือเซิร์ฟเวอร์ Git อื่น</string>
+    <string name="settings_agent_context_unlimited">ไม่จำกัด</string>
+    <string name="settings_agent_context_unlimited_detail">แอปไม่กำหนดเพดาน หน้าต่างของโมเดลและผู้ให้บริการยังคงมีผล</string>
 </resources>

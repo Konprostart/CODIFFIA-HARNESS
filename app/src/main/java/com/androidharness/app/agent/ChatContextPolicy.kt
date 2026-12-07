@@ -10,10 +10,12 @@ internal object ChatContextPolicy {
         // Chat's own ceiling stays unless the user's fixed choice is lower. Unlimited
         // lifts only the user's number: Chat still honours its 250K room, and a local
         // model is still bounded by the window it was started with.
+        // A fixed number below Chat's room is ignored on purpose: Chat's ceiling is its own,
+        // and only a local model or a smaller model window can lower it.
         val available = when {
             local && unlimited -> real ?: LIMIT.toLong()
             unlimited -> LIMIT.toLong()
-            else -> configured.coerceAtLeast(1).toLong()
+            else -> LIMIT.toLong()
         }
         return minOf(available, real ?: available).toInt()
     }

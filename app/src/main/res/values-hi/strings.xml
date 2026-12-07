@@ -1355,4 +1355,6 @@
     <string name="goal_none">"इस चैट में कोई लक्ष्य नहीं है। /goal और पूरा होने का मतलब लिखें, जैसे /goal सभी टेस्ट पास हों।"</string>
     <string name="settings_page_git_servers_title">Git सर्वर</string>
     <string name="settings_page_git_servers_desc">Gitea, GitLab या कोई अन्य Git सर्वर जोड़ें</string>
+    <string name="settings_agent_context_unlimited">असीमित</string>
+    <string name="settings_agent_context_unlimited_detail">ऐप की ओर से कोई सीमा नहीं। मॉडल और प्रदाता की विंडो अभी भी लागू है।</string>
 </resources>

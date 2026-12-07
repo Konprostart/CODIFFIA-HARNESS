@@ -1407,4 +1407,6 @@
     <string name="goal_none">"لا هدف في هذه الدردشة. اكتب /goal وما يعنيه الانتهاء، مثل /goal نجاح كل الاختبارات."</string>
     <string name="settings_page_git_servers_title">خوادم Git</string>
     <string name="settings_page_git_servers_desc">أضِف Gitea أو GitLab أو أي خادم Git آخر</string>
+    <string name="settings_agent_context_unlimited">غير محدود</string>
+    <string name="settings_agent_context_unlimited_detail">لا يوجد حد من التطبيق. يبقى حد النموذج ومقدم الخدمة ساريًا.</string>
 </resources>

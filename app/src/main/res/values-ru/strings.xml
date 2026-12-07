@@ -1381,4 +1381,6 @@
     <string name="goal_none">"В этом чате нет цели. Введите /goal и что значит «готово», например /goal все тесты проходят."</string>
     <string name="settings_page_git_servers_title">Серверы Git</string>
     <string name="settings_page_git_servers_desc">Добавьте Gitea, GitLab или любой другой Git-сервер</string>
+    <string name="settings_agent_context_unlimited">Без ограничений</string>
+    <string name="settings_agent_context_unlimited_detail">Приложение не ставит ограничение. Окно модели и провайдера по-прежнему действует.</string>
 </resources>

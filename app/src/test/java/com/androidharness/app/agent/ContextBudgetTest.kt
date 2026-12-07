@@ -90,9 +90,11 @@ class ContextBudgetTest {
     }
 
     @Test
-    fun `chat is lowered by a smaller model and by a smaller user choice`() {
+    fun `chat is lowered by a smaller model but not by the code setting`() {
+        // A smaller model window always lowers Chat.
         assertEquals(128 * k, ChatContextPolicy.limit(0, 128_000L, local = false))
-        assertEquals(131_072, ChatContextPolicy.limit(131_072, 1_000_000L, local = false))
+        // Chat's own ceiling is independent of the Code context setting, as before.
+        assertEquals(250 * k, ChatContextPolicy.limit(131_072, 1_000_000L, local = false))
     }
 
     @Test

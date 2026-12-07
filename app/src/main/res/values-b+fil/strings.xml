@@ -1355,4 +1355,6 @@
     <string name="goal_none">"Walang layunin sa chat na ito. I-type ang /goal at kung ano ang tapos, hal. /goal pumasa lahat ng test."</string>
     <string name="settings_page_git_servers_title">Git servers</string>
     <string name="settings_page_git_servers_desc">Add Gitea, GitLab or any other Git server</string>
+    <string name="settings_agent_context_unlimited">Unlimited</string>
+    <string name="settings_agent_context_unlimited_detail">No cap from the app. The model and provider window still applies.</string>
 </resources>

@@ -1355,4 +1355,6 @@
     <string name="goal_none">"No hay objetivo en este chat. Escribe /goal y cómo se ve terminado, p. ej. /goal que pasen todas las pruebas."</string>
     <string name="settings_page_git_servers_title">Servidores Git</string>
     <string name="settings_page_git_servers_desc">Añade Gitea, GitLab o cualquier otro servidor Git</string>
+    <string name="settings_agent_context_unlimited">Sin límite</string>
+    <string name="settings_agent_context_unlimited_detail">La app no impone un límite. El ventana del modelo y del proveedor sigue aplicándose.</string>
 </resources>

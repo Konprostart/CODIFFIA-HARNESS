@@ -1342,4 +1342,6 @@
     <string name="goal_none">"Không có mục tiêu trong cuộc trò chuyện này. Nhập /goal và thế nào là xong, ví dụ /goal tất cả bài kiểm tra đều qua."</string>
     <string name="settings_page_git_servers_title">Máy chủ Git</string>
     <string name="settings_page_git_servers_desc">Thêm Gitea, GitLab hoặc máy chủ Git khác</string>
+    <string name="settings_agent_context_unlimited">Không giới hạn</string>
+    <string name="settings_agent_context_unlimited_detail">Ứng dụng không đặt giới hạn. Cửa sổ của mô hình và nhà cung cấp vẫn áp dụng.</string>
 </resources>

@@ -6,18 +6,15 @@ internal object ChatContextPolicy {
 
     fun limit(configured: Int, modelLimit: Long?, local: Boolean): Int {
         val real = modelLimit?.takeIf { it > 0 }
-        val unlimited = ContextBudgetPolicy.isUnlimited(configured)
-        // Chat's own ceiling stays unless the user's fixed choice is lower. Unlimited
-        // lifts only the user's number: Chat still honours its 250K room, and a local
-        // model is still bounded by the window it was started with.
-        // A fixed number below Chat's room is ignored on purpose: Chat's ceiling is its own,
-        // and only a local model or a smaller model window can lower it.
+        // Chat's own 250K room is the ceiling for a hosted model whatever the Code setting
+        // says. A local model was started with a window, and the setting is what the user
+        // told the app that window is; Unlimited simply leaves it to the reported window.
         val available = when {
-            local && unlimited -> real ?: LIMIT.toLong()
-            unlimited -> LIMIT.toLong()
-            else -> LIMIT.toLong()
+            !local -> LIMIT.toLong()
+            ContextBudgetPolicy.isUnlimited(configured) -> real ?: LIMIT.toLong()
+            else -> configured.coerceAtLeast(1).toLong()
         }
-        return minOf(available, real ?: available).toInt()
+        return minOf(LIMIT.toLong(), available, real ?: LIMIT.toLong()).toInt()
     }
 
     /** Code keeps its configured context unless the server reports a smaller one. */

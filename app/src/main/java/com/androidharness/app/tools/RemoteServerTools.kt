@@ -33,7 +33,7 @@ object RemoteServerTools {
         )
 
     /** Output cap for remote results, so one command cannot flood the transcript. */
-    private const val MAX_OUTPUT = 24_000
+    const val MAX_OUTPUT = 24_000
 
     fun clamp(text: String): String =
         if (text.length <= MAX_OUTPUT) text

@@ -157,9 +157,16 @@ class SshIntegrationTest {
 
     }
 
+    /**
+     * The host key's real fingerprint: the public key line stores the SSH wire blob,
+     * which is what the client hashes, so it is decoded and hashed here rather than
+     * read from ssh-keygen's human-readable output.
+     */
     private fun hostFingerprint(): String {
-        val pub = File("${hostKey.absolutePath}.pub").readText().split(' ')[2]
-        return sshFingerprint(java.util.Base64.getDecoder().decode(pub))
+        val line = File("${hostKey.absolutePath}.pub").readText().trim().split(' ')
+        // ed25519.pub is: ssh-ed25519 BASE64 [comment]
+        val blob = line.first { it.length > 20 && it.all { c -> c in 'A'..'Z' || c in 'a'..'z' || c in '0'..'9' || c == '+' || c == '/' || c == '=' } }
+        return sshFingerprint(java.util.Base64.getDecoder().decode(blob))
     }
 
     /** One client factory mirroring exactly what SshConnections.connect does. */

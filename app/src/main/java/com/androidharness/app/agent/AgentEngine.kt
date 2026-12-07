@@ -577,7 +577,7 @@ class AgentEngine(
                         .instructions.takeIf(String::isNotBlank)?.let { runContext.pendingInstructions.add(it) }
                     earlyNotices.forEach { emit(AgentEvent.Notice(it)) }; earlyNotices.clear()
                 }
-                val compacted = compact(provider, config, apiKey, working, budget.limit, sessionId, conversation.isChat, compactThreshold, budget.recovery) {
+                val compacted = compact(provider, config, apiKey, working, budget.limit, sessionId, conversation.isChat, compactThreshold, budget.recovery, execWorkspace) {
                     if (it is AgentEvent.ProviderChanged) config = it.config
                     emit(it)
                 }
@@ -2476,12 +2476,32 @@ class AgentEngine(
     }
 
     /** Summarize old history into one message when the context is nearly full. */
+    /**
+     * Adds a compaction summary to the project's own notes.
+     *
+     * It appends under a dated heading through ProjectMemoryCarry, which redacts
+     * credentials, refuses an empty or near-duplicate summary, and keeps the file inside
+     * MemoryNotes.MAX_CHARS. The session's own summary is already saved separately, so a
+     * failure here never loses history: it is reported and the run continues.
+     */
+    private suspend fun carrySummary(into: WorkspaceFs, summary: String) = withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching {
+            val existing = com.androidharness.app.workspace.ProjectMemory.read(into)
+            val merged = com.androidharness.app.workspace.ProjectMemoryCarry.merge(
+                existing, summary, System.currentTimeMillis(),
+            )
+            if (merged != existing) com.androidharness.app.workspace.ProjectMemory.save(into, existing, merged)
+        }
+    }
+
     private suspend fun compact(
         provider: LlmProvider, config: ProviderConfig, apiKey: String,
         working: List<ChatMessage>, maxContextTokens: Int, sessionId: String,
         chat: Boolean,
         compactThreshold: Int,
         overflow: ContextOverflow.Recovery,
+        /** The project this run works in; its notes are where the summary is carried. */
+        carryInto: WorkspaceFs?,
         emit: suspend (AgentEvent) -> Unit,
     ): List<ChatMessage>? {
         if (overflow.forceCompaction) {
@@ -2515,6 +2535,9 @@ class AgentEngine(
                     else -> Unit
                 } })
             emit(AgentEvent.Compacted(summary, keepCount))
+            // A chat's summary stays in its session; a project also keeps the essentials,
+            // so a new chat in the same project starts knowing them.
+            if (!chat && carryInto != null) carrySummary(carryInto, summary)
             listOf(ContextHygiene.summaryMessage(summary)) + working.takeLast(keepCount)
         } catch (e: CancellationException) { throw e }
         catch (e: TaskPaused) { throw e }

@@ -161,7 +161,7 @@ object SettingsBackupValidation {
             (s.harnessCanvas.imageId == null || canvasImageIdPattern.matches(s.harnessCanvas.imageId)) &&
             (s.harnessCanvas.seed == null || s.harnessCanvas.seed in 0xFF000000..0xFFFFFFFF), SettingsBackupProblem.APPEARANCE)
         check(runCatching { ChatAgentProfile.encodeList(s.chatAgents) }.isSuccess, SettingsBackupProblem.CHAT_AGENTS)
-        check((s.autoCompactTokens == 0 || s.autoCompactTokens >= 1_024) && s.maxContextTokens in 8192..2_000_000 && s.maxOutputTokens in 1..1_000_000 && s.maxIterations in 0..10_000, SettingsBackupProblem.MODEL_LIMITS)
+        check((s.autoCompactTokens == 0 || s.autoCompactTokens >= 1_024) && s.maxContextTokens in 0..2_000_000 && (s.maxContextTokens == 0 || s.maxContextTokens >= 8192) && s.maxOutputTokens in 1..1_000_000 && s.maxIterations in 0..10_000, SettingsBackupProblem.MODEL_LIMITS)
         check(s.resumePrompt.length <= com.androidharness.app.agent.RunRecovery.MAX_PROMPT_CHARS, SettingsBackupProblem.MODEL_LIMITS)
         check(s.webSearchProvider in com.androidharness.app.tools.SearchProviders.ids, SettingsBackupProblem.SEARCH)
         check(s.disabledSearchProviders.all { it in com.androidharness.app.tools.SearchProviders.ids }, SettingsBackupProblem.SEARCH)

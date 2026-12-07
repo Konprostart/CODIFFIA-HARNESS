@@ -338,10 +338,19 @@ internal fun AgentBehaviorSection(
                 title = stringResource(R.string.settings_anchor_max_context)
                 description = stringResource(R.string.settings_agent_context_cap_detail)
                 selected = settings.maxContextTokens.toString()
-                choices = (listOf(32_768, 65_536, 131_072, 262_144, 400_000, 1_000_000, 2_000_000) + settings.maxContextTokens)
+                // Unlimited sits first so it is found without scrolling; the fixed values keep
+                // their order, and a stored custom value stays visible.
+                val unlimited = BehaviorChoice(
+                    com.androidharness.app.agent.ContextBudgetPolicy.UNLIMITED.toString(),
+                    stringResource(R.string.settings_agent_context_unlimited),
+                    "",
+                )
+                val fixed = (listOf(32_768, 65_536, 131_072, 262_144, 400_000, 1_000_000, 2_000_000) + settings.maxContextTokens)
+                    .filter { it > com.androidharness.app.agent.ContextBudgetPolicy.UNLIMITED }
                     .distinct().sorted().map {
                         BehaviorChoice(it.toString(), stringResource(R.string.settings_agent_context_value, formatTokenCount(it.toLong())), "")
                     }
+                choices = listOf(unlimited) + fixed
             }
             BehaviorPicker.STEERING -> {
                 title = stringResource(R.string.settings_anchor_steering)

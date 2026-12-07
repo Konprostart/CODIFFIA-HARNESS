@@ -37,6 +37,44 @@ internal data class StatsBundle(
 
 internal data class StatsSnapshot(val bundle: StatsBundle = StatsBundle(), val byModel: List<ModelUsagePojo> = emptyList())
 
+/**
+ * One project's totals, from the same rows the screen already has.
+ *
+ * The join is the session's own project id: usage rows carry a session, and the session
+ * carries the project, so nothing is duplicated and no new table is needed.
+ */
+internal data class ProjectStats(
+    val projectId: String,
+    val projectName: String,
+    val bundle: StatsBundle,
+    val byModel: List<ModelUsagePojo>,
+)
+
+/**
+ * Groups usage by the project each session belongs to.
+ *
+ * A session without a project (a chat, or a session from before projects existed) is
+ * left out rather than attributed to whichever project happens to be first: a wrong
+ * number is worse than a missing one.
+ */
+internal fun projectStats(
+    rows: List<StatsUsagePojo>,
+    sessions: List<SessionEntity>,
+    projects: List<Pair<String, String>>,
+): List<ProjectStats> {
+    val projectOf = sessions.associate { it.id to it.projectId }
+    val names = projects.toMap()
+    return rows
+        .mapNotNull { row -> projectOf[row.sessionId]?.let { it to row } }
+        .groupBy({ it.first }, { it.second })
+        .mapNotNull { (projectId, projectRows) ->
+            val name = names[projectId] ?: return@mapNotNull null
+            val stats = statsSnapshot(projectRows)
+            ProjectStats(projectId, name, stats.bundle, stats.byModel)
+        }
+        .sortedByDescending { it.bundle.input + it.bundle.output }
+}
+
 /** The hero, breakdown and cache metrics share one dated request snapshot. */
 internal fun statsSnapshot(rows: List<StatsUsagePojo>, lifetimeSessions: List<SessionEntity>? = null): StatsSnapshot {
     // Older versions saved only session totals. Keep them in Lifetime without

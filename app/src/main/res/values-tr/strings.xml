@@ -1355,4 +1355,6 @@
     <string name="goal_none">"Bu sohbette hedef yok. /goal ve bittiğinin nasıl anlaşılacağını yazın, örn. /goal tüm testler geçsin."</string>
     <string name="settings_page_git_servers_title">Git sunucuları</string>
     <string name="settings_page_git_servers_desc">Gitea, GitLab veya başka bir Git sunucusu ekle</string>
+    <string name="settings_agent_context_unlimited">Sınırsız</string>
+    <string name="settings_agent_context_unlimited_detail">Uygulamadan sınır yok. Model ve sağlayıcı penceresi hâlâ geçerli.</string>
 </resources>

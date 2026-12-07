@@ -1355,4 +1355,6 @@
     <string name="goal_none">"در این چت هدفی نیست. /goal و شکل تمام شدن را بنویسید، مثلاً /goal همه تست‌ها قبول شوند."</string>
     <string name="settings_page_git_servers_title">سرورهای Git</string>
     <string name="settings_page_git_servers_desc">افزودن Gitea، GitLab یا هر سرور Git دیگر</string>
+    <string name="settings_agent_context_unlimited">بی‌محدود</string>
+    <string name="settings_agent_context_unlimited_detail">هیچ سقفی از سوی برنامه اعمال نمی‌شود. پنجره مدل و ارائه‌دهنده همچنان اعمال می‌شود.</string>
 </resources>

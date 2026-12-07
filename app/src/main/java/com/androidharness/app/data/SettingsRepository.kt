@@ -529,7 +529,10 @@ class SettingsRepository(private val context: Context) {
                 ?: ThinkingLevel.OFF,
             reasoningConfigs = decodeReasoningConfigs(prefs[Keys.REASONING_CONFIGS]),
             customThinkingLevels = decodeCustomLevels(prefs[Keys.CUSTOM_THINKING_LEVELS]),
-            maxContextTokens = prefs[Keys.MAX_CONTEXT] ?: AppSettings.DEFAULT_MAX_CONTEXT,
+            maxContextTokens = com.androidharness.app.agent.ContextBudgetPolicy.normalize(
+                prefs[Keys.MAX_CONTEXT] ?: AppSettings.DEFAULT_MAX_CONTEXT,
+                AppSettings.DEFAULT_MAX_CONTEXT,
+            ),
             autoCompactTokens = prefs[Keys.AUTO_COMPACT] ?: 0,
             resumePrompt = prefs[Keys.RESUME_PROMPT].orEmpty(),
             maxOutputTokens = prefs[Keys.MAX_OUTPUT] ?: AppSettings.DEFAULT_MAX_OUTPUT,

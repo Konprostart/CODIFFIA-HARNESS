@@ -1355,4 +1355,6 @@
     <string name="goal_none">"මෙම චැට් එකේ ඉලක්කයක් නැත. /goal සහ අවසන් වීමේ අර්ථය ලියන්න, උදා: /goal සියලු පරීක්ෂණ සමත් වේ."</string>
     <string name="settings_page_git_servers_title">Git servers</string>
     <string name="settings_page_git_servers_desc">Add Gitea, GitLab or any other Git server</string>
+    <string name="settings_agent_context_unlimited">සීමා රහිත</string>
+    <string name="settings_agent_context_unlimited_detail">යෙදුමෙන් සීමාවක් නැත. ආකෘතියේ සහ සැපයුම්කරුගේ කවුළුව තවමත් බලපායි.</string>
 </resources>

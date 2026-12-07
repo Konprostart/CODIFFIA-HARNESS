@@ -1355,4 +1355,6 @@
     <string name="goal_none">"இந்த அரட்டையில் இலக்கு இல்லை. /goal எனத் தட்டச்சு செய்து முடிந்ததன் அர்த்தத்தைச் சொல்லுங்கள், எ.கா. /goal எல்லா சோதனைகளும் வெற்றி."</string>
     <string name="settings_page_git_servers_title">Git servers</string>
     <string name="settings_page_git_servers_desc">Add Gitea, GitLab or any other Git server</string>
+    <string name="settings_agent_context_unlimited">வரம்பற்றது</string>
+    <string name="settings_agent_context_unlimited_detail">செயலியிலிருந்து வரம்பு இல்லை. மாடல் மற்றும் வழங்குநரின் சாளரம் இன்னும் பொருந்தும்.</string>
 </resources>

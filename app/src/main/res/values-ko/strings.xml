@@ -1342,4 +1342,6 @@
     <string name="goal_none">"이 채팅에는 목표가 없습니다. /goal 뒤에 완료의 모습을 적으세요. 예: /goal 모든 테스트 통과"</string>
     <string name="settings_page_git_servers_title">Git 서버</string>
     <string name="settings_page_git_servers_desc">Gitea, GitLab 또는 다른 Git 서버 추가</string>
+    <string name="settings_agent_context_unlimited">무제한</string>
+    <string name="settings_agent_context_unlimited_detail">앱의 상한은 없습니다. 모델과 공급자의 창은 그대로 적용됩니다.</string>
 </resources>

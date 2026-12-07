@@ -1381,4 +1381,6 @@
     <string name="stream_writes_title">Stream file writes as text</string>
     <string name="stream_writes_desc">Some servers, including several NVIDIA models, only send a file write once it is finished. For those models the agent writes the file into its reply instead, so you can watch it being written.</string>
     <string name="stream_writes_detected">Models detected so far: %1$d</string>
+    <string name="settings_agent_context_unlimited">Unlimited</string>
+    <string name="settings_agent_context_unlimited_detail">No cap from the app. The model and provider window still applies.</string>
 </resources>

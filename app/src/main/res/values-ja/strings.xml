@@ -1342,4 +1342,6 @@
     <string name="goal_none">"このチャットにゴールはありません。/goal の後に完了の条件を書きます。例: /goal すべてのテストに合格"</string>
     <string name="settings_page_git_servers_title">Git サーバー</string>
     <string name="settings_page_git_servers_desc">Gitea、GitLab などの Git サーバーを追加</string>
+    <string name="settings_agent_context_unlimited">無制限</string>
+    <string name="settings_agent_context_unlimited_detail">アプリによる上限はありません。モデルとプロバイダーのウィンドウは引き続き適用されます。</string>
 </resources>

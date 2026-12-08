@@ -60,7 +60,6 @@ import com.androidharness.app.ui.common.IconButton
 import com.androidharness.app.ui.common.OutlinedButton
 import com.androidharness.app.ui.common.TextButton
 
-@Composable
 /**
  * True when this project is a web app, so Preview can open the existing web view instead of
  * a build. A native project has no entry file this cheap to detect, and for those Preview
@@ -70,6 +69,7 @@ private fun hasWebEntry(root: java.io.File): Boolean =
     listOf("index.html", "www/index.html", "public/index.html", "app/index.html")
         .any { java.io.File(root, it).isFile }
 
+@Composable
 fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (String) -> Unit,
     onProjectDeleted: () -> Unit = {},
     /** Build and test this project; the existing Gradle screen does the work. */
@@ -109,7 +109,6 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
     // Each project's built APKs, read from that project's own folder and nowhere else.
     val scope = rememberCoroutineScope()
     var apks by remember { mutableStateOf<Map<String, List<com.androidharness.app.data.apks.StoredApk>>>(emptyMap()) }
-    var installing by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(projects) {
         apks = withContext(kotlinx.coroutines.Dispatchers.IO) {
             projects.mapNotNull { project ->
@@ -173,10 +172,7 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
                 apks[project.id]?.take(3)?.forEach { apk ->
                     ApkRow(
                         apk = apk,
-                        onInstall = {
-                            installing = apk.file.path
-                            UpdateIntents.installApk(uiContext, apk.file)
-                        },
+                        onInstall = { UpdateIntents.installApk(uiContext, apk.file) },
                         onFiles = { onOpenFiles(project.id) },
                         modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 6.dp),
                     )

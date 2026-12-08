@@ -885,7 +885,8 @@ fun AppNav(container: AppContainer) {
             }
             composable("work-projects") {
                 com.androidharness.app.ui.projects.WorkProjectsScreen(container, onBack = androidx.lifecycle.compose.dropUnlessResumed { nav.popBackStack() },
-                    onOpenProject = { nav.navigate("work-project/${encode(it)}") }, onCreate = { creatingProject = true })
+                    onOpenProject = { nav.navigate("work-project/${encode(it)}") }, onCreate = { creatingProject = true },
+                    onBuildApk = { wsId -> nav.navigate("build-test?project=${encode(wsId)}") })
             }
             composable("work-project/{workProjectId}", arguments = listOf(navArgument("workProjectId") { type = NavType.StringType })) { entry ->
                 val id = requireNotNull(entry.arguments?.getString("workProjectId"))
@@ -902,6 +903,8 @@ fun AppNav(container: AppContainer) {
                         }
                     }, creatingChat = creatingProjectChat,
                     onOpenWorkspace = { nav.navigate("project/${encode(it)}") },
+                    onBuildApk = { wsId -> nav.navigate("build-test?project=${encode(wsId)}") },
+                    onOpenApkFiles = { wsId -> nav.navigate("files?project=${encode(wsId)}&folder=.harness/apk") },
                     onDelete = { deletingProject = it })
             }
             composable("projects") {

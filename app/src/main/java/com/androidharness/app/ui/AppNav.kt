@@ -907,7 +907,13 @@ fun AppNav(container: AppContainer) {
                     onProjectDeleted = {
                         draftSessionId = null
                         nav.navigate("projects") { popUpTo(nav.graph.id); launchSingleTop = true }
-                    })
+                    },
+                    // Build and preview use the existing Gradle screen, aimed at this project;
+                    // Files uses the existing file browser. Nothing new is duplicated here.
+                    onBuildApk = { nav.navigate("build-test?project=${encode(it)}") },
+                    onBuildForPreview = { nav.navigate("build-test?project=${encode(it)}") },
+                    onOpenFiles = { nav.navigate("files?project=${encode(it)}") },
+                    onOpenWebPreview = { nav.navigate("project/${encode(it)}") })
             }
             composable("project/{projectId}", arguments = listOf(navArgument("projectId") { type = NavType.StringType })) { entry ->
                 val id = requireNotNull(entry.arguments?.getString("projectId"))

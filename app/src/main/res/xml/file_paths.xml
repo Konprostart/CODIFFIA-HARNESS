@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <!-- Staged update APKs shared with the system package installer. -->
+    <!-- Staged update APKs shared with the system package installer, and APKs a project
+         built under the workspace at .harness/apk. Both go out one file per grant, read-only.
+
+         The workspace is not a root: it also holds the user's source, and a grant that
+         covers the whole workspace would let a receiving app open any file in it after one
+         share. Application-scoped files (a project outside the app workspace, a picked
+         folder) are staged into cache/shared first, which is what the other share paths use,
+         so nothing else needs a workspace root. -->
     <external-files-path name="update" path="update/" />
     <files-path name="private_update" path="update/" />
-    <!-- APKs a project builds, kept under the app workspace at .harness/apk. Install and
-         Share hand these to the package installer and to other apps. The workspace sits on
-         external app storage (getExternalFilesDir), or in filesDir when no volume is mounted. -->
-    <external-files-path name="workspace_apk" path="workspace/" />
-    <files-path name="workspace_apk_fallback" path="workspace/" />
-    <!-- Files staged from the workspace for system share / open-with intents. -->
+    <external-files-path name="workspace_apk" path="workspace/.harness/apk/" />
+    <files-path name="workspace_apk_fallback" path="workspace/.harness/apk/" />
     <cache-path name="shared" path="shared/" />
 </paths>

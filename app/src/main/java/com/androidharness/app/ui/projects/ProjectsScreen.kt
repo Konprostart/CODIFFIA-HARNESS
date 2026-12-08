@@ -119,15 +119,6 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
     // Each project's built APKs, read from that project's own folder and nowhere else.
     val scope = rememberCoroutineScope()
     var apks by remember { mutableStateOf<Map<String, List<com.androidharness.app.data.apks.StoredApk>>>(emptyMap()) }
-    LaunchedEffect(projects, apkRefresh) {
-        apks = withContext(kotlinx.coroutines.Dispatchers.IO) {
-            projects.mapNotNull { project ->
-                val root = runCatching { apkRootFor(container, project) }.getOrNull() ?: return@mapNotNull null
-                val list = runCatching { com.androidharness.app.data.apks.ApkStore(root).list() }.getOrDefault(emptyList())
-                if (list.isEmpty()) null else project.id to list
-            }.toMap()
-        }
-    }
     // A build happens on another screen; re-read when this one is resumed so the APK it just
     // produced appears without leaving the app.
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
@@ -138,6 +129,15 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(projects, apkRefresh) {
+        apks = withContext(kotlinx.coroutines.Dispatchers.IO) {
+            projects.mapNotNull { project ->
+                val root = runCatching { apkRootFor(container, project) }.getOrNull() ?: return@mapNotNull null
+                val list = runCatching { com.androidharness.app.data.apks.ApkStore(root).list() }.getOrDefault(emptyList())
+                if (list.isEmpty()) null else project.id to list
+            }.toMap()
+        }
     }
     Scaffold(topBar = { AppHeader(uiContext.getString(R.string.wp_workspaces), subtitle = uiContext.getString(R.string.wp_workspaces_sub), onBack = onBack) }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding).motionBlur(), state = rememberLazyListState(), verticalArrangement = Arrangement.spacedBy(2.dp),

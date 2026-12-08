@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
-import com.androidharness.app.data.build.StoredApk
+import com.androidharness.app.data.apks.StoredApk
 import com.androidharness.app.ui.common.Button
 import com.androidharness.app.ui.common.TextButton
 import java.text.DateFormat

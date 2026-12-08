@@ -108,13 +108,13 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
     SettingsExpressiveTheme {
     // Each project's built APKs, read from that project's own folder and nowhere else.
     val scope = rememberCoroutineScope()
-    var apks by remember { mutableStateOf<Map<String, List<com.androidharness.app.data.build.StoredApk>>>(emptyMap()) }
+    var apks by remember { mutableStateOf<Map<String, List<com.androidharness.app.data.apks.StoredApk>>>(emptyMap()) }
     var installing by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(projects) {
         apks = withContext(kotlinx.coroutines.Dispatchers.IO) {
             projects.mapNotNull { project ->
                 val root = runCatching { container.workspace.fsFor(project).shellRoot }.getOrNull() ?: return@mapNotNull null
-                val list = runCatching { com.androidharness.app.data.build.ApkStore(root).list() }.getOrDefault(emptyList())
+                val list = runCatching { com.androidharness.app.data.apks.ApkStore(root).list() }.getOrDefault(emptyList())
                 if (list.isEmpty()) null else project.id to list
             }.toMap()
         }

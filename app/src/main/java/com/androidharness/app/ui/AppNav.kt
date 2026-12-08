@@ -803,14 +803,17 @@ fun AppNav(container: AppContainer) {
                 TerminalScreen(container = container, sessionId = entry.arguments?.getString("session")?.takeIf { it.isNotBlank() },
                     projectId = entry.arguments?.getString("project")?.takeIf { it.isNotBlank() }, onBack = androidx.lifecycle.compose.dropUnlessResumed { nav.popBackStack() })
             }
-            composable("files?session={session}&project={project}", arguments = listOf(
-                navArgument("session") { defaultValue = "" }, navArgument("project") { defaultValue = "" })) { entry ->
+            composable("files?session={session}&project={project}&folder={folder}", arguments = listOf(
+                navArgument("session") { defaultValue = "" }, navArgument("project") { defaultValue = "" },
+                navArgument("folder") { defaultValue = "" })) { entry ->
                 val filesSessionId = entry.arguments?.getString("session")?.takeIf { it.isNotBlank() }
                 val filesProjectId = entry.arguments?.getString("project")?.takeIf { it.isNotBlank() }
+                val filesFolder = entry.arguments?.getString("folder")?.takeIf { it.isNotBlank() }
                 FilesScreen(
                     container = container,
                     sessionId = filesSessionId,
                     projectId = filesProjectId,
+                    initialPath = filesFolder,
                     onBack = androidx.lifecycle.compose.dropUnlessResumed { nav.popBackStack() },
                     onOpenFile = { path ->
                         nav.navigate("viewer/${encode(path)}?line=0&session=${encode(filesSessionId.orEmpty())}&project=${encode(filesProjectId.orEmpty())}")
@@ -882,7 +885,8 @@ fun AppNav(container: AppContainer) {
             }
             composable("work-projects") {
                 com.androidharness.app.ui.projects.WorkProjectsScreen(container, onBack = androidx.lifecycle.compose.dropUnlessResumed { nav.popBackStack() },
-                    onOpenProject = { nav.navigate("work-project/${encode(it)}") }, onCreate = { creatingProject = true })
+                    onOpenProject = { nav.navigate("work-project/${encode(it)}") }, onCreate = { creatingProject = true },
+                    onBuildApk = { wsId -> nav.navigate("build-test?project=${encode(wsId)}") })
             }
             composable("work-project/{workProjectId}", arguments = listOf(navArgument("workProjectId") { type = NavType.StringType })) { entry ->
                 val id = requireNotNull(entry.arguments?.getString("workProjectId"))
@@ -899,6 +903,8 @@ fun AppNav(container: AppContainer) {
                         }
                     }, creatingChat = creatingProjectChat,
                     onOpenWorkspace = { nav.navigate("project/${encode(it)}") },
+                    onBuildApk = { wsId -> nav.navigate("build-test?project=${encode(wsId)}") },
+                    onOpenApkFiles = { wsId -> nav.navigate("files?project=${encode(wsId)}&folder=.harness/apk") },
                     onDelete = { deletingProject = it })
             }
             composable("projects") {
@@ -907,7 +913,13 @@ fun AppNav(container: AppContainer) {
                     onProjectDeleted = {
                         draftSessionId = null
                         nav.navigate("projects") { popUpTo(nav.graph.id); launchSingleTop = true }
-                    })
+                    },
+                    // Build and preview use the existing Gradle screen, aimed at this project;
+                    // Files uses the existing file browser. Nothing new is duplicated here.
+                    onBuildApk = { nav.navigate("build-test?project=${encode(it)}") },
+                    onBuildForPreview = { nav.navigate("build-test?project=${encode(it)}") },
+                    onOpenFiles = { nav.navigate("files?project=${encode(it)}&folder=.harness/apk") },
+                    onOpenWebPreview = { nav.navigate("project/${encode(it)}") })
             }
             composable("project/{projectId}", arguments = listOf(navArgument("projectId") { type = NavType.StringType })) { entry ->
                 val id = requireNotNull(entry.arguments?.getString("projectId"))
@@ -931,7 +943,7 @@ fun AppNav(container: AppContainer) {
                     onAutomation = { taskId, create ->
                         nav.navigate("project/${encode(id)}/automation?taskId=${encode(taskId.orEmpty())}&create=$create")
                     }, onOpenSettings = { nav.navigate("settings") },
-                    onOpenFiles = { nav.navigate("files?project=${encode(id)}") },
+                    onOpenFiles = { nav.navigate("files?project=${encode(id)}&folder=.harness/apk") },
                     onOpenTerminal = { nav.navigate("terminal?project=${encode(id)}") },
                     onOpenBuildTest = { nav.navigate("build-test?project=${encode(id)}") },
                     onSendPrompt = { openProjectChat(id, it) },
@@ -967,6 +979,9 @@ fun AppNav(container: AppContainer) {
                         nav.navigate("viewer/${encode(path)}?line=$line&session=${encode(buildSessionId.orEmpty())}&project=${encode(buildProjectId.orEmpty())}")
                     },
                     onOpenTerminal = { nav.navigate("terminal?session=${encode(buildSessionId.orEmpty())}&project=${encode(buildProjectId.orEmpty())}") },
+                    // Files on the build screen, and on the project's APK card, opens the
+                    // project's actual APK folder rather than its root.
+                    onOpenApkFolder = { id -> nav.navigate("files?project=${encode(id)}&folder=.harness/apk") },
                     onFixWithAgent = { prompt ->
                         if (!creatingProjectChat) scope.launch {
                             creatingProjectChat = true

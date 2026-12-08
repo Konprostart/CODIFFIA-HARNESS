@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.androidharness.app.AppContainer
+import com.androidharness.app.data.update.UpdateIntents
 import com.androidharness.app.automation.AutomationTask
 import com.androidharness.app.data.AppSettings
 import com.androidharness.app.data.db.ProjectEntity
@@ -59,9 +60,37 @@ import com.androidharness.app.ui.common.IconButton
 import com.androidharness.app.ui.common.OutlinedButton
 import com.androidharness.app.ui.common.TextButton
 
+/**
+ * True when this project is a web app, so Preview can open the existing web view instead of
+ * a build. A native project has no entry file this cheap to detect, and for those Preview
+ * means "build a debug APK and install it" — never a fake rendering.
+ */
+private fun hasWebEntry(root: java.io.File): Boolean =
+    listOf("index.html", "www/index.html", "public/index.html", "app/index.html")
+        .any { java.io.File(root, it).isFile }
+
+/**
+ * The folder a project's APK store lives in, or null when there is no plain folder for it.
+ *
+ * A build runs in the project's shell root, so that is where `.harness/apk` is. A picked
+ * folder (SAF) has no shell root: the build screen refuses to run there, so there is nothing
+ * to list, and returning null is honest instead of pointing at the app's own workspace.
+ */
+internal fun apkRootFor(container: AppContainer, project: ProjectEntity): java.io.File? =
+    runCatching { container.workspace.fsFor(project).shellRoot }.getOrNull()
+
 @Composable
 fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (String) -> Unit,
-    onProjectDeleted: () -> Unit = {}) {
+    onProjectDeleted: () -> Unit = {},
+    /** Build and test this project; the existing Gradle screen does the work. */
+    onBuildApk: (String) -> Unit = {},
+    /** The same screen, opened to produce a debug APK the user can install. */
+    onBuildForPreview: (String) -> Unit = {},
+    /** Open the project's files. */
+    onOpenFiles: (String) -> Unit = {},
+    /** The existing web preview for a project that is a web app. */
+    onOpenWebPreview: (String) -> Unit = {},
+) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     val projects by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
     val sessions by container.sessions.sessions.collectAsStateWithLifecycle(initialValue = emptyList())
@@ -87,6 +116,29 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
     }
 
     SettingsExpressiveTheme {
+    // Each project's built APKs, read from that project's own folder and nowhere else.
+    val scope = rememberCoroutineScope()
+    var apks by remember { mutableStateOf<Map<String, List<com.androidharness.app.data.apks.StoredApk>>>(emptyMap()) }
+    // A build happens on another screen; re-read when this one is resumed so the APK it just
+    // produced appears without leaving the app.
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    var apkRefresh by remember { mutableStateOf(0) }
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) apkRefresh++
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(projects, apkRefresh) {
+        apks = withContext(kotlinx.coroutines.Dispatchers.IO) {
+            projects.mapNotNull { project ->
+                val root = runCatching { apkRootFor(container, project) }.getOrNull() ?: return@mapNotNull null
+                val list = runCatching { com.androidharness.app.data.apks.ApkStore(root).list() }.getOrDefault(emptyList())
+                if (list.isEmpty()) null else project.id to list
+            }.toMap()
+        }
+    }
     Scaffold(topBar = { AppHeader(uiContext.getString(R.string.wp_workspaces), subtitle = uiContext.getString(R.string.wp_workspaces_sub), onBack = onBack) }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding).motionBlur(), state = rememberLazyListState(), verticalArrangement = Arrangement.spacedBy(2.dp),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
@@ -102,6 +154,28 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
                         Box {
                             ExpressiveIconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, uiContext.getString(R.string.wp_actions_for_workspace, project.name)) }
                             ExpressiveDropdownMenu(menu, { menu = false }) {
+                                // Build and preview act on this project only; the existing
+                                // reset and delete entries stay exactly as they were.
+                                ExpressiveDropdownMenuItem(
+                                    text = { Text("Preview") },
+                                    leadingIcon = { Icon(Icons.Outlined.PlayArrow, null) },
+                                    onClick = {
+                                        menu = false
+                                        val root = runCatching { apkRootFor(container, project) }.getOrNull()
+                                        if (root != null && hasWebEntry(root)) onOpenWebPreview(project.id)
+                                        else onBuildForPreview(project.id)
+                                    },
+                                )
+                                ExpressiveDropdownMenuItem(
+                                    text = { Text("Build APK") },
+                                    leadingIcon = { Icon(Icons.Outlined.Build, null) },
+                                    onClick = { menu = false; onBuildApk(project.id) },
+                                )
+                                ExpressiveDropdownMenuItem(
+                                    text = { Text("Files") },
+                                    leadingIcon = { Icon(Icons.Outlined.FolderOpen, null) },
+                                    onClick = { menu = false; onOpenFiles(project.id) },
+                                )
                                 if (project.kind == com.androidharness.app.workspace.WorkspaceManager.KIND_APP) {
                                     ExpressiveDropdownMenuItem(text = { Text(uiContext.getString(R.string.wp_app_workspace_reset), color = MaterialTheme.colorScheme.error) },
                                         leadingIcon = { Icon(Icons.Outlined.RestartAlt, null, tint = MaterialTheme.colorScheme.error) },
@@ -114,6 +188,16 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
                             }
                         }
                     })
+                // Built APKs of this project, newest first. Nothing is shown for a project
+                // that has never been built, so the list stays quiet until there is an app.
+                apks[project.id]?.take(3)?.forEach { apk ->
+                    ApkRow(
+                        apk = apk,
+                        onInstall = { UpdateIntents.installApk(uiContext, apk.file) },
+                        onFiles = { onOpenFiles(project.id) },
+                        modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 6.dp),
+                    )
+                }
             }
             item(key = "\u0000add") {
                 ExpressiveListRow(0, 1, uiContext.getString(R.string.wp_add_workspace), subtitle = uiContext.getString(R.string.wp_add_sheet_sub),

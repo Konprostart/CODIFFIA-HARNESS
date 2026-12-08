@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
@@ -37,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -80,9 +82,22 @@ private fun chatCount(context: android.content.Context, count: Int) =
 /** Every project the user has made. Projects are never created for them. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun WorkProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (String) -> Unit, onCreate: () -> Unit) {
+fun WorkProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (String) -> Unit, onCreate: () -> Unit,
+    /** Build an APK for this project's Android workspace, from the list itself. */
+    onBuildApk: (workspaceId: String) -> Unit = {}) {
     val context = LocalContext.current
     val projects by container.workspace.workProjects.collectAsStateWithLifecycle(initialValue = emptyList())
+    val workspaces by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
+    // Which projects can build an APK, worked out once per workspace set. A project whose
+    // grant is not an Android Gradle folder gets no button instead of a broken one.
+    val knownRoots = remember(workspaces) {
+        workspaces.mapNotNull { ws -> runCatching { container.workspace.fsFor(ws).shellRoot }.getOrNull()?.let { ws.id to it } }.toMap()
+    }
+    val apkWorkspaceByProject = remember(projects, knownRoots) {
+        projects.mapNotNull { p -> ApkActions.apkRoot(p, knownRoots)?.let { root ->
+            knownRoots.entries.firstOrNull { it.value == root }?.key
+        }?.let { p.id to it } }.toMap()
+    }
     val sessions by container.sessions.sessions.collectAsStateWithLifecycle(initialValue = emptyList())
     val counts = remember(sessions) { sessions.groupingBy { it.workProjectId }.eachCount() }
     val list = rememberLazyListState()
@@ -103,7 +118,17 @@ fun WorkProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProjec
                         onClick = { onOpenProject(project.id) },
                         modifier = Modifier.animateItem(fadeInSpec = expressiveEffectsSpec(), placementSpec = expressiveSpatialSpec(), fadeOutSpec = expressiveEffectsSpec()),
                         leading = { ExpressiveIconBadge(Icons.Outlined.Layers) },
-                        trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) })
+                        trailing = {
+                            val wsId = apkWorkspaceByProject[project.id]
+                            if (wsId != null) {
+                                Button(onClick = { onBuildApk(wsId) }, modifier = Modifier.heightIn(min = 44.dp)) {
+                                    Icon(Icons.Outlined.Build, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
+                                    Text("Build APK")
+                                }
+                            } else {
+                                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        })
                 }
                 if (projects.isEmpty()) item { ExpressiveEmptyState(Icons.Outlined.Layers, context.getString(R.string.wp_projects_empty), seed = 1) }
             }
@@ -123,6 +148,10 @@ fun WorkProjectScreen(
     creatingChat: Boolean,
     onOpenWorkspace: (String) -> Unit,
     onDelete: (WorkProjectEntity) -> Unit,
+    /** Open the existing Gradle screen (Build & test) aimed at this workspace. */
+    onBuildApk: (workspaceId: String) -> Unit = {},
+    /** Open this project's APK folder in the existing file browser. */
+    onOpenApkFiles: (workspaceId: String) -> Unit = {},
 ) {
     val context = LocalContext.current
     val scheme = MaterialTheme.colorScheme
@@ -141,6 +170,30 @@ fun WorkProjectScreen(
     var menu by remember { mutableStateOf(false) }
     // The name dialog's starting text; null while it is closed.
     var naming by remember { mutableStateOf<String?>(null) }
+    // Re-read the APK store on resume: a build happens on another screen, and the list has
+    // to show what it produced without the user closing and reopening the project.
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    var apkRefresh by remember(projectId) { mutableStateOf(0) }
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) apkRefresh++
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    // Only plain folders can build an APK, and only that project's own store is listed.
+    val knownRoots = remember(workspaces) {
+        workspaces.mapNotNull { ws -> runCatching { container.workspace.fsFor(ws).shellRoot }.getOrNull()?.let { ws.id to it } }.toMap()
+    }
+    val apkRoot = remember(project, knownRoots) { project?.let { ApkActions.apkRoot(it, knownRoots) } }
+    val apks by produceState<List<com.androidharness.app.data.apks.StoredApk>?>(initialValue = null, apkRoot, apkRefresh) {
+        value = apkRoot?.let { root ->
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { ApkActions.listApks(root) }
+        }
+    }
+    // The workspace that owns apkRoot, so Build and Files act on this project, not on
+    // whichever workspace happens to be active elsewhere in the app.
+    val apkWorkspaceId = remember(apkRoot, knownRoots) { apkRoot?.let { root -> knownRoots.entries.firstOrNull { it.value == root }?.key } }
     val scope = rememberCoroutineScope()
     SettingsExpressiveTheme {
         Scaffold(topBar = {
@@ -194,6 +247,36 @@ fun WorkProjectScreen(
                         ExpressiveListRow(grants.size, grants.size + 1, context.getString(R.string.wp_editor_add_workspace),
                             subtitle = context.getString(R.string.wp_edit_project_sub), onClick = { editing = true }, color = scheme.surfaceContainerHigh,
                             leading = { ExpressiveIconBadge(Icons.Outlined.Add, container = scheme.primaryContainer, tint = scheme.onPrimaryContainer) })
+                    }
+                    item(key = "apk-header") {
+                        if (apkWorkspaceId != null) {
+                            Row(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Column(Modifier.weight(1f)) {
+                                    Text("APK", style = MaterialTheme.typography.titleMedium)
+                                    Text(
+                                        if (apks.isNullOrEmpty()) "No APK built yet" else "${apks?.size ?: 0} built",
+                                        style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                                }
+                                Button(onClick = { onBuildApk(apkWorkspaceId) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                                    Icon(Icons.Outlined.Build, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+                                    Text("Build APK")
+                                }
+                            }
+                        }
+                    }
+                    itemsIndexed(apks.orEmpty(), key = { _, it -> "apk-" + it.file.absolutePath }) { _, apk ->
+                        ApkRow(
+                            apk = apk,
+                            name = project?.name,
+                            onInstall = { com.androidharness.app.data.update.UpdateIntents.installApk(context, apk.file) },
+                            onFiles = { apkWorkspaceId?.let(onOpenApkFiles) },
+                            modifier = Modifier.padding(bottom = 6.dp),
+                        )
+                    }
+                    if (apkWorkspaceId != null && apks != null && apks.isNullOrEmpty()) item(key = "apk-empty") {
+                        Text("Press Build APK to build this project. The APK is kept inside the project.",
+                            style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 4.dp))
                     }
                     item(key = "new-chat") {
                         Row(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically,

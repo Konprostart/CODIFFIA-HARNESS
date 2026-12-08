@@ -35,13 +35,6 @@ jobs:
       - name: Set up Gradle (caching)
         uses: gradle/actions/setup-gradle@v6
 
-      # gradle.properties is sized for the 8 GB phone this app is built on; the runner
-      # is not that machine, and a full compile there needs the room it had before.
-      - name: Size the build for the runner
-        run: |
-          echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" >> "$GITHUB_ENV"
-          echo "kotlin.daemon.jvmargs=-Xmx8g" >> "$GITHUB_ENV"
-
       - name: Install pinned NDK
         run: "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager --install 'ndk;27.2.12479018'"
 

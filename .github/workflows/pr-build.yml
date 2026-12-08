@@ -40,14 +40,6 @@ jobs:
       - name: Set up Gradle (caching)
         uses: gradle/actions/setup-gradle@v6
 
-      # gradle.properties is sized for the 8 GB phone this app is built on. A runner
-      # is not that machine: 177k lines of Kotlin did not finish a 1.5 GB daemon in
-      # 40 minutes, so the runner gives it the room it had before the phone limits.
-      - name: Size the build for the runner
-        run: |
-          echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" >> "$GITHUB_ENV"
-          echo "kotlin.daemon.jvmargs=-Xmx8g" >> "$GITHUB_ENV"
-
       # Same toolchain the nightly build installs: the runner image does not
       # carry the pinned NDK, and AGP refuses to configure without it.
       - name: Install pinned NDK

@@ -158,4 +158,50 @@ class ApkStoreTest {
         assertTrue(ApkStore.moduleDir(root).path.endsWith("app"))
         assertFalse(ApkStore.moduleDir(root).path == root.path)
     }
+
+    @Test
+    fun `the variant comes from the Gradle task, not from the file name`() {
+        assertEquals("debug", ApkStore.variantOf("./gradlew assembleDebug"))
+        assertEquals("debug", ApkStore.variantOf("sh ./gradlew assembleDebug"))
+        assertEquals("release", ApkStore.variantOf("./gradlew assembleRelease"))
+        assertEquals("debug", ApkStore.variantOf("./gradlew :app:assembleFreeDebug"))
+        assertEquals("release", ApkStore.variantOf("./gradlew assemblePaidRelease"))
+    }
+
+    @Test
+    fun `a task that builds no APK is not filed`() {
+        for (task in listOf("./gradlew test", "./gradlew assemble", "gradlew clean", "./gradlew bundleRelease")) {
+            assertNull("'$task' must not file an APK", ApkStore.variantOf(task))
+        }
+    }
+
+    @Test
+    fun `the version is read from the APK's own badging line`() {
+        val badging = """
+            package: name='com.example.app' versionCode='13' versionName='1.12' platformBuildVersionName='15'
+            sdkVersion:'26'
+            application-label:'Example'
+        """.trimIndent()
+        val metadata = ApkStore.parseBadging(badging)
+        assertEquals("1.12", metadata?.versionName)
+        assertEquals(13, metadata?.versionCode)
+    }
+
+    @Test
+    fun `badging without a version yields nothing instead of a guess`() {
+        assertNull(ApkStore.parseBadging(""))
+        assertNull(ApkStore.parseBadging("package: name='com.example.app'"))
+        assertNull(ApkStore.parseBadging("package: name='x' versionCode='abc' versionName='1.0'"))
+    }
+
+    @Test
+    fun `a release command never picks up the debug APK`() {
+        val root = project()
+        fakeApk(File(root, "app/build/outputs/apk/debug"), "app-debug.apk")
+        assertNull(ApkStore.buildOutput(root, "./gradlew assembleRelease", prefix = null))
+        assertNull(
+            "'no aapt2 means no version, so nothing is filed'",
+            ApkStore.buildOutput(root, "./gradlew assembleDebug", prefix = null),
+        )
+    }
 }

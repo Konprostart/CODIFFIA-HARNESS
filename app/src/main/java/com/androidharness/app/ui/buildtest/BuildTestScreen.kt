@@ -59,11 +59,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.androidharness.app.AppContainer
+import com.androidharness.app.data.apks.ApkStore
+import com.androidharness.app.data.apks.StoredApk
+import com.androidharness.app.data.update.UpdateIntents
+import com.androidharness.app.ui.projects.ApkShare
+import com.androidharness.app.ui.projects.formatBytes
 import com.androidharness.app.ui.common.AppHeader
 import com.androidharness.app.ui.theme.HarnessMono
 import com.androidharness.app.ui.theme.LocalStatusColors
 import com.androidharness.app.workspace.WorkspaceFs
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -87,6 +94,17 @@ private data class BuildError(
 )
 
 private enum class RunStatus { IDLE, RUNNING, PASSED, FAILED }
+
+/**
+ * What happened to the APK a passing Gradle build produced.
+ *
+ * Nothing is kept when the version cannot be read from the built file: the store is for
+ * real APKs with a real version, and a guessed number would put the wrong app in the list.
+ */
+private sealed interface ApkSave {
+    data class Saved(val apk: StoredApk) : ApkSave
+    data class Failed(val reason: String) : ApkSave
+}
 
 private class BuildCommandStore(context: Context) {
     private val prefs = context.getSharedPreferences("build_test_commands", Context.MODE_PRIVATE)
@@ -137,12 +155,15 @@ fun BuildTestScreen(
     onFixWithAgent: (String) -> Unit,
     sessionId: String? = null,
     projectId: String? = null,
+    /** Open the file browser at this project's `.harness/apk` folder. */
+    onOpenApkFolder: (projectId: String) -> Unit = {},
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     val terminal = container.terminal
     val terminalState by terminal.state.collectAsStateWithLifecycle()
     val workspace by remember(sessionId, projectId) { container.workspace.forTools(sessionId, projectId) }.collectAsStateWithLifecycle(initialValue = null)
     val project by remember(sessionId, projectId) { container.workspace.projectForTools(sessionId, projectId) }.collectAsStateWithLifecycle(initialValue = null)
+    val currentProject = project
     val scheme = MaterialTheme.colorScheme
     val statusColors = LocalStatusColors.current
     val store = remember { BuildCommandStore(container.appContext) }
@@ -158,6 +179,10 @@ fun BuildTestScreen(
     val workspaceId = project?.id
     val remote = workspace as? com.androidharness.app.workspace.SshFs
     val shellRoot = workspace?.shellRoot ?: remote?.root?.let { java.io.File(it) }
+    // The APK store lives inside this project's own folder, so the file a build produces and
+    // the copy that is kept sit side by side, and another project can never reach either.
+    val apkStore = remember(shellRoot?.absolutePath) { shellRoot?.let { ApkStore(it) } }
+    var savedApk by remember(shellRoot?.absolutePath) { mutableStateOf<ApkSave?>(null) }
     var defaults by remember { mutableStateOf<List<SavedCommand>>(emptyList()) }
     var launchScripts by remember(workspaceId) { mutableStateOf<List<String>>(emptyList()) }
     var launchScript by remember(workspaceId) { mutableStateOf("") }
@@ -224,6 +249,7 @@ fun BuildTestScreen(
         elapsedMs = SystemClock.elapsedRealtime() - startedAt
     }
 
+    val workspaceKey = workspace?.displayPath.orEmpty()
     val runStatus = when {
         activeCommand == null -> RunStatus.IDLE
         terminalState.busy -> RunStatus.RUNNING
@@ -231,6 +257,39 @@ fun BuildTestScreen(
         terminalState.lastExitCode != null -> RunStatus.FAILED
         else -> RunStatus.IDLE
     }
+    // A passing Gradle build hands its APK to the project's store, once per run. The version
+    // comes from the APK aapt2 reads, not from the command name, so a renamed command cannot
+    // file a build under a version it does not have.
+    LaunchedEffect(runStatus, activeCommand?.id, workspaceKey) {
+        val command = activeCommand ?: return@LaunchedEffect
+        val store = apkStore ?: return@LaunchedEffect
+        val root = shellRoot ?: return@LaunchedEffect
+        if (runStatus != RunStatus.PASSED) return@LaunchedEffect
+        if (ApkStore.variantOf(command.command) == null) return@LaunchedEffect
+        savedApk = withContext(Dispatchers.IO) {
+            runCatching {
+                val output = ApkStore.buildOutput(root, command.command, container.linuxEnv.prefix)
+                if (output == null) {
+                    ApkSave.Failed("No APK found in the build output, or its version could not be read.")
+                } else {
+                    val stored = store.store(
+                        output.apk,
+                        output.metadata.versionName,
+                        output.metadata.versionCode,
+                        output.variant,
+                    )
+                    ApkSave.Saved(StoredApk(
+                        versionName = output.metadata.versionName,
+                        versionCode = output.metadata.versionCode,
+                        variant = output.variant,
+                        file = stored,
+                        builtAt = stored.lastModified(),
+                    ))
+                }
+            }.getOrElse { ApkSave.Failed(it.message ?: "The APK could not be kept.") }
+        }
+    }
+
     val errors = remember(terminalState.lines, workspace?.displayPath) {
         parseErrors(terminalState.lines, workspace)
     }
@@ -244,6 +303,7 @@ fun BuildTestScreen(
         val root = shellRoot ?: return
         workspace?.let { terminal.useWorkspace(it) }
         terminal.clear()
+        savedApk = null
         activeCommand = command
         startedAt = SystemClock.elapsedRealtime()
         elapsedMs = 0L
@@ -412,6 +472,19 @@ fun BuildTestScreen(
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
+                }
+            }
+
+            item {
+                savedApk?.let { result ->
+                    SavedApkCard(
+                        result = result,
+                        onInstall = { (result as? ApkSave.Saved)?.let { UpdateIntents.installApk(uiContext, it.apk.file) } },
+                        onShare = { (result as? ApkSave.Saved)?.let { ApkShare.share(uiContext, it.apk.file) } },
+                        // The project's APK folder, so the user lands where the file really is
+                        // instead of at the project root and has to hunt for it.
+                        onFiles = { (currentProject?.id ?: projectId)?.let(onOpenApkFolder) },
+                    )
                 }
             }
 
@@ -673,6 +746,58 @@ private fun CommandCard(
                             onDelete()
                         },
                     )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The APK a passing build produced, with the three things a person does with it.
+ *
+ * The card states the facts the built file carries (version, variant, size) so the user can
+ * tell which build this is before installing it.
+ */
+@Composable
+private fun SavedApkCard(
+    result: ApkSave,
+    onInstall: () -> Unit,
+    onShare: () -> Unit,
+    onFiles: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val statusColors = LocalStatusColors.current
+    when (result) {
+        is ApkSave.Failed -> Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = statusColors.warning.copy(alpha = 0.12f),
+            border = BorderStroke(1.dp, statusColors.warning.copy(alpha = 0.35f)),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("The build passed, but its APK was not kept", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Text(result.reason, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+            }
+        }
+        is ApkSave.Saved -> Card(
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(containerColor = scheme.surfaceContainerLow),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("APK saved to this project", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "${result.apk.versionName} (${result.apk.versionCode}) · ${result.apk.variant} · ${formatBytes(result.apk.sizeBytes)}",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontFamily = HarnessMono,
+                    color = scheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = onInstall, modifier = Modifier.weight(1f)) { Text("Install") }
+                    TextButton(onClick = onShare) { Text("Share") }
+                    TextButton(onClick = onFiles) { Text("Files") }
                 }
             }
         }

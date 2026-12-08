@@ -142,6 +142,8 @@ fun FilesScreen(
     projectId: String? = null,
     onOpenFileAtLine: ((String, Int?) -> Unit)? = null,
     onOpenTerminal: (() -> Unit)? = null,
+    /** Folder to open inside the workspace, relative to its root, for example `.harness/apk`. */
+    initialPath: String? = null,
 ) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     com.androidharness.app.ui.common.ShizukuWorkspaceWarningEffect(container.shizuku)
@@ -160,7 +162,7 @@ fun FilesScreen(
     var lastWorkspaceKey by androidx.compose.runtime.saveable.rememberSaveable(sessionId, projectId) {
         mutableStateOf<String?>(null)
     }
-    var currentPath by androidx.compose.runtime.saveable.rememberSaveable(sessionId, projectId) { mutableStateOf(".") }
+    var currentPath by androidx.compose.runtime.saveable.rememberSaveable(sessionId, projectId, initialPath) { mutableStateOf(initialPath ?: ".") }
     var refreshTick by remember { mutableIntStateOf(0) }
     var filter by remember { mutableStateOf("") }
     var filterActive by remember { mutableStateOf(false) }
@@ -214,7 +216,7 @@ fun FilesScreen(
     LaunchedEffect(workspaceKey) {
         val key = workspaceKey ?: return@LaunchedEffect
         if (lastWorkspaceKey != null && lastWorkspaceKey != key) {
-            currentPath = "."
+            currentPath = initialPath ?: "."
             filter = ""
             filterActive = false
         }

@@ -69,6 +69,16 @@ private fun hasWebEntry(root: java.io.File): Boolean =
     listOf("index.html", "www/index.html", "public/index.html", "app/index.html")
         .any { java.io.File(root, it).isFile }
 
+/**
+ * The folder a project's APK store lives in, or null when there is no plain folder for it.
+ *
+ * A build runs in the project's shell root, so that is where `.harness/apk` is. A picked
+ * folder (SAF) has no shell root: the build screen refuses to run there, so there is nothing
+ * to list, and returning null is honest instead of pointing at the app's own workspace.
+ */
+internal fun apkRootFor(container: AppContainer, project: ProjectEntity): java.io.File? =
+    runCatching { container.workspace.fsFor(project).shellRoot }.getOrNull()
+
 @Composable
 fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (String) -> Unit,
     onProjectDeleted: () -> Unit = {},
@@ -109,14 +119,25 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
     // Each project's built APKs, read from that project's own folder and nowhere else.
     val scope = rememberCoroutineScope()
     var apks by remember { mutableStateOf<Map<String, List<com.androidharness.app.data.apks.StoredApk>>>(emptyMap()) }
-    LaunchedEffect(projects) {
+    LaunchedEffect(projects, apkRefresh) {
         apks = withContext(kotlinx.coroutines.Dispatchers.IO) {
             projects.mapNotNull { project ->
-                val root = runCatching { container.workspace.fsFor(project).shellRoot }.getOrNull() ?: return@mapNotNull null
+                val root = runCatching { apkRootFor(container, project) }.getOrNull() ?: return@mapNotNull null
                 val list = runCatching { com.androidharness.app.data.apks.ApkStore(root).list() }.getOrDefault(emptyList())
                 if (list.isEmpty()) null else project.id to list
             }.toMap()
         }
+    }
+    // A build happens on another screen; re-read when this one is resumed so the APK it just
+    // produced appears without leaving the app.
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    var apkRefresh by remember { mutableStateOf(0) }
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) apkRefresh++
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     Scaffold(topBar = { AppHeader(uiContext.getString(R.string.wp_workspaces), subtitle = uiContext.getString(R.string.wp_workspaces_sub), onBack = onBack) }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding).motionBlur(), state = rememberLazyListState(), verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -140,7 +161,7 @@ fun ProjectsScreen(container: AppContainer, onBack: () -> Unit, onOpenProject: (
                                     leadingIcon = { Icon(Icons.Outlined.PlayArrow, null) },
                                     onClick = {
                                         menu = false
-                                        val root = runCatching { container.workspace.fsFor(project).shellRoot }.getOrNull()
+                                        val root = runCatching { apkRootFor(container, project) }.getOrNull()
                                         if (root != null && hasWebEntry(root)) onOpenWebPreview(project.id)
                                         else onBuildForPreview(project.id)
                                     },

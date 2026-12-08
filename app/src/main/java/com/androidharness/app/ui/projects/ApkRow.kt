@@ -1,5 +1,6 @@
 package com.androidharness.app.ui.projects
 
+import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,7 @@ import androidx.core.content.FileProvider
 import com.androidharness.app.data.apks.StoredApk
 import com.androidharness.app.ui.common.Button
 import com.androidharness.app.ui.common.TextButton
+import java.io.File
 import java.text.DateFormat
 import java.util.Date
 
@@ -45,36 +47,32 @@ internal fun ApkRow(
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        "${apk.versionName} (${apk.versionCode}) · ${apk.variant}",
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Text(
-                        buildString {
-                            append(DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(apk.builtAt)))
-                            append(" · ").append(formatBytes(apk.sizeBytes))
-                            append(" · ").append(apk.file.name)
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "${apk.versionName} (${apk.versionCode})",
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    apk.variant,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    buildString {
+                        append(DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(apk.builtAt)))
+                        append(" · ").append(formatBytes(apk.sizeBytes))
+                        append(" · ").append(apk.file.name)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = onInstall, modifier = Modifier.weight(1f)) { Text("Install") }
-                TextButton(onClick = {
-                    // Sharing hands the file to whatever app the user picks; the URI is the
-                    // provider's, so the receiving app never needs storage access.
-                    val uri = FileProvider.getUriForFile(context, "${context.packageName}.update", apk.file)
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "application/vnd.android.package-archive"
-                        putExtra(Intent.EXTRA_STREAM, uri)
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    }
-                    context.startActivity(Intent.createChooser(intent, "Share ${apk.file.name}"))
-                }) {
+                TextButton(onClick = { ApkShare.share(context, apk.file) }) {
                     androidx.compose.material3.Icon(Icons.Outlined.Share, contentDescription = null)
                     Text("  Share")
                 }
@@ -84,6 +82,25 @@ internal fun ApkRow(
                 }
             }
         }
+    }
+}
+
+/**
+ * Hands one APK to whatever app the user picks.
+ *
+ * The URI comes from the app's FileProvider, whose roots include the app workspace, so a
+ * project APK under `.harness/apk` is shareable without the receiver holding storage access.
+ * The project list and the build screen share a file through this one function.
+ */
+internal object ApkShare {
+    fun share(context: Context, file: File) {
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.update", file)
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "application/vnd.android.package-archive"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        context.startActivity(Intent.createChooser(intent, "Share ${file.name}"))
     }
 }
 

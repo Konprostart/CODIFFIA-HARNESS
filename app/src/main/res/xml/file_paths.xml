@@ -3,6 +3,11 @@
     <!-- Staged update APKs shared with the system package installer. -->
     <external-files-path name="update" path="update/" />
     <files-path name="private_update" path="update/" />
+    <!-- APKs a project builds, kept under the app workspace at .harness/apk. Install and
+         Share hand these to the package installer and to other apps. The workspace sits on
+         external app storage (getExternalFilesDir), or in filesDir when no volume is mounted. -->
+    <external-files-path name="workspace_apk" path="workspace/" />
+    <files-path name="workspace_apk_fallback" path="workspace/" />
     <!-- Files staged from the workspace for system share / open-with intents. -->
     <cache-path name="shared" path="shared/" />
 </paths>

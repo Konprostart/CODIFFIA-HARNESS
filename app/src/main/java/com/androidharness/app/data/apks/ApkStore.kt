@@ -126,5 +126,74 @@ class ApkStore(private val root: File) {
 
         /** Where a Gradle module for an app usually is: `app/`, else the project root. */
         fun moduleDir(root: File): File = File(root, "app").takeIf { it.isDirectory } ?: root
+
+        /**
+         * The newest APK a `gradlew <task>` produced under [root], for any of the Gradle task
+         * paths the app can be built with (`assembleDebug`, `assembleRelease`,
+         * `assembleFreeDebug`, `bundle` excluded because it writes no APK).
+         *
+         * The task name is read, not assumed: `assembleRelease` must not file a debug APK.
+         */
+        fun buildOutput(root: File, task: String, prefix: File?): ApkBuildOutput? {
+            val variant = variantOf(task) ?: return null
+            val module = moduleDir(root)
+            val apk = apkCandidates(module, variant).firstOrNull() ?: return null
+            val metadata = readMetadata(apk, prefix) ?: return null
+            return ApkBuildOutput(apk = apk, variant = variant, metadata = metadata)
+        }
+
+        /** `assembleDebug` to `debug`, `assembleFreeRelease` to `release`; null for other tasks. */
+        fun variantOf(task: String): String? {
+            val name = task.trim().substringAfterLast(' ').substringAfterLast('/').substringAfterLast(':')
+            if (!name.startsWith("assemble")) return null
+            val suffix = name.removePrefix("assemble")
+            if (suffix.isBlank()) return null
+            return when {
+                suffix.endsWith("Release", ignoreCase = true) -> "release"
+                suffix.endsWith("Debug", ignoreCase = true) -> "debug"
+                else -> null
+            }
+        }
+
+        /**
+         * versionName and versionCode as the APK itself declares them, read with aapt2 from
+         * the app's own Linux toolchain.
+         *
+         * Returns null when the toolchain or the tool is absent, so a build on a machine
+         * without aapt2 files nothing rather than inventing a version number. Nothing here
+         * guesses from `build.gradle.kts`, because the built file is the fact.
+         *
+         * [prefix] is the Linux prefix that holds `bin/aapt2` (see `LinuxEnvironment.prefix`).
+         */
+        fun readMetadata(apk: File, prefix: File?): ApkMetadata? {
+            if (prefix == null) return null
+            val aapt2 = File(File(prefix, "bin"), "aapt2").takeIf { it.canExecute() } ?: return null
+            val process = runCatching {
+                ProcessBuilder(aapt2.absolutePath, "dump", "badging", apk.absolutePath)
+                    .redirectErrorStream(true)
+                    .start()
+            }.getOrNull() ?: return null
+            val output = runCatching { process.inputStream.bufferedReader().use { it.readText() } }.getOrDefault("")
+            process.waitFor()
+            return parseBadging(output)
+        }
+
+        /**
+         * versionName and versionCode out of aapt2's badging line:
+         * `package: name='x' versionCode='13' versionName='1.12' ...`
+         */
+        fun parseBadging(output: String): ApkMetadata? {
+            val line = output.lineSequence().firstOrNull { it.startsWith("package:") } ?: return null
+            val name = Regex("versionName='([^']*)'").find(line)?.groupValues?.get(1)?.takeIf { it.isNotBlank() }
+            val code = Regex("versionCode='([^']*)'").find(line)?.groupValues?.get(1)?.toIntOrNull()
+            if (name == null || code == null) return null
+            return ApkMetadata(name, code)
+        }
     }
 }
+
+/** What an APK declares about itself, read from the built file. */
+data class ApkMetadata(val versionName: String, val versionCode: Int)
+
+/** A finished Gradle build: the file, which variant it was, and what it declares. */
+data class ApkBuildOutput(val apk: File, val variant: String, val metadata: ApkMetadata)

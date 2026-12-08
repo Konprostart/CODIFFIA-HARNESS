@@ -476,6 +476,8 @@ class AppContainer(val appContext: Context) {
         markBufferedToolCalls = { settings.markBufferedToolCalls(it) },
         markFileBlocksDeclined = { settings.markFileBlocksDeclined(it) },
         learnContextLimit = { key, tokens -> settings.learnContextLimit(key, tokens) },
+        // Timings live in the same database as the chats, written after each call returns.
+        recordToolTiming = { timing -> db.dao().insertToolTiming(timing) },
         todoStore = todoStore,
         repoMap = repoMap,
         cavemanSettings = { settings.settings.first().also { cavemanSettings.set(it); disabledSkills.set(it.disabledSkills) } },

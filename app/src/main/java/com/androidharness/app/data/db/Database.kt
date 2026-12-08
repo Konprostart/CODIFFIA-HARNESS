@@ -222,6 +222,27 @@ data class FileEditEntity(
     val createdAt: Long,
 )
 
+/**
+ * How long one tool call took, for finding the slow ones.
+ *
+ * Only the facts a person needs to judge speed: which tool, how long, whether it worked, and
+ * the operation id so a call can be followed through the log. Arguments and output are never
+ * stored, so a command, a file body or a token cannot leak through this table.
+ */
+@Entity(tableName = "tool_timings", indices = [Index("createdAt"), Index("toolName")])
+data class ToolTimingEntity(
+    @PrimaryKey val id: String,
+    val sessionId: String,
+    val toolName: String,
+    /** Wall time from dispatch to result, in milliseconds. */
+    val durationMs: Long,
+    /** True when the tool reported success. */
+    val ok: Boolean,
+    /** Coarse kind of work, such as "build" or "download", from the tool and its arguments. */
+    val operation: String,
+    val createdAt: Long,
+)
+
 /** Historical AI activity survives chat deletion and undo; no file contents or readable paths. */
 @Entity(tableName = "code_activity", indices = [Index("createdAt")])
 data class CodeActivityEntity(
@@ -790,6 +811,12 @@ interface HarnessDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertCodeActivity(activity: CodeActivityEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertToolTiming(timing: ToolTimingEntity)
+
+    @Query("SELECT COALESCE(AVG(durationMs), 0) FROM tool_timings WHERE toolName = :tool AND createdAt >= :since")
+    suspend fun averageToolMs(tool: String, since: Long): Long
+
     @Query("SELECT COALESCE(SUM(added), 0) AS added, COALESCE(SUM(removed), 0) AS removed, COUNT(DISTINCT fileKey) AS files, COUNT(*) AS edits FROM code_activity WHERE createdAt >= :since AND createdAt < :until")
     fun codeActivityBetween(since: Long, until: Long): Flow<CodeActivityTotals>
 
@@ -894,6 +921,7 @@ interface HarnessDao {
         UsageEventEntity::class,
         FileEditEntity::class,
         CodeActivityEntity::class,
+        ToolTimingEntity::class,
         SessionFileChangeEntity::class,
         MessageFtsEntity::class,
         MemoryEntity::class,
@@ -901,7 +929,7 @@ interface HarnessDao {
         ChatAnswerVersionEntity::class,
         SavedAnswerEntity::class,
     ],
-    version = 29,
+    version = 30,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {

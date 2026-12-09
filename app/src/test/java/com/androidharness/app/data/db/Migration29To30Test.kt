@@ -69,7 +69,7 @@ class Migration29To30Test {
         val before = db.snapshot()
         assertTrue("seed must not be empty", before.values.all { it > 0 })
 
-        AppDatabase.MIGRATION_29_30_SQL.forEach(db::exec)
+        AppDatabase.MIGRATION_29_30_SQL.forEach { sql -> db.exec(sql) }
         db.setVersion(30)
 
         assertEquals("upgrade left the database at 30", 30, db.version())
@@ -92,7 +92,7 @@ class Migration29To30Test {
     fun `29 to 30 creates the two indices the entity declares`() {
         val db = open()
         db.seedVersion29()
-        AppDatabase.MIGRATION_29_30_SQL.forEach(db::exec)
+        AppDatabase.MIGRATION_29_30_SQL.forEach { sql -> db.exec(sql) }
 
         val names = mutableSetOf<String>()
         db.createStatement().use { st ->
@@ -118,14 +118,14 @@ class Migration29To30Test {
     fun `re-running the migration keeps the table and its rows`() {
         val db = open()
         db.seedVersion29()
-        AppDatabase.MIGRATION_29_30_SQL.forEach(db::exec)
+        AppDatabase.MIGRATION_29_30_SQL.forEach { sql -> db.exec(sql) }
         db.exec(
             "INSERT INTO tool_timings (id, sessionId, toolName, durationMs, ok, operation, createdAt) " +
                 "VALUES ('t1', 's1', 'read_file', 5, 1, 'read', 700)",
         )
 
         // Running the same statements again must not throw and must not lose rows.
-        AppDatabase.MIGRATION_29_30_SQL.forEach(db::exec)
+        AppDatabase.MIGRATION_29_30_SQL.forEach { sql -> db.exec(sql) }
 
         assertEquals(1, db.count("tool_timings"))
         assertEquals(2, db.count("messages"))

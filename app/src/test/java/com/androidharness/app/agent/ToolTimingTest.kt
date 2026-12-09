@@ -37,8 +37,11 @@ class ToolTimingTest {
 
     @Test
     fun `build and download detection do not fire on unrelated text`() {
-        assertFalse(ToolTiming.isBuild("grep -rn assemble app/src"))
+        // A grep over the sources is a search, not a build: it never invokes Gradle.
+        assertFalse(ToolTiming.isBuild("grep -rn 'compileSdk' app/src"))
         assertFalse(ToolTiming.isDownload("echo 'curl is a tool'"))
+        // A command that does run the build does match, even with a wrapper in front of it.
+        assertTrue(ToolTiming.isBuild("bash ./gradlew assembleDebug --no-daemon"))
     }
 
     @Test

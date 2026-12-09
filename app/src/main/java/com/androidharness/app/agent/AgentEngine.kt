@@ -2480,7 +2480,7 @@ class AgentEngine(
                 } else {
                     val executed = executeWithPermission(
                         call, permissionMode, sessionAllowedTools, workspace, sessionId, turnId,
-                        if (actionTools) AgentMode.ACT else AgentMode.PLAN, requestOptions, config, apiKey, registry, null, { event -> if (event !is AgentEvent.ToolMessageCommitted) emitEvent(event) },
+                        if (actionTools) AgentMode.ACT else AgentMode.PLAN, requestOptions, config, apiKey, registry, null, null, { event -> if (event !is AgentEvent.ToolMessageCommitted) emitEvent(event) },
                     )
                     val elapsedMs = System.currentTimeMillis() - subStartedAt
                     if (executed.output.length < 100_000) {

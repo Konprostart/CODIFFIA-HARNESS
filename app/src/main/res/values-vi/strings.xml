@@ -1351,4 +1351,6 @@
     <string name="stats_project_total">Tổng</string>
     <string name="stats_project_sessions">Phiên</string>
     <string name="stats_project_cached">%1$s đầu vào được lưu đệm</string>
+    <string name="settings_page_diagnostics_title">Chẩn đoán</string>
+    <string name="settings_page_diagnostics_desc">Sự cố, thời lượng và trạng thái tác nhân, lưu trên điện thoại này</string>
 </resources>

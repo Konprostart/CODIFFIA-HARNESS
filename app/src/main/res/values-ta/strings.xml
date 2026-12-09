@@ -1364,4 +1364,6 @@
     <string name="stats_project_total">மொத்தம்</string>
     <string name="stats_project_sessions">அமர்வுகள்</string>
     <string name="stats_project_cached">%1$s தற்காலிக உள்ளீடு</string>
+    <string name="settings_page_diagnostics_title">கண்டறிதல்</string>
+    <string name="settings_page_diagnostics_desc">செயலிழப்புகள், கால அளவு மற்றும் முகவர் நிலை இந்த மொபைலில்</string>
 </resources>

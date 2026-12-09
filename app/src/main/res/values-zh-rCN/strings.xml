@@ -1384,4 +1384,6 @@
     <string name="stats_project_total">总计</string>
     <string name="stats_project_sessions">会话</string>
     <string name="stats_project_cached">%1$s 缓存输入</string>
+    <string name="settings_page_diagnostics_title">诊断</string>
+    <string name="settings_page_diagnostics_desc">崩溃、耗时与代理状态，保存在这台手机上</string>
 </resources>

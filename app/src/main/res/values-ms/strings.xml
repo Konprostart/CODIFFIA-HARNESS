@@ -1351,4 +1351,6 @@
     <string name="stats_project_total">Jumlah</string>
     <string name="stats_project_sessions">Sesi</string>
     <string name="stats_project_cached">%1$s input cache</string>
+    <string name="settings_page_diagnostics_title">Diagnostik</string>
+    <string name="settings_page_diagnostics_desc">Crash, tempoh dan status ejen, disimpan pada telefon ini</string>
 </resources>

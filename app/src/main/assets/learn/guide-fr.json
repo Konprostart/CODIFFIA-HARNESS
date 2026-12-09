@@ -5499,6 +5499,11 @@
           "kind": "settings",
           "target": "TROUBLESHOOTING",
           "label": "Ouvrir le dépannage"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "Ouvrir le dépannage"
         }
       ],
       "sources": [
@@ -5620,6 +5625,11 @@
         {
           "kind": "settings",
           "target": "TROUBLESHOOTING",
+          "label": "Vérifier l'état de la connexion"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
           "label": "Vérifier l'état de la connexion"
         }
       ],
@@ -5758,6 +5768,11 @@
           "kind": "screen",
           "target": "CODE",
           "label": "Ouvrir le code"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "Vérifiez votre configuration"
         }
       ],
       "sources": [

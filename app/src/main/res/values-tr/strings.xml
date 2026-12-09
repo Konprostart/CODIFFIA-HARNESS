@@ -1364,4 +1364,6 @@
     <string name="stats_project_total">Toplam</string>
     <string name="stats_project_sessions">Oturumlar</string>
     <string name="stats_project_cached">%1$s önbellekli girdi</string>
+    <string name="settings_page_diagnostics_title">Tanılama</string>
+    <string name="settings_page_diagnostics_desc">Çökmeler, süreler ve ajan durumu bu telefonda saklanır</string>
 </resources>

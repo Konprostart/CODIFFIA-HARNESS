@@ -1364,4 +1364,6 @@
     <string name="stats_project_total">එකතුව</string>
     <string name="stats_project_sessions">සැසි</string>
     <string name="stats_project_cached">%1$s හැඹිලි ආදානය</string>
+    <string name="settings_page_diagnostics_title">රෝග විනිශ්චය</string>
+    <string name="settings_page_diagnostics_desc">ක්‍රෑෂ්, කාලය සහ නියෝජිත තත්ත්වය මෙම දුරකථනයේ ගබඩා වේ</string>
 </resources>

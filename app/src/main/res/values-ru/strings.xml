@@ -1390,4 +1390,6 @@
     <string name="stats_project_total">Всего</string>
     <string name="stats_project_sessions">Сессии</string>
     <string name="stats_project_cached">%1$s входных токенов из кэша</string>
+    <string name="settings_page_diagnostics_title">Диагностика</string>
+    <string name="settings_page_diagnostics_desc">Сбои, длительность и состояние агента — на этом телефоне</string>
 </resources>

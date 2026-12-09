@@ -5499,6 +5499,11 @@
           "kind": "settings",
           "target": "TROUBLESHOOTING",
           "label": "समस्या निवारण खोलें"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "समस्या निवारण खोलें"
         }
       ],
       "sources": [
@@ -5620,6 +5625,11 @@
         {
           "kind": "settings",
           "target": "TROUBLESHOOTING",
+          "label": "कनेक्शन स्थिति जांचें"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
           "label": "कनेक्शन स्थिति जांचें"
         }
       ],
@@ -5758,6 +5768,11 @@
           "kind": "screen",
           "target": "CODE",
           "label": "कोड खोलें"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "अपना सेटअप जांचें"
         }
       ],
       "sources": [

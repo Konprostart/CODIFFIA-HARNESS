@@ -5499,6 +5499,11 @@
           "kind": "settings",
           "target": "TROUBLESHOOTING",
           "label": "දෝශ නිරාකරණය විවෘත කරන්න"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "දෝශ නිරාකරණය විවෘත කරන්න"
         }
       ],
       "sources": [
@@ -5620,6 +5625,11 @@
         {
           "kind": "settings",
           "target": "TROUBLESHOOTING",
+          "label": "සම්බන්ධතා තත්ත්වය පරීක්ෂා කරන්න"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
           "label": "සම්බන්ධතා තත්ත්වය පරීක්ෂා කරන්න"
         }
       ],
@@ -5758,6 +5768,11 @@
           "kind": "screen",
           "target": "CODE",
           "label": "කේතය විවෘත කරන්න"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "ඔබගේ සැකසුම පරීක්ෂා කරන්න"
         }
       ],
       "sources": [

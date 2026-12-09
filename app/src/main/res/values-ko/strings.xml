@@ -1351,4 +1351,6 @@
     <string name="stats_project_total">합계</string>
     <string name="stats_project_sessions">세션</string>
     <string name="stats_project_cached">%1$s 캐시 입력</string>
+    <string name="settings_page_diagnostics_title">진단</string>
+    <string name="settings_page_diagnostics_desc">충돌, 소요 시간, 에이전트 상태를 이 기기에 저장</string>
 </resources>

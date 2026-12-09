@@ -1364,4 +1364,6 @@
     <string name="stats_project_total">Total</string>
     <string name="stats_project_sessions">Sessões</string>
     <string name="stats_project_cached">%1$s de entrada em cache</string>
+    <string name="settings_page_diagnostics_title">Diagnóstico</string>
+    <string name="settings_page_diagnostics_desc">Falhas, durações e estado do agente, guardados neste telefone</string>
 </resources>

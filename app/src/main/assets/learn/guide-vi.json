@@ -5499,6 +5499,11 @@
           "kind": "settings",
           "target": "TROUBLESHOOTING",
           "label": "Mở xử lý sự cố —"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "Mở xử lý sự cố —"
         }
       ],
       "sources": [
@@ -5620,6 +5625,11 @@
         {
           "kind": "settings",
           "target": "TROUBLESHOOTING",
+          "label": "Kiểm tra trạng thái kết nối"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
           "label": "Kiểm tra trạng thái kết nối"
         }
       ],
@@ -5758,6 +5768,11 @@
           "kind": "screen",
           "target": "CODE",
           "label": "Mở mã"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "Kiểm tra thiết lập của bạn"
         }
       ],
       "sources": [

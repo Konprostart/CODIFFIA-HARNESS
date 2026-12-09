@@ -1364,4 +1364,6 @@
     <string name="stats_project_total">Gesamt</string>
     <string name="stats_project_sessions">Sitzungen</string>
     <string name="stats_project_cached">%1$s zwischengespeicherte Eingabe</string>
+    <string name="settings_page_diagnostics_title">Diagnose</string>
+    <string name="settings_page_diagnostics_desc">Abstürze, Laufzeiten und Agent-Status, auf diesem Telefon gespeichert</string>
 </resources>

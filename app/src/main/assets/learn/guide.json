@@ -5504,6 +5504,11 @@
           "kind": "settings",
           "target": "TROUBLESHOOTING",
           "label": "Open troubleshooting"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "Open troubleshooting"
         }
       ],
       "sources": [
@@ -5625,6 +5630,11 @@
         {
           "kind": "settings",
           "target": "TROUBLESHOOTING",
+          "label": "Check connection status"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
           "label": "Check connection status"
         }
       ],
@@ -5763,6 +5773,11 @@
           "kind": "screen",
           "target": "CODE",
           "label": "Open Code"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "Check your setup"
         }
       ],
       "sources": [

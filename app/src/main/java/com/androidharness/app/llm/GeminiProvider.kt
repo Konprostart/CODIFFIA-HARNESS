@@ -121,9 +121,12 @@ class GeminiProvider(
                 }
             }
 
-            if (inputTokens > 0) {
+            // Usage is emitted whenever the response carried any count at all: an input of 0
+            // with a real output is a legitimate answer from a cached or empty prompt, and
+            // dropping it lost the output tokens entirely.
+            if (inputTokens > 0 || outputTokens > 0 || thoughtTokens != null) {
                 emit(StreamEvent.Usage(inputTokens, outputTokens + (thoughtTokens ?: 0), cachedTokens,
-                    cacheReported = cacheReported, reasoningTokens = thoughtTokens))
+                    cacheReported = cacheReported, reasoningTokens = thoughtTokens, reported = true))
             }
             if (nativeParts.isNotEmpty()) emit(StreamEvent.ResponseState(
                 com.androidharness.app.core.ProviderMessageState.of(config, "gemini", nativeParts)))

@@ -26,6 +26,17 @@ data class NineRouterState(
     val modelCounts: Map<String, Int> = emptyMap(),
 ) {
     val busy get() = phase !in setOf(NineRouterPhase.SETUP_LINUX, NineRouterPhase.INSTALL, NineRouterPhase.READY, NineRouterPhase.RUNNING)
+    /**
+     * True when the 9Router build on the phone is not the one the provider list was taken
+     * from. The catalogue may then offer an id this build does not know, which 9Router
+     * rejects; saying so is better than a silent refusal later.
+     */
+    val catalogueMismatch: Boolean get() {
+        val installed = installedVersion ?: return false
+        return runCatching { NineRouterRelease.newer(installed, NineRouterCatalogLoader.VERSION) || NineRouterRelease.newer(NineRouterCatalogLoader.VERSION, installed) }
+            .getOrDefault(false)
+    }
+
     val updateAvailable: Boolean get() {
         val current = installedVersion ?: return false
         val latest = latestVersion ?: return false
@@ -239,17 +250,20 @@ class NineRouterManager(
             is NineRouterProviderResult.Failed -> error(added.message)
         }
 
-        // The key is in 9Router now; everything below is about making its models usable here.
+        // The key is in 9Router now. Everything below makes its models usable in this app, by
+        // the same path the button uses, so a connect and a later refresh cannot disagree.
         mutable.update { it.copy(notice = "${provider.name} connected in 9Router. Loading its models…") }
-        val models = control.providerModels(connectionId)
-        addProvider()
+        val count = runCatching { registerRouter() }.getOrElse { e ->
+            mutable.update { it.copy(notice = "${provider.name} connected. Its models could not be read yet; press Refresh models.") }
+            throw e
+        }
         mutable.update { current ->
             current.copy(
                 connectedProviders = control.listProviders(),
-                notice = if (models.isEmpty()) {
+                notice = if (count == 0) {
                     "${provider.name} connected. 9Router lists no models for it yet; press Refresh models."
                 } else {
-                    "${provider.name} connected. ${models.size} models available in Chat and Code."
+                    "${provider.name} connected. $count models available in Chat and Code."
                 },
             )
         }
@@ -259,34 +273,55 @@ class NineRouterManager(
     fun refreshConnections() = work(NineRouterPhase.CONNECTING) {
         val control = NineRouterControl(File(root, "data"))
         val connections = control.listProviders()
+        // Re-read and re-store the catalogue, so a model added on 9Router's side shows up in
+        // the picker after a restart as well.
+        val stored = if (connections.isEmpty()) 0 else runCatching { registerRouter() }.getOrDefault(0)
         mutable.update { current ->
             current.copy(
                 connectedProviders = connections,
                 modelCounts = connections.associate { c -> c.id to control.providerModels(c.id).size },
                 notice = when {
                     connections.isEmpty() -> "No providers connected yet."
-                    else -> "${connections.size} connected."
+                    else -> "${connections.size} connected · $stored models stored."
                 },
             )
         }
     }
 
-    fun addProvider() = work(NineRouterPhase.CONNECTING) {
+    fun addProvider() = work(NineRouterPhase.CONNECTING) { registerRouter() }
+
+    /**
+     * Makes 9Router one of this app's providers and stores its models.
+     *
+     * Shared by the manual button, the connect flow and the refresh, so the three cannot drift:
+     * there is exactly one place that reads the catalogue and exactly one that persists it.
+     * Returns how many models were stored.
+     */
+    private suspend fun registerRouter(): Int {
         if (process?.isAlive != true) startServer()
         val key = NineRouterControl(File(root, "data")).integrationKey()
         val config = ProviderConfig("", "9Router", ProviderType.OPENAI_COMPAT, API, "")
         val result = ModelCatalog.listModels(config, key)
-        check(result is ModelCatalog.Result.Models) { (result as? ModelCatalog.Result.Failed)?.message ?: "Could not load 9Router models." }
+        check(result is ModelCatalog.Result.Models) {
+            (result as? ModelCatalog.Result.Failed)?.message ?: "Could not load 9Router models."
+        }
         result as ModelCatalog.Result.Models
         val existing = providers.providers.first().firstOrNull(::isRouterProvider)
-        val selected = existing?.model?.takeIf { id -> result.models.any { it.id == id } } ?: result.models.firstOrNull()?.id.orEmpty()
-        val saved = if (existing == null) providers.add("9Router", ProviderType.OPENAI_COMPAT, API, selected, key)
-            else { val next = existing.copy(type = ProviderType.OPENAI_COMPAT, baseUrl = API, model = selected); providers.update(next, key); next }
+        // Keep the model the user already pinned when 9Router still serves it.
+        val selected = existing?.model?.takeIf { id -> result.models.any { it.id == id } }
+            ?: result.models.firstOrNull()?.id.orEmpty()
+        val saved = if (existing == null) {
+            providers.add("9Router", ProviderType.OPENAI_COMPAT, API, selected, key)
+        } else {
+            val next = existing.copy(type = ProviderType.OPENAI_COMPAT, baseUrl = API, model = selected)
+            providers.update(next, key)
+            next
+        }
         providers.setEnabled(saved.id, true)
         providers.saveCatalog(saved.id, result.models)
         prefs.edit().putString("providerId", saved.id).apply()
-        mutable.update { it.copy(providerAdded = true, notice = if (result.models.isEmpty()) "9Router added. Connect a model provider in its browser dashboard, then refresh this connection."
-            else "9Router added to providers. Its models are available in Chat and Code.") }
+        mutable.update { it.copy(providerAdded = true) }
+        return result.models.size
     }
     fun removeProvider() = work(NineRouterPhase.REMOVING_PROVIDER) { removeProviders() }
     private suspend fun removeProviders() {
@@ -315,7 +350,9 @@ class NineRouterManager(
     }
     private fun portOpen() = runCatching { Socket().use { it.connect(InetSocketAddress("127.0.0.1", PORT), 500) }; true }.getOrDefault(false)
     companion object {
-        const val VERSION = "0.5.112"
+        // Must equal the version res/raw/nine_router_providers.json was taken from:
+        // a fresh install then serves exactly the provider ids the catalogue lists.
+        const val VERSION = "0.5.128"
         const val PORT = 20128
         const val DASHBOARD = "http://127.0.0.1:20128/dashboard"
         const val API = "http://127.0.0.1:20128/v1"

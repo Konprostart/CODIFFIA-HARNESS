@@ -309,8 +309,9 @@ class OpenAiCompatProvider(
                 ?: usage["cache_creation_tokens"]?.primitiveOrAbsent()?.intOrNull
                 ?: 0
             if (input != null || output != null) {
-                println("HarnessUsage: Parsed usage: input=$input, output=$output, cached=$cached, cacheWrite=$cacheWrite, raw=$usage")
-                events += StreamEvent.Usage(input ?: 0, output ?: 0, cached ?: 0, cacheWrite, cacheReported = cached != null,
+                // A provider may send only one of the two; the missing side stays 0 and the
+                // row is still marked as reported because something real arrived.
+                events += StreamEvent.Usage(input ?: 0, output ?: 0, cached ?: 0, cacheWrite, cacheReported = cached != null, reported = true,
                     reasoningTokens = (usage["completion_tokens_details"] ?: usage["output_tokens_details"])
                         ?.jsonObjectOrAbsent()?.get("reasoning_tokens")?.primitiveOrAbsent()?.intOrNull)
             }
@@ -469,7 +470,16 @@ class OpenAiCompatProvider(
      * hit rates and token totals never update. Bare-local servers are excluded
      * because older llama.cpp/Ollama/LM Studio builds reject unknown fields.
      */
-    internal fun supportsUsageAccounting(baseUrl: String): Boolean = !Companion.isLocalHost(baseUrl)
+    /**
+     * True when the endpoint documents `stream_options.include_usage`.
+     *
+     * A local host is usually a bare llama.cpp or Ollama build that rejects unknown fields, so
+     * it is excluded — except 9Router: it listens on loopback but is a proxy in front of real
+     * cloud models, and it answers the option properly. Without it 9Router sends no usage and
+     * every request would be recorded as zero tokens.
+     */
+    internal fun supportsUsageAccounting(baseUrl: String): Boolean =
+        !Companion.isLocalHost(baseUrl) || Companion.isNineRouter(baseUrl)
 
     /** SSE details are fragments of indexed blocks; concatenation preserves encrypted signatures. */
     internal fun mergeReasoningDetails(parts: List<JsonObject>): JsonArray {
@@ -585,6 +595,19 @@ class OpenAiCompatProvider(
             return host == "localhost" || host == "0.0.0.0" || host.startsWith("127.") ||
                 host.startsWith("192.168.") || host.startsWith("10.") ||
                 Regex("^172\\.(1[6-9]|2[0-9]|3[01])\\.").containsMatchIn(host)
+        }
+
+        /**
+         * True for the 9Router gateway, which runs on loopback but proxies real providers.
+         *
+         * Matched by its own port rather than by "any loopback", so a genuine local model
+         * server on some other port keeps the conservative no-extra-fields request.
+         */
+        fun isNineRouter(baseUrl: String): Boolean {
+            val authority = baseUrl.lowercase().substringAfter("://", "").substringBefore('/')
+            return authority == "127.0.0.1:${com.androidharness.app.router.NineRouterManager.PORT}" ||
+                authority == "localhost:${com.androidharness.app.router.NineRouterManager.PORT}" ||
+                authority == "[::1]:${com.androidharness.app.router.NineRouterManager.PORT}"
         }
 
         /** Model families that reject `max_tokens` in favor of `max_completion_tokens`. */

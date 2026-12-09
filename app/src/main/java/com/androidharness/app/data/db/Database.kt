@@ -205,6 +205,8 @@ data class UsageEventEntity(
     val createdAt: Long,
     val turnId: String? = null,
     @ColumnInfo(defaultValue = "0") val cacheReported: Boolean = false,
+    /** False when the provider reported no usage; the token columns are then "unknown". */
+    @ColumnInfo(defaultValue = "1") val usageReported: Boolean = true,
     val inputPrice: Double? = null,
     val cacheReadPrice: Double? = null,
     val cacheWritePrice: Double? = null,
@@ -1005,7 +1007,7 @@ interface HarnessDao {
         ChatAnswerVersionEntity::class,
         SavedAnswerEntity::class,
     ],
-    version = 31,
+    version = 32,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -1035,6 +1037,16 @@ abstract class AppDatabase : RoomDatabase() {
          * build on 30 has no migration to follow and Room's destructive fallback would drop
          * every chat to create one empty table.
          */
+        /**
+         * Adds the "was usage reported" flag. Existing rows predate the distinction and are
+         * treated as reported (`1`), which is what they were shown as until now; nothing is
+         * rewritten and no token count changes.
+         */
+        val MIGRATION_31_32 = object : androidx.room.migration.Migration(31, 32) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE usage_events ADD COLUMN usageReported INTEGER NOT NULL DEFAULT 1")
+            }
+        }
         val MIGRATION_30_31 = object : androidx.room.migration.Migration(30, 31) {
             override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                 MIGRATION_30_31_SQL.forEach { sql -> db.execSQL(sql) }

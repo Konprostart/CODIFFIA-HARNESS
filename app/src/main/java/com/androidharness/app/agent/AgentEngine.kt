@@ -203,6 +203,8 @@ sealed interface AgentEvent {
         val parentCallId: String? = null,
         val providerKey: String? = null,
         val reasoningTokens: Int? = null,
+        /** False when the provider sent no usage block; the zeros then mean "unknown". */
+        val reported: Boolean = true,
     ) : AgentEvent
     /** A transient provider failure will be retried after [delayMs]. */
     data class Retrying(val attempt: Int, val delayMs: Long, val reason: String) : AgentEvent
@@ -736,7 +738,7 @@ class AgentEngine(
                                 event.inputTokens, event.outputTokens,
                                 event.cachedInputTokens, event.cacheWriteTokens,
                                 config.model, config.name, cacheReported = event.cacheReported,
-                                reasoningTokens = event.reasoningTokens,
+                                reasoningTokens = event.reasoningTokens, reported = event.reported,
                                 providerKey = com.androidharness.app.llm.ModelsDev.providerKeyFor(config.baseUrl),
                                 cachePrices = if (com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(config.id)) null else com.androidharness.app.llm.ModelsDev.exactCachePrices(config.baseUrl, config.model),
                             )
@@ -1311,7 +1313,7 @@ class AgentEngine(
                             send(SideEvent.Usage(AgentEvent.Usage(
                                 event.inputTokens, event.outputTokens, event.cachedInputTokens, event.cacheWriteTokens,
                                 config.model, config.name, cacheReported = event.cacheReported,
-                                reasoningTokens = event.reasoningTokens,
+                                reasoningTokens = event.reasoningTokens, reported = event.reported,
                                 providerKey = com.androidharness.app.llm.ModelsDev.providerKeyFor(config.baseUrl),
                                 cachePrices = if (com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(config.id)) null
                                     else com.androidharness.app.llm.ModelsDev.exactCachePrices(config.baseUrl, config.model),
@@ -2563,7 +2565,8 @@ class AgentEngine(
                     is StreamEvent.Retrying -> emit(AgentEvent.Retrying(event.attempt, event.delayMs, event.reason))
                     is StreamEvent.Usage -> emit(AgentEvent.Usage(event.inputTokens, event.outputTokens, event.cachedInputTokens,
                         event.cacheWriteTokens, cfg.model, cfg.name, event.cacheReported, com.androidharness.app.llm.ModelsDev.exactCachePrices(cfg.baseUrl, cfg.model),
-                        providerKey = com.androidharness.app.llm.ModelsDev.providerKeyFor(cfg.baseUrl)))
+                        providerKey = com.androidharness.app.llm.ModelsDev.providerKeyFor(cfg.baseUrl),
+                        reasoningTokens = event.reasoningTokens, reported = event.reported))
                     else -> Unit
                 } })
             emit(AgentEvent.Compacted(summary, keepCount))

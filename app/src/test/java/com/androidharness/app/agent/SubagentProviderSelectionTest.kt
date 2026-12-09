@@ -24,6 +24,10 @@ class SubagentProviderSelectionTest {
     private fun found(config: ProviderConfig, key: String = "key-${config.id}", models: List<String> = listOf(config.model)) =
         ProviderLookup.Found(config, key) { requested -> SubagentModels.match(requested, models) }
 
+    /** A provider whose catalog cannot be read; the explicit model must then be refused. */
+    private fun brokenCatalog(config: ProviderConfig) =
+        ProviderLookup.Found(config, "key-${config.id}") { SubagentModelResolution.Failed("catalog down") }
+
     private fun lookups(vararg entries: Pair<String, ProviderLookup>) = { id: String ->
         entries.firstOrNull { it.first == id }?.second
             ?: ProviderLookup.Unknown(entries.map { it.first })
@@ -130,23 +134,16 @@ class SubagentProviderSelectionTest {
 
     @Test
     fun `a catalog failure for the chosen provider is reported, not ignored`() {
-        val c = call(
-            requestedProvider = "deepseek",
-            requestedModel = "deepseek-chat",
-            providerFor = { found(deepseek).let { f ->
-                ProviderLookup.Found(f.config, f.apiKey) { SubagentModelResolution.Failed("catalog down") }
-            } },
-        )
-        // The failure surfaces only when a model was asked for; without one the default runs.
-        assertEquals("deepseek-chat", c.config.model)
+        // Without a model, the provider's own default runs: no catalog read is needed.
+        val c = call(requestedProvider = "deepseek", providerFor = lookups("deepseek" to brokenCatalog(deepseek)))
+        assertEquals("deepseek", c.config.model)
 
+        // With one, the catalog decides, and its failure is the answer.
         try {
             call(
                 requestedProvider = "deepseek",
                 requestedModel = "other",
-                providerFor = { found(deepseek).let { f ->
-                    ProviderLookup.Found(f.config, f.apiKey) { SubagentModelResolution.Failed("catalog down") }
-                } },
+                providerFor = lookups("deepseek" to brokenCatalog(deepseek)),
             )
             fail("a failed catalog check must refuse the model")
         } catch (e: IllegalStateException) {

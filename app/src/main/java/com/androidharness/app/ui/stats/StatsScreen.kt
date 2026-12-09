@@ -82,6 +82,13 @@ internal fun StatsScreen(
     // Projects come from the workspace list the container already holds; usage rows are
     // the same ones the cards above read, joined by the session's project id.
     val projects by projectList.collectAsStateWithLifecycle(initialValue = emptyList())
+    // How long this machine actually spends per build, from the timings every tool call now
+    // records. One aggregate per window, so no rows are loaded to show a single number.
+    val buildMs by produceState(0L, repository, window) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { repository.averageToolOperationMs("build", window.since) }.getOrDefault(0L)
+        }
+    }
     val projectRows = remember(view.usageRows, view.sessionRows, projects) {
         projectStats(
             rows = view.usageRows,

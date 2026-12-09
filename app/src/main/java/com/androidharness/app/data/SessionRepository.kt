@@ -819,6 +819,13 @@ class SessionRepository(
     fun statsUsageBetween(since: Long, until: Long): Flow<List<com.androidharness.app.data.db.StatsUsagePojo>> =
         db.dao().statsUsageBetween(since, until)
 
+    /**
+     * Average wall time of `operation` calls (a build, a download) since [since], or 0 when
+     * there are none. One aggregate over an indexed column: no rows travel to the app.
+     */
+    suspend fun averageToolOperationMs(operation: String, since: Long): Long =
+        db.dao().averageOperationMs(operation, since)
+
     suspend fun setCompaction(sessionId: String, summary: String, before: Long) {
         db.dao().setCompaction(sessionId, summary, before)
     }

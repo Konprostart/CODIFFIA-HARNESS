@@ -615,6 +615,8 @@ class SessionRepository(
         turnId: String? = null,
         cacheReported: Boolean = false,
         cachePrices: com.androidharness.app.llm.ModelsDev.CachePrices? = null,
+        /** False when the provider sent no usage block; the counts then mean "unknown". */
+        usageReported: Boolean = true,
     ) {
         if (model.isBlank()) return
         db.dao().insertUsageEvent(
@@ -628,6 +630,7 @@ class SessionRepository(
                 cacheWriteTokens = cacheWrite,
                 turnId = turnId,
                 cacheReported = cacheReported,
+                usageReported = usageReported,
                 inputPrice = cachePrices?.input,
                 cacheReadPrice = cachePrices?.read,
                 cacheWritePrice = cachePrices?.write,

@@ -42,6 +42,9 @@ private data class NineRouterCatalog(
  */
 object NineRouterCatalogLoader {
 
+    /** The 9Router build this list was taken from; a different installed build is reported. */
+    const val VERSION = "0.5.128"
+
     private val json = Json { ignoreUnknownKeys = true }
 
     fun load(context: Context): List<NineRouterProvider> = runCatching {

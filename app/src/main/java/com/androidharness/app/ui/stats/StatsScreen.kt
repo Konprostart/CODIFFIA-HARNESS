@@ -133,8 +133,21 @@ internal fun StatsScreen(
             Card(colors = CardDefaults.cardColors(containerColor = scheme.primaryContainer), shape = RoundedCornerShape(24.dp)) {
                 Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(uiContext.getString(R.string.ui_model_activity), style = MaterialTheme.typography.labelMedium, color = scheme.onPrimaryContainer)
-                    Text(formatTokenCount(bundle.input + bundle.output), style = MaterialTheme.typography.displayMedium,
-                        fontFamily = HarnessMono, color = scheme.onPrimaryContainer)
+                    // A window where the provider never sent usage has nothing honest to total:
+                    // saying so beats printing a confident zero.
+                    Text(
+                        if (bundle.unreportedRequests > 0 && bundle.input == 0L && bundle.output == 0L) "Not reported"
+                        else formatTokenCount(bundle.input + bundle.output),
+                        style = MaterialTheme.typography.displayMedium,
+                        fontFamily = HarnessMono, color = scheme.onPrimaryContainer,
+                    )
+                    if (bundle.unreportedRequests > 0) {
+                        Text(
+                            "${bundle.unreportedRequests} session(s) had requests whose provider sent no token usage.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = scheme.onPrimaryContainer,
+                        )
+                    }
                     Text(uiContext.getString(R.string.ui_total_tokens_1396, (bundle.requests).toString(), (if (bundle.requests == 1L) "request" else "requests").toString(), (bundle.sessionCount).toString(), (if (bundle.sessionCount == 1) "session" else "sessions").toString()),
                         style = MaterialTheme.typography.bodySmall, color = scheme.onPrimaryContainer)
                     HorizontalDivider(color = scheme.onPrimaryContainer.copy(alpha = .18f))

@@ -148,6 +148,11 @@ sealed interface StreamEvent {
         val cacheWriteTokens: Int = 0,
         val cacheReported: Boolean = false,
         val reasoningTokens: Int? = null,
+        /**
+         * True when the provider actually reported token counts. False means "not reported",
+         * which is not the same as zero and must not be shown as one.
+         */
+        val reported: Boolean = true,
     ) : StreamEvent
     /** [code] is the provider's error status, even when the SSE HTTP response is 200. */
     data class Failure(val message: String, val code: Int? = null, val errorCode: String? = null,

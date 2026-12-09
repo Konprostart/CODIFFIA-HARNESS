@@ -28,6 +28,8 @@ internal data class StatsBundle(
     val cached: Long = 0,
     val cacheWrite: Long = 0,
     val requests: Long = 0,
+    /** Requests whose provider sent no usage; their tokens are unknown, not zero. */
+    val unreportedRequests: Long = 0,
     val sessionCount: Int = 0,
     /** Best session cache hit rate from usage in the selected window. */
     val peakHitRate: Double? = null,
@@ -84,8 +86,12 @@ internal fun statsSnapshot(rows: List<StatsUsagePojo>, lifetimeSessions: List<Se
             s.totalCachedTokens, s.totalCacheWriteTokens, s.requestCount)
     } ?: rows
     val sessionTotals = totals.groupBy { it.sessionId }
+    // Sessions that recorded requests but no tokens at all are the ones whose provider never
+    // reported usage; saying "unknown" beats printing a confident zero.
+    val unreported = totals.count { it.requests > 0 && it.inputTokens == 0L && it.outputTokens == 0L }.toLong()
     val bundle = StatsBundle(totals.sumOf { it.inputTokens }, totals.sumOf { it.outputTokens },
         totals.sumOf { it.cachedTokens }, totals.sumOf { it.cacheWriteTokens }, totals.sumOf { it.requests },
+        unreportedRequests = unreported,
         sessionTotals.size, sessionTotals.values.mapNotNull { session ->
             val input = session.sumOf { it.inputTokens }
             if (input > 0) session.sumOf { it.cachedTokens }.toDouble() / input else null

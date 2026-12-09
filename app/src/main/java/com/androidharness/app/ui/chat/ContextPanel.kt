@@ -194,7 +194,13 @@ fun ContextUsageContent(state: ChatUiState) {
                 Text(uiContext.getString(R.string.ui_estimated_cost), style = MaterialTheme.typography.labelLarge, color = scheme.onPrimaryContainer)
                 val shown = remember { Animatable(0f) }
                 LaunchedEffect(estimatedCost) { shown.animateTo((estimatedCost ?: 0.0).toFloat(), spring(dampingRatio = 1f, stiffness = 60f)) }
-                Text(if (usesChatGptPlan) "ChatGPT plan" else "$%.4f".format(if (shown.isRunning) shown.value.toDouble() else estimatedCost ?: 0.0),
+                // An unknown price is unknown: "$0.0000" would read as "this was free".
+                Text(
+                    when {
+                        usesChatGptPlan -> "ChatGPT plan"
+                        estimatedCost == null -> "Unknown"
+                        else -> "$%.4f".format(if (shown.isRunning) shown.value.toDouble() else estimatedCost)
+                    },
                     style = MaterialTheme.typography.headlineMedium, fontFamily = HarnessMono, fontWeight = FontWeight.SemiBold,
                     color = scheme.onPrimaryContainer)
                 Text(when {

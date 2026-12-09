@@ -306,8 +306,12 @@ class OpenAiResponsesProvider(
             type == "response.completed" || type == "response.incomplete" -> {
                 val response = event["response"]?.jsonObjectOrAbsent()
                 response?.get("usage")?.jsonObjectOrAbsent()?.let { usage ->
-                    val input = usage["input_tokens"]?.jsonPrimitive?.intOrNull ?: 0
-                    val output = usage["output_tokens"]?.jsonPrimitive?.intOrNull ?: 0
+                    // Keep "absent" distinct from a real zero: a response that carries no
+                    // input_tokens must not be recorded as a request that used none.
+                    val rawInput = usage["input_tokens"]?.jsonPrimitive?.intOrNull
+                    val rawOutput = usage["output_tokens"]?.jsonPrimitive?.intOrNull
+                    val input = rawInput ?: 0
+                    val output = rawOutput ?: 0
                     val inputDetails = usage["input_tokens_details"]?.jsonObjectOrAbsent()
                     val cached = inputDetails?.get("cached_tokens")?.jsonPrimitive?.intOrNull
                         ?: inputDetails?.get("cache_read_input_tokens")?.jsonPrimitive?.intOrNull
@@ -316,7 +320,8 @@ class OpenAiResponsesProvider(
                         ?: usage["cache_creation_input_tokens"]?.jsonPrimitive?.intOrNull
                         ?: 0
                     events += StreamEvent.Usage(input, output, cached ?: 0, cacheWrite, cacheReported = cached != null,
-                        reasoningTokens = usage["output_tokens_details"]?.jsonObjectOrAbsent()?.get("reasoning_tokens")?.jsonPrimitive?.intOrNull)
+                        reasoningTokens = usage["output_tokens_details"]?.jsonObjectOrAbsent()?.get("reasoning_tokens")?.jsonPrimitive?.intOrNull,
+                        reported = rawInput != null || rawOutput != null)
                 }
                 drainAccumulated(acc)?.let { events += it }
                 val reason = if (type == "response.incomplete") {

@@ -1109,6 +1109,7 @@ class RunManager(
                     turnId = turnId,
                     cacheReported = event.cacheReported,
                     cachePrices = event.cachePrices,
+                    usageReported = event.reported,
                 )
             }
 

@@ -73,6 +73,8 @@
     <string name="settings_page_environment_desc">Linux tools, shell access and storage permissions</string>
     <string name="settings_page_troubleshooting_title">Troubleshooting</string>
     <string name="settings_page_troubleshooting_desc">Check connections, permissions and device tools</string>
+    <string name="settings_page_diagnostics_title">Diagnostics</string>
+    <string name="settings_page_diagnostics_desc">Crashes, timings and agent state, kept on this phone</string>
     <string name="settings_page_backup_title">Backups</string>
     <string name="settings_page_backup_desc">Encrypted settings and chat backups</string>
     <string name="settings_page_usage_title">Usage</string>

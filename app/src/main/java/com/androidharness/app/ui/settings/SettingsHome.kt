@@ -308,6 +308,7 @@ internal fun settingsIcon(page: SettingsPage): ImageVector = when (page) {
     SettingsPage.STORAGE -> Icons.Rounded.Storage
     SettingsPage.ENVIRONMENT -> Icons.Rounded.Terminal
     SettingsPage.TROUBLESHOOTING -> Icons.Rounded.Build
+    SettingsPage.DIAGNOSTICS -> Icons.Rounded.MonitorHeart
     SettingsPage.PROVIDER_DEBUG -> Icons.Rounded.BugReport
     SettingsPage.BACKUP -> Icons.Rounded.Archive
     SettingsPage.SYNC -> Icons.Rounded.CloudSync

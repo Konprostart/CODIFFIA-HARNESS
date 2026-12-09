@@ -590,6 +590,10 @@ private fun SettingsScreenContent(
                         SettingsPage.ENVIRONMENT -> TerminalSection(container, envState, shizukuState, serviceState)
                         SettingsPage.TROUBLESHOOTING -> TroubleshootingSection(container, ::openPage)
                         SettingsPage.PROVIDER_DEBUG -> ProviderDebugSection(container)
+                        SettingsPage.DIAGNOSTICS -> com.androidharness.app.ui.diagnostics.DiagnosticsScreen(
+                            container,
+                            onBack = { openPage(SettingsPage.TROUBLESHOOTING) },
+                        )
                         SettingsPage.BACKUP -> {
                             SettingsBackupSection(container)
                             ChatsBackupSection(container)

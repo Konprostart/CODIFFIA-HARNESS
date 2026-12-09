@@ -282,6 +282,8 @@ dependencies {
     implementation(libs.shizuku.provider)
     // In-app code editor (gutter, undo/redo, search engine) for the file manager.
     implementation(libs.sora.editor)
+    // Local crash reports: ACRA-core with a files-only sender of our own. Apache-2.0.
+    implementation(libs.acra.core)
 
     testImplementation(libs.junit)
     // The migration tests drive real SQL over a real SQLite file on the JVM.

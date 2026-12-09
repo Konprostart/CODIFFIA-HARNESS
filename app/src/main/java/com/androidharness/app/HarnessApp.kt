@@ -37,6 +37,8 @@ class HarnessApp : Application() {
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
         com.androidharness.app.local.GpuDeliveryFactory.attach(this)
+        // Before anything can throw: a crash in startup is exactly the one worth keeping.
+        com.androidharness.app.diagnostics.DiagnosticsCrashReporter.install(base)
     }
     lateinit var container: AppContainer
         private set
@@ -199,7 +201,9 @@ class AppContainer(val appContext: Context) {
     }
     val screenshotPolicy = com.androidharness.app.data.ScreenshotPolicy()
 
-    private val db = Room.databaseBuilder(appContext, AppDatabase::class.java, "harness.db")
+    /** The database the Diagnostics screen reads its own aggregates from. */
+    val db get() = database
+    private val database = Room.databaseBuilder(appContext, AppDatabase::class.java, "harness.db")
         .addMigrations(
             AppDatabase.MIGRATION_30_31, AppDatabase.MIGRATION_29_30, AppDatabase.MIGRATION_28_29, AppDatabase.MIGRATION_27_28, AppDatabase.MIGRATION_26_27, AppDatabase.MIGRATION_25_26, AppDatabase.MIGRATION_24_25, AppDatabase.MIGRATION_23_24, AppDatabase.MIGRATION_22_23, AppDatabase.MIGRATION_21_22, AppDatabase.MIGRATION_20_21, AppDatabase.MIGRATION_19_20, AppDatabase.MIGRATION_18_19, AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6,
             AppDatabase.MIGRATION_6_7, AppDatabase.MIGRATION_7_8,
@@ -303,6 +307,60 @@ class AppContainer(val appContext: Context) {
     )
 
     init { deviceAccess.stopBackgroundTasks = backgroundProcesses::stopPrivilegedTasks }
+
+    /**
+     * Writes one diagnostics report to a file under `filesDir/diagnostics/reports` and returns
+     * a sentence describing the outcome.
+     *
+     * The whole text goes through [com.androidharness.app.tools.SecretRedactor] before it is
+     * written, so a stack trace or a log line that carries a token cannot put it on disk.
+     * No chat content is read: the report is versions, crash excerpts, timings and states.
+     */
+    suspend fun exportDiagnostics(): String = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching {
+            val snapshot = com.androidharness.app.diagnostics.DiagnosticsCollector.snapshot(
+                appContext, database,
+                versionName = com.androidharness.app.BuildConfig.VERSION_NAME,
+                versionCode = com.androidharness.app.BuildConfig.VERSION_CODE.toLong(),
+            )
+            val crashes = com.androidharness.app.diagnostics.LocalCrashSender.reports(appContext)
+                .take(3)
+                .mapNotNull { file -> runCatching { file.readText().take(4_000) }.getOrNull() }
+            val processes = runCatching { backgroundProcesses.listForDisplay() }.getOrDefault(emptyList())
+                .map { (entry, alive) -> "${entry.command.take(120)} · ${if (alive) "running" else "finished"}" }
+            val logs = runCatching {
+                debugLog.load(System.currentTimeMillis() - 6 * 60 * 60 * 1000L, null, failedOnly = true, limit = 20)
+                    .joinToString("\n") { trace ->
+                        // Only what identifies the request: no headers, no bodies.
+                        "${trace.startedAt} ${trace.method} ${trace.statusCode ?: "no status"} ${trace.providerName}"
+                    }
+            }.getOrDefault("")
+
+            val text = com.androidharness.app.diagnostics.DiagnosticsExport.render(
+                snapshot = snapshot,
+                providerLabel = "stored providers",
+                providerState = com.androidharness.app.diagnostics.providerHealth(
+                    configured = true, lastOk = null, lastAt = null, error = null,
+                ),
+                providerDetail = "Request history is not retained by this app.",
+                agentLabel = "run manager",
+                agentState = com.androidharness.app.diagnostics.agentState(
+                    running = runManager.runningSessionIds.value.isNotEmpty(), waiting = false, lastFailed = false,
+                ),
+                agentDetail = "Active runs: ${runManager.runningSessionIds.value.size}",
+                backgroundSummary = processes,
+                crashExcerpts = crashes,
+                recentLogs = logs,
+            )
+            val redacted = com.androidharness.app.diagnostics.DiagnosticsExport.redact(text)
+            val dir = java.io.File(java.io.File(appContext.filesDir, "diagnostics"), "reports").apply { mkdirs() }
+            val file = java.io.File(dir, "diagnostics-${System.currentTimeMillis()}.txt")
+            file.writeText(redacted)
+            // Old exports are large and one-off; keep the newest handful.
+            dir.listFiles { f -> f.isFile && f.name.endsWith(".txt") }?.sortedByDescending { it.name }?.drop(5)?.forEach { it.delete() }
+            "Saved ${file.name} (${redacted.length / 1024} KB)"
+        }.getOrElse { "Export failed: ${it.message}" }
+    }
 
     @Volatile
     private var projectSkillsDir: java.io.File? = null

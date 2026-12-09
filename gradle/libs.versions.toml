@@ -9,6 +9,8 @@ activityCompose = "1.12.4"
 lifecycle = "2.9.4"
 navigation = "2.9.8"
 room = "2.8.4"
+# Local crash reporting only: no sender that touches the network. Apache-2.0.
+acra = "5.14.2"
 datastore = "1.2.1"
 work = "2.10.5"
 documentfile = "1.1.0"
@@ -64,6 +66,7 @@ sora-editor = { module = "io.github.Rosemoe.sora-editor:editor", version.ref = "
 shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
 shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizuku" }
 junit = { module = "junit:junit", version = "4.13.2" }
+acra-core = { module = "ch.acra:acra-core", version.ref = "acra" }
 # Unit tests only: a real SQLite the migration tests can run statements against on the JVM.
 # It never reaches the app: testImplementation does not affect the APK.
 sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version = "3.46.1.3" }

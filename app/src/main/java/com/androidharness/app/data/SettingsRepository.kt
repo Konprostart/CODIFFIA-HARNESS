@@ -31,7 +31,15 @@ data class AppSettings(
     val subagentProviderId: String? = null,
     val subagentModel: String? = null,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val dynamicColor: Boolean = true,
+    /**
+     * The Diagnostics master switch. Off by default: nothing is recorded until the user asks
+     * for it, and turning it off stops new records without deleting the ones already kept.
+     */
+    val diagnosticsEnabled: Boolean = false,
+    /** Crash reports kept on this device. Independent of the master switch. */
+    val diagnosticsCrashReports: Boolean = true,
+    /** Tool and operation timings, kept in `tool_timings`. */
+    val diagnosticsTimings: Boolean = true,    val dynamicColor: Boolean = true,
     val colorPalette: ThemePalette = ThemePalette.BLUE,
     val customPalettes: List<CustomThemePalette> = emptyList(),
     /** Settings sections the user built for themselves, shown on the settings home. */
@@ -342,6 +350,9 @@ class SettingsRepository(private val context: Context) {
         val SUBAGENT_MODEL = stringPreferencesKey("subagent_model")
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+        val DIAGNOSTICS_ENABLED = booleanPreferencesKey("diagnostics_enabled")
+        val DIAGNOSTICS_CRASH_REPORTS = booleanPreferencesKey("diagnostics_crash_reports")
+        val DIAGNOSTICS_TIMINGS = booleanPreferencesKey("diagnostics_timings")
         val DEBUG_CONSOLE_ENABLED = booleanPreferencesKey("debug_console_enabled")
         val DEBUG_CONSOLE_BODIES = booleanPreferencesKey("debug_console_bodies")
         val DEBUG_CONSOLE_PERSIST = booleanPreferencesKey("debug_console_persist")
@@ -498,6 +509,9 @@ class SettingsRepository(private val context: Context) {
                 ?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
                 ?: ThemeMode.SYSTEM,
             dynamicColor = prefs[Keys.DYNAMIC_COLOR] ?: true,
+            diagnosticsEnabled = prefs[Keys.DIAGNOSTICS_ENABLED] ?: false,
+            diagnosticsCrashReports = prefs[Keys.DIAGNOSTICS_CRASH_REPORTS] ?: true,
+            diagnosticsTimings = prefs[Keys.DIAGNOSTICS_TIMINGS] ?: true,
             colorPalette = ThemePalette.fromStored(prefs[Keys.COLOR_PALETTE]),
             customPalettes = runCatching { kotlinx.serialization.json.Json.decodeFromString<List<CustomThemePalette>>(prefs[Keys.CUSTOM_PALETTES] ?: "[]") }.getOrDefault(emptyList()),
             customSections = CustomSettingsSections.decode(prefs[Keys.CUSTOM_SECTIONS]),
@@ -657,6 +671,9 @@ class SettingsRepository(private val context: Context) {
         context.settingsStore.edit { p ->
             p[Keys.THEME_MODE] = s.themeMode.name
             p[Keys.DYNAMIC_COLOR] = s.dynamicColor
+            p[Keys.DIAGNOSTICS_ENABLED] = s.diagnosticsEnabled
+            p[Keys.DIAGNOSTICS_CRASH_REPORTS] = s.diagnosticsCrashReports
+            p[Keys.DIAGNOSTICS_TIMINGS] = s.diagnosticsTimings
             p[Keys.COLOR_PALETTE] = s.colorPalette.name
             p[Keys.CUSTOM_PALETTES] = kotlinx.serialization.json.Json.encodeToString(s.customPalettes)
             p[Keys.CUSTOM_SECTIONS] = CustomSettingsSections.encode(s.customSections)
@@ -877,6 +894,22 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setSubagentCompletionNotifications(enabled: Boolean) {
         context.settingsStore.edit { it[Keys.SUBAGENT_COMPLETION_NOTIFICATIONS] = enabled }
+    }
+
+    /**
+     * The Diagnostics master switch. Turning it off stops new records; the crash files and
+     * timings already stored are left alone, so a user can look at what happened before.
+     */
+    suspend fun setDiagnosticsEnabled(enabled: Boolean) {
+        context.settingsStore.edit { it[Keys.DIAGNOSTICS_ENABLED] = enabled }
+    }
+
+    suspend fun setDiagnosticsCrashReports(enabled: Boolean) {
+        context.settingsStore.edit { it[Keys.DIAGNOSTICS_CRASH_REPORTS] = enabled }
+    }
+
+    suspend fun setDiagnosticsTimings(enabled: Boolean) {
+        context.settingsStore.edit { it[Keys.DIAGNOSTICS_TIMINGS] = enabled }
     }
 
     suspend fun setThemeMode(mode: ThemeMode) {

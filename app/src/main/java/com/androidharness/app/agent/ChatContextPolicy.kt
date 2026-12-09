@@ -48,7 +48,7 @@ internal object ChatContextPolicy {
         // Unlimited removes the app's own ceiling only; a real window still applies. With
         // no known window the default stands in for the ring's denominator, which is a
         // display choice — the run itself is bounded by the same rule in `ceiling`.
-        if (ContextBudgetPolicy.isUnlimited(configured)) return ceiling(configured, real, UNKNOWN_WINDOW)
+        if (ContextBudgetPolicy.isUnlimited(configured)) return ContextBudgetPolicy.ceiling(configured, real, UNKNOWN_WINDOW)
         return cap(configured, real)
     }
 

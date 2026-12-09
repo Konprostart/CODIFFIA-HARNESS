@@ -28,7 +28,12 @@ class ToolTimingsSqlTest {
     /** The 29 to 30 table, so a prune can be tested without the whole migration chain. */
     private fun Connection.create30() {
         AppDatabase.MIGRATION_29_30_SQL.forEach { exec(it) }
-        exec("CREATE TABLE usage_events (rowId INTEGER PRIMARY KEY AUTOINCREMENT, sessionId TEXT NOT NULL, createdAt INTEGER NOT NULL)")
+        // The columns the stats query reads, so its plan can be checked against this schema.
+        exec(
+            "CREATE TABLE usage_events (rowId INTEGER PRIMARY KEY AUTOINCREMENT, sessionId TEXT NOT NULL, " +
+                "providerName TEXT, model TEXT, inputTokens INTEGER NOT NULL DEFAULT 0, " +
+                "outputTokens INTEGER NOT NULL DEFAULT 0, createdAt INTEGER NOT NULL)",
+        )
     }
 
     private fun Connection.create31() = AppDatabase.MIGRATION_30_31_SQL.forEach { exec(it) }

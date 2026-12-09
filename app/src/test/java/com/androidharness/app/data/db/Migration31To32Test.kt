@@ -38,7 +38,7 @@ class Migration31To32Test {
         db.exec("INSERT INTO usage_events (sessionId, providerName, model, inputTokens, outputTokens, cachedTokens, createdAt) VALUES ('s1','OpenAI','gpt-4o',120,80,40,100)")
         db.exec("INSERT INTO usage_events (sessionId, providerName, model, inputTokens, outputTokens, createdAt) VALUES ('s1','9Router','deepseek',0,0,200)")
 
-        AppDatabase.MIGRATION_31_32.migrate(db)
+        AppDatabase.MIGRATION_31_32_SQL.forEach { sql -> db.exec(sql) }
 
         assertEquals("both rows survive", 2, db.int("SELECT COUNT(*) FROM usage_events"))
         assertEquals("token counts are untouched", 120, db.int("SELECT inputTokens FROM usage_events WHERE model='gpt-4o'"))
@@ -53,7 +53,7 @@ class Migration31To32Test {
         val db = open()
         db.create31()
         db.exec("INSERT INTO usage_events (sessionId, providerName, model, inputTokens, outputTokens, createdAt) VALUES ('s1','p','m',0,0,1)")
-        AppDatabase.MIGRATION_31_32.migrate(db)
+        AppDatabase.MIGRATION_31_32_SQL.forEach { sql -> db.exec(sql) }
 
         db.exec("UPDATE usage_events SET usageReported=0 WHERE model='m'")
         assertEquals(1, db.int("SELECT COUNT(*) FROM usage_events WHERE usageReported=0"))
@@ -64,7 +64,7 @@ class Migration31To32Test {
     fun `an empty table migrates without error`() {
         val db = open()
         db.create31()
-        AppDatabase.MIGRATION_31_32.migrate(db)
+        AppDatabase.MIGRATION_31_32_SQL.forEach { sql -> db.exec(sql) }
         assertEquals(0, db.int("SELECT COUNT(*) FROM usage_events"))
         // The column exists and defaults to reported.
         db.exec("INSERT INTO usage_events (sessionId, providerName, model, inputTokens, outputTokens, createdAt) VALUES ('s','p','m',1,1,1)")
@@ -75,7 +75,7 @@ class Migration31To32Test {
     fun `the migration is safe to run twice`() {
         val db = open()
         db.create31()
-        AppDatabase.MIGRATION_31_32.migrate(db)
+        AppDatabase.MIGRATION_31_32_SQL.forEach { sql -> db.exec(sql) }
         // A second run must not lose the column or the rows; SQLite rejects a duplicate ADD
         // COLUMN, which Room never asks for, but the guard is that the real path runs once.
         assertEquals(1, db.int("SELECT COUNT(*) FROM pragma_table_info('usage_events') WHERE name='usageReported'"))

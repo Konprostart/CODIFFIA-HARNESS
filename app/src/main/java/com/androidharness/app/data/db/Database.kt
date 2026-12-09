@@ -1044,9 +1044,14 @@ abstract class AppDatabase : RoomDatabase() {
          */
         val MIGRATION_31_32 = object : androidx.room.migration.Migration(31, 32) {
             override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
-                db.execSQL("ALTER TABLE usage_events ADD COLUMN usageReported INTEGER NOT NULL DEFAULT 1")
+                MIGRATION_31_32_SQL.forEach { sql -> db.execSQL(sql) }
             }
         }
+
+        /** The statements, so the test runs exactly what the migration runs. */
+        val MIGRATION_31_32_SQL: List<String> = listOf(
+            "ALTER TABLE usage_events ADD COLUMN usageReported INTEGER NOT NULL DEFAULT 1",
+        )
         val MIGRATION_30_31 = object : androidx.room.migration.Migration(30, 31) {
             override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                 MIGRATION_30_31_SQL.forEach { sql -> db.execSQL(sql) }

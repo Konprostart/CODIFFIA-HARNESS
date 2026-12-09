@@ -2,6 +2,7 @@ package com.androidharness.app.diagnostics
 
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import com.androidharness.app.data.settingsStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -9,6 +10,7 @@ import org.acra.ACRA
 import org.acra.ReportField
 import org.acra.config.CoreConfigurationBuilder
 import org.acra.data.StringFormat
+import org.acra.plugins.SimplePluginLoader
 
 /**
  * Turns the crash reporter on before the app's own container exists.
@@ -31,34 +33,35 @@ internal object DiagnosticsCrashReporter {
     /** Installs the handler when both switches allow it. Returns true on success. */
     fun install(context: Context): Boolean = runCatching {
         if (!shouldStoreCrash(diagnosticsEnabled(context), crashReportsEnabled(context))) return false
+        val app = context.applicationContext as? android.app.Application ?: return false
 
         ACRA.init(
-            context.applicationContext,
+            app,
             CoreConfigurationBuilder()
                 .withBuildConfigClass(com.androidharness.app.BuildConfig::class.java)
                 .withReportFormat(StringFormat.JSON)
-                .apply {
-                    // Nothing private is collected: no shared preferences, no device or account
-                    // identifiers, no files, no environment dump. The report is the crash, the
-                    // build it happened in, and enough device context to reproduce it.
-                    setReportContent(
-                        ReportField.REPORT_ID,
-                        ReportField.APP_VERSION_CODE,
-                        ReportField.APP_VERSION_NAME,
-                        ReportField.PACKAGE_NAME,
-                        ReportField.PHONE_MODEL,
-                        ReportField.ANDROID_VERSION,
-                        ReportField.CRASH_CONFIGURATION,
-                        ReportField.STACK_TRACE,
-                        ReportField.LOGCAT,
-                        ReportField.THREAD_DETAILS,
-                        ReportField.USER_CRASH_DATE,
-                    )
-                    // A short tail of logcat only; long buffers cost memory at the worst time.
-                    withLogcatArguments("-t", "200")
-                }
+                // Only our own files-only sender is known to the loader, so no build can pick
+                // up a network sender even if one is added to the dependency graph later.
+                .withPluginLoader(SimplePluginLoader(LocalSenderFactory::class.java))
+                .withReportContent(
+                    // Nothing private: no preferences, no device or account identifiers, no
+                    // environment dump. The crash, the build, and enough to reproduce it.
+                    ReportField.REPORT_ID,
+                    ReportField.APP_VERSION_CODE,
+                    ReportField.APP_VERSION_NAME,
+                    ReportField.PACKAGE_NAME,
+                    ReportField.PHONE_MODEL,
+                    ReportField.ANDROID_VERSION,
+                    ReportField.CRASH_CONFIGURATION,
+                    ReportField.STACK_TRACE,
+                    ReportField.LOGCAT,
+                    ReportField.THREAD_DETAILS,
+                    ReportField.USER_CRASH_DATE,
+                )
+                // A short tail only: a long buffer costs memory at the worst moment.
+                .withLogcatArguments("-t", "200")
+                .withDeleteUnapprovedReportsOnApplicationStart(false)
                 .build(),
-            LocalCrashSender(context),
         )
         true
     }.getOrDefault(false)
@@ -68,11 +71,9 @@ internal object DiagnosticsCrashReporter {
      * the first frame. A short bounded read is the only option; a timeout means "off", which is
      * the safe answer for a reporter.
      */
-    private fun diagnosticsEnabled(context: Context): Boolean =
-        readFlag(context, ENABLED, default = false)
+    private fun diagnosticsEnabled(context: Context): Boolean = readFlag(context, ENABLED, false)
 
-    private fun crashReportsEnabled(context: Context): Boolean =
-        readFlag(context, CRASH_REPORTS, default = true)
+    private fun crashReportsEnabled(context: Context): Boolean = readFlag(context, CRASH_REPORTS, true)
 
     private fun readFlag(
         context: Context,

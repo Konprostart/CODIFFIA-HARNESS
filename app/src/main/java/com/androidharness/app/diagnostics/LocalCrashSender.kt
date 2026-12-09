@@ -1,7 +1,8 @@
 package com.androidharness.app.diagnostics
 
 import android.content.Context
-import org.acra.config.ACRAConfiguration
+import org.acra.config.CoreConfiguration
+import org.acra.data.CrashReportData
 import org.acra.sender.ReportSender
 import org.acra.sender.ReportSenderException
 import java.io.File
@@ -19,13 +20,16 @@ import java.io.File
 class LocalCrashSender(
     private val context: Context,
     private val clock: () -> Long = System::currentTimeMillis,
-) : ReportSender() {
+) : ReportSender {
 
-    override fun send(config: ACRAConfiguration, report: String) {
+    /** ACRA hands over the assembled report; it is stored as JSON, one file per crash. */
+    override fun send(context: Context, errorContent: CrashReportData) {
         try {
             val dir = crashDirectory(context).apply { mkdirs() }
-            val name = "crash-${clock()}-${report.hashCode().toUInt().toString(16)}.txt"
-            File(dir, name).writeText(report)
+            // toJSON() already returns the assembled JSON text.
+            val json = errorContent.toJSON()
+            val name = "crash-${clock()}-${json.hashCode().toUInt().toString(16)}.txt"
+            File(dir, name).writeText(json)
             prune(dir)
         } catch (e: Exception) {
             throw ReportSenderException("Could not store the crash report locally.", e)
@@ -57,6 +61,18 @@ class LocalCrashSender(
             files.drop(MAX_REPORTS).forEach { it.delete() }
         }
     }
+}
+
+/**
+ * Registers [LocalCrashSender] with ACRA.
+ *
+ * The core library has no sender of its own, so production builds need a factory that the
+ * plugin loader can find. This one is added to the loader explicitly, which keeps every
+ * network-capable sender out of the build.
+ */
+class LocalSenderFactory : org.acra.sender.ReportSenderFactory {
+    override fun create(context: Context, config: CoreConfiguration): ReportSender = LocalCrashSender(context)
+    override fun enabled(config: CoreConfiguration): Boolean = true
 }
 
 /**

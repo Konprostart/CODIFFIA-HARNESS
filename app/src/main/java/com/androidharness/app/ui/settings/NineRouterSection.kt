@@ -30,6 +30,17 @@ import com.androidharness.app.ui.common.TextButton
 @Composable
 internal fun NineRouterSection(container: AppContainer) {
     val manager = remember(container) { container.nineRouter }
+    // Read once: the catalogue ships with the app and only changes with a release.
+    val providers = remember(container) {
+        com.androidharness.app.router.NineRouterCatalogLoader.connectable(
+            com.androidharness.app.router.NineRouterCatalogLoader.load(container.appContext),
+        )
+    }
+    val needsSetup = remember(container) {
+        com.androidharness.app.router.NineRouterCatalogLoader.needingSetup(
+            com.androidharness.app.router.NineRouterCatalogLoader.load(container.appContext),
+        )
+    }
     val state by manager.state.collectAsStateWithLifecycle()
     val uri = LocalUriHandler.current
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -37,7 +48,9 @@ internal fun NineRouterSection(container: AppContainer) {
     NineRouterPanel(state, manager::installLinux, manager::install, manager::start, manager::stop,
         { runCatching { uri.openUri(NineRouterManager.DASHBOARD) }.onFailure { android.widget.Toast.makeText(context, R.string.nine_router_browser_error, android.widget.Toast.LENGTH_LONG).show() } },
         onCheckUpdate = { manager.checkUpdates() }, onUpdate = manager::update, onUninstall = manager::uninstall,
-        onAutoStart = manager::setAutoStart, onAddProvider = manager::addProvider, onRemoveProvider = manager::removeProvider)
+        onAutoStart = manager::setAutoStart, onAddProvider = manager::addProvider, onRemoveProvider = manager::removeProvider,
+        providers = providers, needsSetup = needsSetup,
+        onConnectProvider = manager::connectProvider, onRefreshModels = manager::refreshConnections)
 }
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -47,6 +60,11 @@ internal fun NineRouterPanel(
     onStart: () -> Unit, onStop: () -> Unit, onOpen: () -> Unit,
     onCheckUpdate: () -> Unit = {}, onUpdate: () -> Unit = {}, onUninstall: () -> Unit = {},
     onAutoStart: (Boolean) -> Unit = {}, onAddProvider: () -> Unit = {}, onRemoveProvider: () -> Unit = {},
+    /** The bundled provider list, what needs more than a key, and the connect action. */
+    providers: List<com.androidharness.app.router.NineRouterProvider> = emptyList(),
+    needsSetup: List<com.androidharness.app.router.NineRouterProvider> = emptyList(),
+    onConnectProvider: (com.androidharness.app.router.NineRouterProvider, String) -> Unit = { _, _ -> },
+    onRefreshModels: () -> Unit = {},
 ) {
     val running = state.phase == NineRouterPhase.RUNNING
     val installed = state.installedVersion != null
@@ -141,6 +159,16 @@ internal fun NineRouterPanel(
                         Text(stringResource(if (state.providerAdded) R.string.nine_router_refresh_provider else R.string.nine_router_add_provider))
                     }
                     Text(stringResource(R.string.nine_router_provider_body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (installed && running && providers.isNotEmpty()) {
+                    NineRouterAddProvider(
+                        providers = providers,
+                        needsSetup = needsSetup,
+                        busy = state.busy,
+                        connected = state.connectedProviders.map { c -> "${c.name} · ${c.provider}" to (state.modelCounts[c.id] ?: 0) },
+                        onConnect = onConnectProvider,
+                        onRefreshModels = onRefreshModels,
+                    )
                 }
                 if (state.hasFiles || installed || state.providerAdded) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

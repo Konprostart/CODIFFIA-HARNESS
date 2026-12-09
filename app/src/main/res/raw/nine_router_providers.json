@@ -1,0 +1,603 @@
+{
+ "_comment": "Providers 9Router 0.5.128 offers with an API key or for free. Generated from its own AI_PROVIDERS catalogue; OAuth-only providers are deliberately absent.",
+ "_nineRouterVersion": "0.5.128",
+ "providers": [
+  {
+   "id": "alicode",
+   "name": "Alibaba",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "alicode-intl",
+   "name": "Alibaba Coding",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "alims-intl",
+   "name": "Alibaba Studio",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "alitp-intl",
+   "name": "Alibaba Token Plan",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "assemblyai",
+   "name": "AssemblyAI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "atria",
+   "name": "Atria Dawn",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "bedrock",
+   "name": "AWS Bedrock",
+   "category": "apikey",
+   "apiKeyRequired": false,
+   "profileRequired": true,
+   "note": "Accepts an API key or a named AWS profile."
+  },
+  {
+   "id": "bedrock-xai",
+   "name": "AWS Bedrock (xAI)",
+   "category": "apikey",
+   "apiKeyRequired": false,
+   "profileRequired": true,
+   "note": "Accepts an API key or a named AWS profile."
+  },
+  {
+   "id": "aws-polly",
+   "name": "AWS Polly",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "azure",
+   "name": "Azure OpenAI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "bai",
+   "name": "B.AI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "baidu",
+   "name": "Baidu Qianfan",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "black-forest-labs",
+   "name": "Black Forest Labs",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "blackbox",
+   "name": "Blackbox AI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "bluesminds",
+   "name": "BluesMinds",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "brave-search",
+   "name": "Brave Search",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "cartesia",
+   "name": "Cartesia",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "cerebras",
+   "name": "Cerebras",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "chutes",
+   "name": "Chutes AI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "comfyui",
+   "name": "ComfyUI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "dahl",
+   "name": "Dahl Inference",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "deepgram",
+   "name": "Deepgram",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "deeprelay",
+   "name": "DeepRelay",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "elevenlabs",
+   "name": "ElevenLabs",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "exa",
+   "name": "Exa",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "fal-ai",
+   "name": "Fal.ai",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "featherless",
+   "name": "Featherless",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "firecrawl",
+   "name": "Firecrawl",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "fireworks",
+   "name": "Fireworks AI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "fish-audio",
+   "name": "Fish Audio",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "glm-cn",
+   "name": "GLM (China)",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "google-pse",
+   "name": "Google PSE",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "groq",
+   "name": "Groq",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "huggingface",
+   "name": "HuggingFace",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "hyperbolic",
+   "name": "Hyperbolic",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "inworld",
+   "name": "Inworld TTS",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "jina-ai",
+   "name": "Jina AI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "jina-reader",
+   "name": "Jina Reader",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "linkup",
+   "name": "Linkup",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "llm7",
+   "name": "LLM7",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "minimax-cn",
+   "name": "Minimax (China)",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "minimax",
+   "name": "Minimax Coding",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "mmf",
+   "name": "MMF",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "morph",
+   "name": "Morph",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "nace",
+   "name": "Nace Drex",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "nanobanana",
+   "name": "NanoBanana API",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "nebius",
+   "name": "Nebius AI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "ollama-local",
+   "name": "Ollama Local",
+   "category": "free-nokey",
+   "apiKeyRequired": false,
+   "note": "Runs on this device or on your network; 9Router asks for no key."
+  },
+  {
+   "id": "ollama-search",
+   "name": "Ollama Search",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "opencode-go",
+   "name": "OpenCode Go",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "opencode-zen",
+   "name": "OpenCode Zen",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "opendesign-go",
+   "name": "OpenDesign Go",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "perplexity-agent",
+   "name": "Perplexity Agent",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "playht",
+   "name": "PlayHT",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "qwencloud",
+   "name": "QwenCloud",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "recraft",
+   "name": "Recraft",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "runcrate",
+   "name": "Runcrate",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "runwayml",
+   "name": "Runway ML",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "sambanova",
+   "name": "SambaNova",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "sdwebui",
+   "name": "SD WebUI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "searchapi",
+   "name": "SearchAPI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "selfhosted-embedding",
+   "name": "Self-hosted Embedding",
+   "category": "apikey",
+   "apiKeyRequired": true,
+   "baseUrlRequired": true,
+   "note": "Enter the server root (for example http://host:8080). A local server does not check the key."
+  },
+  {
+   "id": "selfhosted-stt",
+   "name": "Self-hosted STT",
+   "category": "apikey",
+   "apiKeyRequired": true,
+   "baseUrlRequired": true,
+   "note": "Enter the server root (for example http://host:8080). A local server does not check the key."
+  },
+  {
+   "id": "selfhosted-tts",
+   "name": "Self-hosted TTS",
+   "category": "apikey",
+   "apiKeyRequired": true,
+   "baseUrlRequired": true,
+   "note": "Enter the server root (for example http://host:8080). A local server does not check the key."
+  },
+  {
+   "id": "sensenova",
+   "name": "SenseNova",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "sensenova-intl",
+   "name": "SenseNova (Intl)",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "serper",
+   "name": "Serper",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "siliconflow",
+   "name": "SiliconFlow",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "stability-ai",
+   "name": "Stability AI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "synthetic",
+   "name": "Synthetic",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "tavily",
+   "name": "Tavily",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "tencent",
+   "name": "Tencent Hunyuan",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "tinyfish",
+   "name": "TinyFish",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "together",
+   "name": "Together AI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "tokenharbor",
+   "name": "Token Harbor",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "tokenrouter",
+   "name": "TokenRouter",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "topaz",
+   "name": "Topaz",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "v1m",
+   "name": "v1m (System One)",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "venice",
+   "name": "Venice AI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "veoaifree-web",
+   "name": "Veo AI Free Web",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "vercel-ai-gateway",
+   "name": "Vercel AI Gateway",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "vertex-partner",
+   "name": "Vertex Partner",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "volcengine-ark",
+   "name": "Volcengine Ark",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "voyage-ai",
+   "name": "Voyage AI",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "xiaomi-tokenplan",
+   "name": "Xiaomi MiMo (Token Plan)",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "xquik",
+   "name": "Xquik",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "youcom",
+   "name": "You.com Search",
+   "category": "apikey",
+   "apiKeyRequired": true
+  },
+  {
+   "id": "gemini-cli",
+   "name": "Gemini CLI",
+   "category": "free",
+   "apiKeyRequired": false,
+   "note": "Free tier; 9Router signs you in, so nothing is typed here."
+  },
+  {
+   "id": "kiro",
+   "name": "Kiro AI",
+   "category": "free",
+   "apiKeyRequired": false,
+   "note": "Free tier; 9Router signs you in, so nothing is typed here."
+  },
+  {
+   "id": "mimo-free",
+   "name": "MiMo Code Free",
+   "category": "free",
+   "apiKeyRequired": false,
+   "note": "Free tier; 9Router signs you in, so nothing is typed here."
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode Free",
+   "category": "free",
+   "apiKeyRequired": false,
+   "note": "Free tier; 9Router signs you in, so nothing is typed here."
+  }
+ ]
+}

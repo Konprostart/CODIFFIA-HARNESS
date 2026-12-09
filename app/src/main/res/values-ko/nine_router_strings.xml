@@ -36,4 +36,16 @@
     <string name="nine_router_uninstall">"9Router 제거"</string>
     <string name="nine_router_uninstall_title">"9Router를 완전히 제거하시겠습니까?"</string>
     <string name="nine_router_uninstall_body">"9Router를 중지하고 설치, 저장된 계정, 라우터 API 키, 구성, 캐시, 자동 시작 기본 설정 및 앱 제공자 연결을 삭제합니다. 이 작업은 취소할 수 없습니다. 공유 Linux 툴체인은 다른 기능에 계속 사용할 수 있습니다."</string>
+    <string name="nine_router_connect_title">Add provider</string>
+    <string name="nine_router_connect_body">Pick a provider and paste its API key. 9Router finds its models; nothing else to type.</string>
+    <string name="nine_router_connect_search">Search providers</string>
+    <string name="nine_router_connect_key">API key</string>
+    <string name="nine_router_connect_action">Connect</string>
+    <string name="nine_router_connected">Connected providers</string>
+    <string name="nine_router_no_connections">None connected yet.</string>
+    <string name="nine_router_models_count">%1$d models</string>
+    <string name="nine_router_refresh_models">Refresh models</string>
+    <string name="nine_router_needs_setup">Needs more than a key</string>
+    <string name="nine_router_connect_cancel">Cancel</string>
+    <string name="nine_router_key_note">The key is sent to 9Router on this phone and shown nowhere else.</string>
 </resources>

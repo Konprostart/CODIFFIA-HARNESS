@@ -36,4 +36,16 @@
     <string name="nine_router_uninstall">"9Router को अनइंस्टॉल करें"</string>
     <string name="nine_router_uninstall_title">"9Router को पूरी तरह से अनइंस्टॉल करें?"</string>
     <string name="nine_router_uninstall_body">"9Router को रोकता है और इसकी स्थापना, सहेजे गए खाते, राउटर API कुंजी, कॉन्फ़िगरेशन, कैश, ऑटो-स्टार्ट प्राथमिकता और ऐप प्रदाता कनेक्शन हटा देता है। इसे असंपादित नहीं किया जा सकता है। साझा Linux टूलचेन अन्य सुविधाओं के लिए उपलब्ध रहता है।"</string>
+    <string name="nine_router_connect_title">Add provider</string>
+    <string name="nine_router_connect_body">Pick a provider and paste its API key. 9Router finds its models; nothing else to type.</string>
+    <string name="nine_router_connect_search">Search providers</string>
+    <string name="nine_router_connect_key">API key</string>
+    <string name="nine_router_connect_action">Connect</string>
+    <string name="nine_router_connected">Connected providers</string>
+    <string name="nine_router_no_connections">None connected yet.</string>
+    <string name="nine_router_models_count">%1$d models</string>
+    <string name="nine_router_refresh_models">Refresh models</string>
+    <string name="nine_router_needs_setup">Needs more than a key</string>
+    <string name="nine_router_connect_cancel">Cancel</string>
+    <string name="nine_router_key_note">The key is sent to 9Router on this phone and shown nowhere else.</string>
 </resources>

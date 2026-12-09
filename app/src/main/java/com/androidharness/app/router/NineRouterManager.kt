@@ -21,6 +21,9 @@ data class NineRouterState(
     val installedVersion: String? = null, val latestVersion: String? = null,
     val hasFiles: Boolean = false, val notice: String? = null,
     val checkingUpdate: Boolean = false, val autoStart: Boolean = false, val providerAdded: Boolean = false,
+    /** Connections 9Router reports, and how many models each serves. */
+    val connectedProviders: List<NineRouterConnection> = emptyList(),
+    val modelCounts: Map<String, Int> = emptyMap(),
 ) {
     val busy get() = phase !in setOf(NineRouterPhase.SETUP_LINUX, NineRouterPhase.INSTALL, NineRouterPhase.READY, NineRouterPhase.RUNNING)
     val updateAvailable: Boolean get() {
@@ -206,6 +209,68 @@ class NineRouterManager(
         mutable.update { it.copy(latestVersion = latest) }
         if (wasRunning) startServer()
     }
+    /**
+     * Connects one provider from this screen: the key goes to 9Router, the models come back,
+     * and 9Router is registered here as a provider so Chat and Code can use them.
+     *
+     * Every step is checked and the failure keeps what was already achieved: a provider that
+     * 9Router accepted stays in 9Router even if its catalogue read fails afterwards, and an
+     * existing connection is reused rather than duplicated. The key is passed to 9Router and
+     * nowhere else; it is not stored here and never enters [state].
+     */
+    fun connectProvider(provider: NineRouterProvider, apiKey: String) = work(NineRouterPhase.CONNECTING) {
+        check(provider.connectableWithKey) {
+            "${provider.name} needs more than an API key. ${provider.note.orEmpty()}".trim()
+        }
+        val key = apiKey.trim()
+        check(key.isNotEmpty()) { "Enter the API key for ${provider.name}." }
+        if (process?.isAlive != true) startServer()
+        val control = NineRouterControl(File(root, "data"))
+
+        // 409 means the connection is already there: reuse it instead of adding a twin.
+        val connectionId = when (val added = control.addProvider(provider.id, "CODIFFIA · ${provider.name}", key)) {
+            is NineRouterProviderResult.Added -> added.connection.id
+            is NineRouterProviderResult.AlreadyExists -> added.existingId
+                ?: control.listProviders().firstOrNull { it.provider == provider.id }?.id
+                ?: error("${provider.name} is already connected in 9Router under a different name.")
+            NineRouterProviderResult.Unauthorized ->
+                error("9Router rejected this app's own credential. Restart 9Router and try again.")
+            is NineRouterProviderResult.Rejected -> error(added.message)
+            is NineRouterProviderResult.Failed -> error(added.message)
+        }
+
+        // The key is in 9Router now; everything below is about making its models usable here.
+        mutable.update { it.copy(notice = "${provider.name} connected in 9Router. Loading its models…") }
+        val models = control.providerModels(connectionId)
+        addProvider()
+        mutable.update { current ->
+            current.copy(
+                connectedProviders = control.listProviders(),
+                notice = if (models.isEmpty()) {
+                    "${provider.name} connected. 9Router lists no models for it yet; press Refresh models."
+                } else {
+                    "${provider.name} connected. ${models.size} models available in Chat and Code."
+                },
+            )
+        }
+    }
+
+    /** Re-reads the connections and their model counts, after a key change or a 9Router update. */
+    fun refreshConnections() = work(NineRouterPhase.CONNECTING) {
+        val control = NineRouterControl(File(root, "data"))
+        val connections = control.listProviders()
+        mutable.update { current ->
+            current.copy(
+                connectedProviders = connections,
+                modelCounts = connections.associate { c -> c.id to control.providerModels(c.id).size },
+                notice = when {
+                    connections.isEmpty() -> "No providers connected yet."
+                    else -> "${connections.size} connected."
+                },
+            )
+        }
+    }
+
     fun addProvider() = work(NineRouterPhase.CONNECTING) {
         if (process?.isAlive != true) startServer()
         val key = NineRouterControl(File(root, "data")).integrationKey()

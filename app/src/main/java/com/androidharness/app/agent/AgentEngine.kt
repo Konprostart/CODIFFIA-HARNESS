@@ -2,6 +2,7 @@ package com.androidharness.app.agent
 
 import com.androidharness.app.core.ChatMessage
 import com.androidharness.app.core.Diff
+import com.androidharness.app.data.db.ToolTimingEntity
 import com.androidharness.app.core.Role
 import com.androidharness.app.core.ToolCallData
 import com.androidharness.app.data.CheckpointStore
@@ -285,6 +286,8 @@ class AgentEngine(
     private val markFileBlocksDeclined: suspend (String) -> Unit = {},
     /** Remembers the input window a server named when it rejected a provider|model request as too long. */
     private val learnContextLimit: suspend (String, Int) -> Unit = { _, _ -> },
+    /** Saves one finished tool call's timing; null keeps no timings, as in tests. */
+    private val recordToolTiming: suspend (ToolTimingEntity) -> Unit = {},
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -1957,6 +1960,9 @@ class AgentEngine(
             emitEvent(AgentEvent.ApprovalNeeded(request))
             request.response.await()
         }
+        // Started before the tool runs and read after it returns, so the row records the wall
+        // time a person waited, including any gate or lock in front of the call.
+        val toolStartedAt = android.os.SystemClock.elapsedRealtime()
         var executed = try {
             if (call.name in setOf("git_push", "git_pull", "github_create_pull_request", "http_request", "shell", "shell_background") &&
                 workspace !is com.androidharness.app.workspace.SshFs) prepareGitHub()
@@ -1985,6 +1991,21 @@ class AgentEngine(
             throw ce
         } catch (e: Exception) {
             ToolResult(false, e.message ?: "${call.name} failed").redacted()
+        }
+        toolStartedAt.let { started ->
+            // Written after the result is in hand, on the recording coroutine, so timing never
+            // delays the answer. A failed write is dropped: measuring must not break the run.
+            runCatching {
+                recordToolTiming(
+                    ToolTiming.row(
+                        sessionId = sessionId,
+                        toolName = call.name,
+                        command = args["command"]?.jsonPrimitive?.contentOrNull,
+                        durationMs = android.os.SystemClock.elapsedRealtime() - started,
+                        ok = executed.ok,
+                    ),
+                )
+            }.onFailure { android.util.Log.w("HarnessToolTiming", "not recorded for ${call.name}: ${it.message}") }
         }
 
         // Only offer setup after Android actually reported a missing tool. The

@@ -42,6 +42,13 @@ class TaskTool : Tool {
                     "(defaults to this conversation's model). A model chosen in Sub-Agent settings takes precedence. Unknown ids are rejected " +
                     "with the list of valid ids.",
             ),
+            "provider" to Schema.string(
+                "Optional provider id or name to run this one delegate on, so it can use a different " +
+                    "model and account than this conversation (for example a cheap cloud model for research " +
+                    "while you stay on a strong one). Credentials come from the saved provider; they are never " +
+                    "passed in the prompt. `model` is then checked against that provider's catalog. Unknown " +
+                    "providers and missing keys are refused, never replaced by this conversation's provider.",
+            ),
         ),
         required = listOf("prompt"),
     )

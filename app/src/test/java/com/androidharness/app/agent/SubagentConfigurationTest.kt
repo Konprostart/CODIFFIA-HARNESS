@@ -33,10 +33,10 @@ class SubagentConfigurationTest {
     }
 
     @Test fun unsetSelectionKeepsPerTaskOverridesOnTheParentProvider() = runBlocking {
-        val connection = SubagentConfiguration.forTask(main, "main-key", "cheaper", { null }) { request ->
+        val connection = SubagentConfiguration.forTask(main, "main-key", "cheaper", configured = { null }, resolver = { request ->
             assertEquals("cheaper", request)
             SubagentModelResolution.Resolved("vendor/cheaper")
-        }
+        })
         assertEquals(main.copy(model = "vendor/cheaper"), connection.config)
         assertEquals("main-key", connection.apiKey)
     }
@@ -68,9 +68,9 @@ class SubagentConfigurationTest {
 
     @Test fun unknownTaskModelStillFailsClearly() = runBlocking {
         try {
-            SubagentConfiguration.forTask(main, "main-key", "missing", { null }) {
+            SubagentConfiguration.forTask(main, "main-key", "missing", configured = { null }, resolver = {
                 SubagentModelResolution.Unknown(listOf("known"))
-            }
+            })
             fail("Expected the unknown model to be refused")
         } catch (e: IllegalStateException) {
             assertTrue(e.message!!.contains("Unknown task model 'missing': known"))

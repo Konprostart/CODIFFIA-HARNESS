@@ -136,7 +136,7 @@ class SubagentProviderSelectionTest {
     fun `a catalog failure for the chosen provider is reported, not ignored`() {
         // Without a model, the provider's own default runs: no catalog read is needed.
         val c = call(requestedProvider = "deepseek", providerFor = lookups("deepseek" to brokenCatalog(deepseek)))
-        assertEquals("deepseek", c.config.model)
+        assertEquals("deepseek-chat", c.config.model)
 
         // With one, the catalog decides, and its failure is the answer.
         try {

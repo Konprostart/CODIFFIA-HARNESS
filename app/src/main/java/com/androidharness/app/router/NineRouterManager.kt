@@ -229,22 +229,22 @@ class NineRouterManager(
 
         // 409 means the connection is already there: reuse it instead of adding a twin.
         val connectionId = when (val added = control.addProvider(provider.id, "CODIFFIA · ${provider.name}", key)) {
-            is NineRouterControl.ProviderResult.Added -> added.connection.id
-            is NineRouterControl.ProviderResult.AlreadyExists -> added.existingId
+            is NineRouterProviderResult.Added -> added.connection.id
+            is NineRouterProviderResult.AlreadyExists -> added.existingId
                 ?: control.listProviders().firstOrNull { it.provider == provider.id }?.id
                 ?: error("${provider.name} is already connected in 9Router under a different name.")
-            NineRouterControl.ProviderResult.Unauthorized ->
+            NineRouterProviderResult.Unauthorized ->
                 error("9Router rejected this app's own credential. Restart 9Router and try again.")
-            is NineRouterControl.ProviderResult.Rejected -> error(added.message)
-            is NineRouterControl.ProviderResult.Failed -> error(added.message)
+            is NineRouterProviderResult.Rejected -> error(added.message)
+            is NineRouterProviderResult.Failed -> error(added.message)
         }
 
         // The key is in 9Router now; everything below is about making its models usable here.
         mutable.update { it.copy(notice = "${provider.name} connected in 9Router. Loading its models…") }
         val models = control.providerModels(connectionId)
         addProvider()
-        mutable.update {
-            it.copy(
+        mutable.update { current ->
+            current.copy(
                 connectedProviders = control.listProviders(),
                 notice = if (models.isEmpty()) {
                     "${provider.name} connected. 9Router lists no models for it yet; press Refresh models."
@@ -259,8 +259,8 @@ class NineRouterManager(
     fun refreshConnections() = work(NineRouterPhase.CONNECTING) {
         val control = NineRouterControl(File(root, "data"))
         val connections = control.listProviders()
-        mutable.update {
-            it.copy(
+        mutable.update { current ->
+            current.copy(
                 connectedProviders = connections,
                 modelCounts = connections.associate { c -> c.id to control.providerModels(c.id).size },
                 notice = when {

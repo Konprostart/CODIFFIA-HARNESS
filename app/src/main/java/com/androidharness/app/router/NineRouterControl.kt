@@ -18,6 +18,18 @@ import java.util.concurrent.TimeUnit
  * Public because the settings state exposes these for the list of connected providers.
  */
 @kotlinx.serialization.Serializable
+/** Why adding a provider failed, so the screen can say something useful. */
+sealed interface NineRouterProviderResult {
+    data class Added(val connection: NineRouterConnection) : NineRouterProviderResult
+    /** 409: a connection with this name already exists; [existingId] is the one to reuse. */
+    data class AlreadyExists(val existingId: String?, val message: String) : NineRouterProviderResult
+    /** 400 from 9Router: the provider or a required field is wrong. */
+    data class Rejected(val message: String) : NineRouterProviderResult
+    /** 401: this app's own credential for 9Router is wrong. */
+    data object Unauthorized : NineRouterProviderResult
+    data class Failed(val message: String) : NineRouterProviderResult
+}
+
 data class NineRouterConnection(
     val id: String,
     val provider: String,
@@ -69,18 +81,6 @@ internal class NineRouterControl(private val data: File) {
 
     // ---- providers (the screen's Add provider flow) -------------------------------------
 
-    /** Why adding a provider failed, so the screen can say something useful. */
-    sealed interface ProviderResult {
-        data class Added(val connection: NineRouterConnection) : ProviderResult
-        /** 409: a connection with this name already exists; [existingId] is the one to reuse. */
-        data class AlreadyExists(val existingId: String?, val message: String) : ProviderResult
-        /** 400 from 9Router: the provider or a required field is wrong. */
-        data class Rejected(val message: String) : ProviderResult
-        /** 401: this app's own credential for 9Router is wrong. */
-        data object Unauthorized : ProviderResult
-        data class Failed(val message: String) : ProviderResult
-    }
-
     /**
      * Adds a connection. Only the three fields 9Router requires are sent: the provider id, a
      * name, and the key. Base URL and model are left for 9Router to fill from its own
@@ -89,7 +89,7 @@ internal class NineRouterControl(private val data: File) {
      * The key travels inside the request body only; it is never logged, never echoed by the
      * response (9Router strips it), and never stored here.
      */
-    fun addProvider(provider: String, name: String, apiKey: String): ProviderResult = try {
+    fun addProvider(provider: String, name: String, apiKey: String): NineRouterProviderResult = try {
         val body = buildJsonObject {
             put("provider", provider)
             put("name", name)
@@ -100,7 +100,7 @@ internal class NineRouterControl(private val data: File) {
             201, 200 -> {
                 val connection = response.body["connection"]?.jsonObject
                 val id = connection?.get("id")?.jsonPrimitive?.contentOrNull.orEmpty()
-                ProviderResult.Added(
+                NineRouterProviderResult.Added(
                     NineRouterConnection(
                         id = id,
                         provider = connection?.get("provider")?.jsonPrimitive?.contentOrNull ?: provider,
@@ -109,24 +109,24 @@ internal class NineRouterControl(private val data: File) {
                     ),
                 )
             }
-            409 -> ProviderResult.AlreadyExists(
+            409 -> NineRouterProviderResult.AlreadyExists(
                 existingId = response.body["existingId"]?.jsonPrimitive?.contentOrNull,
                 message = response.body["error"]?.jsonPrimitive?.contentOrNull ?: "This provider is already connected under that name.",
             )
-            401 -> ProviderResult.Unauthorized
-            in 400..499 -> ProviderResult.Rejected(
+            401 -> NineRouterProviderResult.Unauthorized
+            in 400..499 -> NineRouterProviderResult.Rejected(
                 response.body["error"]?.jsonPrimitive?.contentOrNull ?: "9Router refused the request (HTTP ${response.code}).",
             )
-            else -> ProviderResult.Failed(
+            else -> NineRouterProviderResult.Failed(
                 response.body["error"]?.jsonPrimitive?.contentOrNull ?: "9Router returned HTTP ${response.code}.",
             )
         }
     } catch (e: Exception) {
-        ProviderResult.Failed(e.message ?: "Could not reach 9Router.")
+        NineRouterProviderResult.Failed(e.message ?: "Could not reach 9Router.")
     }
 
     /** Existing connections, newest state each time. Empty when none or when the read fails. */
-    fun listProviders(): List<Connection> = try {
+    fun listProviders(): List<NineRouterConnection> = try {
         rawRequest("GET", "/api/providers").body["connections"]?.jsonArray.orEmpty().mapNotNull { element ->
             runCatching {
                 val o = element.jsonObject

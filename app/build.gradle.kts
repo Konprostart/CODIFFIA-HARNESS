@@ -284,6 +284,8 @@ dependencies {
     implementation(libs.sora.editor)
 
     testImplementation(libs.junit)
+    // The migration tests drive real SQL over a real SQLite file on the JVM.
+    testImplementation(libs.sqlite.jdbc)
 
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.core)

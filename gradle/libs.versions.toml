@@ -64,6 +64,9 @@ sora-editor = { module = "io.github.Rosemoe.sora-editor:editor", version.ref = "
 shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
 shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizuku" }
 junit = { module = "junit:junit", version = "4.13.2" }
+# Unit tests only: a real SQLite the migration tests can run statements against on the JVM.
+# It never reaches the app: testImplementation does not affect the APK.
+sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version = "3.46.1.3" }
 androidx-test-runner = { module = "androidx.test:runner", version = "1.6.2" }
 androidx-test-core = { module = "androidx.test:core", version = "1.6.1" }
 androidx-test-ext-junit = { module = "androidx.test.ext:junit", version = "1.2.1" }

@@ -142,7 +142,12 @@ internal fun AgentBehaviorSection(
             SettingsAnchor(R.string.settings_anchor_max_context) {
                 BehaviorValueRow(
                     title = stringResource(R.string.settings_anchor_max_context),
-                    value = stringResource(R.string.settings_agent_context_value, formatTokenCount(settings.maxContextTokens.toLong())),
+                    // Unlimited is a choice, not a count: "0 tokens" would read as a bug.
+                    value = if (com.androidharness.app.agent.ContextBudgetPolicy.isUnlimited(settings.maxContextTokens)) {
+                        stringResource(R.string.settings_agent_context_unlimited)
+                    } else {
+                        stringResource(R.string.settings_agent_context_value, formatTokenCount(settings.maxContextTokens.toLong()))
+                    },
                     description = stringResource(R.string.settings_agent_context_cap_subtitle),
                     onClick = { pickerName = BehaviorPicker.CONTEXT.name },
                 )

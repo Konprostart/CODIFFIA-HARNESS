@@ -22,7 +22,7 @@ data class NineRouterState(
     val hasFiles: Boolean = false, val notice: String? = null,
     val checkingUpdate: Boolean = false, val autoStart: Boolean = false, val providerAdded: Boolean = false,
     /** Connections 9Router reports, and how many models each serves. */
-    val connectedProviders: List<NineRouterControl.Connection> = emptyList(),
+    val connectedProviders: List<NineRouterConnection> = emptyList(),
     val modelCounts: Map<String, Int> = emptyMap(),
 ) {
     val busy get() = phase !in setOf(NineRouterPhase.SETUP_LINUX, NineRouterPhase.INSTALL, NineRouterPhase.READY, NineRouterPhase.RUNNING)

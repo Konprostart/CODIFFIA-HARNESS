@@ -12,6 +12,19 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 /** Uses the same private local credentials and JSON protocol as 9Router's terminal UI. */
+/**
+ * A provider connection as 9Router reports it. It never carries the API key.
+ *
+ * Public because the settings state exposes these for the list of connected providers.
+ */
+@kotlinx.serialization.Serializable
+data class NineRouterConnection(
+    val id: String,
+    val provider: String,
+    val name: String,
+    val defaultModel: String? = null,
+)
+
 internal class NineRouterControl(private val data: File) {
     private val http = OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS)
         .followRedirects(false).followSslRedirects(false).build()
@@ -56,13 +69,9 @@ internal class NineRouterControl(private val data: File) {
 
     // ---- providers (the screen's Add provider flow) -------------------------------------
 
-    /** A connection as 9Router reports it. It never carries the API key. */
-    @kotlinx.serialization.Serializable
-    data class Connection(val id: String, val provider: String, val name: String, val defaultModel: String? = null)
-
     /** Why adding a provider failed, so the screen can say something useful. */
     sealed interface ProviderResult {
-        data class Added(val connection: Connection) : ProviderResult
+        data class Added(val connection: NineRouterConnection) : ProviderResult
         /** 409: a connection with this name already exists; [existingId] is the one to reuse. */
         data class AlreadyExists(val existingId: String?, val message: String) : ProviderResult
         /** 400 from 9Router: the provider or a required field is wrong. */
@@ -92,7 +101,7 @@ internal class NineRouterControl(private val data: File) {
                 val connection = response.body["connection"]?.jsonObject
                 val id = connection?.get("id")?.jsonPrimitive?.contentOrNull.orEmpty()
                 ProviderResult.Added(
-                    Connection(
+                    NineRouterConnection(
                         id = id,
                         provider = connection?.get("provider")?.jsonPrimitive?.contentOrNull ?: provider,
                         name = connection?.get("name")?.jsonPrimitive?.contentOrNull ?: name,
@@ -121,7 +130,7 @@ internal class NineRouterControl(private val data: File) {
         rawRequest("GET", "/api/providers").body["connections"]?.jsonArray.orEmpty().mapNotNull { element ->
             runCatching {
                 val o = element.jsonObject
-                Connection(
+                NineRouterConnection(
                     id = o["id"]?.jsonPrimitive?.contentOrNull.orEmpty(),
                     provider = o["provider"]?.jsonPrimitive?.contentOrNull.orEmpty(),
                     name = o["name"]?.jsonPrimitive?.contentOrNull.orEmpty(),

@@ -339,6 +339,12 @@ class AgentEngine(
          * a clear message instead of silently running on the wrong model.
          */
         resolveSubagentModel: (suspend (String) -> SubagentModelResolution)? = null,
+        /**
+         * Resolves the task tool's optional `provider` override to a real provider with its
+         * own credentials. Null disables the override: a task that passes `provider` is
+         * refused rather than run on the parent's provider.
+         */
+        resolveSubagentProvider: (suspend (String) -> ProviderLookup)? = null,
         repoMapEnabled: Boolean = true,
         pinnedInstructions: String = "",
         durableEvent: (suspend (AgentEvent) -> Unit)? = null,
@@ -885,7 +891,7 @@ class AgentEngine(
 
             val results = LinkedHashMap<String, ToolResult>()
             executeCalls(calls, results, deterministicFailures, effectiveMode, sessionAllowedTools, execWorkspace,
-                sessionId, turnId, mode, requestOptions, config, apiKey, roundRegistry, resolveSubagentModel, subagentRuns,
+                sessionId, turnId, mode, requestOptions, config, apiKey, roundRegistry, resolveSubagentModel, resolveSubagentProvider, subagentRuns,
                 emit = { emit(it) },
                 // Side questions see each finished result while the rest still run.
                 publishResults = { publishSide(working + calls.mapNotNull { call -> results[call.id]?.let { toolMessage(call, it) } }) },
@@ -1172,6 +1178,7 @@ class AgentEngine(
         apiKey: String,
         roundRegistry: ToolRegistry,
         resolveSubagentModel: (suspend (String) -> SubagentModelResolution)?,
+        resolveSubagentProvider: (suspend (String) -> ProviderLookup)?,
         subagentRuns: SubagentRuns?,
         emit: suspend (AgentEvent) -> Unit,
         publishResults: () -> Unit,
@@ -1673,13 +1680,14 @@ class AgentEngine(
             val childContext = try { args["agent"]?.jsonPrimitive?.contentOrNull?.takeIf(String::isNotBlank)?.let { runConfig?.child(it) } ?: runConfig }
                 catch (e: IllegalArgumentException) { return ToolResult(false, e.message ?: "Unknown agent.") }
             val requestedModel = args["model"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
+            val requestedProvider = args["provider"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
             // A plugin agent's own model (sonnet, opus, a model id) is used when it resolves here; otherwise the usual subagent model runs it.
             val agentModel = childContext?.config?.agents?.get(childContext.agent)?.model?.takeIf { it.isNotBlank() && it != "inherit" }
             val connection = try {
                 if (requestedModel == null && agentModel != null && resolveSubagentModel != null)
-                    runCatching { SubagentConfiguration.forTask(config, apiKey, agentModel, configuredSubagent, resolveSubagentModel) }
-                        .getOrElse { e -> if (e is CancellationException) throw e; SubagentConfiguration.forTask(config, apiKey, null, configuredSubagent, resolveSubagentModel) }
-                else SubagentConfiguration.forTask(config, apiKey, requestedModel, configuredSubagent, resolveSubagentModel)
+                    runCatching { SubagentConfiguration.forTask(config, apiKey, agentModel, configuredSubagent, resolveSubagentModel, requestedProvider, resolveSubagentProvider) }
+                        .getOrElse { e -> if (e is CancellationException) throw e; SubagentConfiguration.forTask(config, apiKey, null, configuredSubagent, resolveSubagentModel, requestedProvider, resolveSubagentProvider) }
+                else SubagentConfiguration.forTask(config, apiKey, requestedModel, configuredSubagent, resolveSubagentModel, requestedProvider, resolveSubagentProvider)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

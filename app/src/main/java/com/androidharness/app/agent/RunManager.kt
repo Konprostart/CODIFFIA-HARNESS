@@ -725,6 +725,38 @@ class RunManager(
                         }
                     },
                     resolveSubagentModel = modelResolver::resolve,
+                    // A task may name its own provider; the lookup returns that provider with
+                    // its own credentials and its own catalog, so a model id is never checked
+                    // against the parent's list.
+                    resolveSubagentProvider = { requested ->
+                        val all = try { providers.providers.first() } catch (e: Exception) { emptyList() }
+                        if (all.isEmpty()) {
+                            ProviderLookup.Failed("the provider list could not be read")
+                        } else {
+                            val match = all.firstOrNull { it.id == requested }
+                                ?: all.firstOrNull { it.name.equals(requested, ignoreCase = true) }
+                            if (match == null) {
+                                ProviderLookup.Unknown(all.map { it.id })
+                            } else {
+                                val key = providers.apiKey(match.id)?.takeIf { it.isNotBlank() }
+                                if (key == null) {
+                                    ProviderLookup.NoCredentials(match.id)
+                                } else {
+                                    val cfg = providers.resolveHarnessConfig(match)
+                                    ProviderLookup.Found(cfg, key) { modelId ->
+                                        when (val r = com.androidharness.app.llm.ModelCatalog.listModels(cfg, key)) {
+                                            is com.androidharness.app.llm.ModelCatalog.Result.Models -> {
+                                                if (cfg.id == com.androidharness.app.llm.HarnessProvider.ID) providers.saveCatalog(cfg.id, r.models)
+                                                SubagentModels.match(modelId, r.models.map { it.id })
+                                            }
+                                            is com.androidharness.app.llm.ModelCatalog.Result.Failed ->
+                                                SubagentModelResolution.Failed(r.message)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     repoMapEnabled = repoMapOn,
                     pinnedInstructions = record.pins,
                     subagentRuns = subagents,

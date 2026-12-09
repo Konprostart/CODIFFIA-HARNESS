@@ -1172,7 +1172,7 @@ abstract class AppDatabase : RoomDatabase() {
                     )
                     db.execSQL(
                         "INSERT OR REPLACE INTO maintenance_markers (key, ranAt) VALUES (?, ?)",
-                        arrayOf(marker, System.currentTimeMillis()),
+                        arrayOf<Any>(marker, System.currentTimeMillis()),
                     )
                 }
             }

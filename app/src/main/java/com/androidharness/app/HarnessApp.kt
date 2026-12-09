@@ -18,6 +18,7 @@ import com.androidharness.app.data.ProviderRepository
 import com.androidharness.app.data.SessionRepository
 import com.androidharness.app.data.SettingsRepository
 import com.androidharness.app.data.db.AppDatabase
+import com.androidharness.app.data.db.ToolTimingRetention
 import com.androidharness.app.llm.ProviderFactory
 import com.androidharness.app.llm.effectiveApiKey
 import com.androidharness.app.tools.ToolRegistry

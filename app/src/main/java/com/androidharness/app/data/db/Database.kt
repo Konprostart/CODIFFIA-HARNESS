@@ -936,6 +936,27 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun dao(): HarnessDao
 
     companion object {
+        /**
+         * Adds the tool timing table. Without this path, an install on 29 that upgrades to a
+         * build on 30 has no migration to follow and Room's destructive fallback would drop
+         * every chat to create one empty table.
+         */
+        val MIGRATION_29_30 = object : androidx.room.migration.Migration(29, 30) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS tool_timings (" +
+                        "id TEXT NOT NULL PRIMARY KEY, " +
+                        "sessionId TEXT NOT NULL, " +
+                        "toolName TEXT NOT NULL, " +
+                        "durationMs INTEGER NOT NULL, " +
+                        "ok INTEGER NOT NULL, " +
+                        "operation TEXT NOT NULL, " +
+                        "createdAt INTEGER NOT NULL)",
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_tool_timings_createdAt ON tool_timings(createdAt)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_tool_timings_toolName ON tool_timings(toolName)")
+            }
+        }
         val MIGRATION_28_29 = object : androidx.room.migration.Migration(28, 29) {
             override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE memories ADD COLUMN triggerOnly INTEGER NOT NULL DEFAULT 0")

@@ -2010,7 +2010,12 @@ private fun CurrentSetupCard(
                 else "${active.name} · ${settings.activeModel?.takeIf { it.isNotBlank() } ?: active.model}",
             )
             SetupLine(uiContext.getString(R.string.ui_thinking_2), localizedThinkingOption(settings.thinkingLevel.label))
-            SetupLine("${uiContext.getString(R.string.ui_context_window_1183)} · ${uiContext.getString(R.string.conversation_code)}", formatTokenCount(settings.maxContextTokens.toLong()))
+            SetupLine("${uiContext.getString(R.string.ui_context_window_1183)} · ${uiContext.getString(R.string.conversation_code)}",
+                if (com.androidharness.app.agent.ContextBudgetPolicy.isUnlimited(settings.maxContextTokens)) {
+                    uiContext.getString(R.string.settings_agent_context_unlimited)
+                } else {
+                    formatTokenCount(settings.maxContextTokens.toLong())
+                })
             SetupLine(uiContext.getString(R.string.ui_default_permission), localizedOption(settings.permissionMode.label))
             Text(
                 uiContext.getString(R.string.ui_model_and_thinking_change_from_the_chat),

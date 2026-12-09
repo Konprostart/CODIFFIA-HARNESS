@@ -4,6 +4,12 @@ package com.androidharness.app.agent
 internal object ChatContextPolicy {
     const val LIMIT = 250_000
 
+    /**
+     * Denominator the ring shows when Unlimited is chosen and no model window is known.
+     * It is a display number only; the run itself is bounded in `ContextBudgetPolicy.ceiling`.
+     */
+    private const val UNKNOWN_WINDOW = com.androidharness.app.data.AppSettings.DEFAULT_MAX_CONTEXT
+
     fun limit(configured: Int, modelLimit: Long?, local: Boolean): Int {
         val real = modelLimit?.takeIf { it > 0 }
         // Chat's own 250K room is the ceiling for a hosted model whatever the Code setting
@@ -39,12 +45,10 @@ internal object ChatContextPolicy {
             catalogLimit?.takeIf { it >= MIN_CATALOG_CONTEXT },
             learnedLimit?.takeIf { it > 0 }?.toLong(),
         ).minOrNull()
-        // Unlimited removes the app's own ceiling only; a real window still applies, and
-        // with no known window the previous default is the honest answer rather than
-        // an unbounded number.
-        if (ContextBudgetPolicy.isUnlimited(configured)) {
-            return (real ?: com.androidharness.app.data.AppSettings.DEFAULT_MAX_CONTEXT.toLong()).toInt()
-        }
+        // Unlimited removes the app's own ceiling only; a real window still applies. With
+        // no known window the default stands in for the ring's denominator, which is a
+        // display choice — the run itself is bounded by the same rule in `ceiling`.
+        if (ContextBudgetPolicy.isUnlimited(configured)) return ceiling(configured, real, UNKNOWN_WINDOW)
         return cap(configured, real)
     }
 

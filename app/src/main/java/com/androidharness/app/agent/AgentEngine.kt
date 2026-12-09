@@ -1209,7 +1209,7 @@ class AgentEngine(
                             val result = executeWithPermission(
                                 call, effectiveMode, sessionAllowedTools, execWorkspace,
                                 sessionId, turnId, mode, requestOptions, config, apiKey,
-                                roundRegistry, resolveSubagentModel, serialEmit,
+                                roundRegistry, resolveSubagentModel, resolveSubagentProvider, serialEmit,
                                 subagentRuns = subagentRuns,
                             )
                             android.util.Log.d("HarnessSpawn", "task ${call.id} END ${System.currentTimeMillis()}")
@@ -1232,7 +1232,7 @@ class AgentEngine(
                             call.id to executeWithFailureGuard(
                                 call, deterministicFailures, effectiveMode, sessionAllowedTools, execWorkspace,
                                 sessionId, turnId, mode, requestOptions, config, apiKey,
-                                roundRegistry, resolveSubagentModel, serialEmit,
+                                roundRegistry, resolveSubagentModel, resolveSubagentProvider, serialEmit,
                             )
                         }
                     }.awaitAll().forEach { (id, result) -> results[id] = result }
@@ -1244,7 +1244,7 @@ class AgentEngine(
                 results[first.id] = executeWithFailureGuard(
                     first, deterministicFailures, effectiveMode, sessionAllowedTools, execWorkspace,
                     sessionId, turnId, mode, requestOptions, config, apiKey,
-                    roundRegistry, resolveSubagentModel, emit,
+                    roundRegistry, resolveSubagentModel, resolveSubagentProvider, emit,
                 )
                 publishResults()
             }
@@ -1449,6 +1449,7 @@ class AgentEngine(
         apiKey: String,
         registry: com.androidharness.app.tools.ToolRegistry,
         resolveSubagentModel: (suspend (String) -> SubagentModelResolution)?,
+        resolveSubagentProvider: (suspend (String) -> ProviderLookup)?,
         emitEvent: suspend (AgentEvent) -> Unit,
     ): ToolResult {
         val signature = toolCallSignature(call)

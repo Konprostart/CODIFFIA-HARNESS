@@ -1561,6 +1561,7 @@ class AgentEngine(
         apiKey: String,
         registry: com.androidharness.app.tools.ToolRegistry,
         resolveSubagentModel: (suspend (String) -> SubagentModelResolution)?,
+        resolveSubagentProvider: (suspend (String) -> ProviderLookup)?,
         emitEvent: suspend (AgentEvent) -> Unit,
         subagentRuns: SubagentRuns? = null,
     ): ToolResult {

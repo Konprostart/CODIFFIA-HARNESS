@@ -1464,7 +1464,7 @@ class AgentEngine(
         }
         val result = executeWithPermission(
             call, mode, sessionAllowedTools, workspace, sessionId, turnId, agentMode,
-            requestOptions, config, apiKey, registry, resolveSubagentModel, emitEvent,
+            requestOptions, config, apiKey, registry, resolveSubagentModel, resolveSubagentProvider, emitEvent,
         )
         immutableToolFailureHint(result)?.let { deterministicFailures[signature] = it }
         return result
@@ -1578,7 +1578,7 @@ class AgentEngine(
         val cached = if (registry.get(call.name)?.isReadOnly == false) ledger?.result(call) else null
         val result = (if (before?.denied != null) ToolResult(false, "Plugin hook blocked ${call.name}: ${before.denied}") else cached ?: performWithPermission(
             call, mode, sessionAllowedTools, workspace, sessionId, turnId, agentMode,
-            requestOptions, config, apiKey, registry, resolveSubagentModel, emitEvent,
+            requestOptions, config, apiKey, registry, resolveSubagentModel, resolveSubagentProvider, emitEvent,
             subagentRuns = subagentRuns, hookAsk = before?.ask, hookAllow = before?.allow == true,
         )).let { result -> result.copy(output = runConfig?.redact(result.output) ?: result.output) }.let { result ->
             // Leading with the tool name keeps this out of the unchanged-retry cache.
@@ -1623,6 +1623,7 @@ class AgentEngine(
         apiKey: String,
         registry: com.androidharness.app.tools.ToolRegistry,
         resolveSubagentModel: (suspend (String) -> SubagentModelResolution)?,
+        resolveSubagentProvider: (suspend (String) -> ProviderLookup)?,
         emitEvent: suspend (AgentEvent) -> Unit,
         subagentRuns: SubagentRuns? = null,
         /** A PreToolUse hook asked for the user's approval, with its reason. */

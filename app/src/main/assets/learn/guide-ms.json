@@ -5499,6 +5499,11 @@
           "kind": "settings",
           "target": "TROUBLESHOOTING",
           "label": "Buka penyelesaian masalah"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "Buka penyelesaian masalah"
         }
       ],
       "sources": [
@@ -5620,6 +5625,11 @@
         {
           "kind": "settings",
           "target": "TROUBLESHOOTING",
+          "label": "Semak status sambungan"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
           "label": "Semak status sambungan"
         }
       ],
@@ -5758,6 +5768,11 @@
           "kind": "screen",
           "target": "CODE",
           "label": "Buka Kod"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "Semak persediaan anda"
         }
       ],
       "sources": [

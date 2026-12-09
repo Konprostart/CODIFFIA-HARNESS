@@ -5499,6 +5499,11 @@
           "kind": "settings",
           "target": "TROUBLESHOOTING",
           "label": "সমস্যা সমাধান খুলুন"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "সমস্যা সমাধান খুলুন"
         }
       ],
       "sources": [
@@ -5620,6 +5625,11 @@
         {
           "kind": "settings",
           "target": "TROUBLESHOOTING",
+          "label": "সংযোগের স্থিতি পরীক্ষা করুন"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
           "label": "সংযোগের স্থিতি পরীক্ষা করুন"
         }
       ],
@@ -5758,6 +5768,11 @@
           "kind": "screen",
           "target": "CODE",
           "label": "কোড খুলুন"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "আপনার সেটআপ পরীক্ষা করুন"
         }
       ],
       "sources": [

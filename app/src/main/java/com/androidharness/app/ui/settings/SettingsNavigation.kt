@@ -236,6 +236,12 @@ internal enum class SettingsPage(
         R.string.settings_group_help_about,
         "diagnostics help doctor repair errors storage linux shizuku ssh mcp notifications provider report",
     ),
+    DIAGNOSTICS(
+        R.string.settings_page_diagnostics_title,
+        R.string.settings_page_diagnostics_desc,
+        R.string.settings_group_help_about,
+        "diagnostics crash report timing slow tool agent status log export redact",
+    ),
     SYNC(
         R.string.sync_title, R.string.sync_description, R.string.settings_group_data_sync,
         "sync ftp sftp upload download remote folder transfer",
@@ -316,7 +322,7 @@ internal val settingsHomePages = listOf(
     SettingsPage.APPEARANCE, SettingsPage.LANGUAGE, SettingsPage.RUMBLE,
     SettingsPage.PRIVACY, SettingsPage.BACKGROUND, SettingsPage.STORAGE,
     SettingsPage.BACKUP, SettingsPage.SYNC, SettingsPage.FTP_SERVER, SettingsPage.USAGE,
-    SettingsPage.TROUBLESHOOTING, SettingsPage.PROVIDER_DEBUG, SettingsPage.SETUP, SettingsPage.UPDATES, SettingsPage.ABOUT,
+    SettingsPage.TROUBLESHOOTING, SettingsPage.DIAGNOSTICS, SettingsPage.PROVIDER_DEBUG, SettingsPage.SETUP, SettingsPage.UPDATES, SettingsPage.ABOUT,
 )
 
 /** Results grouped under their page's group, in the order the groups first appear. */
@@ -441,6 +447,7 @@ internal fun settingsDeepLink(target: String): SettingsPage? = when (target) {
     "updates" -> SettingsPage.UPDATES
     "language" -> SettingsPage.LANGUAGE
     "troubleshooting" -> SettingsPage.TROUBLESHOOTING
+    "diagnostics", "crashes", "timings" -> SettingsPage.DIAGNOSTICS
     "provider-debug", "provider-log" -> SettingsPage.PROVIDER_DEBUG
     "github" -> SettingsPage.GITHUB
     "git-servers", "gitea", "gitlab" -> SettingsPage.GIT_SERVERS

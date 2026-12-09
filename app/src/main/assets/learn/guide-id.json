@@ -5499,6 +5499,11 @@
           "kind": "settings",
           "target": "TROUBLESHOOTING",
           "label": "Buka pemecahan masalah"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "Buka pemecahan masalah"
         }
       ],
       "sources": [
@@ -5620,6 +5625,11 @@
         {
           "kind": "settings",
           "target": "TROUBLESHOOTING",
+          "label": "Periksa status koneksi"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
           "label": "Periksa status koneksi"
         }
       ],
@@ -5758,6 +5768,11 @@
           "kind": "screen",
           "target": "CODE",
           "label": "Buka Kode"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "Periksa pengaturan Anda"
         }
       ],
       "sources": [

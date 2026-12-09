@@ -1416,4 +1416,6 @@
     <string name="stats_project_total">الإجمالي</string>
     <string name="stats_project_sessions">الجلسات</string>
     <string name="stats_project_cached">%1$s مدخل مخزّن مؤقتًا</string>
+    <string name="settings_page_diagnostics_title">التشخيص</string>
+    <string name="settings_page_diagnostics_desc">الأعطال والمدد وحالة الوكيل، محفوظة على هذا الهاتف</string>
 </resources>

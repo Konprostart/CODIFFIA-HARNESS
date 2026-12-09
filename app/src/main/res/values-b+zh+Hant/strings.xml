@@ -1351,4 +1351,6 @@
     <string name="stats_project_total">Total</string>
     <string name="stats_project_sessions">Sessions</string>
     <string name="stats_project_cached">%1$s cached input</string>
+    <string name="settings_page_diagnostics_title">診斷</string>
+    <string name="settings_page_diagnostics_desc">當機、耗時與代理狀態，保存在這支手機上</string>
 </resources>

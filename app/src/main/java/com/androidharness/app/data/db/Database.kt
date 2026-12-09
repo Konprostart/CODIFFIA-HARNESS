@@ -298,6 +298,25 @@ data class TurnFirstPojo(
     val firstAt: Long,
 )
 
+/** Calls, failures and mean duration for one tool in a window. */
+data class ToolTimingSummaryPojo(
+    val calls: Long,
+    val failures: Long,
+    val averageMs: Long,
+    val maxMs: Long,
+)
+
+/** How often one tool ran in a window. */
+data class ToolCallCountPojo(val toolName: String, val calls: Long, val failures: Long)
+
+/** One recorded call, as the slowest list and the last-build line need it. */
+data class SlowToolCallPojo(
+    val toolName: String,
+    val operation: String,
+    val durationMs: Long,
+    val createdAt: Long,
+)
+
 /** Request totals in a date window, retaining session and model attribution. */
 data class StatsUsagePojo(
     val sessionId: String,
@@ -840,6 +859,31 @@ interface HarnessDao {
 
     @Query("SELECT COALESCE(AVG(durationMs), 0) FROM tool_timings WHERE toolName = :tool AND createdAt >= :since")
     suspend fun averageToolMs(tool: String, since: Long): Long
+
+    /** Calls, failures and mean duration for one tool since [since]. */
+    @Query(
+        "SELECT COUNT(*) AS calls, " +
+            "SUM(CASE WHEN ok = 0 THEN 1 ELSE 0 END) AS failures, " +
+            "CAST(COALESCE(AVG(durationMs), 0) AS INTEGER) AS averageMs, " +
+            "CAST(COALESCE(MAX(durationMs), 0) AS INTEGER) AS maxMs " +
+            "FROM tool_timings WHERE toolName = :tool AND createdAt >= :since",
+    )
+    suspend fun toolTimingSummary(tool: String, since: Long): ToolTimingSummaryPojo
+
+    /** The tools seen since [since], busiest first. */
+    @Query(
+        "SELECT toolName, COUNT(*) AS calls, SUM(CASE WHEN ok = 0 THEN 1 ELSE 0 END) AS failures " +
+            "FROM tool_timings WHERE createdAt >= :since GROUP BY toolName ORDER BY calls DESC LIMIT :limit",
+    )
+    suspend fun toolTimingsByTool(since: Long, limit: Int): List<ToolCallCountPojo>
+
+    /** The slowest individual calls since [since], for the screen's slowest list. */
+    @Query("SELECT toolName, operation, durationMs, createdAt FROM tool_timings WHERE createdAt >= :since ORDER BY durationMs DESC LIMIT :limit")
+    suspend fun slowestToolTimings(since: Long, limit: Int): List<SlowToolCallPojo>
+
+    /** The newest call of one kind of work, so "last build" can be stated as fact. */
+    @Query("SELECT toolName, operation, durationMs, createdAt FROM tool_timings WHERE operation = :operation ORDER BY createdAt DESC LIMIT 1")
+    suspend fun lastOperation(operation: String): SlowToolCallPojo?
 
     /** When a maintenance pass with this key last ran, or 0 when it never did. */
     @Query("SELECT COALESCE(MAX(ranAt), 0) FROM maintenance_markers WHERE key = :key")

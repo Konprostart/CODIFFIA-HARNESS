@@ -5499,6 +5499,11 @@
           "kind": "settings",
           "target": "TROUBLESHOOTING",
           "label": "문제 해결 열기"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "문제 해결 열기"
         }
       ],
       "sources": [
@@ -5620,6 +5625,11 @@
         {
           "kind": "settings",
           "target": "TROUBLESHOOTING",
+          "label": "연결 상태 확인"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
           "label": "연결 상태 확인"
         }
       ],
@@ -5758,6 +5768,11 @@
           "kind": "screen",
           "target": "CODE",
           "label": "코드 열기"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "설정 확인"
         }
       ],
       "sources": [

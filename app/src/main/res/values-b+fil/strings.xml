@@ -1364,4 +1364,6 @@
     <string name="stats_project_total">Total</string>
     <string name="stats_project_sessions">Sessions</string>
     <string name="stats_project_cached">%1$s cached input</string>
+    <string name="settings_page_diagnostics_title">Mga diagnostic</string>
+    <string name="settings_page_diagnostics_desc">Mga crash, tagal at kalagayan ng agent, nakaimbak sa teleponong ito</string>
 </resources>

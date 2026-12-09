@@ -1351,4 +1351,6 @@
     <string name="stats_project_total">Total</string>
     <string name="stats_project_sessions">Sesi</string>
     <string name="stats_project_cached">%1$s masukan di-cache</string>
+    <string name="settings_page_diagnostics_title">Diagnostik</string>
+    <string name="settings_page_diagnostics_desc">Crash, durasi, dan status agen, disimpan di ponsel ini</string>
 </resources>

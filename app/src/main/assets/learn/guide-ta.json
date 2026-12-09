@@ -5499,6 +5499,11 @@
           "kind": "settings",
           "target": "TROUBLESHOOTING",
           "label": "சரிசெய்தலைத் திற"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "சரிசெய்தலைத் திற"
         }
       ],
       "sources": [
@@ -5620,6 +5625,11 @@
         {
           "kind": "settings",
           "target": "TROUBLESHOOTING",
+          "label": "இணைப்பு நிலையை சரிபார்க்கவும்"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
           "label": "இணைப்பு நிலையை சரிபார்க்கவும்"
         }
       ],
@@ -5758,6 +5768,11 @@
           "kind": "screen",
           "target": "CODE",
           "label": "குறியீட்டைத் திற"
+        },
+        {
+          "kind": "settings",
+          "target": "DIAGNOSTICS",
+          "label": "உங்கள் அமைப்பைச் சரிபார்க்கவும்"
         }
       ],
       "sources": [

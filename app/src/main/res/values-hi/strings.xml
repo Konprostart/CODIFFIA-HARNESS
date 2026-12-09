@@ -1364,4 +1364,6 @@
     <string name="stats_project_total">कुल</string>
     <string name="stats_project_sessions">सत्र</string>
     <string name="stats_project_cached">%1$s कैश्ड इनपुट</string>
+    <string name="settings_page_diagnostics_title">निदान</string>
+    <string name="settings_page_diagnostics_desc">क्रैश, अवधियाँ और एजेंट स्थिति, इसी फ़ोन पर संग्रहीत</string>
 </resources>

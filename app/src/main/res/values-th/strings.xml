@@ -1351,4 +1351,6 @@
     <string name="stats_project_total">รวม</string>
     <string name="stats_project_sessions">เซสชัน</string>
     <string name="stats_project_cached">%1$s อินพุตแคช</string>
+    <string name="settings_page_diagnostics_title">การวินิจฉัย</string>
+    <string name="settings_page_diagnostics_desc">แครช ระยะเวลา และสถานะเอเจนต์ เก็บไว้ในโทรศัพท์นี้</string>
 </resources>

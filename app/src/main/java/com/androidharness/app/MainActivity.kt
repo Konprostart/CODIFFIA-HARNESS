@@ -232,6 +232,9 @@ class MainActivity : AppCompatActivity() {
 
     private var lastPausedTimestamp: Long = 0L
 
+    /** True while the resume-time lock check runs, so repeat resumes cannot stack one each. */
+    private var biometricCheckRunning: Boolean = false
+
     override fun onStart() {
         super.onStart()
         container.nineRouter.onAppOpen()
@@ -250,20 +253,30 @@ class MainActivity : AppCompatActivity() {
         container.shizuku.refresh()
         container.dhizuku.refresh()
         promptShownThisResume = false
-        if (isUnlocked && lastPausedTimestamp > 0L) {
-            val settings = runCatching {
-                kotlinx.coroutines.runBlocking { container.settings.settings.first() }
-            }.getOrNull()
-            if (settings != null && settings.biometricLockEnabled) {
-                val timeoutMillis = settings.biometricLockTimeoutMinutes * 60 * 1000L
-                val elapsed = System.currentTimeMillis() - lastPausedTimestamp
-                if (elapsed >= timeoutMillis) {
-                    isUnlocked = false
-                    promptBiometricUnlock()
+        if (isUnlocked && lastPausedTimestamp > 0L && !biometricCheckRunning) {
+            // Reading settings is a suspending call; running it with runBlocking held the main
+            // thread for the length of a disk read on every resume. The lock decision now runs
+            // off the main thread, and one check at a time keeps repeat resumes from stacking.
+            biometricCheckRunning = true
+            val pausedAt = lastPausedTimestamp
+            lifecycleScope.launch {
+                val settings = runCatching { container.settings.settings.first() }.getOrNull()
+                if (settings != null && settings.biometricLockEnabled && isUnlocked) {
+                    val timeoutMillis = settings.biometricLockTimeoutMinutes * 60 * 1000L
+                    val elapsed = System.currentTimeMillis() - pausedAt
+                    if (elapsed >= timeoutMillis) {
+                        isUnlocked = false
+                        promptBiometricUnlock()
+                    }
                 }
+                // The browser host binds only once the lock decision is known, so a resumed
+                // session never shows a live preview behind the biometric prompt.
+                if (isUnlocked) container.browser.bindReadCaptureHost(window.decorView as android.view.ViewGroup)
+                biometricCheckRunning = false
             }
+        } else if (isUnlocked) {
+            container.browser.bindReadCaptureHost(window.decorView as android.view.ViewGroup)
         }
-        if (isUnlocked) container.browser.bindReadCaptureHost(window.decorView as android.view.ViewGroup)
     }
 
     private fun promptBiometricUnlock() {

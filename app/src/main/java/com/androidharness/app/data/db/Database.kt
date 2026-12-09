@@ -192,7 +192,7 @@ data class SnippetEntity(
 )
 
 /** One model request's token cost, attributed to its model, drives per-model stats. */
-@Entity(tableName = "usage_events", indices = [Index("sessionId")])
+@Entity(tableName = "usage_events", indices = [Index("sessionId"), Index("createdAt")])
 data class UsageEventEntity(
     @PrimaryKey(autoGenerate = true) val rowId: Long = 0,
     val sessionId: String,
@@ -229,7 +229,7 @@ data class FileEditEntity(
  * the operation id so a call can be followed through the log. Arguments and output are never
  * stored, so a command, a file body or a token cannot leak through this table.
  */
-@Entity(tableName = "tool_timings", indices = [Index("createdAt"), Index("toolName")])
+@Entity(tableName = "tool_timings", indices = [Index("createdAt"), Index("toolName"), Index("operation")])
 data class ToolTimingEntity(
     @PrimaryKey val id: String,
     val sessionId: String,
@@ -241,6 +241,13 @@ data class ToolTimingEntity(
     /** Coarse kind of work, such as "build" or "download", from the tool and its arguments. */
     val operation: String,
     val createdAt: Long,
+)
+
+/** When a one-off maintenance pass last ran, so it does not repeat every launch. */
+@Entity(tableName = "maintenance_markers")
+data class MaintenanceMarkerEntity(
+    @PrimaryKey val key: String,
+    val ranAt: Long,
 )
 
 /** Historical AI activity survives chat deletion and undo; no file contents or readable paths. */
@@ -814,8 +821,32 @@ interface HarnessDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertToolTiming(timing: ToolTimingEntity)
 
+    /** Drops timings recorded before [cutoff]. Returns how many rows went. */
+    @Query("DELETE FROM tool_timings WHERE createdAt < :cutoff")
+    suspend fun deleteToolTimingsBefore(cutoff: Long): Int
+
+    /** Timings recorded at or before [cutoff], for the retention test and for reporting. */
+    @Query("SELECT COUNT(*) FROM tool_timings WHERE createdAt < :cutoff")
+    suspend fun countToolTimingsBefore(cutoff: Long): Int
+
+    /**
+     * Mean wall time of one kind of work (build, download) since [since].
+     *
+     * Grouping is by `operation`, not `toolName`: the kind of work is what a person wants to
+     * compare, and every shell call shares one tool name.
+     */
+    @Query("SELECT COALESCE(AVG(durationMs), 0) FROM tool_timings WHERE operation = :operation AND createdAt >= :since")
+    suspend fun averageOperationMs(operation: String, since: Long): Long
+
     @Query("SELECT COALESCE(AVG(durationMs), 0) FROM tool_timings WHERE toolName = :tool AND createdAt >= :since")
     suspend fun averageToolMs(tool: String, since: Long): Long
+
+    /** When a maintenance pass with this key last ran, or 0 when it never did. */
+    @Query("SELECT COALESCE(MAX(ranAt), 0) FROM maintenance_markers WHERE key = :key")
+    suspend fun maintenanceRanAt(key: String): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun recordMaintenance(marker: MaintenanceMarkerEntity)
 
     @Query("SELECT COALESCE(SUM(added), 0) AS added, COALESCE(SUM(removed), 0) AS removed, COUNT(DISTINCT fileKey) AS files, COUNT(*) AS edits FROM code_activity WHERE createdAt >= :since AND createdAt < :until")
     fun codeActivityBetween(since: Long, until: Long): Flow<CodeActivityTotals>
@@ -922,6 +953,7 @@ interface HarnessDao {
         FileEditEntity::class,
         CodeActivityEntity::class,
         ToolTimingEntity::class,
+        MaintenanceMarkerEntity::class,
         SessionFileChangeEntity::class,
         MessageFtsEntity::class,
         MemoryEntity::class,
@@ -929,7 +961,7 @@ interface HarnessDao {
         ChatAnswerVersionEntity::class,
         SavedAnswerEntity::class,
     ],
-    version = 30,
+    version = 31,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -959,6 +991,26 @@ abstract class AppDatabase : RoomDatabase() {
          * build on 30 has no migration to follow and Room's destructive fallback would drop
          * every chat to create one empty table.
          */
+        val MIGRATION_30_31 = object : androidx.room.migration.Migration(30, 31) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                MIGRATION_30_31_SQL.forEach { sql -> db.execSQL(sql) }
+            }
+        }
+
+        /**
+         * The maintenance marker table, plus the usage index the stats query needs.
+         *
+         * Stats filters `usage_events` by `createdAt` and groups; the query plan goes from
+         * `SCAN usage_events` to `SEARCH usage_events USING INDEX index_usage_events_createdAt`
+         * with this index. A LIKE index was considered and rejected: SQLite still scans for a
+         * leading `%`, so it would cost writes and buy nothing.
+         */
+        val MIGRATION_30_31_SQL: List<String> = listOf(
+            "CREATE TABLE IF NOT EXISTS maintenance_markers (key TEXT NOT NULL PRIMARY KEY, ranAt INTEGER NOT NULL)",
+            "CREATE INDEX IF NOT EXISTS index_usage_events_createdAt ON usage_events(createdAt)",
+            "CREATE INDEX IF NOT EXISTS index_tool_timings_operation ON tool_timings(operation)",
+        )
+
         val MIGRATION_29_30 = object : androidx.room.migration.Migration(29, 30) {
             override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                 MIGRATION_29_30_SQL.forEach(db::execSQL)
@@ -1087,10 +1139,25 @@ abstract class AppDatabase : RoomDatabase() {
          * throw SQLiteBlobTooBigException and crash the app on startup/query.
          * Truncate oversized rows on open so corrupted sessions self-heal.
          */
+        /**
+         * Trims the message columns that can hold a whole tool payload, so one huge row cannot
+         * grow the database without bound.
+         *
+         * This used to run on every database open, which meant three unindexed scans of the
+         * largest table in the app on each launch. The content it guards is only written by a
+         * new app version, so it now runs once per schema change instead of once per launch,
+         * and it records that it ran so a second open does no work.
+         */
         val OVERSIZED_ROW_SANITIZER = object : RoomDatabase.Callback() {
             override fun onOpen(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                 super.onOpen(db)
                 runCatching {
+                    db.execSQL("CREATE TABLE IF NOT EXISTS maintenance_markers (key TEXT NOT NULL PRIMARY KEY, ranAt INTEGER NOT NULL)")
+                    val marker = "oversized_rows_sanitized_at_${db.version}"
+                    val already = db.query("SELECT COUNT(*) FROM maintenance_markers WHERE key = ?", arrayOf(marker))
+                        .use { if (it.moveToFirst()) it.getInt(0) else 0 }
+                    if (already > 0) return@runCatching
+
                     db.execSQL(
                         "UPDATE messages SET text = substr(text, 1, 100000) || char(10) || '[truncated for storage safety]' " +
                             "WHERE length(text) > 250000"
@@ -1102,6 +1169,10 @@ abstract class AppDatabase : RoomDatabase() {
                     db.execSQL(
                         "UPDATE messages SET toolCallsJson = '[]' " +
                             "WHERE length(toolCallsJson) > 250000"
+                    )
+                    db.execSQL(
+                        "INSERT OR REPLACE INTO maintenance_markers (key, ranAt) VALUES (?, ?)",
+                        arrayOf<Any>(marker, System.currentTimeMillis()),
                     )
                 }
             }

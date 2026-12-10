@@ -48,12 +48,18 @@ class SubagentUsageQueryTest {
 
     @Test
     fun `the index that serves the filter exists`() {
-        // Read from the entity that declares it. Room's Index.value is an Array<String>, and a
-        // missing index would make the stats screen scan the whole table on every tick.
-        val index = UsageEventEntity::class.java.annotations
-            .filterIsInstance<androidx.room.Entity>()
-            .flatMap { it.indices.toList() }
-            .any { "subagentCallId" in it.value.toList() }
-        assertTrue(index)
+        // androidx.room.Entity is not reliably visible to a JVM unit run, so the index is read
+        // from the entity's own source in this module instead of reflected off the class.
+        val entity = java.io.File("src/main/java/com/androidharness/app/data/db/Database.kt")
+        assertTrue("Database.kt must be readable from the module directory", entity.isFile)
+        val text = entity.readText()
+        val declaration = Regex(
+            "(?s)@Entity\\(tableName = \"usage_events\", indices = \\[([^\\]]*)\\]\\)",
+        ).find(text)?.groupValues?.get(1)
+        assertTrue("usage_events must declare its indices", declaration != null)
+        assertTrue(
+            "the delegated-usage query filters on subagentCallId, so it needs an index",
+            "subagentCallId" in declaration!!,
+        )
     }
 }

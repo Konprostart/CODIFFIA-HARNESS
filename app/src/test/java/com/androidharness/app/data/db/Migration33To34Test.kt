@@ -45,7 +45,9 @@ class Migration33To34Test {
         assertEquals("rows preserved", 2, db.int("SELECT COUNT(*) FROM work_projects"))
         assertEquals("name preserved", "Alpha", db.string("SELECT name FROM work_projects WHERE id='p1'"))
         assertEquals("pattern preserved", "ALPHA #", db.string("SELECT chatNamePattern FROM work_projects WHERE id='p1'"))
-        assertEquals("selection preserved", 1, db.int("SELECT COUNT(*) FROM work_projects WHERE selectionJson = '{\"grants\":[]}'"))
+        // Both rows above carry the same selection, so a preserved selection matches both.
+        assertEquals("selection preserved", 2, db.int("SELECT COUNT(*) FROM work_projects WHERE selectionJson = '{\"grants\":[]}'"))
+        assertEquals("selection text intact", 1, db.int("SELECT COUNT(*) FROM work_projects WHERE id='p1' AND selectionJson = '{\"grants\":[]}'"))
         assertNull("old projects have no description", db.string("SELECT description FROM work_projects WHERE id='p1'"))
     }
 

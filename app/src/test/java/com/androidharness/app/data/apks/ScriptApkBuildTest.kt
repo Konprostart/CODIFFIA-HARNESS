@@ -42,8 +42,11 @@ class ScriptApkBuildTest {
 
     @Test
     fun `a manifest alone or a script alone is not`() {
+        // Each case starts from an empty folder: the first one leaves a manifest behind,
+        // which would make the second case a "both files present" project by accident.
         project(script = false)
         assertFalse(ScriptApkBuild.isScriptProject(root))
+        root.listFiles().orEmpty().forEach { it.delete() }
         project(manifest = false, script = true)
         assertFalse(ScriptApkBuild.isScriptProject(root))
     }

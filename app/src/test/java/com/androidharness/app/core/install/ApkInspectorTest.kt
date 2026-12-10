@@ -98,9 +98,12 @@ class ApkInspectorTest {
                 zip.write(it)
                 zip.closeEntry()
             }
-            // Pad past the "too small to be an APK" floor without changing the format.
+            // Pad past the inspector's "too small to be an APK" floor (1 KiB). Deflate shrinks
+            // zeroes and repeating patterns to almost nothing, so the filler is pseudo-random
+            // with a fixed seed: the same file every run, and big enough on disk.
             zip.putNextEntry(ZipEntry("classes.dex"))
-            zip.write(ByteArray(2_000) { 0 })
+            val filler = java.util.Random(7)
+            zip.write(ByteArray(2_000) { filler.nextInt(256).toByte() })
             zip.closeEntry()
         }
         return file

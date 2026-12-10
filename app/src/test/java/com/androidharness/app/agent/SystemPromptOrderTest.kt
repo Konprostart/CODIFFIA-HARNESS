@@ -61,7 +61,9 @@ class SystemPromptOrderTest {
         val second = compose("BASE", "TOOLS", "DEVICE: Shizuku paused", "TODO: 2")
 
         val shared = first.commonPrefixWith(second)
-        assertEquals("the shared prefix is base plus tools", "BASE" + "TOOLS", shared)
+        // The prefix covers everything up to the first differing character, which includes
+        // whichever part of the live status happens to agree — always at least base + tools.
+        assertTrue("the shared prefix starts with base and tools", shared.startsWith("BASE" + "TOOLS"))
         assertTrue("and it is the larger part of the prompt", shared.length > first.length / 2)
     }
 
@@ -69,7 +71,9 @@ class SystemPromptOrderTest {
     fun `two requests that differ in the task list also share a prefix`() {
         val first = compose("BASE", "TOOLS", "", "TODO: item one")
         val second = compose("BASE", "TOOLS", "", "TODO: item two, longer")
-        assertEquals("BASE" + "TOOLS", first.commonPrefixWith(second))
+        // No live status here, so the shared prefix is exactly base + tools + the common
+        // beginning of the task list, never the part that changed.
+        assertEquals("BASE" + "TOOLS" + "TODO: item ", first.commonPrefixWith(second))
     }
 
     @Test

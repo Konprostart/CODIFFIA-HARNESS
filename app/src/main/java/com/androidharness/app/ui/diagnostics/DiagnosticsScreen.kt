@@ -5,11 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Refresh
@@ -19,7 +17,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -48,7 +45,6 @@ import com.androidharness.app.diagnostics.agentState
 import com.androidharness.app.diagnostics.formatDuration
 import com.androidharness.app.diagnostics.providerHealth
 import com.androidharness.app.diagnostics.stallWarning
-import com.androidharness.app.ui.common.AppHeader
 import com.androidharness.app.ui.common.Button
 import com.androidharness.app.ui.common.OutlinedButton
 import kotlinx.coroutines.Dispatchers
@@ -68,8 +64,16 @@ import java.util.Date
  * Everything is read off the main thread, and every read is wrapped: a diagnostics screen that
  * fails must show less, not crash the app.
  */
+/**
+ * The Diagnostics body, with no screen-level Scaffold or header of its own.
+ *
+ * Settings already owns a Scaffold and a scrolling Column, so a second Scaffold with its own
+ * LazyColumn inside that Column has no bounded height to lay out in — that is what crashed the
+ * screen on open. This composable draws the sections and nothing else, so it can sit inside
+ * Settings and inside its own screen alike.
+ */
 @Composable
-fun DiagnosticsScreen(container: AppContainer, onBack: () -> Unit) {
+fun DiagnosticsContent(container: AppContainer, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
@@ -81,7 +85,10 @@ fun DiagnosticsScreen(container: AppContainer, onBack: () -> Unit) {
     var openedCrash by remember { mutableStateOf<File?>(null) }
     var exported by remember { mutableStateOf<String?>(null) }
 
+    // Distinguishes "still reading" from "the read failed": the section says which.
+    var snapshotFailed by remember(refresh) { mutableStateOf(false) }
     val snapshot by produceState<DiagnosticsSnapshot?>(initialValue = null, refresh) {
+        snapshotFailed = false
         value = withContext(Dispatchers.IO) {
             runCatching {
                 DiagnosticsCollector.snapshot(
@@ -90,7 +97,9 @@ fun DiagnosticsScreen(container: AppContainer, onBack: () -> Unit) {
                     versionName = BuildConfig.VERSION_NAME,
                     versionCode = BuildConfig.VERSION_CODE.toLong(),
                 )
-            }.getOrNull()
+            }.onFailure { android.util.Log.w("HarnessDiagnostics", "snapshot failed", it) }
+                .getOrNull()
+                .also { if (it == null) snapshotFailed = true }
         }
     }
 
@@ -110,145 +119,140 @@ fun DiagnosticsScreen(container: AppContainer, onBack: () -> Unit) {
     )
     val agentStatus = agentState(running = running.isNotEmpty(), waiting = false, lastFailed = false)
 
-    Scaffold(topBar = { AppHeader("Diagnostics", subtitle = "Stays on this phone", onBack = onBack) }) { padding ->
-        LazyColumn(
-            Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            item("master") {
-                Block {
-                    ToggleRow(
-                        "Diagnostics",
-                        "Turning this off stops new records. Stored reports are kept.",
-                        settings.diagnosticsEnabled,
-                    ) { on -> scope.launch { container.settings.setDiagnosticsEnabled(on) } }
-                    ToggleRow("Crash reports", "One file per crash, with the stack trace.", settings.diagnosticsCrashReports) { on ->
-                        scope.launch { container.settings.setDiagnosticsCrashReports(on) }
+    // A plain Column: the host already scrolls. A LazyColumn here would be an unbounded
+    // nested scroll, which is exactly the layout that failed.
+    Column(
+        modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Block {
+            ToggleRow(
+                "Diagnostics",
+                "Turning this off stops new records. Stored reports are kept.",
+                settings.diagnosticsEnabled,
+            ) { on -> scope.launch { container.settings.setDiagnosticsEnabled(on) } }
+            ToggleRow("Crash reports", "One file per crash, with the stack trace.", settings.diagnosticsCrashReports) { on ->
+                scope.launch { container.settings.setDiagnosticsCrashReports(on) }
+            }
+            ToggleRow("Performance timings", "How long each tool and build took.", settings.diagnosticsTimings) { on ->
+                scope.launch { container.settings.setDiagnosticsTimings(on) }
+            }
+        }
+
+        if (snapshot == null) {
+            // The collector failed or is still reading. Say so instead of showing a blank screen.
+            Block("Diagnostics") {
+                Text(
+                    if (snapshotFailed) "Diagnostics could not read this device's data." else "Reading…",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                OutlinedButton(onClick = { refresh++ }) { Text("Retry") }
+            }
+        }
+
+        snapshot?.let { snap ->
+            Block("Application") {
+                Line("Version", "${snap.appVersion} (${snap.versionCode})")
+                Line("Android", snap.androidVersion)
+                Line("RAM free", "${DiagnosticsCollector.gb(snap.availableRamBytes)} of ${DiagnosticsCollector.gb(snap.totalRamBytes)}")
+                Line("Storage free", "${DiagnosticsCollector.gb(snap.freeStorageBytes)} of ${DiagnosticsCollector.gb(snap.totalStorageBytes)}")
+                Line("Database", "version ${snap.databaseVersion}")
+            }
+
+            Block("Crash reports") {
+                Line("Stored", snap.crashCount.toString())
+                Line("Latest", snap.latestCrashAt?.let { DateFormat.getDateTimeInstance().format(Date(it)) } ?: "none")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { refresh++ }) {
+                        Icon(Icons.Outlined.Refresh, null, Modifier.width(18.dp)); Spacer(Modifier.width(6.dp)); Text("Refresh")
                     }
-                    ToggleRow("Performance timings", "How long each tool and build took.", settings.diagnosticsTimings) { on ->
-                        scope.launch { container.settings.setDiagnosticsTimings(on) }
+                    OutlinedButton(
+                        onClick = { openedCrash = LocalCrashSender.reports(context).firstOrNull() },
+                        enabled = snap.crashCount > 0,
+                    ) { Text("View latest") }
+                    OutlinedButton(onClick = { confirmClear = true }, enabled = snap.crashCount > 0) {
+                        Icon(Icons.Outlined.Delete, null, Modifier.width(18.dp)); Spacer(Modifier.width(6.dp)); Text("Delete")
                     }
                 }
             }
 
-            snapshot?.let { snap ->
-                item("app") {
-                    Block("Application") {
-                        Line("Version", "${snap.appVersion} (${snap.versionCode})")
-                        Line("Android", snap.androidVersion)
-                        Line("RAM free", "${DiagnosticsCollector.gb(snap.availableRamBytes)} of ${DiagnosticsCollector.gb(snap.totalRamBytes)}")
-                        Line("Storage free", "${DiagnosticsCollector.gb(snap.freeStorageBytes)} of ${DiagnosticsCollector.gb(snap.totalStorageBytes)}")
-                        Line("Database", "version ${snap.databaseVersion}")
+            Block("AI provider") {
+                Line("Configured", providers.size.toString())
+                Line("State", providerState.label())
+                Text(
+                    "This app records no request history, so a provider is reported as configured, not as working. Open the provider page to test access.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            Block("Agent") {
+                Line("State", agentStatus.name.lowercase())
+                Line("Active runs", running.size.toString())
+                Line("Last build", snap.lastBuild?.let { formatDuration(it.durationMs) } ?: "none recorded")
+            }
+
+            Block("Tools, last ${DiagnosticsCollector.WINDOW_DAYS} days") {
+                if (snap.toolRows.isEmpty()) {
+                    Text(
+                        "No tool calls recorded.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    snap.toolRows.take(8).forEach { row ->
+                        Line(row.toolName, "${row.calls} calls · ${row.failures} failed")
                     }
                 }
-
-                item("crashes") {
-                    Block("Crash reports") {
-                        Line("Stored", snap.crashCount.toString())
-                        Line("Latest", snap.latestCrashAt?.let { DateFormat.getDateTimeInstance().format(Date(it)) } ?: "none")
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            OutlinedButton(onClick = { refresh++ }) {
-                                Icon(Icons.Outlined.Refresh, null, Modifier.width(18.dp)); Spacer(Modifier.width(6.dp)); Text("Refresh")
-                            }
-                            OutlinedButton(
-                                onClick = { openedCrash = LocalCrashSender.reports(context).firstOrNull() },
-                                enabled = snap.crashCount > 0,
-                            ) { Text("View latest") }
-                            OutlinedButton(onClick = { confirmClear = true }, enabled = snap.crashCount > 0) {
-                                Icon(Icons.Outlined.Delete, null, Modifier.width(18.dp)); Spacer(Modifier.width(6.dp)); Text("Delete")
-                            }
-                        }
-                    }
+                if (snap.slowest.isNotEmpty()) {
+                    Text("Slowest", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 4.dp))
+                    snap.slowest.forEach { Line(it.toolName, formatDuration(it.durationMs)) }
                 }
+            }
 
-                item("provider") {
-                    Block("AI provider") {
-                        Line("Configured", providers.size.toString())
-                        Line("State", providerState.label())
-                        Text(
-                            "This app records no request history, so a provider is reported as configured, not as working. Open the provider page to test access.",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Block("Background processes") {
+                if (background.isEmpty()) {
+                    Text(
+                        "None.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    background.take(5).forEach { (entry, alive) ->
+                        val warning = stallWarning(
+                            running = alive,
+                            lastOutputAt = entry.startedAt.takeIf { it > 0L },
+                            now = System.currentTimeMillis(),
+                            thresholdMs = STALL_THRESHOLD_MS,
                         )
+                        Line(entry.command.take(40), warning.reason)
                     }
                 }
+            }
 
-                item("agent") {
-                    Block("Agent") {
-                        Line("State", agentStatus.name.lowercase())
-                        Line("Active runs", running.size.toString())
-                        Line("Last build", snap.lastBuild?.let { formatDuration(it.durationMs) } ?: "none recorded")
-                    }
-                }
-
-                item("tools") {
-                    Block("Tools, last ${DiagnosticsCollector.WINDOW_DAYS} days") {
-                        if (snap.toolRows.isEmpty()) {
-                            Text(
-                                "No tool calls recorded.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        } else {
-                            snap.toolRows.take(8).forEach { row ->
-                                Line(row.toolName, "${row.calls} calls · ${row.failures} failed")
+            Block("Export") {
+                Text(
+                    "One file: versions, crash stack traces, tool timings, provider and agent state. Credentials are redacted before it is written.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Button(
+                    onClick = {
+                        scope.launch {
+                            val message = withContext(Dispatchers.IO) {
+                                runCatching { container.exportDiagnostics() }
+                                    .getOrElse { "Export failed: ${it.message}" }
                             }
+                            exported = message
                         }
-                        if (snap.slowest.isNotEmpty()) {
-                            Text("Slowest", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 4.dp))
-                            snap.slowest.forEach { Line(it.toolName, formatDuration(it.durationMs)) }
-                        }
-                    }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(Icons.Outlined.Share, null, Modifier.width(18.dp)); Spacer(Modifier.width(8.dp)); Text("Export report")
                 }
-
-                item("background") {
-                    Block("Background processes") {
-                        if (background.isEmpty()) {
-                            Text(
-                                "None.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        } else {
-                            background.take(5).forEach { (entry, alive) ->
-                                val warning = stallWarning(
-                                    running = alive,
-                                    lastOutputAt = entry.startedAt.takeIf { it > 0L },
-                                    now = System.currentTimeMillis(),
-                                    thresholdMs = STALL_THRESHOLD_MS,
-                                )
-                                Line(entry.command.take(40), warning.reason)
-                            }
-                        }
-                    }
-                }
-
-                item("export") {
-                    Block("Export") {
-                        Text(
-                            "One file: versions, crash stack traces, tool timings, provider and agent state. Credentials are redacted before it is written.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Button(
-                            onClick = {
-                                scope.launch {
-                                    val message = withContext(Dispatchers.IO) {
-                                        runCatching { container.exportDiagnostics() }
-                                            .getOrElse { "Export failed: ${it.message}" }
-                                    }
-                                    exported = message
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Icon(Icons.Outlined.Share, null, Modifier.width(18.dp)); Spacer(Modifier.width(8.dp)); Text("Export report")
-                        }
-                        exported?.let {
-                            Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
+                exported?.let {
+                    Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

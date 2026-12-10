@@ -30,9 +30,17 @@ internal object DiagnosticsCrashReporter {
     private val ENABLED = booleanPreferencesKey("diagnostics_enabled")
     private val CRASH_REPORTS = booleanPreferencesKey("diagnostics_crash_reports")
 
-    /** Installs the handler when both switches allow it. Returns true on success. */
+    /**
+     * Installs the handler on every start, regardless of the switches.
+     *
+     * Whether a report is *kept* is the user's choice and is checked by the sender; whether a
+     * crash can be *caught* is not, because a crash with no handler leaves nothing at all —
+     * which is what made the Diagnostics crash impossible to diagnose. The report still goes
+     * to a local file and nowhere else.
+     *
+     * Returns true when a handler was installed.
+     */
     fun install(context: Context): Boolean = runCatching {
-        if (!shouldStoreCrash(diagnosticsEnabled(context), crashReportsEnabled(context))) return false
         val app = context.applicationContext as? android.app.Application ?: return false
 
         ACRA.init(
@@ -71,9 +79,9 @@ internal object DiagnosticsCrashReporter {
      * the first frame. A short bounded read is the only option; a timeout means "off", which is
      * the safe answer for a reporter.
      */
-    private fun diagnosticsEnabled(context: Context): Boolean = readFlag(context, ENABLED, false)
+    internal fun diagnosticsEnabled(context: Context): Boolean = readFlag(context, ENABLED, false)
 
-    private fun crashReportsEnabled(context: Context): Boolean = readFlag(context, CRASH_REPORTS, true)
+    internal fun crashReportsEnabled(context: Context): Boolean = readFlag(context, CRASH_REPORTS, true)
 
     private fun readFlag(
         context: Context,

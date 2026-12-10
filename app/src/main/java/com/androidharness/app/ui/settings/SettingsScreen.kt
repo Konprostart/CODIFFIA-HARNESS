@@ -590,10 +590,9 @@ private fun SettingsScreenContent(
                         SettingsPage.ENVIRONMENT -> TerminalSection(container, envState, shizukuState, serviceState)
                         SettingsPage.TROUBLESHOOTING -> TroubleshootingSection(container, ::openPage)
                         SettingsPage.PROVIDER_DEBUG -> ProviderDebugSection(container)
-                        SettingsPage.DIAGNOSTICS -> com.androidharness.app.ui.diagnostics.DiagnosticsScreen(
-                            container,
-                            onBack = { openPage(SettingsPage.TROUBLESHOOTING) },
-                        )
+                        // Settings owns the Scaffold, the header and the scroll; Diagnostics
+                        // draws only its sections. Its own screen still exists for other hosts.
+                        SettingsPage.DIAGNOSTICS -> com.androidharness.app.ui.diagnostics.DiagnosticsContent(container)
                         SettingsPage.BACKUP -> {
                             SettingsBackupSection(container)
                             ChatsBackupSection(container)

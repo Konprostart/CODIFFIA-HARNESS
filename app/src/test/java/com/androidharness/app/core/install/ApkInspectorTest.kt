@@ -120,7 +120,14 @@ class ApkInspectorTest {
                 assertEquals("1.2", verdict.versionName)
                 assertEquals(12, verdict.versionCode)
             }
-            is ApkInspector.Verdict.Unusable -> throw AssertionError(verdict.reason)
+            is ApkInspector.Verdict.Unusable -> {
+                // The file itself is part of the failure message: a wrong verdict here is
+                // usually about the archive, not about the manifest.
+                val entries = runCatching {
+                    java.util.zip.ZipFile(apk).use { zip -> zip.entries().toList().joinToString { e -> "${e.name}:${e.size}/${e.compressedSize}/${e.method}" } }
+                }.getOrElse { "unreadable: ${it.message}" }
+                throw AssertionError("${verdict.reason} | file=${apk.length()}B | entries=$entries")
+            }
         }
     }
 

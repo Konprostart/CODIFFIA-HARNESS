@@ -286,6 +286,9 @@ dependencies {
     implementation(libs.acra.core)
 
     testImplementation(libs.junit)
+    // A JVM HTTP server for the client tests: the 9Router routes are asserted against a
+    // local stand-in, so nothing in the suite touches a real server or a real key.
+    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     // The migration tests drive real SQL over a real SQLite file on the JVM.
     testImplementation(libs.sqlite.jdbc)
 

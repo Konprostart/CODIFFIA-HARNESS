@@ -343,6 +343,12 @@ fun ProjectScreen(
                         SettingsHeroBadge(project.id.hashCode(), size = 72.dp) { tint -> Icon(workspaceKindIcon(project.kind), null, Modifier.size(32.dp), tint = tint) }
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(project.name, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            // The saved purpose, so the fact the first chat was given is not
+                            // hidden afterwards. Absent when the project has none.
+                            project.description?.takeIf { it.isNotBlank() }?.let { brief ->
+                                Text(brief, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
+                                    maxLines = 3, overflow = TextOverflow.Ellipsis)
+                            }
                             Text(git?.branch?.let { uiContext.getString(R.string.ui_branch_1649, (it).toString()) } ?: git?.note ?: uiContext.getString(R.string.ui_checking_repository),
                                 style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                             git?.changedFiles?.let { count -> Text(if (count == 0) uiContext.getString(R.string.ui_working_tree_clean) else "$count changed ${if (count == 1) "file" else "files"}",

@@ -928,8 +928,19 @@ fun AppNav(container: AppContainer) {
                     creatingProjectChat = true
                     scope.launch {
                         try {
+                            // Read before the chat exists: "first chat" is a fact about the
+                            // project, not a flag that has to survive a process restart.
+                            val project = container.workspace.workProject(projectId)
+                            val firstChat = container.workspace.workProjectChats(projectId).isEmpty()
                             val sid = container.sessions.createProjectSession(projectId)
-                            if (prompt != null) container.pendingAgentPrompt.value = prompt
+                            // A project created with a description starts its first chat with that
+                            // description as the task. Later chats get nothing repeated, and a
+                            // project without a description opens an empty chat as it always did.
+                            val brief = if (prompt == null && firstChat)
+                                com.androidharness.app.core.ProjectBrief.forProject(project?.name, project?.description)
+                            else null
+                            val opening = prompt ?: brief
+                            if (opening != null) container.pendingAgentPrompt.value = opening
                             nav.navigateToConversation("chat/${encode(sid)}")
                         } catch (e: kotlinx.coroutines.CancellationException) { throw e }
                         catch (e: Exception) { workspaceError = e.message }
@@ -1071,6 +1082,8 @@ fun AppNav(container: AppContainer) {
     }
     if (creatingProject) com.androidharness.app.ui.chat.components.ProjectEditorSheet(container, project = null,
         initialWorkspaceId = currentWorkspace?.id, onDismiss = { creatingProject = false },
+        // The description saved here is stored on the project; its first chat picks it up
+        // from there when it is created, so nothing has to be carried through navigation.
         onSaved = { created -> creatingProject = false; nav.navigate("work-project/${encode(created.id)}") { launchSingleTop = true } })
     workspaceError?.let { message ->
         AlertDialog(onDismissRequest = { workspaceError = null }, title = { Text(uiContext.getString(R.string.ui_workspace)) },

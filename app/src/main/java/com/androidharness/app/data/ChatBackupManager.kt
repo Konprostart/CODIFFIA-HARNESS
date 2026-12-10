@@ -127,7 +127,7 @@ class ChatBackupManager(
             memoryProjects = memories.filter { it.scope == MemoryScope.PROJECT.name }
                 .mapNotNull { it.projectId?.takeIf(String::isNotBlank) }.distinct(),
             workProjects = sessions.mapNotNull { it.workProjectId }.distinct().mapNotNull { dao.workProject(it) }
-                .map { BackupWorkProject(it.id, it.name, it.selectionJson, it.createdAt, it.chatNamePattern) },
+                .map { BackupWorkProject(it.id, it.name, it.selectionJson, it.createdAt, it.chatNamePattern, it.description) },
         )
         var messages = 0
         var images = 0
@@ -266,7 +266,8 @@ class ChatBackupManager(
                 val selection = ChatRestoreMapping.remapSelection(saved.selectionJson, workspaceMapping)
                 workspace.validateSelection(com.androidharness.app.workspace.ChatWorkspaceSelection.decode(selection))
                 dao.insertWorkProject(com.androidharness.app.data.db.WorkProjectEntity(saved.id, saved.name.take(100), selection,
-                    saved.createdAt, com.androidharness.app.core.ChatSeries.normalize(saved.chatNamePattern)))
+                    saved.createdAt, com.androidharness.app.core.ChatSeries.normalize(saved.chatNamePattern),
+                    com.androidharness.app.core.ProjectBrief.normalize(saved.description)))
                 id
             }.getOrNull()
         }

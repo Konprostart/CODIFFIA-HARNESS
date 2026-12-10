@@ -825,6 +825,10 @@ class SessionRepository(
     fun statsUsageBetween(since: Long, until: Long): Flow<List<com.androidharness.app.data.db.StatsUsagePojo>> =
         db.dao().statsUsageBetween(since, until)
 
+    /** What each delegated task spent in the window; the main agent's rows are not here. */
+    fun subagentUsageBetween(since: Long, until: Long): Flow<List<com.androidharness.app.data.db.SubagentUsagePojo>> =
+        db.dao().subagentUsageBetween(since, until)
+
     /**
      * Average wall time of `operation` calls (a build, a download) since [since], or 0 when
      * there are none. One aggregate over an indexed column: no rows travel to the app.

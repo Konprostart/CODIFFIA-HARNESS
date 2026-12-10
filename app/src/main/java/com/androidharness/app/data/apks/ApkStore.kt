@@ -156,6 +156,23 @@ class ApkStore(private val root: File) {
         }
 
         /**
+         * The same reading for a project that builds with its own script.
+         *
+         * A script has no task name to read, so the variant comes from what it is: a script
+         * that mentions `release` is a release build, everything else is filed as debug. The
+         * APK itself is found by [ScriptApkBuild], which requires the file the script wrote.
+         */
+        fun scriptVariant(command: String): String =
+            if (Regex("(?i)\\brelease\\b").containsMatchIn(command)) "release" else "debug"
+
+        /**
+         * True when [command] runs a script build (`sh build-apk.sh`, `./build-apk.sh`), so the
+         * screen knows to look for the script's APK instead of a Gradle task's.
+         */
+        fun isScriptCommand(command: String): Boolean =
+            Regex("(^|[/\\s])build-apk\\.sh(\\s|$)").containsMatchIn(command)
+
+        /**
          * versionName and versionCode as the APK itself declares them, read with aapt2 from
          * the app's own Linux toolchain.
          *

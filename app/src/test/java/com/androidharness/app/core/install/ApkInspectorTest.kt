@@ -1,0 +1,160 @@
+package com.androidharness.app.core.install
+
+import java.io.File
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * An APK is checked from its own bytes before anyone is offered the installer.
+ *
+ * The fixtures are real zips with a real binary-XML manifest in them, written by the same
+ * chunk layout AGP produces (string pool, resource map, start element), so the reader is
+ * exercised on the shape that matters rather than on a hand-waved string.
+ */
+class ApkInspectorTest {
+
+    private val dir: File = kotlin.io.path.createTempDirectory("apk-inspect").toFile()
+
+    // --- fixture writers -----------------------------------------------------------
+
+    /** A minimal binary XML document with one `<manifest>` element and three attributes. */
+    private fun manifestXml(packageName: String, versionName: String?, versionCode: Int?): ByteArray {
+        val strings = buildList {
+            add("versionCode"); add("versionName"); add("package"); add("manifest")
+            add(packageName)
+            if (versionName != null) add(versionName)
+        }
+        val pool = stringPool(strings)
+        val resMap = chunk(0x0180, 2, intArrayOf(0x0101021b, 0x0101021c, 0x0101021d))
+        val attrs = mutableListOf<Int>() // name index, raw index, type, data packed as ints
+        attrs += listOf(0, -1, 0x10, versionCode ?: -1)
+        attrs += listOf(1, if (versionName != null) 5 else -1, 0x03, 5)
+        attrs += listOf(2, 4, 0x03, 4)
+        val startElement = startElement(name = 3, attrs)
+        val body = concat(pool, resMap, startElement)
+        return chunk(0x0003, 8, intArrayOf(), body)
+    }
+
+    private fun le16(value: Int) = byteArrayOf((value and 0xFF).toByte(), ((value shr 8) and 0xFF).toByte())
+    private fun le32(value: Int) = le16(value and 0xFFFF) + le16((value ushr 16) and 0xFFFF)
+
+    private fun concat(vararg parts: ByteArray): ByteArray = parts.fold(ByteArray(0)) { acc, part -> acc + part }
+
+    private fun chunk(type: Int, headerSize: Int, ints: IntArray, body: ByteArray = ByteArray(0)): ByteArray =
+        le16(type) + le16(headerSize) + le32(headerSize + body.size) + ints.fold(ByteArray(0)) { acc, i -> acc + le32(i) } + body
+
+    private fun stringPool(strings: List<String>): ByteArray {
+        val data = java.io.ByteArrayOutputStream()
+        val offsets = IntArray(strings.size)
+        strings.forEachIndexed { i, s ->
+            offsets[i] = data.size()
+            val bytes = s.toByteArray(Charsets.UTF_8)
+            data.write(bytes.size)                 // utf8 length (short form)
+            data.write(bytes.size)                 // utf16 length (short form)
+            data.write(bytes)
+            data.write(0)
+        }
+        val payload = data.toByteArray()
+        val headerSize = 28
+        val stringsStart = headerSize + strings.size * 4
+        val body = offsets.fold(ByteArray(0)) { acc, o -> acc + le32(o) } + payload
+        val ints = intArrayOf(strings.size, 0, 0x100, stringsStart, 0) // utf8 flag set
+        return le16(0x0001) + le16(headerSize) + le32(headerSize + body.size) +
+            ints.fold(ByteArray(0)) { acc, i -> acc + le32(i) } + body
+    }
+
+    private fun startElement(name: Int, attrs: List<List<Int>>): ByteArray {
+        val suffix = attrs.fold(ByteArray(0)) { acc, a ->
+            acc + le32(0xFFFFFFFF.toInt()) + le32(a[0]) + le32(a[1]) + le32(a[2]) + le32(a[3])
+        }
+        // header 16 bytes: chunk header + lineNumber(4) + comment(4) for a node
+        val headerSize = 16
+        val extStart = 20 // after lineNumber and comment
+        val ext = le32(0xFFFFFFFF.toInt()) + le32(name) +
+            le16(extStart) + le16(20) + le16(attrs.size) + le16(0) + le16(0) + le16(0)
+        val body = ext + suffix
+        return le16(0x0102) + le16(headerSize) + le32(headerSize + body.size) + le32(0) + le32(0) + body
+    }
+
+    private fun apk(name: String, manifest: ByteArray?, stored: Boolean = false): File {
+        val file = File(dir, name)
+        ZipOutputStream(file.outputStream()).use { zip ->
+            zip.putNextEntry(ZipEntry("res/raw/keep.txt").apply { method = ZipEntry.STORED; size = 3; crc = java.util.zip.CRC32().apply { update(byteArrayOf(1, 2, 3)) }.value })
+            zip.write(byteArrayOf(1, 2, 3))
+            zip.closeEntry()
+            manifest?.let {
+                zip.putNextEntry(ZipEntry("AndroidManifest.xml"))
+                zip.write(it)
+                zip.closeEntry()
+            }
+            // Pad past the "too small to be an APK" floor without changing the format.
+            zip.putNextEntry(ZipEntry("classes.dex"))
+            zip.write(ByteArray(2_000) { 0 })
+            zip.closeEntry()
+        }
+        return file
+    }
+
+    // --- verdicts ------------------------------------------------------------------
+
+    @Test
+    fun `a real APK reports its package and version`() {
+        val apk = apk("good.apk", manifestXml("com.example.app", "1.2", 12))
+        when (val verdict = ApkInspector.inspect(apk)) {
+            is ApkInspector.Verdict.Usable -> {
+                assertEquals("com.example.app", verdict.packageName)
+                assertEquals("1.2", verdict.versionName)
+                assertEquals(12, verdict.versionCode)
+            }
+            is ApkInspector.Verdict.Unusable -> throw AssertionError(verdict.reason)
+        }
+    }
+
+    @Test
+    fun `a missing file is refused with its path`() {
+        val verdict = ApkInspector.inspect(File(dir, "nope.apk"))
+        assertTrue(verdict is ApkInspector.Verdict.Unusable)
+        assertTrue((verdict as ApkInspector.Verdict.Unusable).reason.contains("nope.apk"))
+    }
+
+    @Test
+    fun `a file that is not a zip is refused`() {
+        val file = File(dir, "notes.apk").apply { writeText("just text, not an archive ".repeat(60)) }
+        val verdict = ApkInspector.inspect(file)
+        assertTrue((verdict as ApkInspector.Verdict.Unusable).reason.contains("not a zip"))
+    }
+
+    @Test
+    fun `a zip without a manifest is refused`() {
+        val verdict = ApkInspector.inspect(apk("no-manifest.apk", null))
+        assertTrue((verdict as ApkInspector.Verdict.Unusable).reason.contains("AndroidManifest.xml"))
+    }
+
+    @Test
+    fun `a manifest without a package name is refused`() {
+        val verdict = ApkInspector.inspect(apk("no-package.apk", manifestXml("", "1.0", 1)))
+        assertTrue((verdict as ApkInspector.Verdict.Unusable).reason.contains("package name"))
+    }
+
+    @Test
+    fun `a single segment package name is refused`() {
+        val verdict = ApkInspector.inspect(apk("bad-package.apk", manifestXml("harness", "1.0", 1)))
+        assertTrue((verdict as ApkInspector.Verdict.Unusable).reason.contains("unusable package name"))
+    }
+
+    @Test
+    fun `a too small file is refused before it is read as a zip`() {
+        val file = File(dir, "tiny.apk").apply { writeBytes(byteArrayOf(0x50, 0x4B, 0x03, 0x04)) }
+        assertTrue((ApkInspector.inspect(file) as ApkInspector.Verdict.Unusable).reason.contains("bytes"))
+    }
+
+    @Test
+    fun `a directory is not an APK`() {
+        val folder = File(dir, "folder.apk").apply { mkdirs() }
+        assertFalse(ApkInspector.inspect(folder) is ApkInspector.Verdict.Usable)
+    }
+}

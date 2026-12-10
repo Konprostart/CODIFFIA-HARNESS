@@ -37,6 +37,11 @@ data class ToolContext(
      * Routes and tests may replace it; the default is the real screen.
      */
     val secretDecisions: (String) -> TransferGuard.Decision? = { TransferGuard.decision(it) },
+    /**
+     * The app, for the few tools that hand something to the system: `app_test` opens
+     * Android's package installer, and nothing else about a call depends on it.
+     */
+    val appContext: android.content.Context? = null,
 )
 
 /** A registered project as the guards need it: what to call it and which folders it owns. */

@@ -59,7 +59,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.androidharness.app.AppContainer
+import com.androidharness.app.core.install.ApkInspector
 import com.androidharness.app.data.apks.ApkStore
+import com.androidharness.app.data.apks.ScriptApkBuild
 import com.androidharness.app.data.apks.StoredApk
 import com.androidharness.app.data.update.UpdateIntents
 import com.androidharness.app.ui.projects.ApkShare
@@ -174,6 +176,9 @@ fun BuildTestScreen(
     var adding by remember { mutableStateOf(false) }
     var activeCommand by remember { mutableStateOf<SavedCommand?>(null) }
     var startedAt by remember { mutableLongStateOf(0L) }
+    // Which APKs existed before the run, so a script build counts only what it wrote.
+    var apkPathsBefore by remember { mutableStateOf(emptySet<String>()) }
+    var startedAtWall by remember { mutableLongStateOf(0L) }
     var elapsedMs by remember { mutableLongStateOf(0L) }
 
     val workspaceId = project?.id
@@ -257,34 +262,60 @@ fun BuildTestScreen(
         terminalState.lastExitCode != null -> RunStatus.FAILED
         else -> RunStatus.IDLE
     }
-    // A passing Gradle build hands its APK to the project's store, once per run. The version
-    // comes from the APK aapt2 reads, not from the command name, so a renamed command cannot
-    // file a build under a version it does not have.
+    // A passing build hands its APK to the project's store, once per run. The version comes
+    // from the APK aapt2 reads, not from the command name, so a renamed command cannot file a
+    // build under a version it does not have. Two shapes are accepted: a Gradle task
+    // (`assembleDebug`) and a project's own `build-apk.sh`, whose APK is the file that script
+    // wrote. A zero exit code alone never files anything: the APK has to be there.
     LaunchedEffect(runStatus, activeCommand?.id, workspaceKey) {
         val command = activeCommand ?: return@LaunchedEffect
         val store = apkStore ?: return@LaunchedEffect
         val root = shellRoot ?: return@LaunchedEffect
         if (runStatus != RunStatus.PASSED) return@LaunchedEffect
-        if (ApkStore.variantOf(command.command) == null) return@LaunchedEffect
+        val scriptBuild = ApkStore.isScriptCommand(command.command) && ScriptApkBuild.isScriptProject(root)
+        if (ApkStore.variantOf(command.command) == null && !scriptBuild) return@LaunchedEffect
         savedApk = withContext(Dispatchers.IO) {
             runCatching {
-                val output = ApkStore.buildOutput(root, command.command, container.linuxEnv.prefix)
-                if (output == null) {
-                    ApkSave.Failed("No APK found in the build output, or its version could not be read.")
-                } else {
-                    val stored = store.store(
-                        output.apk,
-                        output.metadata.versionName,
-                        output.metadata.versionCode,
-                        output.variant,
-                    )
+                if (scriptBuild) {
+                    val apk = ScriptApkBuild.resolve(root, terminalState.lines.joinToString("\n"), apkPathsBefore, startedAtWall)
+                        .getOrElse { return@runCatching ApkSave.Failed(it.message ?: "The script did not produce an APK.") }
+                    ScriptApkBuild.checkReadable(apk)?.let { return@runCatching ApkSave.Failed(it) }
+                    // The APK's own manifest is the truth even when aapt2 is unavailable.
+                    val declared = ApkInspector.inspect(apk)
+                    val metadata = when (declared) {
+                        is ApkInspector.Verdict.Usable -> com.androidharness.app.data.apks.ApkMetadata(
+                            versionName = declared.versionName ?: "1.0",
+                            versionCode = declared.versionCode ?: 1,
+                        )
+                        is ApkInspector.Verdict.Unusable -> return@runCatching ApkSave.Failed(declared.reason)
+                    }
+                    val stored = store.store(apk, metadata.versionName, metadata.versionCode, ApkStore.scriptVariant(command.command))
                     ApkSave.Saved(StoredApk(
-                        versionName = output.metadata.versionName,
-                        versionCode = output.metadata.versionCode,
-                        variant = output.variant,
+                        versionName = metadata.versionName,
+                        versionCode = metadata.versionCode,
+                        variant = ApkStore.scriptVariant(command.command),
                         file = stored,
                         builtAt = stored.lastModified(),
                     ))
+                } else {
+                    val output = ApkStore.buildOutput(root, command.command, container.linuxEnv.prefix)
+                    if (output == null) {
+                        ApkSave.Failed("No APK found in the build output, or its version could not be read.")
+                    } else {
+                        val stored = store.store(
+                            output.apk,
+                            output.metadata.versionName,
+                            output.metadata.versionCode,
+                            output.variant,
+                        )
+                        ApkSave.Saved(StoredApk(
+                            versionName = output.metadata.versionName,
+                            versionCode = output.metadata.versionCode,
+                            variant = output.variant,
+                            file = stored,
+                            builtAt = stored.lastModified(),
+                        ))
+                    }
                 }
             }.getOrElse { ApkSave.Failed(it.message ?: "The APK could not be kept.") }
         }
@@ -306,6 +337,8 @@ fun BuildTestScreen(
         savedApk = null
         activeCommand = command
         startedAt = SystemClock.elapsedRealtime()
+        startedAtWall = System.currentTimeMillis()
+        apkPathsBefore = runCatching { ScriptApkBuild.snapshot(root) }.getOrDefault(emptySet())
         elapsedMs = 0L
         val shellCommand = "cd ${shellQuote(root.absolutePath)} && ${command.command}"
         terminal.send(shellCommand, workspace)
@@ -947,7 +980,13 @@ private fun defaultCommands(workspace: WorkspaceFs?): List<SavedCommand> {
     if (workspace == null) return emptyList()
     val hasGradle = runCatching { workspace.resolve("gradlew").exists }.getOrDefault(false)
     val hasNpm = runCatching { workspace.resolve("package.json").exists }.getOrDefault(false)
+    // A Java project with its own script: the command that builds it, so Build APK is one tap
+    // and the screen knows to look for the script's output rather than a Gradle task's.
+    val hasApkScript = runCatching {
+        workspace.resolve("AndroidManifest.xml").exists && workspace.resolve("build-apk.sh").exists
+    }.getOrDefault(false)
     return buildList {
+        if (hasApkScript) add(saved("Build APK", "sh build-apk.sh"))
         if (hasGradle) {
             add(saved("Tests", "./gradlew test"))
             add(saved("Debug APK", "./gradlew assembleDebug"))

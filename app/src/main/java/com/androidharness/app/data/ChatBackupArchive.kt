@@ -81,6 +81,8 @@ data class BackupWorkProject(
     val selectionJson: String,
     val createdAt: Long,
     val chatNamePattern: String? = null,
+    /** What the project is for. Absent in archives written before it existed. */
+    val description: String? = null,
 )
 
 /**

@@ -291,6 +291,81 @@ class NineRouterManager(
     fun addProvider() = work(NineRouterPhase.CONNECTING) { registerRouter() }
 
     /**
+     * Replaces the key of the 9Router connection [connection].
+     *
+     * The success notice is written only after 9Router answered the write: the server is the
+     * record, this app's copy of the model list is the consequence. If the connection has
+     * gone from 9Router's side, nothing is re-added silently — adding a second connection
+     * while the person believes they fixed one is exactly the duplicate this route prevents.
+     */
+    fun replaceProviderKey(connection: NineRouterConnection, apiKey: String) = work(NineRouterPhase.CONNECTING) {
+        val key = apiKey.trim()
+        check(key.isNotEmpty()) { "Enter the new API key for ${connection.name.ifBlank { connection.provider }}." }
+        if (process?.isAlive != true) startServer()
+        val control = NineRouterControl(File(root, "data"))
+        when (val change = control.updateProviderKey(connection.id, key)) {
+            is NineRouterKeyChange.Updated -> {
+                // Re-read the catalogue: the key decides which models this connection can serve.
+                val stored = runCatching { registerRouter() }.getOrDefault(0)
+                mutable.update { current ->
+                    current.copy(
+                        connectedProviders = control.listProviders(),
+                        modelCounts = current.modelCounts,
+                        notice = "Key replaced for ${connection.name.ifBlank { connection.provider }} in 9Router" +
+                            if (stored > 0) ". $stored models available." else ". Press Refresh models if its model list looks stale.",
+                    )
+                }
+            }
+            NineRouterKeyChange.NotFound ->
+                error("${connection.name.ifBlank { connection.provider }} is no longer connected in 9Router. Nothing was changed; refresh the list or add it again.")
+            NineRouterKeyChange.Unauthorized ->
+                error("9Router rejected this app's own credential. Restart 9Router and try again.")
+            is NineRouterKeyChange.Rejected -> error(change.message)
+            is NineRouterKeyChange.Failed -> error(change.message)
+        }
+    }
+
+    /**
+     * Deletes the 9Router connection [connection] on the server, then forgets it here.
+     *
+     * Order matters: the server is asked first, and the local list is only rewritten after it
+     * confirms. A failed delete leaves both sides as they were, so the list never shows a
+     * provider that 9Router still has. 9Router's own provider entry in this app stays while
+     * other connections remain, because it is how the rest are reached.
+     */
+    fun deleteProvider(connection: NineRouterConnection) = work(NineRouterPhase.REMOVING_PROVIDER) {
+        if (process?.isAlive != true) startServer()
+        val control = NineRouterControl(File(root, "data"))
+        when (val result = control.deleteProvider(connection.id)) {
+            NineRouterDelete.Deleted, NineRouterDelete.NotFound -> {
+                val remaining = control.listProviders()
+                if (remaining.isEmpty()) {
+                    // No connection left: the provider entry in this app would only list nothing.
+                    removeProviders()
+                } else {
+                    runCatching { registerRouter() }
+                }
+                mutable.update { current ->
+                    current.copy(
+                        connectedProviders = control.listProviders(),
+                        modelCounts = remaining.associate { c -> c.id to control.providerModels(c.id).size },
+                        notice = when {
+                            result == NineRouterDelete.NotFound ->
+                                "${connection.name.ifBlank { connection.provider }} was already gone from 9Router. The list is refreshed."
+                            remaining.isEmpty() -> "${connection.name.ifBlank { connection.provider }} deleted. No providers connected."
+                            else -> "${connection.name.ifBlank { connection.provider }} deleted. ${remaining.size} connection(s) left."
+                        },
+                    )
+                }
+            }
+            NineRouterDelete.Unauthorized ->
+                error("9Router rejected this app's own credential. Restart 9Router and try again.")
+            is NineRouterDelete.Rejected -> error(result.message)
+            is NineRouterDelete.Failed -> error(result.message)
+        }
+    }
+
+    /**
      * Makes 9Router one of this app's providers and stores its models.
      *
      * Shared by the manual button, the connect flow and the refresh, so the three cannot drift:

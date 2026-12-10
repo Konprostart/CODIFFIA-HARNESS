@@ -62,6 +62,9 @@ internal object DiagnosticsCrashReporter {
                     ReportField.ANDROID_VERSION,
                     ReportField.CRASH_CONFIGURATION,
                     ReportField.STACK_TRACE,
+                    // The logcat tail is the richest diagnostic field, so it is kept; what
+                    // makes it safe is that CrashReport.redactCrashReport is the only writer
+                    // of a crash file, and it strips every credential shape line by line.
                     ReportField.LOGCAT,
                     ReportField.THREAD_DETAILS,
                     ReportField.USER_CRASH_DATE,

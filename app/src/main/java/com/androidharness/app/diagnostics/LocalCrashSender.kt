@@ -33,8 +33,11 @@ class LocalCrashSender(
         ) return
         try {
             val dir = crashDirectory(context).apply { mkdirs() }
-            // toJSON() already returns the assembled JSON text.
-            val json = errorContent.toJSON()
+            // The report carries a logcat tail, which can hold paths, prompt text or a token a
+            // log line happened to include. [redactCrashReport] applies the same redactor the
+            // export uses, line by line, so nothing sensitive reaches this file or any other:
+            // the redacted text is the only thing written, and no raw copy is kept.
+            val json = redactCrashReport(errorContent.toJSON())
             val name = "crash-${clock()}-${json.hashCode().toUInt().toString(16)}.txt"
             File(dir, name).writeText(json)
             prune(dir)

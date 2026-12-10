@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">অর্পিত কাজ (সাবএজেন্ট)</string>
+    <string name="stats_by_delegate_empty">এই সময়ে কোনো অর্পিত কাজ টোকেন ব্যবহার করেনি।</string>
+    <string name="stats_by_delegate_summary">অর্পিত কাজে %1$s টোকেন, উপরের মোটের %2$s</string>
+    <string name="stats_by_delegate_unknown_share">অংশ অজানা</string>
+</resources>

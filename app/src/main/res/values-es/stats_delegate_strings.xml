@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">Tareas delegadas (subagentes)</string>
+    <string name="stats_by_delegate_empty">Ninguna tarea delegada usó tokens en este periodo.</string>
+    <string name="stats_by_delegate_summary">%1$s tokens en tareas delegadas, el %2$s del total de arriba</string>
+    <string name="stats_by_delegate_unknown_share">proporción desconocida</string>
+</resources>

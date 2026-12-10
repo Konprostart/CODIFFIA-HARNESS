@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">Делегированные задачи (субагенты)</string>
+    <string name="stats_by_delegate_empty">В этом периоде ни одна делегированная задача не потратила токены.</string>
+    <string name="stats_by_delegate_summary">%1$s токенов в делегированных задачах, %2$s от общего итога выше</string>
+    <string name="stats_by_delegate_unknown_share">доля неизвестна</string>
+</resources>

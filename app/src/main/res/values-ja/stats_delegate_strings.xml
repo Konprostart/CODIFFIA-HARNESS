@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">委任したタスク（サブエージェント）</string>
+    <string name="stats_by_delegate_empty">この期間に委任したタスクでトークンは使われていません。</string>
+    <string name="stats_by_delegate_summary">委任したタスクで %1$s トークン、上の合計の %2$s</string>
+    <string name="stats_by_delegate_unknown_share">割合不明</string>
+</resources>

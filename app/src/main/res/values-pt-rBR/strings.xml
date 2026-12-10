@@ -1366,8 +1366,4 @@
     <string name="stats_project_cached">%1$s de entrada em cache</string>
     <string name="settings_page_diagnostics_title">Diagnóstico</string>
     <string name="settings_page_diagnostics_desc">Falhas, durações e estado do agente, guardados neste telefone</string>
-    <string name="stats_by_delegate">Tarefas delegadas (subagentes)</string>
-    <string name="stats_by_delegate_empty">Nenhuma tarefa delegada usou tokens neste período.</string>
-    <string name="stats_by_delegate_summary">%1$s tokens em tarefas delegadas, %2$s do total acima</string>
-    <string name="stats_by_delegate_unknown_share">proporção desconhecida</string>
 </resources>

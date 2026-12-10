@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">Mga naka-delegang gawain (subagents)</string>
+    <string name="stats_by_delegate_empty">Walang naka-delegang gawain na gumamit ng token sa panahong ito.</string>
+    <string name="stats_by_delegate_summary">%1$s token sa mga naka-delegang gawain, %2$s ng kabuuan sa itaas</string>
+    <string name="stats_by_delegate_unknown_share">hindi alam ang bahagi</string>
+</resources>

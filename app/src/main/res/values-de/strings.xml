@@ -1366,8 +1366,4 @@
     <string name="stats_project_cached">%1$s zwischengespeicherte Eingabe</string>
     <string name="settings_page_diagnostics_title">Diagnose</string>
     <string name="settings_page_diagnostics_desc">Abstürze, Laufzeiten und Agent-Status, auf diesem Telefon gespeichert</string>
-    <string name="stats_by_delegate">Delegierte Aufgaben (Subagenten)</string>
-    <string name="stats_by_delegate_empty">In diesem Zeitraum haben keine delegierten Aufgaben Token verbraucht.</string>
-    <string name="stats_by_delegate_summary">%1$s Token in delegierten Aufgaben, %2$s der obigen Summe</string>
-    <string name="stats_by_delegate_unknown_share">Anteil unbekannt</string>
 </resources>

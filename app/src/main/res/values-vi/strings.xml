@@ -1353,8 +1353,4 @@
     <string name="stats_project_cached">%1$s đầu vào được lưu đệm</string>
     <string name="settings_page_diagnostics_title">Chẩn đoán</string>
     <string name="settings_page_diagnostics_desc">Sự cố, thời lượng và trạng thái tác nhân, lưu trên điện thoại này</string>
-    <string name="stats_by_delegate">Tác vụ được giao (tác nhân phụ)</string>
-    <string name="stats_by_delegate_empty">Không có tác vụ được giao nào dùng token trong khoảng này.</string>
-    <string name="stats_by_delegate_summary">%1$s token trong các tác vụ được giao, chiếm %2$s tổng ở trên</string>
-    <string name="stats_by_delegate_unknown_share">không rõ tỷ lệ</string>
 </resources>

@@ -1392,8 +1392,4 @@
     <string name="stats_project_cached">%1$s входных токенов из кэша</string>
     <string name="settings_page_diagnostics_title">Диагностика</string>
     <string name="settings_page_diagnostics_desc">Сбои, длительность и состояние агента — на этом телефоне</string>
-    <string name="stats_by_delegate">Делегированные задачи (субагенты)</string>
-    <string name="stats_by_delegate_empty">В этом периоде ни одна делегированная задача не потратила токены.</string>
-    <string name="stats_by_delegate_summary">%1$s токенов в делегированных задачах, %2$s от общего итога выше</string>
-    <string name="stats_by_delegate_unknown_share">доля неизвестна</string>
 </resources>

@@ -1353,8 +1353,4 @@
     <string name="stats_project_cached">%1$s masukan di-cache</string>
     <string name="settings_page_diagnostics_title">Diagnostik</string>
     <string name="settings_page_diagnostics_desc">Crash, durasi, dan status agen, disimpan di ponsel ini</string>
-    <string name="stats_by_delegate">Tugas yang didelegasikan (subagent)</string>
-    <string name="stats_by_delegate_empty">Tidak ada tugas delegasi yang memakai token pada periode ini.</string>
-    <string name="stats_by_delegate_summary">%1$s token pada tugas delegasi, %2$s dari total di atas</string>
-    <string name="stats_by_delegate_unknown_share">porsi tidak diketahui</string>
 </resources>

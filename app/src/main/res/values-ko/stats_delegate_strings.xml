@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">위임된 작업(하위 에이전트)</string>
+    <string name="stats_by_delegate_empty">이 기간에 위임된 작업이 토큰을 사용하지 않았습니다.</string>
+    <string name="stats_by_delegate_summary">위임된 작업에서 %1$s 토큰, 위 합계의 %2$s</string>
+    <string name="stats_by_delegate_unknown_share">비율 알 수 없음</string>
+</resources>

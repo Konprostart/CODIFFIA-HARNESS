@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">委派任务（子代理）</string>
+    <string name="stats_by_delegate_empty">此期间没有委派任务消耗令牌。</string>
+    <string name="stats_by_delegate_summary">委派任务共 %1$s 个令牌，占上方总量的 %2$s</string>
+    <string name="stats_by_delegate_unknown_share">占比未知</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">ஒப்படைக்கப்பட்ட பணிகள் (துணை முகவர்கள்)</string>
+    <string name="stats_by_delegate_empty">இந்தக் காலத்தில் எந்த ஒப்படைக்கப்பட்ட பணியும் டோக்கன்களைப் பயன்படுத்தவில்லை.</string>
+    <string name="stats_by_delegate_summary">ஒப்படைக்கப்பட்ட பணிகளில் %1$s டோக்கன்கள், மேலே உள்ள மொத்தத்தில் %2$s</string>
+    <string name="stats_by_delegate_unknown_share">பங்கு தெரியவில்லை</string>
+</resources>

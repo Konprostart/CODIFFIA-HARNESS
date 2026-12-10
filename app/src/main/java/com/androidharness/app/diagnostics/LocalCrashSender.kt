@@ -24,6 +24,13 @@ class LocalCrashSender(
 
     /** ACRA hands over the assembled report; it is stored as JSON, one file per crash. */
     override fun send(context: Context, errorContent: CrashReportData) {
+        // The handler is installed on every start; keeping a file is the user's choice, read
+        // here so toggling the switch needs no reinstall of the handler.
+        if (!shouldStoreCrash(
+                DiagnosticsCrashReporter.diagnosticsEnabled(context),
+                DiagnosticsCrashReporter.crashReportsEnabled(context),
+            )
+        ) return
         try {
             val dir = crashDirectory(context).apply { mkdirs() }
             // toJSON() already returns the assembled JSON text.

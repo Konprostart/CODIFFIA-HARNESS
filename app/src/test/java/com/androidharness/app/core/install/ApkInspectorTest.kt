@@ -68,21 +68,27 @@ class ApkInspectorTest {
         return chunk(0x0102, intArrayOf(), ext + suffix)
     }
 
-    /** A binary XML document whose `<manifest>` declares [packageName] and the version values. */
-    private fun manifestXml(packageName: String, versionName: String?, versionCode: Int?): ByteArray {
+    /**
+     * A binary XML document whose `<manifest>` declares [packageName] and the version values.
+     *
+     * A null [packageName] leaves the `package` attribute out entirely, which is what a
+     * manifest without an application id looks like: the inspector must report that instead of
+     * reading whatever string happens to sit at index 0.
+     */
+    private fun manifestXml(packageName: String?, versionName: String?, versionCode: Int?): ByteArray {
         val strings = buildList {
             add("versionCode"); add("versionName"); add("package"); add("manifest")
-            add(packageName)
+            if (packageName != null) add(packageName)
             if (versionName != null) add(versionName)
         }
-        val stringsStart = 4 // index of the package name in the pool above
-        val versionNameStart = if (versionName != null) 5 else -1
-        val attrs = listOf(
+        val packageIndex = if (packageName != null) 4 else -1
+        val versionNameIndex = if (versionName != null) (if (packageName != null) 5 else 4) else -1
+        val attrs = buildList {
             // name index, raw value index, data type, data
-            listOf(0, -1, 0x10, versionCode ?: -1),
-            listOf(1, versionNameStart, 0x03, versionNameStart),
-            listOf(2, -1, 0x03, stringsStart),
-        )
+            add(listOf(0, -1, 0x10, versionCode ?: -1))
+            add(listOf(1, versionNameIndex, 0x03, versionNameIndex))
+            if (packageIndex >= 0) add(listOf(2, -1, 0x03, packageIndex))
+        }
         val body = concat(stringPool(strings), chunk(0x0180, intArrayOf(0x0101021b, 0x0101021c, 0x0101021d)), startElement(3, attrs))
         return chunk(0x0003, intArrayOf(3), body)
     }
@@ -153,7 +159,7 @@ class ApkInspectorTest {
 
     @Test
     fun `a manifest without a package name is refused`() {
-        val verdict = ApkInspector.inspect(apk("no-package.apk", manifestXml("", "1.0", 1)))
+        val verdict = ApkInspector.inspect(apk("no-package.apk", manifestXml(null, "1.0", 1)))
         assertTrue((verdict as ApkInspector.Verdict.Unusable).reason.contains("package name"))
     }
 

@@ -1110,6 +1110,7 @@ class RunManager(
                     cacheReported = event.cacheReported,
                     cachePrices = event.cachePrices,
                     usageReported = event.reported,
+                    subagentCallId = event.parentCallId,
                 )
             }
 

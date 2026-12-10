@@ -192,7 +192,7 @@ data class SnippetEntity(
 )
 
 /** One model request's token cost, attributed to its model, drives per-model stats. */
-@Entity(tableName = "usage_events", indices = [Index("sessionId"), Index("createdAt")])
+@Entity(tableName = "usage_events", indices = [Index("sessionId"), Index("createdAt"), Index("subagentCallId")])
 data class UsageEventEntity(
     @PrimaryKey(autoGenerate = true) val rowId: Long = 0,
     val sessionId: String,
@@ -207,6 +207,11 @@ data class UsageEventEntity(
     @ColumnInfo(defaultValue = "0") val cacheReported: Boolean = false,
     /** False when the provider reported no usage; the token columns are then "unknown". */
     @ColumnInfo(defaultValue = "1") val usageReported: Boolean = true,
+    /**
+     * The `task` call that spent these tokens, when a subagent did. Null for the main agent,
+     * so a delegate's cost can be read without being confused with its parent's.
+     */
+    val subagentCallId: String? = null,
     val inputPrice: Double? = null,
     val cacheReadPrice: Double? = null,
     val cacheWritePrice: Double? = null,
@@ -1007,7 +1012,7 @@ interface HarnessDao {
         ChatAnswerVersionEntity::class,
         SavedAnswerEntity::class,
     ],
-    version = 32,
+    version = 33,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -1042,6 +1047,21 @@ abstract class AppDatabase : RoomDatabase() {
          * treated as reported (`1`), which is what they were shown as until now; nothing is
          * rewritten and no token count changes.
          */
+        /**
+         * Records which delegate spent an amount of tokens. Existing rows are the main
+         * agent's, so the new column starts null and nothing is rewritten.
+         */
+        val MIGRATION_32_33 = object : androidx.room.migration.Migration(32, 33) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                MIGRATION_32_33_SQL.forEach { sql -> db.execSQL(sql) }
+            }
+        }
+
+        /** The statements, so the test runs exactly what the migration runs. */
+        val MIGRATION_32_33_SQL: List<String> = listOf(
+            "ALTER TABLE usage_events ADD COLUMN subagentCallId TEXT",
+            "CREATE INDEX IF NOT EXISTS index_usage_events_subagentCallId ON usage_events(subagentCallId)",
+        )
         val MIGRATION_31_32 = object : androidx.room.migration.Migration(31, 32) {
             override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                 MIGRATION_31_32_SQL.forEach { sql -> db.execSQL(sql) }

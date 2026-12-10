@@ -73,10 +73,12 @@ internal class NineRouterControl(
         fun persisted(file: File, create: () -> String): String {
             file.parentFile!!.mkdirs()
             if (!file.exists() || file.length() == 0L) {
-                val atomic = android.util.AtomicFile(file)
-                val stream = atomic.startWrite()
-                try { stream.write(create().toByteArray()); atomic.finishWrite(stream) }
-                catch (e: Exception) { atomic.failWrite(stream); throw e }
+                // A plain rename is the same guarantee AtomicFile gives for a file this small
+                // (write a sibling, then swap): it never exposes a half-written credential,
+                // and unlike android.util.AtomicFile it also runs off-device under a JVM test.
+                val temp = File(file.parentFile, file.name + ".tmp")
+                temp.writeText(create())
+                check(temp.renameTo(file)) { "9Router control credentials could not be saved." }
             }
             return file.readText().trim().also { check(it.isNotEmpty()) { "9Router control credentials are unavailable." } }
         }

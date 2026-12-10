@@ -45,7 +45,9 @@ object ScriptApkBuild {
         if (!manifest) return null
         val script = File(root, SCRIPT)
         if (!runCatching { script.isFile }.getOrDefault(false)) return null
-        if (script.canonicalName.substringAfterLast(File.separatorChar) != SCRIPT) return null
+        // The file's own name is the script name: a parent folder that merely ends in the same
+        // text is not this project's build script.
+        if (script.name != SCRIPT) return null
         return script
     }
 

@@ -115,6 +115,96 @@ class ApkInspectorTest {
         return file
     }
 
+    // --- diagnostic ------------------------------------------------------------------
+
+    /**
+     * Replays the inspector's zip walk on this file and reports what it finds, step by step.
+     *
+     * This is a test-side copy on purpose: the point is to tell "the entry is not found" apart
+     * from "reading it threw", which the inspector's own error message cannot distinguish.
+     * Nothing here is used by the app.
+     */
+    private fun zipWalk(apk: File, wanted: String): String = try {
+        java.io.RandomAccessFile(apk, "r").use { raf ->
+            fun u16(at: Long): Int {
+                raf.seek(at)
+                return raf.readUnsignedByte() or (raf.readUnsignedByte() shl 8)
+            }
+
+            fun u32(at: Long): Long {
+                raf.seek(at)
+                var value = 0L
+                for (shift in 0..24 step 8) value = value or (raf.readUnsignedByte().toLong() shl shift)
+                return value
+            }
+
+            val tail = minOf(raf.length(), 65_557L).toInt()
+            val start = raf.length() - tail
+            val buffer = ByteArray(tail)
+            raf.seek(start)
+            raf.readFully(buffer)
+            var eocd = -1L
+            for (i in tail - 22 downTo 0) {
+                if (buffer[i] == 0x50.toByte() && buffer[i + 1] == 0x4B.toByte() &&
+                    buffer[i + 2] == 0x05.toByte() && buffer[i + 3] == 0x06.toByte()
+                ) {
+                    eocd = start + i
+                    break
+                }
+            }
+            if (eocd < 0) return@use "walk: no end-of-central-directory in the last $tail bytes"
+            val entries = u16(eocd + 10)
+            var cursor = u32(eocd + 16)
+            val report = StringBuilder("walk: eocd=$eocd entries=$entries cdStart=$cursor")
+            repeat(entries) { index ->
+                val signature = u32(cursor)
+                if (signature != 0x02014b50L) {
+                    report.append(" | entry $index: bad signature ${java.lang.Long.toHexString(signature)} at $cursor")
+                    return@use report.toString()
+                }
+                val method = u16(cursor + 10)
+                val size = u32(cursor + 20)
+                val nameLength = u16(cursor + 28)
+                val extraLength = u16(cursor + 30)
+                val commentLength = u16(cursor + 32)
+                val localOffset = u32(cursor + 42)
+                val name = ByteArray(nameLength).also { raf.seek(cursor + 46); raf.readFully(it) }
+                    .toString(Charsets.UTF_8)
+                lateinit var verdictText: String
+                if (name == wanted) {
+                    val localNameLength = u16(localOffset + 26)
+                    val localExtraLength = u16(localOffset + 28)
+                    val dataStart = localOffset + 30 + localNameLength + localExtraLength
+                    raf.seek(dataStart)
+                    val raw = ByteArray(size.toInt())
+                    raf.readFully(raw)
+                    verdictText = runCatching {
+                        if (method == 0) raw.size else java.util.zip.Inflater().run {
+                            setInput(raw)
+                            val out = java.io.ByteArrayOutputStream(raw.size * 4)
+                            val chunk = ByteArray(8_192)
+                            while (!finished()) {
+                                val n = inflate(chunk)
+                                if (n == 0) break
+                                out.write(chunk, 0, n)
+                            }
+                            end()
+                            out.toByteArray().size
+                        }
+                    }.fold({ "read ${it}B" }, { "THREW ${it::class.java.simpleName}: ${it.message}" })
+                    report.append(" | FOUND '$name' method=$method local=$localOffset dataStart=$dataStart -> $verdictText")
+                    return@use report.toString()
+                }
+                report.append(" | $index '$name'")
+                cursor += 46L + nameLength + extraLength + commentLength
+            }
+            report.append(" | NOT FOUND '$wanted'")
+            report.toString()
+        }
+    } catch (e: Exception) {
+        "walk THREW ${e::class.java.simpleName}: ${e.message}"
+    }
+
     // --- verdicts ------------------------------------------------------------------
 
     @Test
@@ -127,12 +217,15 @@ class ApkInspectorTest {
                 assertEquals(12, verdict.versionCode)
             }
             is ApkInspector.Verdict.Unusable -> {
-                // The file itself is part of the failure message: a wrong verdict here is
-                // usually about the archive, not about the manifest.
-                val entries = runCatching {
-                    java.util.zip.ZipFile(apk).use { zip -> zip.entries().toList().joinToString { e -> "${e.name}:${e.size}/${e.compressedSize}/${e.method}" } }
-                }.getOrElse { "unreadable: ${it.message}" }
-                throw AssertionError("${verdict.reason} | file=${apk.length()}B | entries=$entries")
+                // Diagnostic only (no production change): Java's ZipFile proves the entry is in
+                // the archive, and an independent replay of the inspector's zip walk shows what
+                // the reader's own code computes. Both go into the failure message.
+                val findings = runCatching {
+                    java.util.zip.ZipFile(apk).use { zip ->
+                        zip.entries().toList().joinToString { e -> "${e.name}:${e.size}/${e.compressedSize}/${e.method}" }
+                    }
+                }.fold({ "entries=$it" }, { "zipfile failed: ${it::class.java.simpleName}: ${it.message}" })
+                throw AssertionError("${verdict.reason} | file=${apk.length()}B | $findings | ${zipWalk(apk, "AndroidManifest.xml")}")
             }
         }
     }

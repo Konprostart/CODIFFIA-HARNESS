@@ -1036,16 +1036,31 @@ class AgentEngine(
         )
         val environment = if (agentContextEnabled)
             runtimeEnvironment(workspace, sessionId, mode, effectiveMode, tools, conversation.isChat) +
-                modelIdentity(config, options.modelCatalogs) +
                 searchConfiguration?.let { "\n## Current web research configuration\n$it\n" }.orEmpty() else ""
+        // Two kinds of context, kept apart so a caching provider can reuse the first part:
+        // the model identity and tool index change only when the model or the tool set does,
+        // while the device and workspace status change between requests.
+        val stableContext = if (agentContextEnabled) {
+            modelIdentity(config, options.modelCatalogs) + HarnessEnvironmentPrompt.toolIndex(tools)
+        } else ""
         turnImages.update(working)
         val imageInventory = if (conversation.isChat && visionAvailable)
             com.androidharness.app.tools.ChatImageInventory.promptSources(turnImages.sources(), imageStore::metadata) else ""
-        var requestSystemPrompt = if (!agentContextEnabled) "" else if (conversation.isChat) systemPrompt + environment + imageInventory else com.androidharness.app.caveman.CavemanPolicy.apply(
-            systemPrompt + environment + TodoPrompt.format(
-                todoStore?.takeIf { !conversation.isChat && it.owner.value == sessionId }?.todos?.value.orEmpty(),
-                roundsWithoutTodoUpdate,
-            ).let { if (it.isBlank()) "" else "\n\n$it" },
+        var requestSystemPrompt = if (!agentContextEnabled) "" else if (conversation.isChat) composeSystemPrompt(
+            base = systemPrompt,
+            toolIndex = stableContext,
+            live = environment + imageInventory,
+            todo = "",
+        ) else com.androidharness.app.caveman.CavemanPolicy.apply(
+            composeSystemPrompt(
+                base = systemPrompt,
+                toolIndex = stableContext,
+                live = environment,
+                todo = TodoPrompt.format(
+                    todoStore?.takeIf { !conversation.isChat && it.owner.value == sessionId }?.todos?.value.orEmpty(),
+                    roundsWithoutTodoUpdate,
+                ).let { if (it.isBlank()) "" else "\n\n$it" },
+            ),
             installed = settings.cavemanInstalled,
             intensity = settings.cavemanIntensity,
             wenyan = settings.cavemanWenyan,
@@ -2327,9 +2342,15 @@ class AgentEngine(
                 "Finish with a complete, self-contained answer: your final message is the " +
                 "ONLY thing returned to the caller, so include file paths, line references " +
                 "and concrete details, and no meta-commentary." +
-                ((workspace as? ChatWorkspaceFs)?.let(WorkspaceToolRouting::instructions) ?: "") +
-                HarnessEnvironmentPrompt.skillGuide((kotlin.coroutines.coroutineContext[com.androidharness.app.config.ConfigRunContext]?.skills ?: skills.forWorkspace(workspace))
-                    .view(HarnessEnvironmentPrompt.SKILL).getOrNull()?.content),
+                // Order matches the main request: the task instructions stay first, the
+                // skill guide and workspace notes that can change last.
+                composeSystemPrompt(
+                    base = "",
+                    toolIndex = "",
+                    live = (workspace as? ChatWorkspaceFs)?.let(WorkspaceToolRouting::instructions) ?: "",
+                    todo = HarnessEnvironmentPrompt.skillGuide((kotlin.coroutines.coroutineContext[com.androidharness.app.config.ConfigRunContext]?.skills ?: skills.forWorkspace(workspace))
+                        .view(HarnessEnvironmentPrompt.SKILL).getOrNull()?.content),
+                ),
             installed = caveman.cavemanInstalled,
             intensity = caveman.cavemanIntensity,
             wenyan = caveman.cavemanWenyan,
@@ -2927,11 +2948,14 @@ ${if (appSettings.subagentsEnabled) "- For broad exploration whose raw output wo
         sessionId: String?,
         mode: AgentMode,
         permission: PermissionMode,
-        tools: List<com.androidharness.app.llm.ToolSchema>,
+        /**
+         * Kept so callers do not change: the tool index moved to the stable part of the
+         * prompt, and the live status no longer needs the schema list.
+         */
+        @Suppress("UNUSED_PARAMETER") tools: List<com.androidharness.app.llm.ToolSchema>,
         chatOnly: Boolean = false,
     ): String = withContext(Dispatchers.IO) {
-        if (chatOnly) return@withContext "\n## Live CODIFFIA HARNESS environment\nSection: Chat. This request has conversation-only capabilities; device connections do not provide filesystem, shell, root or Shizuku access in Chat.\n" +
-            HarnessEnvironmentPrompt.toolIndex(tools)
+        if (chatOnly) return@withContext "\n## Live CODIFFIA HARNESS environment\nSection: Chat. This request has conversation-only capabilities; device connections do not provide filesystem, shell, root or Shizuku access in Chat.\n"
         val selected = workspace as? ChatWorkspaceFs
         val bindings = selected?.bindings ?: listOf(com.androidharness.app.workspace.ChatWorkspaceBinding("", "Current workspace", true, workspace))
         buildString {
@@ -2987,11 +3011,34 @@ ${if (appSettings.subagentsEnabled) "- For broad exploration whose raw output wo
                 if (!linuxEnv.storageAccessGranted) append("Storage access is optional and the user has not granted it. Shared storage (/sdcard, /storage/emulated/0: Download, Documents, DCIM and other device folders) is blocked for file tools and for commands that run as the app user; the app asks the user when a call is blocked. The app workspace and folders the user picked keep working. Do not probe shared storage or route around a block.\n")
                 append("Use the active command's PREFIX, JAVA_HOME and HARNESS_SCRATCH; the harness sets PATH and library loading for the execution tier. Never borrow another app/package's prefix or invoke linker/su/sudo workarounds. Use pkg_search/pkg_install instead of apt/pkg directly.\n")
             }
-            append(HarnessEnvironmentPrompt.toolIndex(tools))
+            // The tool index is stable for a given tool set, so it is emitted separately and
+            // placed before the live status: a provider that caches by prefix keeps it.
         }
     }
 
     companion object {
+    /**
+     * The order a request's system prompt is assembled in, stable part first.
+     *
+     * Providers that cache by prefix (DeepSeek, Anthropic, OpenAI) only reuse the tokens that
+     * are identical from the start. The base prompt and the tool index change with the tool
+     * set alone, so they come first; device status, workspace details and the task list change
+     * between requests and come last, where they can only invalidate their own tail.
+     *
+     * Nothing is removed or reworded: every block keeps the exact text it had.
+     */
+    internal fun composeSystemPrompt(
+        base: String,
+        toolIndex: String,
+        live: String,
+        todo: String,
+    ): String = buildString {
+        append(base)
+        if (toolIndex.isNotBlank()) append(toolIndex)
+        if (live.isNotBlank()) append(live)
+        if (todo.isNotBlank()) append(todo)
+    }
+
         private val PARALLEL_READ_EXCLUSIONS = setOf("ask_user", "browser_wait_for", "create_artifact", "subagent_wait", "subagent_stop")
 
         /** Everything that starts or controls a subagent. The Sub-Agent switch removes all of it. */

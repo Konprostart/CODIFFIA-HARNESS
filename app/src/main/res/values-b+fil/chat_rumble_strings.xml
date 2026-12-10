@@ -30,7 +30,7 @@
     <string name="rumble_advanced_title">"Advanced"</string>
     <string name="rumble_advanced_desc">"Lakas, pakiramdam, makina, mga kaganapan at fine tuning. Ang mga default ay nakatutok na."</string>
     <string name="rumble_flow_title">"Dumagundong habang nagsusulat ito"</string>
-    <string name="rumble_flow_desc">"Isang maayos at nakapapawing pagod na dagundong hangga't may darating na Chat na tugon. Ang mga rich visual ay nakakakuha ng sarili nitong mas mabagal na dagundong. Chat lang."</string>
+    <string name="rumble_flow_desc">"Isang maayos at nakapapawing pagod na dagundong hangga\'t may darating na Chat na tugon. Ang mga rich visual ay nakakakuha ng sarili nitong mas mabagal na dagundong. Chat lang."</string>
     <string name="rumble_flow_status_system">"Gamit ang advanced haptics ng iyong telepono."</string>
     <string name="rumble_flow_status_custom">"Ang teleponong ito ay walang mga advanced na haptics, kaya ang sariling pulso ng AH Rumble ang ginagamit sa halip."</string>
     <string name="rumble_flow_try">"Pakiramdam ang daloy"</string>

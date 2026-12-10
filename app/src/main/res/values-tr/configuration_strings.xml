@@ -31,7 +31,7 @@
     <string name="config_folders_hint">"@name/path. kullanarak talimatları, referansları veya becerileri okumak için fazladan bir klasör bağlayın. Bu, ajan araçlarına ek dosya erişimi vermez."</string>
     <string name="config_add_folder">"Bir klasörü bağlama"</string>
     <string name="config_values">"Değişkenler ve sırlar"</string>
-    <string name="config_values_hint">"MCP ayarlarında değişkenler için {env:NAME}'yi ve şifrelenmiş gizli diziler için {secret:NAME}'yi kullanın. Değerler bu telefonda kalır."</string>
+    <string name="config_values_hint">"MCP ayarlarında değişkenler için {env:NAME}\'yi ve şifrelenmiş gizli diziler için {secret:NAME}\'yi kullanın. Değerler bu telefonda kalır."</string>
     <string name="config_add_value">"Değişken veya sır ekle"</string>
     <string name="config_access_hint">"Sağlayıcılar, API anahtarları, root, Shizuku ve onay modları uygulama ayarları tarafından kontrol edilmeye devam eder. Proje izin kuralları kısıtlamalar ekleyebilir; Tam erişim mevcut davranışını korur."</string>
     <string name="config_folder_name_hint">"Klasöre paylaşılan gibi kısa bir ad verin. Yapılandırmada buna @shared/path olarak bakın."</string>
@@ -39,7 +39,7 @@
     <string name="config_choose_folder">"Klasör seç"</string>
     <string name="config_collapse">"Daralt"</string>
     <string name="config_expand">"Genişlet"</string>
-    <string name="config_remove_named">"%1$s'yi kaldır"</string>
+    <string name="config_remove_named">"%1$s\'yi kaldır"</string>
     <string name="config_back">"Geri"</string>
     <string name="config_save">"Kaydet"</string>
     <string name="config_document">"Yapılandırma belgesi"</string>

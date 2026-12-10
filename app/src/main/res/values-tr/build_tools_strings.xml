@@ -11,12 +11,12 @@
     <string name="build_tools_aapt2">"aapt2"</string>
     <string name="build_tools_aapt2_desc">"Kaynakları ve manifesti paketler"</string>
     <string name="build_tools_apksigner">"apksigner"</string>
-    <string name="build_tools_apksigner_desc">"APK'yı yüklenebilmesi için imzalar"</string>
+    <string name="build_tools_apksigner_desc">"APK\'yı yüklenebilmesi için imzalar"</string>
     <string name="build_tools_gradle">"Gradle"</string>
     <string name="build_tools_gradle_desc">"Gradle projelerini çalıştırır. Telefonda büyük ve yavaş"</string>
     <string name="build_tools_platform">"Android SDK platformu %1$d"</string>
-    <string name="build_tools_platform_desc">"android.jar, Google'dan indirilir"</string>
-    <string name="build_tools_download_note">"Bu büyük bir indirme, bu yüzden Wi-Fi yardımcı olur. SDK platform dosyası Google'dan Android SDK lisansı kapsamında gelir."</string>
+    <string name="build_tools_platform_desc">"android.jar, Google\'dan indirilir"</string>
+    <string name="build_tools_download_note">"Bu büyük bir indirme, bu yüzden Wi-Fi yardımcı olur. SDK platform dosyası Google\'dan Android SDK lisansı kapsamında gelir."</string>
     <string name="build_tools_settings_summary_ready">"Yüklü"</string>
     <string name="build_tools_settings_summary_missing">"Yüklü değil"</string>
     <string name="build_tools_settings_summary_partial">"%2$d öğeden %1$d tanesi yüklü"</string>

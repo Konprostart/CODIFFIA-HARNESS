@@ -208,7 +208,7 @@
     <string name="settings_live_state_blocked">"Android는 아직 CODIFFIA HARNESS에 대한 실시간 업데이트를 허용하지 않았습니다. 아래 시스템 설정에서 활성화하세요."</string>
     <string name="settings_live_state_unsupported">"라이브 업데이트에는 Android 16 이상이 필요합니다."</string>
     <string name="settings_live_vendor_samsung">"Samsung One UI"</string>
-    <string name="settings_live_steps_samsung">"Samsung는 이를 Now Bar 카드로 표시합니다. 카드가 알림 창에만 나타나는 경우 개발자 옵션을 열고 '모든 앱에 대한 실시간 알림'을 켠 다음 CODIFFIA HARNESS를 다시 엽니다."</string>
+    <string name="settings_live_steps_samsung">"Samsung는 이를 Now Bar 카드로 표시합니다. 카드가 알림 창에만 나타나는 경우 개발자 옵션을 열고 \'모든 앱에 대한 실시간 알림\'을 켠 다음 CODIFFIA HARNESS를 다시 엽니다."</string>
     <string name="settings_live_vendor_google">"픽셀/스톡 Android"</string>
     <string name="settings_live_steps_google">"픽셀 및 스톡 Android 16은 이를 잠금 화면과 상태 표시줄에 실시간 업데이트로 표시합니다. 알림 설정에서 CODIFFIA HARNESS에 대한 실시간 업데이트를 허용합니다."</string>
     <string name="settings_live_vendor_xiaomi">"샤오미 하이퍼OS"</string>

@@ -135,7 +135,7 @@
     <string name="ui_thinking_options">"Thinking options"</string>
     <string name="ui_applies_to_your_next_message">"Applies to your next message"</string>
     <string name="ui_this_model_manages_its_own_effort">"This model manages its own effort."</string>
-    <string name="ui_levels_aren_t_reported_for_this_model">"Levels aren't reported for this model."</string>
+    <string name="ui_levels_aren_t_reported_for_this_model">"Levels aren\'t reported for this model."</string>
     <string name="ui_customize_thinking">"Customize thinking"</string>
     <string name="ui_add_thinking_level">"Add thinking level"</string>
     <string name="ui_switch_model_174">"Switch model…"</string>
@@ -308,7 +308,7 @@
     <string name="ui_primary">"Primary"</string>
     <string name="ui_remove_unavailable_workspace">"Remove unavailable workspace"</string>
     <string name="ui_commands_and_integrations_require_edit_access_to">"Commands and integrations require edit access to all selected workspaces."</string>
-    <string name="ui_workspace_mcp_servers_aren_t_available_in">"Workspace MCP servers aren't available in multi-workspace chats yet."</string>
+    <string name="ui_workspace_mcp_servers_aren_t_available_in">"Workspace MCP servers aren\'t available in multi-workspace chats yet."</string>
     <string name="ui_could_not_save_workspace_access">"Could not save workspace access."</string>
     <string name="ui_saving">"Saving…"</string>
     <string name="ui_use_workspace">"Use %1$s workspace%2$s"</string>
@@ -500,7 +500,7 @@
     <string name="ui_the_active_agent_still_retains_all_background">"The active agent still retains all background context and project details so you can steer down a new direction cleanly."</string>
     <string name="ui_fork_chat">"Fork chat"</string>
     <string name="ui_voice_speech_input">"Voice &amp; speech input"</string>
-    <string name="ui_you_can_transcribe_speech_with_groq_whisper">"You can transcribe speech with Groq Whisper (ultra fast and accurate cloud transcription with hold/swipe gestures) or use Android's inbuilt speech recognizer.\n\n"</string>
+    <string name="ui_you_can_transcribe_speech_with_groq_whisper">"You can transcribe speech with Groq Whisper (ultra fast and accurate cloud transcription with hold/swipe gestures) or use Android\'s inbuilt speech recognizer.\n\n"</string>
     <string name="ui_configure_groq_whisper_in_settings_with_your">"Configure Groq Whisper in Settings with your free Groq API key, or start using inbuilt speech immediately."</string>
     <string name="ui_configure_groq_whisper">"Configure Groq Whisper"</string>
     <string name="ui_use_inbuilt_speech">"Use inbuilt speech"</string>
@@ -520,7 +520,7 @@
     <string name="ui_edit_resend">"Edit &amp; resend"</string>
     <string name="ui_loading_checkpoints">"Loading checkpoints…"</string>
     <string name="ui_no_file_changes_to_undo">"No file changes to undo."</string>
-    <string name="ui_pick_a_checkpoint_files_return_to_their">"Pick a checkpoint. Files return to their state before that turn, and the chat rolls back with them: the agent's messages from that point on are removed."</string>
+    <string name="ui_pick_a_checkpoint_files_return_to_their">"Pick a checkpoint. Files return to their state before that turn, and the chat rolls back with them: the agent\'s messages from that point on are removed."</string>
     <string name="ui_no_text">"(no text)"</string>
     <string name="ui_review">"Review…"</string>
     <string name="ui_undo_to_this_checkpoint">"Undo to this checkpoint?"</string>
@@ -562,7 +562,7 @@
     <string name="ui_on_this_device">"On this device"</string>
     <string name="ui_connect_through_ssh">"Connect through SSH"</string>
     <string name="ui_that_folder_could_not_be_read_try">"That folder could not be read. Try another one."</string>
-    <string name="ui_that_is_the_app_s_own_private">"That is the app's own private storage. Use the app workspace instead."</string>
+    <string name="ui_that_is_the_app_s_own_private">"That is the app\'s own private storage. Use the app workspace instead."</string>
     <string name="ui_add_a_workspace">"Add a workspace"</string>
     <string name="ui_the_workspace_is_where_the_agent_reads">"The workspace is where the agent reads and writes files."</string>
     <string name="ui_app_workspace">"App workspace"</string>
@@ -582,7 +582,7 @@
     <string name="ui_grant_either_to_use_the_in_app">"Grant either to use the in-app file manager."</string>
     <string name="ui_grant_storage_access">"Grant storage access"</string>
     <string name="ui_use_shizuku_instead">"Use Shizuku instead"</string>
-    <string name="ui_i_ve_granted_it_check_again">"I've granted it, check again"</string>
+    <string name="ui_i_ve_granted_it_check_again">"I\'ve granted it, check again"</string>
     <string name="ui_no_folders_here">"No folders here."</string>
     <string name="ui_use_this_folder">"Use this folder"</string>
     <string name="ui_close_panel">"Close panel"</string>
@@ -627,7 +627,7 @@
     <string name="ui_forget">"Forget"</string>
     <string name="ui_shizuku_is_disabled">"Shizuku is disabled"</string>
     <string name="ui_shizuku_is_no_longer_available_its_server">"Shizuku is no longer available. Its server may have stopped or been killed "</string>
-    <string name="ui_in_the_background_or_this_app_s">"in the background, or this app's access may have been revoked. "</string>
+    <string name="ui_in_the_background_or_this_app_s">"in the background, or this app\'s access may have been revoked. "</string>
     <string name="ui_start_shizuku_and_allow_androidharness_access_to">"Start Shizuku and allow CODIFFIA HARNESS access to use it again."</string>
     <string name="ui_never_show_this_message_again">"Never show this message again"</string>
     <string name="ui_limits_resets">"Limits &amp; resets"</string>
@@ -635,7 +635,7 @@
     <string name="ui_view_usage">"View usage"</string>
     <string name="ui_check_remaining_usage_reset_times_and_banked">"Check remaining usage, reset times and banked resets in ChatGPT. Only limits that apply to your plan are shown there."</string>
     <string name="ui_the_model_directory_lists_reasoning_support_this">"The model directory lists reasoning support. This connection has not confirmed it. Visible thinking text depends on the provider."</string>
-    <string name="ui_this_connection_s_catalog_reports_reasoning_support">"This connection's catalog reports reasoning support. It does not guarantee that the provider exposes thinking text."</string>
+    <string name="ui_this_connection_s_catalog_reports_reasoning_support">"This connection\'s catalog reports reasoning support. It does not guarantee that the provider exposes thinking text."</string>
     <string name="ui_you_marked_this_custom_model_as_a">"You marked this custom model as a reasoning model. Its provider has not confirmed this setting."</string>
     <string name="ui_this_model_family_may_support_reasoning_but">"This model family may support reasoning, but this connection has not confirmed it. Thinking controls and visible thinking depend on the provider."</string>
     <string name="ui_refreshing_models">"Refreshing models"</string>
@@ -695,7 +695,7 @@
     <string name="ui_could_not_remove_workspace">"Could not remove workspace"</string>
     <string name="ui_something_named_already_exists_here">"Something named \"%1$s\" already exists here."</string>
     <string name="ui_enter_a_name">"Enter a name."</string>
-    <string name="ui_that_name_isn_t_valid">"That name isn't valid."</string>
+    <string name="ui_that_name_isn_t_valid">"That name isn\'t valid."</string>
     <string name="ui_no_files_changed_in_this_chat_yet">"No files changed in this chat yet.\nEdits made by the agent show up here."</string>
     <string name="ui_ask_about_this_file">"Ask about this file"</string>
     <string name="ui_ask_about_this_section">"Ask about this section"</string>
@@ -735,7 +735,7 @@
     <string name="ui_word_wrap_off">"Word wrap: off"</string>
     <string name="ui_go_to_line">"Go to line…"</string>
     <string name="ui_open_externally_830">"Open externally"</string>
-    <string name="ui_binary_file_it_can_t_be_edited">"Binary file: it can't be edited as text."</string>
+    <string name="ui_binary_file_it_can_t_be_edited">"Binary file: it can\'t be edited as text."</string>
     <string name="ui_too_large_to_edit_here_over">"Too large to edit here (over %1$s)."</string>
     <string name="ui_draft_recovery_could_not_be_saved_keep">"Draft recovery could not be saved. Keep this editor open or save the file."</string>
     <string name="ui_saving_draft_on_device">"Saving draft on device…"</string>
@@ -1074,7 +1074,7 @@
     <string name="ui_inbuilt">"Inbuilt"</string>
     <string name="ui_uses_the_on_device_or_system_speech">"Uses the on-device or system speech recognizer without sending audio to external APIs."</string>
     <string name="ui_get_a_free_api_key_at_console">"Get a free API key at console.groq.com/keys. The key is checked with "</string>
-    <string name="ui_groq_before_it_is_saved_and_it">"Groq before it is saved, and it lives only in the app's encrypted storage."</string>
+    <string name="ui_groq_before_it_is_saved_and_it">"Groq before it is saved, and it lives only in the app\'s encrypted storage."</string>
     <string name="ui_replace_groq_api_key">"Replace Groq API key"</string>
     <string name="ui_paste_groq_api_key">"Paste Groq API key"</string>
     <string name="ui_checking_that_key_with_groq">"Checking that key with Groq…"</string>
@@ -1097,7 +1097,7 @@
     <string name="ui_edit_mcp_server">"Edit MCP server"</string>
     <string name="ui_local">"Local"</string>
     <string name="ui_local_process_stdio_transport_running_as_the">"Local process (stdio transport) running as the app user with the "</string>
-    <string name="ui_linux_toolchain_s_path_it_starts_lazily">"Linux toolchain's PATH; it starts lazily before a run and dies with "</string>
+    <string name="ui_linux_toolchain_s_path_it_starts_lazily">"Linux toolchain\'s PATH; it starts lazily before a run and dies with "</string>
     <string name="ui_the_app_needs_node_python_from_the">"the app. Needs node/python from the Linux environment."</string>
     <string name="ui_not_installed_optional">"Not installed: optional."</string>
     <string name="ui_installed_not_running">"Installed, not running."</string>
@@ -1162,7 +1162,7 @@
     <string name="ui_imported_chats_messages_already_present">"Imported %1$s chats (%2$s messages, %3$s memories). %4$s already present."</string>
     <string name="ui_save_all_chats_to_a_file_or">"Save all chats to a file, or restore them from one. "</string>
     <string name="ui_chats_and_messages_only_no_api_keys">"Chats, messages, memories, and prompt snippets only: no API keys, providers, or settings are in the file."</string>
-    <string name="ui_couldn_t_measure_storage_try_again">"Couldn't measure storage. Try again."</string>
+    <string name="ui_couldn_t_measure_storage_try_again">"Couldn\'t measure storage. Try again."</string>
     <string name="ui_storage_on_this_device">"Storage on this device"</string>
     <string name="ui_refresh_storage">"Refresh storage"</string>
     <string name="ui_measuring_files">"Measuring files…"</string>
@@ -1281,18 +1281,18 @@
     <string name="ui_how_usage_is_counted">"How Usage is counted"</string>
     <string name="ui_ai_code_changes_count_applied_source_and">"AI code changes count applied source and configuration edits, including repeated edits and later reversals. Net is added minus removed activity, not the current Git diff. Manual editor saves, documentation, generated files, dependencies and binary files are excluded."</string>
     <string name="ui_tracked_file_tools_and_eligible_local_foreground">"Tracked file tools and eligible local foreground shell changes are included. Background commands, remote shell changes and comparisons beyond size or work limits can be missing. Earlier totals use retained edit records; deleted history cannot be recovered. No file contents are kept in Usage."</string>
-    <string name="ui_today_uses_your_device_s_calendar_day">"Today uses your device's calendar day. 1 week includes today and the previous 6 days; 1 month includes today and the previous 29 days. Undated token usage appears only in Lifetime."</string>
+    <string name="ui_today_uses_your_device_s_calendar_day">"Today uses your device\'s calendar day. 1 week includes today and the previous 6 days; 1 month includes today and the previous 29 days. Undated token usage appears only in Lifetime."</string>
     <string name="ui_token_totals_include_subagents_and_compaction_cache">"Token totals include subagents and compaction. Cache reads and writes are separate from fresh input. Prices are estimates from the bundled model price list, not provider invoices. DeepSeek requests use peak rates 01:00-04:00 and 06:00-10:00 UTC on weekdays; all other times, including weekends, are billed at half."</string>
     <string name="ui_subagent">"Subagent"</string>
     <string name="ui_running">"Running…"</string>
-    <string name="ui_this_subagent_run_isn_t_part_of">"This subagent run isn't part of this chat anymore."</string>
+    <string name="ui_this_subagent_run_isn_t_part_of">"This subagent run isn\'t part of this chat anymore."</string>
     <string name="ui_this_run_was_interrupted_before_it_produced">"This run was interrupted before it produced anything."</string>
     <string name="ui_auto_root_shizuku_normal_both_shizuku_for">"Auto: Root → Shizuku → Normal. Both: Shizuku for ordinary commands, root for root requests. Root access, temporary mode and project permissions are managed in Settings → Terminal &amp; device."</string>
     <string name="ui_ssh_workspace">"SSH workspace"</string>
     <string name="ui_clear_output">"Clear output"</string>
     <string name="ui_run">"Run"</string>
     <string name="ui_github_releases">"GitHub Releases"</string>
-    <string name="ui_what_s_new">"What's new"</string>
+    <string name="ui_what_s_new">"What\'s new"</string>
     <string name="ui_no_release_notes_provided">"No release notes provided."</string>
     <string name="ui_fetching_apk_asset_from_github_releases">"Fetching APK asset from GitHub Releases…"</string>
     <string name="ui_installing_via_shizuku">"Installing via Shizuku…"</string>
@@ -1359,7 +1359,7 @@
     <string name="ui_create_automation">"Create automation"</string>
     <string name="ui_run_model">"Run model"</string>
     <string name="ui_choose_a_provider_and_model">"Choose a provider and model"</string>
-    <string name="ui_saved_with_this_automation_chat_model_changes">"Saved with this automation. Chat model changes won't affect it."</string>
+    <string name="ui_saved_with_this_automation_chat_model_changes">"Saved with this automation. Chat model changes won\'t affect it."</string>
     <string name="ui_change">"Change"</string>
     <string name="ui_build_an_automation_with_ai">"Build an automation with AI"</string>
     <string name="ui_say_what_it_should_do_and_when">"Say what it should do and when it should run."</string>
@@ -1465,7 +1465,7 @@
     <string name="ui_browse_my_repositories">"Browse my repositories"</string>
     <string name="ui_load_more_repositories">"Load more repositories"</string>
     <string name="ui_sign_in_to_github">"Sign in to GitHub"</string>
-    <string name="ui_you_haven_t_connected_github_yet_sign">"You haven't connected GitHub yet. Sign in with GitHub or add a personal access token in Settings to import private repositories and publish your work."</string>
+    <string name="ui_you_haven_t_connected_github_yet_sign">"You haven\'t connected GitHub yet. Sign in with GitHub or add a personal access token in Settings to import private repositories and publish your work."</string>
     <string name="ui_sign_in">"Sign in"</string>
     <string name="ui_this_workspace_was_removed">"This workspace was removed."</string>
     <string name="ui_install_or_repair_git_tools">"Install or repair Git tools"</string>

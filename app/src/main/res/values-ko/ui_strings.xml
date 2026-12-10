@@ -1559,7 +1559,7 @@
     <string name="ui_archive">"아카이브"</string>
     <string name="ui_chat_details">"Chat 세부 정보"</string>
     <string name="ui_delete_chat">"채팅을 삭제하시겠습니까?"</string>
-    <string name="ui_delete_and_its_conversation_history">"'%1$s' 및 대화 기록을 삭제하시겠습니까?"</string>
+    <string name="ui_delete_and_its_conversation_history">"\'%1$s\' 및 대화 기록을 삭제하시겠습니까?"</string>
     <string name="ui_delete_chat_1705">"채팅 삭제"</string>
     <string name="ui_keep_chat">"채팅을 계속하세요"</string>
     <string name="ui_workspace_1707">"작업 공간: %1$s"</string>

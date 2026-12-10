@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_welcome_title">"CODIFFIA HARNESS'ye hoş geldiniz"</string>
+    <string name="setup_welcome_title">"CODIFFIA HARNESS\'ye hoş geldiniz"</string>
     <string name="setup_welcome_body">"Kodlama ajanınız, doğrudan telefonunuzda. Hadi kuralım."</string>
     <string name="setup_start_fresh">"Sıfırdan başla"</string>
     <string name="setup_start_fresh_body">"Yepyeni bir CODIFFIA HARNESS kur"</string>
-    <string name="setup_restore">"CODIFFIA HARNESS'i geri yükle"</string>
+    <string name="setup_restore">"CODIFFIA HARNESS\'i geri yükle"</string>
     <string name="setup_restore_body">"Sohbetlerini ve ayarlarını bir yedek dosyasından geri getir"</string>
 
     <string name="setup_storage_title">"Dosya erişimine izin ver"</string>
@@ -33,7 +33,7 @@
     <string name="setup_restore_settings_done">"Ayarların geri geldi"</string>
 
     <string name="setup_powerups_title">"Ekstralar"</string>
-    <string name="setup_powerups_subtitle">"Hepsi isteğe bağlı. İstediğini daha sonra Ayarlar'dan açabilirsin."</string>
+    <string name="setup_powerups_subtitle">"Hepsi isteğe bağlı. İstediğini daha sonra Ayarlar\'dan açabilirsin."</string>
 
     <string name="setup_ready_title">"Her şey hazır"</string>
     <string name="setup_ready_body">"Kullanıma hazır olanlar bunlar."</string>

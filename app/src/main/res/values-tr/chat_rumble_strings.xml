@@ -58,11 +58,11 @@
     <string name="rumble_pattern_swell">"Şişme"</string>
     <string name="rumble_pattern_rise">"Yüksel"</string>
     <string name="rumble_level">"Seviye"</string>
-    <string name="rumble_play_cue">"%1$s'yi hissedin"</string>
+    <string name="rumble_play_cue">"%1$s\'yi hissedin"</string>
     <string name="rumble_fine_tuning_title">"İnce ayar"</string>
     <string name="rumble_spacing">"Minimum aralık"</string>
     <string name="rumble_spacing_hint">"Birbirine bundan daha yakın olan darbeler atlanır, böylece araç çağrılarının patlamaları sakin kalır."</string>
     <string name="rumble_battery_saver">"Pil tasarrufunda duraklat"</string>
     <string name="rumble_battery_saver_desc">"Pil tasarrufu açıkken darbeleri atlayın."</string>
-    <string name="rumble_reset">"AH Rumble'ı sıfırla"</string>
+    <string name="rumble_reset">"AH Rumble\'ı sıfırla"</string>
 </resources>

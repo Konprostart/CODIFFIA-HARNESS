@@ -62,9 +62,9 @@
         <item quantity="other">%1$d saisies</item>
     </plurals>
     <plurals name="browser_steps_screenshot">
-        <item quantity="one">%1$d capture d'écran</item>
-        <item quantity="many">%1$d captures d'écran</item>
-        <item quantity="other">%1$d captures d'écran</item>
+        <item quantity="one">%1$d capture d\'écran</item>
+        <item quantity="many">%1$d captures d\'écran</item>
+        <item quantity="other">%1$d captures d\'écran</item>
     </plurals>
     <plurals name="browser_steps_read">
         <item quantity="one">page lue %1$d fois</item>

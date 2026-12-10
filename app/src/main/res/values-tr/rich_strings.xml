@@ -30,7 +30,7 @@
     <string name="rich_change_count">"%1$d eklendi · %2$d kaldırıldı"</string>
     <string name="rich_discuss_diff">"Bu değişiklikleri tartışın"</string>
     <string name="rich_discuss_diff_prompt">"Bu karşılaştırmayı ve değiş tokuşlarını açıklayın."</string>
-    <string name="rich_input_range">"%1$s'den %2$s'ye"</string>
+    <string name="rich_input_range">"%1$s\'den %2$s\'ye"</string>
     <string name="rich_result_unavailable">"Girişleri veya formülü kontrol edin"</string>
     <string name="rich_reset">"Sıfırla"</string>
     <string name="rich_discuss_values">"Bu değerleri sorun"</string>
@@ -40,8 +40,8 @@
     <string name="rich_chart_label">"Etiket"</string>
     <string name="rich_discuss_chart">"Bu grafiği sorun"</string>
     <string name="rich_discuss_chart_prompt">"Seçtiğim grafik noktasını ve görünür veri kümelerini açıklayın."</string>
-    <string name="rich_select_point">"%1$s'yi seçin"</string>
+    <string name="rich_select_point">"%1$s\'yi seçin"</string>
     <string name="rich_selected_count">"%1$d seçildi"</string>
     <string name="rich_clear_selection">"Seçimi temizle"</string>
-    <string name="rich_adjust_input">"%1$s'yi ayarlayın"</string>
+    <string name="rich_adjust_input">"%1$s\'yi ayarlayın"</string>
 </resources>

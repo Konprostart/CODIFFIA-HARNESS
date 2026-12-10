@@ -617,6 +617,8 @@ class SessionRepository(
         cachePrices: com.androidharness.app.llm.ModelsDev.CachePrices? = null,
         /** False when the provider sent no usage block; the counts then mean "unknown". */
         usageReported: Boolean = true,
+        /** The `task` call that spent these tokens, when a subagent did. */
+        subagentCallId: String? = null,
     ) {
         if (model.isBlank()) return
         db.dao().insertUsageEvent(
@@ -631,6 +633,7 @@ class SessionRepository(
                 turnId = turnId,
                 cacheReported = cacheReported,
                 usageReported = usageReported,
+                subagentCallId = subagentCallId,
                 inputPrice = cachePrices?.input,
                 cacheReadPrice = cachePrices?.read,
                 cacheWritePrice = cachePrices?.write,

@@ -61,10 +61,27 @@ object SubagentConfiguration {
         providerFor: (suspend (String) -> ProviderLookup)? = null,
     ): SubagentConnection {
         val wantedProvider = requestedProvider?.trim()?.takeIf { it.isNotBlank() }
-        // The user's Sub-Agent setting is a standing choice; an explicit provider on the call
-        // is a choice about this one delegate and therefore wins.
+        val wantedModel = requestedModel?.takeIf { it.isNotBlank() }
+        // The user's Sub-Agent setting is a standing choice for a delegate that names nothing.
+        // A model named on the call is a choice about this one delegate, so it must not be
+        // discarded: with a setting present the call keeps its provider but takes the model.
         if (wantedProvider == null) {
-            configured()?.let { return it }
+            configured()?.let { base ->
+                if (wantedModel == null) return base
+                // Same provider, the caller's model, still checked against its own catalogue.
+                val resolve = resolver ?: return base
+                val model = when (val outcome = resolve(wantedModel)) {
+                    is SubagentModelResolution.Resolved -> outcome.modelId
+                    is SubagentModelResolution.Unknown -> error(
+                        "Unknown task model '$wantedModel': ${outcome.available.take(25).joinToString()}. " +
+                            "Omit `model` to use ${base.config.model}.",
+                    )
+                    is SubagentModelResolution.Failed -> error(
+                        "Could not verify task model '$wantedModel': ${outcome.message}.",
+                    )
+                }
+                return SubagentConnection(base.config.copy(model = model), base.apiKey)
+            }
         }
         if (wantedProvider != null) {
             val lookup = providerFor

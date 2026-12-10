@@ -1689,10 +1689,19 @@ class AgentEngine(
             // A plugin agent's own model (sonnet, opus, a model id) is used when it resolves here; otherwise the usual subagent model runs it.
             val agentModel = childContext?.config?.agents?.get(childContext.agent)?.model?.takeIf { it.isNotBlank() && it != "inherit" }
             val connection = try {
-                if (requestedModel == null && agentModel != null && resolveSubagentModel != null)
-                    runCatching { SubagentConfiguration.forTask(config, apiKey, agentModel, configuredSubagent, resolveSubagentModel, requestedProvider, resolveSubagentProvider) }
-                        .getOrElse { e -> if (e is CancellationException) throw e; SubagentConfiguration.forTask(config, apiKey, null, configuredSubagent, resolveSubagentModel, requestedProvider, resolveSubagentProvider) }
-                else SubagentConfiguration.forTask(config, apiKey, requestedModel, configuredSubagent, resolveSubagentModel, requestedProvider, resolveSubagentProvider)
+                if (requestedModel == null && agentModel != null && resolveSubagentModel != null) {
+                    // The profile's model is tried first. When it cannot be resolved the delegate
+                    // still runs, but the user is told which model was dropped and why: silently
+                    // switching models is exactly what a delegate must not do.
+                    runCatching {
+                        SubagentConfiguration.forTask(config, apiKey, agentModel, configuredSubagent, resolveSubagentModel, requestedProvider, resolveSubagentProvider)
+                    }.getOrElse { e ->
+                        if (e is CancellationException) throw e
+                        emitEvent(AgentEvent.SubagentStep(call.id,
+                            "Agent profile model '$agentModel' is unavailable (${e.message}). Using the default subagent model."))
+                        SubagentConfiguration.forTask(config, apiKey, null, configuredSubagent, resolveSubagentModel, requestedProvider, resolveSubagentProvider)
+                    }
+                } else SubagentConfiguration.forTask(config, apiKey, requestedModel, configuredSubagent, resolveSubagentModel, requestedProvider, resolveSubagentProvider)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

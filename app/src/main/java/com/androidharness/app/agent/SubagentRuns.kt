@@ -146,8 +146,12 @@ class SubagentRuns(
         val caller = currentCoroutineContext()[Job]!!
         // A child job lets Stop cancel only this delegate, never its main agent.
         return supervisorScope {
+            // The same permit the background path uses, so a round of several foreground
+            // delegates cannot run more than `parallelism` at once either.
             val child = async(start = CoroutineStart.LAZY) {
-                execute { event -> record(run.sessionId, run.id, event); emit(event) }
+                slots.withPermit {
+                    execute { event -> record(run.sessionId, run.id, event); emit(event) }
+                }
             }
             jobs[key(run.sessionId, run.id)] = child
             try {

@@ -17,7 +17,7 @@
     <string name="terminal_restart_shell">Restart shell</string>
     <string name="terminal_more_actions">More terminal actions</string>
     <string name="terminal_reset_font">Reset text size</string>
-    <string name="terminal_no_linux_hint">The Linux environment is not installed, so this is Android's basic shell. Install it in Settings to get bash and packages such as nano, fzf and python.</string>
+    <string name="terminal_no_linux_hint">"The Linux environment is not installed, so this is Android's basic shell. Install it in Settings to get bash and packages such as nano, fzf and python."</string>
     <string name="terminal_key_ctrl">Ctrl</string>
     <string name="terminal_key_alt">Alt</string>
     <string name="terminal_key_fn">Fn</string>

@@ -38,7 +38,7 @@
     <string name="context_cache_hit_rate_short">Cache hit rate</string>
     <string name="context_requests_short">Requests</string>
     <string name="context_limit_used">%1$s of %2$s used</string>
-    <string name="code_cache_catalog_price">Some requests use the model's catalog list price. Your provider may charge differently.</string>
+    <string name="code_cache_catalog_price">"Some requests use the model's catalog list price. Your provider may charge differently."</string>
     <plurals name="browser_steps_open">
         <item quantity="one">opened %1$d page</item>
         <item quantity="other">opened %1$d pages</item>

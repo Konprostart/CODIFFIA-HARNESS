@@ -8,7 +8,7 @@
     <string name="tips_setting_desc">Now and then, show a short tip about features and settings while a task runs.</string>
     <string name="tips_search_desc">Show or hide feature tips while tasks run</string>
     <string name="tip_btw">Quick question while the agent works? Type /btw and your question. It sees everything so far and never joins the chat.</string>
-    <string name="tip_steer_auto">Messages you send now are read after the agent's current step, so you can change course without stopping it.</string>
+    <string name="tip_steer_auto">"Messages you send now are read after the agent's current step, so you can change course without stopping it."</string>
     <string name="tip_steer_after">Messages you send now wait until the task finishes. Switch to AH Auto to steer the agent mid-task.</string>
     <string name="tip_permissions">Choose how often the agent asks before acting, from confirming everything to full access.</string>
     <string name="tip_chat_agents">Save chat agents with their own instructions, model, tone and knowledge files, then pick one from the composer.</string>
@@ -41,7 +41,7 @@
     <string name="tip_iterations">Set a limit on tool rounds so a task cannot run forever.</string>
     <string name="tip_chatgpt">Have a ChatGPT plan? Sign in with it instead of using an API key.</string>
     <string name="tip_live_code">Turn on Show live code to watch code being written as the agent drafts it.</string>
-    <string name="tip_repo_map">Turn on the repo map so the agent gets an index of your project's symbols.</string>
+    <string name="tip_repo_map">"Turn on the repo map so the agent gets an index of your project's symbols."</string>
     <string name="tip_caveman">Caveman gives shorter replies and token reports, which saves output tokens.</string>
     <string name="tip_telegram">Pair a Telegram bot to continue chats and edit projects from Telegram.</string>
     <string name="tip_config">Share project settings with your repo through harness.json.</string>

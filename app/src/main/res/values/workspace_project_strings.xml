@@ -30,6 +30,10 @@
     <string name="wp_editor_edit_title">Edit project</string>
     <string name="wp_editor_sub">A project is a set of workspaces. Every chat in it can work across all of them.</string>
     <string name="wp_editor_name">Project name</string>
+    <string name="wp_editor_description">Description (optional)</string>
+    <string name="wp_editor_description_placeholder">What is this project for?</string>
+    <string name="wp_editor_description_hint">"Sent as the first message of the project's first chat, so the agent starts with the goal."</string>
+    <string name="wp_editor_description_hint_existing">Saved with the project. Existing chats are not sent it again.</string>
     <string name="wp_editor_chat_names">Chat names (optional)</string>
     <string name="wp_editor_chat_names_placeholder">For example ALPHA</string>
     <string name="wp_editor_chat_names_hint">New chats are numbered in order. Put # where the number goes. Leave empty to use New chat.</string>

@@ -43,6 +43,12 @@
     <string name="nine_router_connected">Connected providers</string>
     <string name="nine_router_no_connections">None connected yet.</string>
     <string name="nine_router_models_count">%1$d models</string>
+    <string name="nine_router_replace_key">Replace key</string>
+    <string name="nine_router_new_key">New API key</string>
+    <string name="nine_router_save_key">Replace in 9Router</string>
+    <string name="nine_router_replace_key_hint">Sent to 9Router only, and not stored by CODIFFIA.</string>
+    <string name="nine_router_delete_connection">Delete connection</string>
+    <string name="nine_router_delete_connection_body">Remove %1$s from 9Router? Anything using it in 9Router stops working until a key is connected again. This cannot be undone.</string>
     <string name="nine_router_refresh_models">Refresh models</string>
     <string name="nine_router_needs_setup">Needs more than a key</string>
     <string name="nine_router_connect_cancel">Cancel</string>

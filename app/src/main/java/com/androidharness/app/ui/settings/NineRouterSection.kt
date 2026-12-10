@@ -50,7 +50,8 @@ internal fun NineRouterSection(container: AppContainer) {
         onCheckUpdate = { manager.checkUpdates() }, onUpdate = manager::update, onUninstall = manager::uninstall,
         onAutoStart = manager::setAutoStart, onAddProvider = manager::addProvider, onRemoveProvider = manager::removeProvider,
         providers = providers, needsSetup = needsSetup,
-        onConnectProvider = manager::connectProvider, onRefreshModels = manager::refreshConnections)
+        onConnectProvider = manager::connectProvider, onRefreshModels = manager::refreshConnections,
+        onReplaceKey = manager::replaceProviderKey, onDeleteConnection = manager::deleteProvider)
 }
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -65,6 +66,8 @@ internal fun NineRouterPanel(
     needsSetup: List<com.androidharness.app.router.NineRouterProvider> = emptyList(),
     onConnectProvider: (com.androidharness.app.router.NineRouterProvider, String) -> Unit = { _, _ -> },
     onRefreshModels: () -> Unit = {},
+    onReplaceKey: (com.androidharness.app.router.NineRouterConnection, String) -> Unit = { _, _ -> },
+    onDeleteConnection: (com.androidharness.app.router.NineRouterConnection) -> Unit = {},
 ) {
     val running = state.phase == NineRouterPhase.RUNNING
     val installed = state.installedVersion != null
@@ -165,9 +168,12 @@ internal fun NineRouterPanel(
                         providers = providers,
                         needsSetup = needsSetup,
                         busy = state.busy,
-                        connected = state.connectedProviders.map { c -> "${c.name} · ${c.provider}" to (state.modelCounts[c.id] ?: 0) },
+                        connections = state.connectedProviders,
+                        onModelCount = { id -> state.modelCounts[id] },
                         onConnect = onConnectProvider,
                         onRefreshModels = onRefreshModels,
+                        onReplaceKey = onReplaceKey,
+                        onDeleteConnection = onDeleteConnection,
                     )
                 }
                 if (state.hasFiles || installed || state.providerAdded) {

@@ -273,6 +273,8 @@ class AgentEngine(
     private val configuredSubagent: suspend () -> SubagentConnection? = { null },
     private val prepareGitHub: suspend () -> Unit = {},
     private val deviceAccess: com.androidharness.app.data.env.DeviceAccessManager? = null,
+    /** The app, so app_test can hand a build to Android's installer. */
+    private val appContext: android.content.Context? = null,
     private val universalMemory: com.androidharness.app.data.MemoryRepository? = null,
     private val chatOnlyTools: List<com.androidharness.app.tools.Tool> = emptyList(),
     /** The Chat reminders switch in Settings; off hides the reminder tools. */
@@ -1031,7 +1033,7 @@ class AgentEngine(
             readOnlyOnly = mode == AgentMode.PLAN,
             context = ToolContext(
                 execWorkspace, sandboxOff, sessionId, configuration = projectConfig, skills = runContext.skills,
-                projects = registeredProjects,
+                projects = registeredProjects, appContext = appContext,
             ),
         )
         val environment = if (agentContextEnabled)

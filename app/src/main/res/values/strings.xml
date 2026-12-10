@@ -307,7 +307,7 @@
     <string name="settings_caveman_uninstall_title">Uninstall Caveman?</string>
     <string name="settings_caveman_uninstall_message">Removes the optional skill pack and turns reply mode off. Chats and your own skill copies are kept. Instructions already loaded into a chat remain in its history.</string>
     <string name="settings_caveman_skills_title">Caveman skills</string>
-    <string name="settings_caveman_attribution">Adapted from Julius Brussee\'s MIT-licensed Caveman skills. Copyright (c) 2026 Julius Brussee. This integration does not include the BSL compression engine or proxy.</string>
+    <string name="settings_caveman_attribution">"Adapted from Julius Brussee's MIT-licensed Caveman skills. Copyright (c) 2026 Julius Brussee. This integration does not include the BSL compression engine or proxy."</string>
     <string name="settings_caveman_full_license">Full license</string>
     <string name="settings_action_close">Close</string>
     <string name="settings_chatgpt_title">ChatGPT</string>
@@ -318,12 +318,12 @@
     <string name="settings_chatgpt_refresh_models">Refresh models</string>
     <string name="settings_chatgpt_check_new_models">Check newer models</string>
     <string name="settings_chatgpt_sign_out">Sign out</string>
-    <string name="settings_chatgpt_checking_models">Checking newer models. Small test requests use this account\'s plan.</string>
+    <string name="settings_chatgpt_checking_models">"Checking newer models. Small test requests use this account's plan."</string>
     <string name="settings_chatgpt_limits_usage">Limits &amp; usage in ChatGPT</string>
     <string name="settings_restore_reconnect_title">Reconnect restored chats</string>
     <string name="settings_restore_reconnect_note">Read-only access stays read-only. Chats that used multiple workspaces need separate folders for each one.</string>
-    <string name="settings_accounts_using_plan">You\'re using your ChatGPT plan</string>
-    <string name="settings_accounts_using_plan_desc">Eligible requests in CODIFFIA HARNESS use your ChatGPT plan or credits. Review usage and manage this app\'s access in ChatGPT settings.</string>
+    <string name="settings_accounts_using_plan">"You're using your ChatGPT plan"</string>
+    <string name="settings_accounts_using_plan_desc">"Eligible requests in CODIFFIA HARNESS use your ChatGPT plan or credits. Review usage and manage this app's access in ChatGPT settings."</string>
     <string name="settings_action_got_it">Got it</string>
     <string name="settings_accounts_signout_title">Sign out of this account?</string>
     <string name="settings_accounts_signout_message">This disconnects the account from CODIFFIA HARNESS and removes it from automatic switching. You can sign in again later.</string>
@@ -418,7 +418,7 @@
     <string name="settings_packages_installing">Installing…</string>
     <string name="settings_packages_review_storage">Review shared storage</string>
     <string name="settings_action_install">Install</string>
-    <string name="settings_projector_desc">For a model that supports images, add its matching vision file (often called mmproj). Find it on the model\'s download page.</string>
+    <string name="settings_projector_desc">"For a model that supports images, add its matching vision file (often called mmproj). Find it on the model's download page."</string>
     <string name="settings_projector_open_page">Open model page</string>
     <string name="settings_projector_link">Vision file link (.gguf)</string>
     <string name="settings_projector_add">Add vision file</string>
@@ -466,7 +466,7 @@
     <string name="settings_root_temp_mode">Temporary root mode</string>
     <string name="settings_root_app_workspace_privileged">Privileged shell in app workspace</string>
     <string name="settings_root_app_workspace_privileged_off">App workspace commands run as the app user, even with Wireless ADB, Shizuku or root connected.</string>
-    <string name="settings_root_app_workspace_privileged_on">App workspace commands follow the access mode, so Wireless ADB, Shizuku or root runs them. The app\'s private data folder still uses the app user.</string>
+    <string name="settings_root_app_workspace_privileged_on">"App workspace commands follow the access mode, so Wireless ADB, Shizuku or root runs them. The app's private data folder still uses the app user."</string>
     <string name="settings_root_temp_use">Temporary root use</string>
     <string name="settings_root_temp_note">Grant root access once after each app start to reconnect. Turning this back on restores the per-use limits.</string>
     <string name="settings_root_project_permissions">Project root permissions</string>
@@ -706,7 +706,7 @@
     <string name="settings_storage_always_kept">Always kept</string>
     <string name="settings_storage_always_kept_detail">Cleanup only touches the exact paths you select. Required or unverifiable packages, source folders, models, recovery data and runtime staging stay protected.</string>
     <string name="settings_storage_review_size">Review %1$s</string>
-    <string name="settings_storage_measure_note">Logical file sizes, not Android\'s disk allocation. %1$sPicker-only folders, SSH hosts and the privileged runtime are excluded. Links are not followed.</string>
+    <string name="settings_storage_measure_note">"Logical file sizes, not Android's disk allocation. %1$sPicker-only folders, SSH hosts and the privileged runtime are excluded. Links are not followed."</string>
     <string name="settings_storage_measure_incomplete">Some files could not be measured. </string>
     <string name="settings_storage_dependencies">Dependencies: %1$s</string>
     <string name="settings_storage_release_title">Release %1$s requirement?</string>
@@ -723,7 +723,7 @@
     <string name="settings_env_storage_access">Storage access</string>
     <string name="settings_env_storage_granted">Granted: the shell and file tools can use shared storage.</string>
     <string name="settings_storage_cards_title">Storage access cards</string>
-    <string name="settings_storage_cards_desc">Let the agent show a card with buttons to Android\'s storage pages when a task needs access. It never grants anything itself.</string>
+    <string name="settings_storage_cards_desc">"Let the agent show a card with buttons to Android's storage pages when a task needs access. It never grants anything itself."</string>
     <string name="storage_card_title">Storage access needed</string>
     <string name="storage_card_title_granted">Storage access granted</string>
     <string name="storage_card_granted_body">The agent can use shared storage now. Tell it to continue.</string>
@@ -792,7 +792,7 @@
     <string name="chat_unpersonalized_desc">Use this conversation only.</string>
     <string name="chat_settings_save_failed">Could not save Chat settings. Try again.</string>
     <string name="chat_settings_personalization">Personalization</string>
-    <string name="chat_settings_personalization_desc">Use saved memory and this chat\'s instructions.</string>
+    <string name="chat_settings_personalization_desc">"Use saved memory and this chat's instructions."</string>
     <string name="chat_settings_instructions">Chat instructions</string>
     <string name="chat_settings_instructions_hint">For example: answer in German, keep it brief, or treat me as a beginner.</string>
     <string name="chat_settings_instructions_help">Applies to this chat only. Used on your next message.</string>
@@ -946,7 +946,7 @@
         <item quantity="one">Delete %1$d memory?</item>
         <item quantity="other">Delete %1$d memories?</item>
     </plurals>
-    <string name="memory_bulk_delete_body">This can\'t be undone. Consolidated memories take their original entries with them.</string>
+    <string name="memory_bulk_delete_body">"This can't be undone. Consolidated memories take their original entries with them."</string>
     <string name="memory_map">Memory map</string>
     <string name="memory_map_desc">See how your memories connect</string>
     <plurals name="memory_map_memories">
@@ -979,7 +979,7 @@
     <string name="memory_folder_agents_title">Who can see "%1$s"?</string>
     <string name="memory_folder_agents_everyone">Everyone</string>
     <string name="memory_folder_agents_only">Only these agents</string>
-    <string name="memory_folder_agents_note">Chats without an agent and Code can\'t see a folder limited to agents.</string>
+    <string name="memory_folder_agents_note">"Chats without an agent and Code can't see a folder limited to agents."</string>
     <string name="memory_folder_agents_none">You have no chat agents yet.</string>
     <string name="memory_folder_agents_pick">Pick at least one agent.</string>
     <string name="memory_folder_agents_row">Only %1$s can see this folder.</string>

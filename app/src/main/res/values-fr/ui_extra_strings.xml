@@ -202,7 +202,7 @@
     <string name="settings_troubleshooting_live_updates">"Mises à jour en direct"</string>
     <string name="settings_agent_group_live_updates">"Statut en direct"</string>
     <string name="settings_agent_live_updates">"Activités en direct"</string>
-    <string name="settings_agent_live_updates_subtitle">"Gardez l\'exécution actuelle de l\'agent visible dans la barre d\'état, sur l\'écran de verrouillage et dans la zone d\'activité en direct de votre appareil."</string>
+    <string name="settings_agent_live_updates_subtitle">"Gardez l'exécution actuelle de l'agent visible dans la barre d'état, sur l'écran de verrouillage et dans la zone d'activité en direct de votre appareil."</string>
     <string name="settings_agent_live_updates_device">"%1$s · %2$s"</string>
     <string name="settings_agent_live_updates_usage">"La carte apparaît uniquement lorsque l\'agent travaille réellement et affiche Approuver/Refuser lorsque l\'agent a besoin de vous. Les services d\'arrière-plan inactifs ne sont jamais promus."</string>
     <string name="settings_agent_live_updates_open">"Ouvrir les paramètres de notification"</string>
@@ -243,7 +243,7 @@
     <string name="settings_tts_model_id">"Identifiant du modèle"</string>
     <string name="settings_tts_voice">"Voix"</string>
     <string name="settings_tts_voice_automatic">"Automatique (langue du système)"</string>
-    <string name="settings_tts_voice_custom">"Ce modèle n\'a pas de liste vocale intégrée. Entrez l\'identifiant vocal de la documentation de Groq."</string>
+    <string name="settings_tts_voice_custom">"Ce modèle n'a pas de liste vocale intégrée. Entrez l'identifiant vocal de la documentation de Groq."</string>
     <string name="settings_tts_voice_id">"Identifiant vocal"</string>
     <string name="settings_tts_save">"Enregistrer"</string>
     <string name="settings_tts_refresh">"Actualiser"</string>
@@ -262,7 +262,7 @@
     <string name="tts_error_playback">"Impossible de lire la réponse vocale."</string>
     <string name="tts_error_groq">"Impossible de générer de la parole avec Groq."</string>
     <string name="tts_terms_title">"Acceptez les conditions du modèle"</string>
-    <string name="tts_terms_body">"Groq nécessite qu\'un administrateur d\'organisation accepte les conditions de ce modèle avant de pouvoir l\'utiliser. Ouvrez la console, acceptez-les, puis revenez et réessayez."</string>
+    <string name="tts_terms_body">"Groq nécessite qu'un administrateur d'organisation accepte les conditions de ce modèle avant de pouvoir l'utiliser. Ouvrez la console, acceptez-les, puis revenez et réessayez."</string>
     <string name="tts_terms_accept">"Ouvrir la console Groq"</string>
     <string name="tts_terms_later">"Pas maintenant"</string>
     <string name="provider_controls_title">"Contrôles de connexion"</string>
@@ -409,13 +409,13 @@
     <string name="local_gpu_fallback">"GPU n\'a pas pu démarrer. Réessayer sur CPU…"</string>
     <string name="local_gpu_ready_fallback">"Prêt · CPU (repli GPU)"</string>
     <string name="wireless_adb_section_title">"Sans fil ADB"</string>
-    <string name="wireless_adb_subtitle">"Associez-le au débogage sans fil du Android et exécutez les commandes shell en tant qu\'UID 2000, sans l\'application Shizuku."</string>
-    <string name="wireless_adb_explain">"Le ADB sans fil est facultatif et ne remplace pas le Shizuku. Il utilise le même flux de couplage que Shizuku utilise sur un téléphone non rooté. Android affiche un code à six chiffres, cette application prouve qu\'elle connaît le code via une connexion locale TLS, et l\'appareil fait ensuite confiance à la clé de l\'application. Les commandes s\'exécutent en tant qu\'utilisateur du shell ADB, et non en tant qu\'utilisateur root, de sorte que les fonctionnalités UID 0 et les fichiers privés d\'application restent hors de portée."</string>
+    <string name="wireless_adb_subtitle">"Associez-le au débogage sans fil du Android et exécutez les commandes shell en tant qu'UID 2000, sans l'application Shizuku."</string>
+    <string name="wireless_adb_explain">"Le ADB sans fil est facultatif et ne remplace pas le Shizuku. Il utilise le même flux de couplage que Shizuku utilise sur un téléphone non rooté. Android affiche un code à six chiffres, cette application prouve qu'elle connaît le code via une connexion locale TLS, et l'appareil fait ensuite confiance à la clé de l'application. Les commandes s'exécutent en tant qu'utilisateur du shell ADB, et non en tant qu'utilisateur root, de sorte que les fonctionnalités UID 0 et les fichiers privés d'application restent hors de portée."</string>
     <string name="wireless_adb_explain_steps">"Étapes : 1) Activez les options du développeur. 2) Ouvrez le débogage sans fil et activez-le. 3) Appuyez sur Associer l\'appareil avec le code d\'appairage. 4) Appuyez sur Pair ci-dessous et saisissez le code dans la notification. Gardez la boîte de dialogue de couplage Android ouverte jusqu\'à ce que la notification indique couplé."</string>
     <string name="wireless_adb_explain_notification">"Le code est volontairement saisi dans une notification. Android conserve sa boîte de dialogue de couplage au-dessus de l\'application, donc sur un téléphone, la zone de notification est le seul endroit où les deux restent utilisables. Le code est utilisé une seule fois et n\'est jamais enregistré."</string>
     <string name="wireless_adb_explain_requirements">"Nécessite Android 11 ou version ultérieure, Wi-Fi activé et autorisation de notification. Le débogage sans fil se désactive après un redémarrage : le couplage survit, mais vous devez réactiver la bascule avant de vous reconnecter. Android 16 peut également demander un accès au réseau local."</string>
-    <string name="wireless_adb_explain_security">"Le shell ADB peut lire le stockage partagé, modifier les paramètres, accorder des autorisations, installer des applications et inspecter les services système. Connectez-vous uniquement sur un appareil que vous contrôlez. Oublier le couplage supprime la clé stockée de cette application ; vous pouvez également le dissocier dans l\'écran de débogage sans fil du système."</string>
-    <string name="wireless_adb_explain_miui">"Certaines versions de Xiaomi et MIUI bloquent les réponses aux notifications, sauf si les notifications utilisent le style Android. Si l\'action de réponse n\'apparaît pas, ouvrez les paramètres de notification de l\'application et changez de style."</string>
+    <string name="wireless_adb_explain_security">"Le shell ADB peut lire le stockage partagé, modifier les paramètres, accorder des autorisations, installer des applications et inspecter les services système. Connectez-vous uniquement sur un appareil que vous contrôlez. Oublier le couplage supprime la clé stockée de cette application ; vous pouvez également le dissocier dans l'écran de débogage sans fil du système."</string>
+    <string name="wireless_adb_explain_miui">"Certaines versions de Xiaomi et MIUI bloquent les réponses aux notifications, sauf si les notifications utilisent le style Android. Si l'action de réponse n'apparaît pas, ouvrez les paramètres de notification de l'application et changez de style."</string>
     <string name="wireless_adb_privileged_note">"Une fois connecté, le niveau shell privilégié utilise automatiquement cette connexion pour les commandes de terminal, la configuration de l\'environnement Linux, le travail sur les packages et les tâches en arrière-plan. Le transport Shizuku reste disponible et est utilisé lorsqu\'il est connecté."</string>
     <string name="wireless_adb_status_unpaired">"Non jumelé"</string>
     <string name="wireless_adb_status_paired">"Jumelé, non connecté"</string>
@@ -528,7 +528,7 @@
     <string name="settings_voice_edit_details">Edit details</string>
     <string name="settings_voice_remove_provider">Remove provider</string>
     <string name="settings_voice_remove_title">Remove %1$s?</string>
-    <string name="settings_voice_remove_body">Its key is deleted from this phone. Anything using it goes back to this phone\'s own voice.</string>
+    <string name="settings_voice_remove_body">"Its key is deleted from this phone. Anything using it goes back to this phone's own voice."</string>
     <string name="settings_voice_editor_new_help">Works with any server that speaks the OpenAI audio API, such as Groq, Together, LocalAI or Speaches.</string>
     <string name="settings_voice_editor_edit_title">Edit %1$s</string>
     <string name="settings_voice_can_do">What it can do</string>

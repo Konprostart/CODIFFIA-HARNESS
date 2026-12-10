@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">පැවරූ කාර්යයන් (උප නියෝජිතයන්)</string>
+    <string name="stats_by_delegate_empty">මෙම කාලය තුළ පැවරූ කාර්යයක් ටෝකන් භාවිත කළේ නැත.</string>
+    <string name="stats_by_delegate_summary">පැවරූ කාර්යයන් සඳහා ටෝකන් %1$s ක්, ඉහත එකතුවෙන් %2$s</string>
+    <string name="stats_by_delegate_unknown_share">කොටස නොදනී</string>
+</resources>

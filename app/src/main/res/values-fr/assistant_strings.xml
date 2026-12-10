@@ -30,7 +30,7 @@
     <string name="assistant_read_screen">"A regardé votre écran"</string>
     <string name="assistant_sources_hide">"Masquer les sources"</string>
     <string name="assistant_ask_again">"Demander à nouveau"</string>
-    <string name="assistant_screen_context_note">"Voici ce qui était à l\'écran de l\'utilisateur lorsqu\'il a ouvert l\'assistant. La capture, si elle est jointe, montre le même écran."</string>
+    <string name="assistant_screen_context_note">"Voici ce qui était à l'écran de l'utilisateur lorsqu'il a ouvert l'assistant. La capture, si elle est jointe, montre le même écran."</string>
     <string name="assistant_settings_group">"Assistant"</string>
     <string name="assistant_settings_title">"Assistant par-dessus les autres apps"</string>
     <string name="assistant_settings_page_desc">"Posez des questions sur n\'importe quel écran sans quitter votre app"</string>
@@ -44,7 +44,7 @@
     <string name="assistant_settings_voice_first_desc">"Écoute dès l\'ouverture de l\'assistant. Vous pouvez toujours passer au clavier."</string>
     <string name="assistant_settings_model">"Modèle"</string>
     <string name="assistant_settings_model_follow">"Comme le chat"</string>
-    <string name="assistant_settings_model_choose">"Choisir le modèle de l\'assistant"</string>
+    <string name="assistant_settings_model_choose">"Choisir le modèle de l'assistant"</string>
     <string name="assistant_settings_model_desc">"Choisissez un modèle réservé à l\'assistant, par exemple un rapide pour les questions courtes. Le chat garde le sien."</string>
     <string name="assistant_settings_thinking">"Réflexion"</string>
     <string name="assistant_settings_thinking_desc">"À quel point l\'assistant réfléchit avant de répondre. Chaque modèle utilise son niveau le plus proche, et les modèles sans niveaux décident seuls."</string>

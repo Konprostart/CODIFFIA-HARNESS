@@ -58,7 +58,7 @@
     <string name="storage_partial_detail">İçindeki bazı dosyalar okunamadı, bu yüzden gerçek boyut daha büyük olabilir.</string>
     <string name="storage_shared_detail">Bunu birden fazla çalışma alanı veya paket kullanıyor. Burada bir kez sayılır.</string>
     <string name="storage_untracked_reason">Uygulama paket dosyalarını kaydetmeden önce yüklendiği için boyutu Diğer Linux dosyalarının parçasıdır.</string>
-    <string name="storage_measure_note_full">Mantıksal dosya boyutları, Android\'in disk ayırımı değil. Bağlantılar izlenmez, sabit bağlantılar bir kez sayılır ve her dosya yalnızca bir öğe altında sayılır.</string>
+    <string name="storage_measure_note_full">"Mantıksal dosya boyutları, Android'in disk ayırımı değil. Bağlantılar izlenmez, sabit bağlantılar bir kez sayılır ve her dosya yalnızca bir öğe altında sayılır."</string>
 
     <string name="storage_category_app_data">Uygulama verileri</string>
     <string name="storage_category_plugins">Eklentiler</string>
@@ -101,7 +101,7 @@
     <string name="storage_role_web_data">Web sayfası verileri</string>
     <string name="storage_role_web_data_note">Uygulamada açılan web sayfaları için tanımlama bilgileri, site depolaması ve önbellek</string>
     <string name="storage_role_background_work">Arka plan görevleri</string>
-    <string name="storage_role_background_work_note">Android\'in zamanlanmış arka plan çalışmaları listesi</string>
+    <string name="storage_role_background_work_note">"Android'in zamanlanmış arka plan çalışmaları listesi"</string>
     <string name="storage_role_other_app_data">Diğer uygulama verileri</string>
     <string name="storage_role_other_app_data_note">Uygulamanın klasörlerinde başka hiçbir öğenin kapsamadığı dosyalar</string>
 

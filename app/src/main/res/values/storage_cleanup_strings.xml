@@ -11,7 +11,7 @@
     <string name="storage_cleanup_select_none">Clear</string>
     <string name="storage_cleanup_button">Clean up %1$s</string>
     <string name="storage_cleanup_nothing">Nothing can be cleaned right now.</string>
-    <string name="storage_cleanup_cannot_undo">Can\'t be undone</string>
+    <string name="storage_cleanup_cannot_undo">"Can't be undone"</string>
     <string name="storage_cleanup_kept_title">Always kept</string>
     <string name="storage_cleanup_kept_note">The app needs these, so cleanup never offers them.</string>
 
@@ -33,7 +33,7 @@
     <string name="storage_keep_router">9router</string>
     <string name="storage_keep_router_note">The router and its data are never cleaned</string>
     <string name="storage_keep_linux">Linux environment</string>
-    <string name="storage_keep_linux_note">The shell and the agent\'s tools run on it</string>
+    <string name="storage_keep_linux_note">"The shell and the agent's tools run on it"</string>
     <string name="storage_keep_secrets">Keys, providers and sign-ins</string>
     <string name="storage_keep_secrets_note">Resetting settings leaves these in place</string>
     <string name="storage_keep_app">The app itself</string>

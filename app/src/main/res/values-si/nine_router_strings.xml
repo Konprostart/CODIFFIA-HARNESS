@@ -47,4 +47,10 @@
     <string name="nine_router_needs_setup">Needs more than a key</string>
     <string name="nine_router_connect_cancel">Cancel</string>
     <string name="nine_router_key_note">The key is sent to 9Router on this phone and shown nowhere else.</string>
+    <string name="nine_router_replace_key">යතුර ප්‍රතිස්ථාපනය</string>
+    <string name="nine_router_new_key">නව API යතුර</string>
+    <string name="nine_router_save_key">9Router තුළ ප්‍රතිස්ථාපනය</string>
+    <string name="nine_router_replace_key_hint">9Router වෙත පමණක් යවනු ලැබේ, CODIFFIA එය ගබඩා නොකරයි.</string>
+    <string name="nine_router_delete_connection">සම්බන්ධතාව මකන්න</string>
+    <string name="nine_router_delete_connection_body">%1$s 9Router වෙතින් ඉවත් කරන්නද? යතුරක් නැවත සම්බන්ධ වන තෙක් 9Router තුළ එය භාවිත කරන සෑම දෙයක්ම නවතී. මෙය ආපසු හැරවිය නොහැක.</string>
 </resources>

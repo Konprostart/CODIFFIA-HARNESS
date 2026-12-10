@@ -17,7 +17,7 @@
     <string name="terminal_restart_shell">"Redémarrer le shell"</string>
     <string name="terminal_more_actions">"Plus d\'actions du terminal"</string>
     <string name="terminal_reset_font">"Réinitialiser la taille du texte"</string>
-    <string name="terminal_no_linux_hint">"L\'environnement Linux n\'est pas installé, il s\'agit donc du shell de base d\'Android. Installez-le dans les Paramètres pour obtenir bash et des paquets comme nano, fzf et python."</string>
+    <string name="terminal_no_linux_hint">"L'environnement Linux n'est pas installé, il s'agit donc du shell de base d'Android. Installez-le dans les Paramètres pour obtenir bash et des paquets comme nano, fzf et python."</string>
     <string name="terminal_key_ctrl">"Ctrl"</string>
     <string name="terminal_key_alt">"Alt"</string>
     <string name="terminal_key_fn">"Fn"</string>

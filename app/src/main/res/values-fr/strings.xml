@@ -271,7 +271,7 @@
     <string name="settings_caveman_uninstall_title">"Désinstaller Caveman ?"</string>
     <string name="settings_caveman_uninstall_message">"Supprime le pack de compétences facultatif et désactive le mode de réponse. Les discussions et vos propres copies de compétences sont conservées. Les instructions déjà chargées dans un chat restent dans son historique."</string>
     <string name="settings_caveman_skills_title">"Compétences Caveman"</string>
-    <string name="settings_caveman_attribution">"Adapté des compétences Caveman sous licence MIT de Julius Brussee. Copyright (c) 2026 Julius Brussee. Cette intégration n\'inclut pas le moteur de compression ou le proxy BSL."</string>
+    <string name="settings_caveman_attribution">"Adapté des compétences Caveman sous licence MIT de Julius Brussee. Copyright (c) 2026 Julius Brussee. Cette intégration n'inclut pas le moteur de compression ou le proxy BSL."</string>
     <string name="settings_caveman_full_license">"Licence complète"</string>
     <string name="settings_action_close">"Fermer"</string>
     <string name="settings_chatgpt_title">"ChatGPT"</string>
@@ -287,7 +287,7 @@
     <string name="settings_restore_reconnect_title">"Reconnecter les discussions restaurées"</string>
     <string name="settings_restore_reconnect_note">"L\'accès en lecture seule reste en lecture seule. Les discussions qui utilisaient plusieurs espaces de travail nécessitent des dossiers distincts pour chacun."</string>
     <string name="settings_accounts_using_plan">"Vous utilisez votre forfait ChatGPT"</string>
-    <string name="settings_accounts_using_plan_desc">"Les demandes éligibles dans CODIFFIA HARNESS utilisent votre forfait ou vos crédits ChatGPT. Vérifiez l\'utilisation et gérez l\'accès à cette application dans les paramètres ChatGPT."</string>
+    <string name="settings_accounts_using_plan_desc">"Les demandes éligibles dans CODIFFIA HARNESS utilisent votre forfait ou vos crédits ChatGPT. Vérifiez l'utilisation et gérez l'accès à cette application dans les paramètres ChatGPT."</string>
     <string name="settings_action_got_it">"Je l\'ai compris"</string>
     <string name="settings_accounts_signout_title">"Se déconnecter de ce compte ?"</string>
     <string name="settings_accounts_signout_message">"Cela déconnecte le compte de CODIFFIA HARNESS et le supprime de la commutation automatique. Vous pourrez vous reconnecter plus tard."</string>
@@ -430,7 +430,7 @@
     <string name="settings_root_temp_mode">"Mode root temporaire"</string>
     <string name="settings_root_app_workspace_privileged">"Shell privilégié dans l\'espace de travail de l\'application"</string>
     <string name="settings_root_app_workspace_privileged_off">"Les commandes de l\'espace de travail de l\'application s\'exécutent en tant qu\'utilisateur de l\'application, même avec une connexion sans fil ADB, Shizuku ou root."</string>
-    <string name="settings_root_app_workspace_privileged_on">"Les commandes de l\'espace de travail de l\'application suivent le mode d\'accès, donc Wireless ADB, Shizuku ou root les exécute. Le dossier de données privées de l\'application utilise toujours l\'utilisateur de l\'application."</string>
+    <string name="settings_root_app_workspace_privileged_on">"Les commandes de l'espace de travail de l'application suivent le mode d'accès, donc Wireless ADB, Shizuku ou root les exécute. Le dossier de données privées de l'application utilise toujours l'utilisateur de l'application."</string>
     <string name="settings_root_temp_use">"Utilisation temporaire du root"</string>
     <string name="settings_root_temp_note">"Accordez l\'accès à root une fois après le début de la reconnexion de chaque application. La réactivation de cette option rétablit les limites d\'utilisation."</string>
     <string name="settings_root_project_permissions">"Autorisations du projet root"</string>
@@ -1070,7 +1070,7 @@
     <string name="storage_prompt_grant">Grant access</string>
     <string name="storage_prompt_later">Not now</string>
     <string name="settings_storage_cards_title">Storage access cards</string>
-    <string name="settings_storage_cards_desc">Let the agent show a card with buttons to Android\'s storage pages when a task needs access. It never grants anything itself.</string>
+    <string name="settings_storage_cards_desc">"Let the agent show a card with buttons to Android's storage pages when a task needs access. It never grants anything itself."</string>
     <string name="storage_card_title">Storage access needed</string>
     <string name="storage_card_title_granted">Storage access granted</string>
     <string name="storage_card_granted_body">The agent can use shared storage now. Tell it to continue.</string>
@@ -1189,7 +1189,7 @@
         <item quantity="many">"Supprimer %1$d souvenirs ?"</item>
         <item quantity="other">"Supprimer %1$d souvenirs ?"</item>
     </plurals>
-    <string name="memory_bulk_delete_body">"Cette action est irréversible. Les souvenirs consolidés emportent leurs entrées d\'origine."</string>
+    <string name="memory_bulk_delete_body">"Cette action est irréversible. Les souvenirs consolidés emportent leurs entrées d'origine."</string>
     <string name="memory_map">"Carte des souvenirs"</string>
     <string name="memory_map_desc">"Voyez comment vos souvenirs sont reliés"</string>
     <plurals name="memory_map_memories">

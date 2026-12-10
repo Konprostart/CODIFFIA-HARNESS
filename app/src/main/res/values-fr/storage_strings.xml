@@ -61,7 +61,7 @@
     <string name="storage_partial_detail">"Certains fichiers à l\'intérieur n\'ont pas pu être lus, la taille réelle peut donc être plus grande."</string>
     <string name="storage_shared_detail">"Plusieurs espaces de travail ou paquets l\'utilisent. Il n\'est compté qu\'une fois, ici."</string>
     <string name="storage_untracked_reason">"Installé avant que l\'application n\'enregistre les fichiers des paquets, sa taille fait donc partie des autres fichiers Linux."</string>
-    <string name="storage_measure_note_full">"Tailles logiques des fichiers, et non l\'allocation disque d\'Android. Les liens ne sont pas suivis, les liens physiques ne comptent qu\'une fois et chaque fichier n\'est compté que dans un seul élément."</string>
+    <string name="storage_measure_note_full">"Tailles logiques des fichiers, et non l'allocation disque d'Android. Les liens ne sont pas suivis, les liens physiques ne comptent qu'une fois et chaque fichier n'est compté que dans un seul élément."</string>
 
     <string name="storage_category_app_data">"Données de l\'application"</string>
     <string name="storage_category_plugins">"Plugins"</string>
@@ -106,7 +106,7 @@
     <string name="storage_role_background_work">"Tâches en arrière-plan"</string>
     <string name="storage_role_background_work_note">"Liste des tâches en arrière-plan planifiées par Android"</string>
     <string name="storage_role_other_app_data">"Autres données de l\'application"</string>
-    <string name="storage_role_other_app_data_note">"Fichiers dans les dossiers de l\'application qu\'aucun autre élément ne couvre"</string>
+    <string name="storage_role_other_app_data_note">"Fichiers dans les dossiers de l'application qu'aucun autre élément ne couvre"</string>
 
     <string name="storage_role_plugin_note">"Fichiers des plugins installés"</string>
     <string name="storage_role_plugin_leftovers">"Fichiers de plugins résiduels"</string>

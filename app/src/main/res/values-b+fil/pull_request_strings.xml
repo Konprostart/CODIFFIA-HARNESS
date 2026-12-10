@@ -34,7 +34,7 @@
     <string name="pr_push_branch">"Itulak ang sanga"</string>
     <string name="pr_pushed">"Itinulak ng sanga."</string>
     <string name="pr_uncommitted_title">"Mga hindi nakatalagang pagbabago: %1$d"</string>
-    <string name="pr_uncommitted_body">"Hindi sila isasama hangga\'t hindi ka nag-commit at nagtutulak sa kanila."</string>
+    <string name="pr_uncommitted_body">"Hindi sila isasama hangga't hindi ka nag-commit at nagtutulak sa kanila."</string>
     <string name="pr_behind_title">"Mga bagong commit sa %1$s: %2$d"</string>
     <string name="pr_behind_body">"Hindi pa sila kasama sa branch na ito. Maaaring hilingin sa iyo ng mga tagasuri na i-update ito."</string>
     <string name="pr_no_commits_title">"Wala pang ipo-propose"</string>

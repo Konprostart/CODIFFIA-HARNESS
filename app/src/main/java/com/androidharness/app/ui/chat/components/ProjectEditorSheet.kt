@@ -88,6 +88,8 @@ fun ProjectEditorSheet(
     val workspaces by container.workspace.projects.collectAsStateWithLifecycle(initialValue = emptyList())
     var name by rememberSaveable(project?.id) { mutableStateOf(project?.name.orEmpty()) }
     var chatNames by rememberSaveable(project?.id) { mutableStateOf(project?.chatNamePattern.orEmpty()) }
+    // What the project is for. Kept optional: an empty field creates a project with no brief.
+    var description by rememberSaveable(project?.id) { mutableStateOf(project?.description.orEmpty()) }
     // Kept as raw JSON so an empty draft survives while the user is still choosing.
     var draftJson by rememberSaveable(project?.id) {
         val start = project?.let { runCatching { ChatWorkspaceSelection.decode(it.selectionJson) }.getOrNull() }
@@ -120,6 +122,23 @@ fun ProjectEditorSheet(
                     item(key = "name") {
                         TextField(name, { if (it.length <= 100) name = it }, enabled = !saving, singleLine = true,
                             label = { Text(context.getString(R.string.wp_editor_name)) }, shape = RoundedCornerShape(20.dp),
+                            colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+                                disabledIndicatorColor = Color.Transparent, focusedContainerColor = scheme.surfaceContainerHigh,
+                                unfocusedContainerColor = scheme.surfaceContainerHigh),
+                            modifier = Modifier.fillMaxWidth())
+                    }
+                    item(key = "description") {
+                        TextField(description, { if (it.length <= com.androidharness.app.core.ProjectBrief.MAX_DESCRIPTION_CHARS) description = it },
+                            enabled = !saving, minLines = 2, maxLines = 5,
+                            label = { Text(context.getString(R.string.wp_editor_description)) },
+                            placeholder = { Text(context.getString(R.string.wp_editor_description_placeholder)) },
+                            supportingText = {
+                                Text(
+                                    if (project == null) context.getString(R.string.wp_editor_description_hint)
+                                    else context.getString(R.string.wp_editor_description_hint_existing),
+                                )
+                            },
+                            shape = RoundedCornerShape(20.dp),
                             colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
                                 disabledIndicatorColor = Color.Transparent, focusedContainerColor = scheme.surfaceContainerHigh,
                                 unfocusedContainerColor = scheme.surfaceContainerHigh),
@@ -197,10 +216,11 @@ fun ProjectEditorSheet(
                         scope.launch {
                             try {
                                 val selection = draft.validated()
-                                val saved = if (project == null) container.workspace.createWorkProject(name, selection, chatNames) else {
+                                val saved = if (project == null) container.workspace.createWorkProject(name, selection, chatNames, description) else {
                                     container.runManager.assignProjectWorkspaces(project.id, selection)
                                     container.workspace.renameWorkProject(project.id, name)
                                     container.workspace.setWorkProjectChatNames(project.id, chatNames)
+                                    container.workspace.setWorkProjectDescription(project.id, description)
                                     requireNotNull(container.workspace.workProject(project.id))
                                 }
                                 onSaved(saved)

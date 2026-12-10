@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">सौंपे गए कार्य (सबएजेंट)</string>
+    <string name="stats_by_delegate_empty">इस अवधि में किसी सौंपे गए कार्य ने टोकन खर्च नहीं किए।</string>
+    <string name="stats_by_delegate_summary">सौंपे गए कार्यों में %1$s टोकन, ऊपर के कुल का %2$s</string>
+    <string name="stats_by_delegate_unknown_share">हिस्सा अज्ञात</string>
+</resources>

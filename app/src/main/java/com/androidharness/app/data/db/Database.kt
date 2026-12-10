@@ -134,6 +134,12 @@ data class WorkProjectEntity(
     val createdAt: Long,
     /** How new chats in this project are named, such as "ALPHA #". Null keeps "New chat". See ChatSeries. */
     val chatNamePattern: String? = null,
+    /**
+     * What the project is for, as the person wrote it when creating it. Null when they left
+     * the field blank. The first chat's opening message is built from this, and an agent that
+     * needs the project's purpose later can be shown it rather than inferring it.
+     */
+    val description: String? = null,
 )
 
 /** A saved fact or reviewed digest, owned by a section and optionally scoped to a project. */
@@ -322,6 +328,16 @@ data class SlowToolCallPojo(
     val operation: String,
     val durationMs: Long,
     val createdAt: Long,
+)
+
+/** Token spend of one delegated task, grouped by the call that spent it. */
+data class SubagentUsagePojo(
+    val subagentCallId: String,
+    val providerName: String,
+    val model: String,
+    val inputTokens: Long,
+    val outputTokens: Long,
+    val requests: Long,
 )
 
 /** Request totals in a date window, retaining session and model attribution. */
@@ -699,6 +715,10 @@ interface HarnessDao {
     @Query("UPDATE work_projects SET chatNamePattern = :pattern WHERE id = :id")
     suspend fun setWorkProjectChatNames(id: String, pattern: String?)
 
+    /** The project's purpose, edited from the project editor. Null clears it. */
+    @Query("UPDATE work_projects SET description = :description WHERE id = :id")
+    suspend fun setWorkProjectDescription(id: String, description: String?)
+
     @Query("UPDATE work_projects SET selectionJson = :selection WHERE id = :id")
     suspend fun setWorkProjectSelection(id: String, selection: String)
 
@@ -799,6 +819,21 @@ interface HarnessDao {
             "GROUP BY sessionId, providerName, model"
     )
     fun statsUsageBetween(since: Long, until: Long): Flow<List<StatsUsagePojo>>
+
+    /**
+     * What each delegated task spent in a window.
+     *
+     * A subagent's rows carry the `task` call id; the main agent's rows do not, so this cannot
+     * double-count them with [statsUsageBetween], which sums every row once regardless.
+     */
+    @Query(
+        "SELECT subagentCallId, providerName, model, SUM(inputTokens) AS inputTokens, " +
+            "SUM(outputTokens) AS outputTokens, COUNT(*) AS requests " +
+            "FROM usage_events WHERE subagentCallId IS NOT NULL " +
+            "AND createdAt >= :since AND createdAt < :until " +
+            "GROUP BY subagentCallId, providerName, model ORDER BY inputTokens DESC",
+    )
+    fun subagentUsageBetween(since: Long, until: Long): Flow<List<SubagentUsagePojo>>
 
     @Query(
         "SELECT providerName, model, SUM(inputTokens) AS inputTokens, " +
@@ -1012,7 +1047,7 @@ interface HarnessDao {
         ChatAnswerVersionEntity::class,
         SavedAnswerEntity::class,
     ],
-    version = 33,
+    version = 34,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -1051,6 +1086,21 @@ abstract class AppDatabase : RoomDatabase() {
          * Records which delegate spent an amount of tokens. Existing rows are the main
          * agent's, so the new column starts null and nothing is rewritten.
          */
+        /**
+         * Adds the project description. Existing projects have none, so the column starts null
+         * and nothing is rewritten: an old project keeps opening exactly as it did.
+         */
+        val MIGRATION_33_34 = object : androidx.room.migration.Migration(33, 34) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                MIGRATION_33_34_SQL.forEach { sql -> db.execSQL(sql) }
+            }
+        }
+
+        /** The statements, so the test runs exactly what the migration runs. */
+        val MIGRATION_33_34_SQL: List<String> = listOf(
+            "ALTER TABLE work_projects ADD COLUMN description TEXT",
+        )
+
         val MIGRATION_32_33 = object : androidx.room.migration.Migration(32, 33) {
             override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                 MIGRATION_32_33_SQL.forEach { sql -> db.execSQL(sql) }

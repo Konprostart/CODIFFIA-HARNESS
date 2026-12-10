@@ -47,4 +47,10 @@
     <string name="nine_router_needs_setup">Needs more than a key</string>
     <string name="nine_router_connect_cancel">Cancel</string>
     <string name="nine_router_key_note">The key is sent to 9Router on this phone and shown nowhere else.</string>
+    <string name="nine_router_replace_key">更换密钥</string>
+    <string name="nine_router_new_key">新的 API 密钥</string>
+    <string name="nine_router_save_key">在 9Router 中更换</string>
+    <string name="nine_router_replace_key_hint">仅发送给 9Router，CODIFFIA 不会保存。</string>
+    <string name="nine_router_delete_connection">删除连接</string>
+    <string name="nine_router_delete_connection_body">要从 9Router 移除 %1$s 吗？在重新连接密钥之前，9Router 中使用它的功能都会停止。此操作无法撤销。</string>
 </resources>

@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"يبقى بعد إلغاء التثبيت. تراه نسختا stable وnightly كلتاهما"</string>
     <string name="wp_add_shared_failed">"تعذر إنشاء %1$s. تأكد من تفعيل الوصول إلى كل الملفات ثم حاول مرة أخرى."</string>
     <string name="wp_documents_root_summary">"مساحة عمل التطبيق"</string>
+    <string name="wp_editor_description">الوصف (اختياري)</string>
+    <string name="wp_editor_description_placeholder">ما الغرض من هذا المشروع؟</string>
+    <string name="wp_editor_description_hint">يُرسل كأول رسالة في أول محادثة للمشروع، ليبدأ الوكيل بالهدف.</string>
+    <string name="wp_editor_description_hint_existing">يُحفظ مع المشروع. لا تُرسل المحادثات الحالية إليه مرة أخرى.</string>
 </resources>

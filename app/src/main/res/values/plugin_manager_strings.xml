@@ -158,5 +158,5 @@
     <string name="pm_no_workspace_scope_hint">Open a Code workspace to install it there</string>
     <string name="pm_scope_locked_hint">Updates stay where the plugin is already installed</string>
     <string name="pm_source">Source</string>
-    <string name="pm_included">What\'s included</string>
+    <string name="pm_included">"What's included"</string>
 </resources>

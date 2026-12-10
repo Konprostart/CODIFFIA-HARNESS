@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"Sobrevive a la desinstalación. Las compilaciones estable y nightly la ven ambas"</string>
     <string name="wp_add_shared_failed">"No se pudo crear %1$s. Comprueba que el acceso a todos los archivos esté activo y vuelve a intentarlo."</string>
     <string name="wp_documents_root_summary">"Espacio de trabajo de la app"</string>
+    <string name="wp_editor_description">Descripción (opcional)</string>
+    <string name="wp_editor_description_placeholder">¿Para qué es este proyecto?</string>
+    <string name="wp_editor_description_hint">Se envía como primer mensaje del primer chat del proyecto, para que el agente empiece con el objetivo.</string>
+    <string name="wp_editor_description_hint_existing">Se guarda con el proyecto. Los chats existentes no la reciben otra vez.</string>
 </resources>

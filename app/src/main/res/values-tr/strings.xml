@@ -271,7 +271,7 @@
     <string name="settings_caveman_uninstall_title">"Caveman kaldırılsın mı?"</string>
     <string name="settings_caveman_uninstall_message">"İsteğe bağlı beceri paketini kaldırır ve yanıt modunu kapatır. Sohbetler ve kendi beceri kopyalarınız saklanır. Sohbete önceden yüklenmiş olan talimatlar geçmişinde kalır."</string>
     <string name="settings_caveman_skills_title">"Caveman becerileri"</string>
-    <string name="settings_caveman_attribution">"Julius Brussee\'nin MIT lisanslı Caveman becerilerinden uyarlanmıştır. Telif Hakkı (c) 2026 Julius Brussee. Bu entegrasyon BSL sıkıştırma motorunu veya proxy\'yi içermez."</string>
+    <string name="settings_caveman_attribution">"Julius Brussee'nin MIT lisanslı Caveman becerilerinden uyarlanmıştır. Telif Hakkı (c) 2026 Julius Brussee. Bu entegrasyon BSL sıkıştırma motorunu veya proxy'yi içermez."</string>
     <string name="settings_caveman_full_license">"Tam lisans"</string>
     <string name="settings_action_close">"Kapat"</string>
     <string name="settings_chatgpt_title">"ChatGPT"</string>
@@ -287,7 +287,7 @@
     <string name="settings_restore_reconnect_title">"Geri yüklenen sohbetleri yeniden bağlayın"</string>
     <string name="settings_restore_reconnect_note">"Salt okunur erişim salt okunur olarak kalır. Birden fazla çalışma alanı kullanan sohbetlerin her biri için ayrı klasörlere ihtiyacı vardır."</string>
     <string name="settings_accounts_using_plan">"ChatGPT planınızı kullanıyorsunuz"</string>
-    <string name="settings_accounts_using_plan_desc">"CODIFFIA HARNESS\'deki uygun istekler ChatGPT planınızı veya kredilerinizi kullanır. ChatGPT ayarlarında kullanımı inceleyin ve bu uygulamanın erişimini yönetin."</string>
+    <string name="settings_accounts_using_plan_desc">"CODIFFIA HARNESS'deki uygun istekler ChatGPT planınızı veya kredilerinizi kullanır. ChatGPT ayarlarında kullanımı inceleyin ve bu uygulamanın erişimini yönetin."</string>
     <string name="settings_action_got_it">"Anladım"</string>
     <string name="settings_accounts_signout_title">"Bu hesaptaki oturum kapatılsın mı?"</string>
     <string name="settings_accounts_signout_message">"Bu, hesabın CODIFFIA HARNESS ile bağlantısını keser ve otomatik geçişten kaldırır. Daha sonra tekrar oturum açabilirsiniz."</string>
@@ -661,7 +661,7 @@
     <string name="settings_storage_always_kept">"Her zaman saklandı"</string>
     <string name="settings_storage_always_kept_detail">"Temizleme yalnızca seçtiğiniz yollara dokunur. Gerekli veya doğrulanamayan paketler, kaynak klasörler, modeller, kurtarma verileri ve çalışma zamanı aşamalandırması korunur."</string>
     <string name="settings_storage_review_size">"%1$s\'yi inceleyin"</string>
-    <string name="settings_storage_measure_note">"Mantıksal dosya boyutları, Android\'nin disk tahsisi değil. Yalnızca %1$sPicker klasörleri, SSH ana bilgisayarları ve ayrıcalıklı çalışma zamanı hariç tutulur. Bağlantılar takip edilmiyor."</string>
+    <string name="settings_storage_measure_note">"Mantıksal dosya boyutları, Android'nin disk tahsisi değil. Yalnızca %1$sPicker klasörleri, SSH ana bilgisayarları ve ayrıcalıklı çalışma zamanı hariç tutulur. Bağlantılar takip edilmiyor."</string>
     <string name="settings_storage_measure_incomplete">"Bazı dosyalar ölçülemedi. "</string>
     <string name="settings_storage_dependencies">"Bağımlılıklar: %1$s"</string>
     <string name="settings_storage_release_title">"%1$s gereksinimi serbest bırakılsın mı?"</string>
@@ -1067,7 +1067,7 @@
     <string name="storage_prompt_grant">Grant access</string>
     <string name="storage_prompt_later">Not now</string>
     <string name="settings_storage_cards_title">Storage access cards</string>
-    <string name="settings_storage_cards_desc">Let the agent show a card with buttons to Android\'s storage pages when a task needs access. It never grants anything itself.</string>
+    <string name="settings_storage_cards_desc">"Let the agent show a card with buttons to Android's storage pages when a task needs access. It never grants anything itself."</string>
     <string name="storage_card_title">Storage access needed</string>
     <string name="storage_card_title_granted">Storage access granted</string>
     <string name="storage_card_granted_body">The agent can use shared storage now. Tell it to continue.</string>

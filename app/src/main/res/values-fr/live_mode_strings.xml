@@ -11,7 +11,7 @@
     <string name="live_empty_hint">"Commencez simplement à parler. Le mode Live écoute, répond à voix haute et enregistre la conversation dans cette discussion."</string>
     <string name="live_status_starting">"Se préparer…"</string>
     <string name="live_status_listening">"Écoute"</string>
-    <string name="live_status_hearing">"Allez, j\'écoute"</string>
+    <string name="live_status_hearing">"Allez, j'écoute"</string>
     <string name="live_status_transcribing">"Attraper ça…"</string>
     <string name="live_status_thinking">"Penser…"</string>
     <string name="live_status_reading">"En regardant vos fichiers…"</string>
@@ -28,8 +28,8 @@
     <string name="live_error_no_recognizer">"Cet appareil n\'a pas de reconnaissance vocale. Basculez vers Groq Whisper dans les paramètres vocaux."</string>
     <string name="live_error_recognizer_network">"La reconnaissance vocale ne peut pas atteindre son service. Vérifiez votre connexion et appuyez sur pour réessayer."</string>
     <string name="live_error_no_groq_key">"Groq Whisper nécessite une clé API. Ajoutez-en un dans les paramètres vocaux."</string>
-    <string name="live_error_transcription">"Je n\'ai pas pu transcrire ça."</string>
-    <string name="live_error_microphone">"Le microphone n\'a pas pu démarrer : %1$s"</string>
+    <string name="live_error_transcription">"Je n'ai pas pu transcrire ça."</string>
+    <string name="live_error_microphone">"Le microphone n'a pas pu démarrer : %1$s"</string>
     <string name="live_error_model_missing">"Le fournisseur du modèle Live Mode a disparu. Choisissez un autre modèle dans les paramètres du mode Live."</string>
     <string name="live_transcript_title">"Conversation en mode direct"</string>
     <string name="live_transcript_expand">"Afficher la conversation"</string>
@@ -48,7 +48,7 @@
     <string name="live_settings_model_choose">"Choisissez le modèle Live Mode"</string>
     <string name="live_settings_model_desc">"Un modèle rapide et léger permet des réponses vocales rapides. L\'agent principal conserve son propre modèle, donc une tâche en cours d\'exécution n\'est pas affectée."</string>
     <string name="live_settings_access">"Ce que le mode Live peut faire"</string>
-    <string name="live_settings_access_desc">"Le mode Live ne modifie jamais les fichiers ni n\'exécute de commandes lui-même. Pour agir, il remet le plan à l\'agent principal, qui travaille avec les autorisations et approbations habituelles de ce chat."</string>
+    <string name="live_settings_access_desc">"Le mode Live ne modifie jamais les fichiers ni n'exécute de commandes lui-même. Pour agir, il remet le plan à l'agent principal, qui travaille avec les autorisations et approbations habituelles de ce chat."</string>
     <string name="live_access_talk">"Parler seulement"</string>
     <string name="live_access_talk_desc">"Aucun outil. Réponses les plus rapides, de la seule conversation."</string>
     <string name="live_access_read">"Lecture seule"</string>

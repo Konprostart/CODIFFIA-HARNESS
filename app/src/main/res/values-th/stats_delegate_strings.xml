@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">งานที่มอบหมาย (ซับเอเจนต์)</string>
+    <string name="stats_by_delegate_empty">ไม่มีงานที่มอบหมายใดใช้โทเคนในช่วงนี้</string>
+    <string name="stats_by_delegate_summary">%1$s โทเคนในงานที่มอบหมาย คิดเป็น %2$s ของยอดรวมด้านบน</string>
+    <string name="stats_by_delegate_unknown_share">ไม่ทราบสัดส่วน</string>
+</resources>

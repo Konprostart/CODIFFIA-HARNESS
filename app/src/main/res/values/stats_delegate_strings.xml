@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Delegated-task usage on the Stats screen. Kept in its own file so the apostrophes in
+         the surrounding strings files are untouched. -->
+    <string name="stats_by_delegate">Delegated tasks (subagents)</string>
+    <string name="stats_by_delegate_empty">No delegated tasks used tokens in this window.</string>
+    <string name="stats_by_delegate_summary">%1$s tokens across delegated tasks, %2$s of the total above</string>
+    <string name="stats_by_delegate_unknown_share">share unknown</string>
+</resources>

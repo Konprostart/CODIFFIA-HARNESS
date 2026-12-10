@@ -16,6 +16,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +37,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.androidharness.app.R
+import com.androidharness.app.router.NineRouterConnection
 import com.androidharness.app.router.NineRouterProvider
 import com.androidharness.app.ui.common.Button
 import com.androidharness.app.ui.common.FilledTonalButton
@@ -53,13 +55,21 @@ internal fun NineRouterAddProvider(
     providers: List<NineRouterProvider>,
     needsSetup: List<NineRouterProvider>,
     busy: Boolean,
-    connected: List<Pair<String, Int>>,
+    /** Connections 9Router reports, each with its own key and delete actions. */
+    connections: List<NineRouterConnection>,
+    /** Models one connection serves, or null while the count is unknown. */
+    onModelCount: (String) -> Int?,
     onConnect: (NineRouterProvider, String) -> Unit,
     onRefreshModels: () -> Unit,
+    onReplaceKey: (NineRouterConnection, String) -> Unit = { _, _ -> },
+    onDeleteConnection: (NineRouterConnection) -> Unit = {},
 ) {
     var search by remember { mutableStateOf("") }
     var chosen by remember { mutableStateOf<NineRouterProvider?>(null) }
     var key by remember { mutableStateOf("") }
+    // Which connection's key is being replaced, and the confirm-before-delete target.
+    var editingKey by remember { mutableStateOf<NineRouterConnection?>(null) }
+    var deleting by remember { mutableStateOf<NineRouterConnection?>(null) }
 
     val shown = remember(providers, search) {
         com.androidharness.app.router.NineRouterCatalogLoader.search(providers, search)
@@ -151,7 +161,7 @@ internal fun NineRouterAddProvider(
             }
         }
 
-        if (connected.isNotEmpty()) {
+        if (connections.isNotEmpty()) {
             HorizontalDivider()
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -163,15 +173,64 @@ internal fun NineRouterAddProvider(
                     Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp))
                 }
             }
-            connected.forEach { (line, models) ->
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(line, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(
-                        stringResource(R.string.nine_router_models_count, models),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+            connections.forEach { connection ->
+                val models = onModelCount(connection.id)
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            listOf(connection.provider, connection.name).filter { it.isNotBlank() }.joinToString(" · "),
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.weight(1f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        if (models != null) {
+                            Text(
+                                stringResource(R.string.nine_router_models_count, models),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(onClick = { editingKey = connection; key = "" }, enabled = !busy) {
+                            Text(stringResource(R.string.nine_router_replace_key))
+                        }
+                        TextButton(onClick = { deleting = connection }, enabled = !busy) {
+                            Text(stringResource(R.string.nine_router_delete_connection), color = MaterialTheme.colorScheme.error)
+                        }
+                    }
+                    if (editingKey?.id == connection.id) {
+                        // A password field, cleared on success, never prefilled: the old key is
+                        // not readable here and 9Router does not send it back.
+                        OutlinedTextField(
+                            value = key,
+                            onValueChange = { key = it },
+                            label = { Text(stringResource(R.string.nine_router_new_key)) },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            enabled = !busy,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(
+                                onClick = { onReplaceKey(connection, key) },
+                                enabled = !busy && key.isNotBlank(),
+                                modifier = Modifier.weight(1f),
+                            ) { Text(stringResource(R.string.nine_router_save_key)) }
+                            TextButton(onClick = { editingKey = null; key = "" }) {
+                                Text(stringResource(R.string.nine_router_connect_cancel))
+                            }
+                        }
+                        Text(
+                            stringResource(R.string.nine_router_replace_key_hint),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .4f))
             }
         } else {
             Text(
@@ -180,5 +239,30 @@ internal fun NineRouterAddProvider(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+
+    // Deleting a connection is not undoable on 9Router's side, so it is always confirmed and
+    // the dialog names exactly what is removed.
+    deleting?.let { connection ->
+        AlertDialog(
+            onDismissRequest = { deleting = null },
+            title = { Text(stringResource(R.string.nine_router_delete_connection)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.nine_router_delete_connection_body,
+                        listOf(connection.provider, connection.name).filter { it.isNotBlank() }.joinToString(" · "),
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { deleting = null; onDeleteConnection(connection) }) {
+                    Text(stringResource(R.string.nine_router_delete_connection), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.nine_router_connect_cancel)) }
+            },
+        )
     }
 }

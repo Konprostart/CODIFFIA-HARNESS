@@ -1,6 +1,7 @@
 package com.androidharness.app.ui.projects
 
 import com.androidharness.app.data.apks.ApkStore
+import com.androidharness.app.data.apks.ScriptApkBuild
 import com.androidharness.app.data.apks.StoredApk
 import com.androidharness.app.data.db.WorkProjectEntity
 import com.androidharness.app.workspace.ChatWorkspaceSelection
@@ -31,6 +32,16 @@ internal object ApkActions {
         }
     }
 
+    /**
+     * True when [root] is an Android project of any supported shape: a Gradle module, or a
+     * Java project with an `AndroidManifest.xml` and its own `build-apk.sh`.
+     *
+     * Both shapes produce a real APK and both file it in the same store, so a project is not
+     * left without a Build APK button just because it is not Gradle.
+     */
+    fun isAndroidProject(root: File): Boolean =
+        isAndroidGradleProject(root) || ScriptApkBuild.isScriptProject(root)
+
     /** Every plain folder a work project's chats are granted, in grant order. */
     fun workspaceRoots(project: WorkProjectEntity, known: Map<String, File>): List<File> {
         val grants = runCatching { ChatWorkspaceSelection.decode(project.selectionJson).grants }
@@ -46,7 +57,7 @@ internal object ApkActions {
      * folders (a picked folder, an SSH host) gets null: there is no store to show.
      */
     fun apkRoot(project: WorkProjectEntity, known: Map<String, File>): File? =
-        workspaceRoots(project, known).firstOrNull { isAndroidGradleProject(it) }
+        workspaceRoots(project, known).firstOrNull { isAndroidProject(it) }
 
     /**
      * APKs of one project, newest first, read only from that project's own store.

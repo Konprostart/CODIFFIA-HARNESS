@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"Kaldırmadan sonra da kalır. Kararlı ve nightly sürümler ikisi de görür"</string>
     <string name="wp_add_shared_failed">"%1$s oluşturulamadı. Tüm dosyalara erişimin açık olduğunu kontrol edip tekrar deneyin."</string>
     <string name="wp_documents_root_summary">"Uygulama çalışma alanı"</string>
+    <string name="wp_editor_description">Açıklama (isteğe bağlı)</string>
+    <string name="wp_editor_description_placeholder">Bu proje ne için?</string>
+    <string name="wp_editor_description_hint">Projenin ilk sohbetinin ilk mesajı olarak gönderilir, böylece ajan hedefle başlar.</string>
+    <string name="wp_editor_description_hint_existing">Projeyle birlikte kaydedilir. Mevcut sohbetlere yeniden gönderilmez.</string>
 </resources>

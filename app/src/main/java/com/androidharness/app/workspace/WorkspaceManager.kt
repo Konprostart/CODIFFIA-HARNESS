@@ -69,13 +69,29 @@ class WorkspaceManager(
 
     suspend fun workProjectChats(id: String) = dao.workProjectSessions(id)
 
-    suspend fun createWorkProject(name: String, selection: ChatWorkspaceSelection, chatNamePattern: String? = null): WorkProjectEntity {
+    suspend fun createWorkProject(
+        name: String,
+        selection: ChatWorkspaceSelection,
+        chatNamePattern: String? = null,
+        /**
+         * What the project is for. Stored with the project and used as the first chat's
+         * opening task (see [com.androidharness.app.core.ProjectBrief]); blank means none.
+         */
+        description: String? = null,
+    ): WorkProjectEntity {
         val label = projectLabel(name)
         validateSelection(selection)
         val project = WorkProjectEntity(UUID.randomUUID().toString(), label, ChatWorkspaceSelection.encode(selection), System.currentTimeMillis(),
-            com.androidharness.app.core.ChatSeries.normalize(chatNamePattern))
+            com.androidharness.app.core.ChatSeries.normalize(chatNamePattern),
+            com.androidharness.app.core.ProjectBrief.normalize(description))
         dao.insertWorkProject(project)
         return project
+    }
+
+    /** Changes the purpose of an existing project. A blank value removes it. */
+    suspend fun setWorkProjectDescription(id: String, description: String?) {
+        requireNotNull(dao.workProject(id)) { "This project is no longer available." }
+        dao.setWorkProjectDescription(id, com.androidharness.app.core.ProjectBrief.normalize(description))
     }
 
     suspend fun renameWorkProject(id: String, name: String) {

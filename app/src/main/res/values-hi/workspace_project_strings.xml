@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"अनइंस्टॉल के बाद भी रहता है। स्थिर और नाइटली बिल्ड दोनों इसे देखते हैं"</string>
     <string name="wp_add_shared_failed">"%1$s नहीं बनाया जा सका। जाँचें कि सभी फ़ाइलों तक पहुँच चालू है, फिर दोबारा कोशिश करें।"</string>
     <string name="wp_documents_root_summary">"ऐप वर्कस्पेस"</string>
+    <string name="wp_editor_description">विवरण (वैकल्पिक)</string>
+    <string name="wp_editor_description_placeholder">यह प्रोजेक्ट किस लिए है?</string>
+    <string name="wp_editor_description_hint">प्रोजेक्ट की पहली चैट के पहले संदेश के रूप में भेजा जाता है, ताकि एजेंट लक्ष्य से शुरू करे।</string>
+    <string name="wp_editor_description_hint_existing">प्रोजेक्ट के साथ सहेजा जाता है। मौजूदा चैट्स को यह दोबारा नहीं भेजा जाता।</string>
 </resources>

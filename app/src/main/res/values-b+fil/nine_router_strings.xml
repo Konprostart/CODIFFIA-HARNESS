@@ -48,4 +48,10 @@
     <string name="nine_router_needs_setup">Needs more than a key</string>
     <string name="nine_router_connect_cancel">Cancel</string>
     <string name="nine_router_key_note">The key is sent to 9Router on this phone and shown nowhere else.</string>
+    <string name="nine_router_replace_key">Palitan ang key</string>
+    <string name="nine_router_new_key">Bagong API key</string>
+    <string name="nine_router_save_key">Palitan sa 9Router</string>
+    <string name="nine_router_replace_key_hint">Ipinapadala lamang sa 9Router, at hindi itinatago ng CODIFFIA.</string>
+    <string name="nine_router_delete_connection">Tanggalin ang koneksyon</string>
+    <string name="nine_router_delete_connection_body">Alisin ang %1$s mula sa 9Router? Titigil ang lahat ng gumagamit nito sa 9Router hanggang may ikonekta ulit na key. Hindi na ito maibabalik.</string>
 </resources>

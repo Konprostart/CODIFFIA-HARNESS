@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"நிறுவல் நீக்கிய பிறகும் இருக்கும். நிலையான மற்றும் நைட்லி பதிப்புகள் இரண்டும் இதைப் பார்க்கும்"</string>
     <string name="wp_add_shared_failed">"%1$s உருவாக்க முடியவில்லை. எல்லா கோப்புகளுக்கும் அணுகல் இயக்கத்தில் உள்ளதா எனப் பார்த்து மீண்டும் முயற்சிக்கவும்."</string>
     <string name="wp_documents_root_summary">"ஆப் பணியிடம்"</string>
+    <string name="wp_editor_description">விவரம் (விருப்பம்)</string>
+    <string name="wp_editor_description_placeholder">இந்தத் திட்டம் எதற்கானது?</string>
+    <string name="wp_editor_description_hint">திட்டத்தின் முதல் அரட்டையின் முதல் செய்தியாக அனுப்பப்படுகிறது, எனவே முகவர் இலக்குடன் தொடங்கும்.</string>
+    <string name="wp_editor_description_hint_existing">திட்டத்துடன் சேமிக்கப்படுகிறது. ஏற்கனவே உள்ள அரட்டைகளுக்கு மீண்டும் அனுப்பப்படாது.</string>
 </resources>

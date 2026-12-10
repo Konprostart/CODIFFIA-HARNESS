@@ -30,6 +30,28 @@ sealed interface NineRouterProviderResult {
     data class Failed(val message: String) : NineRouterProviderResult
 }
 
+/** The outcome of replacing one connection's key, kept apart from adding a connection. */
+sealed interface NineRouterKeyChange {
+    data class Updated(val connection: NineRouterConnection) : NineRouterKeyChange
+    /** The connection is gone from 9Router; nothing was written. */
+    data object NotFound : NineRouterKeyChange
+    /** 401: this app's own credential for 9Router is wrong. */
+    data object Unauthorized : NineRouterKeyChange
+    /** 400 from 9Router: the key was refused before it was stored. */
+    data class Rejected(val message: String) : NineRouterKeyChange
+    data class Failed(val message: String) : NineRouterKeyChange
+}
+
+/** The outcome of removing one connection. */
+sealed interface NineRouterDelete {
+    data object Deleted : NineRouterDelete
+    /** It was not there when the delete arrived, so nothing was removed. */
+    data object NotFound : NineRouterDelete
+    data object Unauthorized : NineRouterDelete
+    data class Rejected(val message: String) : NineRouterDelete
+    data class Failed(val message: String) : NineRouterDelete
+}
+
 data class NineRouterConnection(
     val id: String,
     val provider: String,
@@ -37,17 +59,26 @@ data class NineRouterConnection(
     val defaultModel: String? = null,
 )
 
-internal class NineRouterControl(private val data: File) {
+internal class NineRouterControl(
+    private val data: File,
+    /**
+     * Where 9Router listens. The default is the local server this app starts; a test points
+     * it at a stand-in so the routes can be asserted without a running 9Router.
+     */
+    private val baseUrl: String = "http://127.0.0.1:${NineRouterManager.PORT}",
+) {
     private val http = OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS)
         .followRedirects(false).followSslRedirects(false).build()
     private fun token(): String {
         fun persisted(file: File, create: () -> String): String {
             file.parentFile!!.mkdirs()
             if (!file.exists() || file.length() == 0L) {
-                val atomic = android.util.AtomicFile(file)
-                val stream = atomic.startWrite()
-                try { stream.write(create().toByteArray()); atomic.finishWrite(stream) }
-                catch (e: Exception) { atomic.failWrite(stream); throw e }
+                // A plain rename is the same guarantee AtomicFile gives for a file this small
+                // (write a sibling, then swap): it never exposes a half-written credential,
+                // and unlike android.util.AtomicFile it also runs off-device under a JVM test.
+                val temp = File(file.parentFile, file.name + ".tmp")
+                temp.writeText(create())
+                check(temp.renameTo(file)) { "9Router control credentials could not be saved." }
             }
             return file.readText().trim().also { check(it.isNotEmpty()) { "9Router control credentials are unavailable." } }
         }
@@ -58,7 +89,7 @@ internal class NineRouterControl(private val data: File) {
     fun request(method: String, path: String, body: JsonObject? = null): JsonObject {
         require(path.startsWith("/api/") && !path.contains("..") && !path.contains('?'))
         val payload = body?.toString()?.toRequestBody("application/json".toMediaType())
-        val request = Request.Builder().url("http://127.0.0.1:${NineRouterManager.PORT}$path")
+        val request = Request.Builder().url("${baseUrl.trimEnd('/')}$path")
             .header("x-9r-cli-token", token()).method(method, if (method in listOf("POST", "PUT", "PATCH")) payload ?: "{}".toRequestBody("application/json".toMediaType()) else null).build()
         return http.newCall(request).execute().use { response ->
             check(response.isSuccessful) { "9Router control request failed (HTTP ${response.code}). Start 9Router and try again." }
@@ -75,6 +106,10 @@ internal class NineRouterControl(private val data: File) {
     }
     companion object {
         const val KEY_NAME = "CODIFFIA HARNESS"
+
+        /** 9Router connection ids are opaque, but never path syntax or a traversal. */
+        private val CONNECTION_ID = Regex("[A-Za-z0-9_-]{1,128}")
+
         internal fun cliToken(machine: String, secret: String): String = MessageDigest.getInstance("SHA-256")
             .digest((machine + "9r-cli-auth" + secret).toByteArray()).joinToString("") { "%02x".format(it) }.take(16)
     }
@@ -142,6 +177,80 @@ internal class NineRouterControl(private val data: File) {
         emptyList()
     }
 
+    /**
+     * Replaces the API key of an existing connection.
+     *
+     * The route is 9Router's own: `PUT /api/providers/[id]` with the new `apiKey`, answered
+     * with `{connection}`. A 404 means the connection is gone, so the caller has to decide
+     * between re-adding it and reporting it, rather than assuming the write landed. The key
+     * is carried in the body only: it is not logged and is not part of any result or state.
+     */
+    fun updateProviderKey(connectionId: String, apiKey: String): NineRouterKeyChange {
+        if (!CONNECTION_ID.matches(connectionId)) {
+            return NineRouterKeyChange.Failed("That connection id is not a 9Router connection id.")
+        }
+        val key = apiKey.trim()
+        if (key.isEmpty()) return NineRouterKeyChange.Rejected("Enter the new API key.")
+        return try {
+            val body = buildJsonObject { put("apiKey", key) }
+            val response = rawRequest("PUT", "/api/providers/$connectionId", body)
+            when (response.code) {
+                200, 201 -> {
+                    val connection = response.body["connection"] as? JsonObject
+                    NineRouterKeyChange.Updated(
+                        NineRouterConnection(
+                            id = connection?.get("id")?.jsonPrimitive?.contentOrNull ?: connectionId,
+                            provider = connection?.get("provider")?.jsonPrimitive?.contentOrNull.orEmpty(),
+                            name = connection?.get("name")?.jsonPrimitive?.contentOrNull.orEmpty(),
+                            defaultModel = connection?.get("defaultModel")?.jsonPrimitive?.contentOrNull,
+                        ),
+                    )
+                }
+                401 -> NineRouterKeyChange.Unauthorized
+                404 -> NineRouterKeyChange.NotFound
+                in 400..499 -> NineRouterKeyChange.Rejected(
+                    response.body["error"]?.jsonPrimitive?.contentOrNull
+                        ?: "9Router refused the new key (HTTP ${response.code}).",
+                )
+                else -> NineRouterKeyChange.Failed(
+                    response.body["error"]?.jsonPrimitive?.contentOrNull ?: "9Router returned HTTP ${response.code}.",
+                )
+            }
+        } catch (e: Exception) {
+            NineRouterKeyChange.Failed(e.message ?: "Could not reach 9Router.")
+        }
+    }
+
+    /**
+     * Removes a connection from 9Router.
+     *
+     * `DELETE /api/providers/[id]` answers 200 with `{message}`; 404 means it was already
+     * gone, which is not a failure for the person who asked to delete it but is reported as
+     * such so the screen can say "it was not there" instead of claiming it deleted something.
+     */
+    fun deleteProvider(connectionId: String): NineRouterDelete {
+        if (!CONNECTION_ID.matches(connectionId)) {
+            return NineRouterDelete.Failed("That connection id is not a 9Router connection id.")
+        }
+        return try {
+            val response = rawRequest("DELETE", "/api/providers/$connectionId")
+            when (response.code) {
+                200, 204 -> NineRouterDelete.Deleted
+                401 -> NineRouterDelete.Unauthorized
+                404 -> NineRouterDelete.NotFound
+                in 400..499 -> NineRouterDelete.Rejected(
+                    response.body["error"]?.jsonPrimitive?.contentOrNull
+                        ?: "9Router refused to delete this connection (HTTP ${response.code}).",
+                )
+                else -> NineRouterDelete.Failed(
+                    response.body["error"]?.jsonPrimitive?.contentOrNull ?: "9Router returned HTTP ${response.code}.",
+                )
+            }
+        } catch (e: Exception) {
+            NineRouterDelete.Failed(e.message ?: "Could not reach 9Router.")
+        }
+    }
+
     /** Model ids one connection serves, read from 9Router's own list for that connection. */
     fun providerModels(connectionId: String): List<String> = try {
         val body = rawRequest("GET", "/api/providers/$connectionId/models").body
@@ -160,7 +269,7 @@ internal class NineRouterControl(private val data: File) {
     private fun rawRequest(method: String, path: String, body: JsonObject? = null): RawResponse {
         require(path.startsWith("/api/") && !path.contains("..") && !path.contains('?'))
         val payload = body?.toString()?.toRequestBody("application/json".toMediaType())
-        val request = Request.Builder().url("http://127.0.0.1:${NineRouterManager.PORT}$path")
+        val request = Request.Builder().url("${baseUrl.trimEnd('/')}$path")
             .header("x-9r-cli-token", token())
             .method(method, if (method in listOf("POST", "PUT", "PATCH")) payload ?: "{}".toRequestBody("application/json".toMediaType()) else null)
             .build()

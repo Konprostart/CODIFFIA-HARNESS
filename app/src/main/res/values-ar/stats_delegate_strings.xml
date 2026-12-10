@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_by_delegate">المهام المفوَّضة (وكلاء فرعيون)</string>
+    <string name="stats_by_delegate_empty">لم تستهلك أي مهام مفوَّضة رموزًا في هذه الفترة.</string>
+    <string name="stats_by_delegate_summary">%1$s رمزًا في المهام المفوَّضة، أي %2$s من الإجمالي أعلاه</string>
+    <string name="stats_by_delegate_unknown_share">النسبة غير معروفة</string>
+</resources>

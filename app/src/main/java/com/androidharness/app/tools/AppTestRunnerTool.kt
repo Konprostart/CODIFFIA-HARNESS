@@ -1,7 +1,10 @@
 package com.androidharness.app.tools
 
+import com.androidharness.app.core.install.AppTestInstall
+import com.androidharness.app.core.install.PendingInstall
 import com.androidharness.app.data.env.DeviceAccessManager
 import com.androidharness.app.data.env.ShellTierRouter
+import com.androidharness.app.data.apks.ApkInstaller
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
@@ -263,6 +266,8 @@ object AppTestRunner {
 class AppTestRunnerTool(
     private val router: ShellTierRouter,
     private val deviceAccess: DeviceAccessManager? = null,
+    /** Injected so a unit test can record the hand-off instead of opening a system screen. */
+    private val apkInstaller: ApkInstallGateway? = null,
 ) : Tool {
     override val name = "app_test"
     override val description =
@@ -271,13 +276,25 @@ class AppTestRunnerTool(
             "test is read from the project's Gradle or manifest file, never from the scenario. Steps are tap, " +
             "type, expect, wait and check no-crash; each reports PASS or FAIL with the element it used. A " +
             "failed step stops the run, and the report lists crashes from the log. Use it after installing a " +
-            "build, and run it again after a fix. It never edits project source."
+            "build, and run it again after a fix. Give install_apk to install that build through Android's package " +
+            "installer first: the user confirms the system prompt, nothing is installed silently, and the scenario " +
+            "only starts once the phone reports the version that was installed. It never edits project source."
 
     override val parametersSchema = Schema.obj(
         mapOf(
             "test" to Schema.string("Scenario file under .harness/tests, with or without .json."),
             "open_app" to Schema.string("Pass \"false\" to keep the current screen instead of restarting the app (default true)."),
             "save_report" to Schema.string("Pass \"false\" to skip writing the report into .harness/tests/reports (default true)."),
+            "install_confirmed" to Schema.string(
+                "Only with install_apk, on the second call: \"true\" once you tapped Install on Android's screen, " +
+                    "or \"skip\" if you cancelled. Omit it to open the installer.",
+            ),
+            "install_apk" to Schema.string(
+                "APK to install first, as a path inside the project (for example app/build/outputs/apk/debug/app-debug.apk " +
+                    "or .harness/apk/1.0-1/debug/app.apk). Without it the scenario runs against what is already installed. " +
+                    "The install always goes through Android's own installer, which the user confirms on screen; " +
+                    "the run continues only after the phone reports the new version, and each session confirms once.",
+            ),
         ),
         required = listOf("test"),
     )
@@ -293,6 +310,12 @@ class AppTestRunnerTool(
             ?: throw ToolFailure("This workspace has no filesystem path, so the app cannot be tested here.")
         val openApp = args["open_app"]?.jsonPrimitive?.booleanOrNull ?: true
         val saveReport = args["save_report"]?.jsonPrimitive?.booleanOrNull ?: true
+        val installRequested = args["install_apk"]?.jsonPrimitive?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() }
+        val confirmState = when (args["install_confirmed"]?.jsonPrimitive?.contentOrNull?.trim()?.lowercase()) {
+            "true", "yes", "done" -> ConfirmState.CONFIRMED
+            "skip", "cancel", "cancelled", "canceled" -> ConfirmState.SKIPPED
+            else -> if (installRequested != null) ConfirmState.ASKED else ConfirmState.NONE
+        }
 
         // The scenario path stays inside the project's own tests folder.
         val name = requested.removeSuffix(".json").substringAfterLast('/')
@@ -313,8 +336,35 @@ class AppTestRunnerTool(
             throw ToolFailure("${scenarioPath} is not a valid scenario: ${it.message}")
         }
 
+        // An install comes before any step: a scenario against a build that was never installed
+        // tests the previous app, which is the mistake this option exists to prevent.
+        val installNote = when (confirmState) {
+            ConfirmState.ASKED -> {
+                val plan = planInstall(requireNotNull(installRequested), ctx, appPackage)
+                // The system installer is opened for the person; this app is not installing it.
+                val gateway = apkInstaller ?: SystemApkInstallGateway
+                if (!gateway.start(contextOf(ctx), plan)) {
+                    throw ToolFailure(
+                        "No installer screen could be opened for ${plan.apk.name}. Install it from " +
+                            "Files > APK, or check that Android's package installer has not been disabled.",
+                    )
+                }
+                // Survives the app being killed while the person is on the installer screen.
+                runCatching { PendingInstall.remember(contextOf(ctx), plan) }
+                return ToolResult(false, waitingReport(plan))
+            }
+            ConfirmState.CONFIRMED -> {
+                // The person said they installed it. The phone is asked, not believed.
+                val version = installedVersion(router, root, appPackage)
+                    ?: throw ToolFailure("$appPackage is still not installed, so there is nothing to test yet. If Android showed an error, fix that first.")
+                "Installed: $appPackage versionCode $version (read back from the phone).\n\n"
+            }
+            ConfirmState.SKIPPED, ConfirmState.NONE -> null
+        }
+        runCatching { ctx.appContext?.let { PendingInstall.clear(it) } }
+
         val outcome = AppTestRunner.run(scenario, router, root, openApp)
-        val report = AppTestRunner.format(outcome)
+        val report = installNote + AppTestRunner.format(outcome)
 
         if (saveReport) {
             runCatching {
@@ -327,4 +377,72 @@ class AppTestRunnerTool(
 
         return ToolResult(outcome.passed, report)
     }
+
+    /** The APK to install: a path inside the project, checked before the installer opens. */
+    private fun planInstall(
+        requested: String,
+        ctx: ToolContext,
+        projectPackage: String,
+    ): ApkInstaller.Plan {
+        if (requested.contains("..")) throw ToolFailure("Give the APK path inside the project, without '..'.")
+        val file = runCatching { ctx.workspace.shellRoot?.let { File(it, requested) } }.getOrNull()
+            ?: throw ToolFailure("This workspace has no filesystem path, so the APK cannot be installed from it.")
+        val context = contextOf(ctx)
+        when (val plan = ApkInstaller.plan(file, context.packageManager, ApkInstaller.canRequestInstall(context))) {
+            is ApkInstaller.Result.Refused -> throw ToolFailure(plan.reason)
+            is ApkInstaller.Result.Ready -> {
+                ApkInstaller.check(plan.plan)?.let { throw ToolFailure(it) }
+                // A build of this project, or a deliberate install elsewhere: either way the
+                // project's own id is the one the scenario asserts against, so they must agree.
+                if (plan.plan.packageName != projectPackage) {
+                    throw ToolFailure(
+                        "${file.name} declares ${plan.plan.packageName}, but this project's application id is " +
+                            "$projectPackage. Installing it would test a different app.",
+                    )
+                }
+                return plan.plan
+            }
+        }
+    }
+
+    private fun contextOf(ctx: ToolContext): android.content.Context =
+        ctx.appContext ?: throw ToolFailure("The app context is unavailable, so the installer cannot be opened.")
+
+    /** The version code the phone reports for [appPackage], or null when it is not installed. */
+    private suspend fun installedVersion(router: ShellTierRouter, root: File, appPackage: String): Long? {
+        val result = router.run("dumpsys package $appPackage", root, 15_000, 60_000)
+        val match = Regex("versionCode=(\\d+)").find(result.rawOutput) ?: return null
+        return match.groupValues[1].toLongOrNull()
+    }
+
+    private fun waitingReport(plan: ApkInstaller.Plan): String = buildString {
+        append("NOT RUN - waiting for you to confirm the install.\n\n")
+        append(ApkInstaller.describe(plan)).append('\n')
+        append("Android's package installer is open. It is the system screen, not this app: the install happens\n")
+        append("only when you tap Install there, and nothing changes if you cancel.\n\n")
+        append("When the screen closes, run app_test again with the same arguments for one of these:\n")
+        append("  \"install_confirmed\": \"true\"   you tapped Install: the run continues after checking the phone\n")
+        append("  \"install_confirmed\": \"skip\"    you cancelled or changed your mind: the run uses what is installed\n")
+    }.trimEnd()
+
+    /** How the install step stands for this call. */
+    private enum class ConfirmState { NONE, ASKED, CONFIRMED, SKIPPED }
+}
+
+/**
+ * The one action `app_test` takes on the phone for an install: open Android's own installer.
+ *
+ * It is an interface so the decision (what to install, whether the install can be offered)
+ * can be tested without a device, and so nothing in the test path can install silently: the
+ * only implementation starts a system activity that the person must confirm.
+ */
+interface ApkInstallGateway {
+    /** Opens the system installer for [plan]. Returns false when no installer activity is available. */
+    fun start(context: android.content.Context, plan: ApkInstaller.Plan): Boolean
+}
+
+/** The real gateway: [ApkInstaller.start], with its exceptions turned into a false. */
+object SystemApkInstallGateway : ApkInstallGateway {
+    override fun start(context: android.content.Context, plan: ApkInstaller.Plan): Boolean =
+        runCatching { ApkInstaller.start(context, plan); true }.getOrDefault(false)
 }

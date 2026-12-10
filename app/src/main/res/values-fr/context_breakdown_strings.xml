@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="context_breakdown_title">"Ce qui remplit le contexte"</string>
-    <string name="context_breakdown_note">"Estimé d\'après la longueur du texte, environ 4 caractères par jeton. Le décompte du fournisseur peut varier légèrement."</string>
+    <string name="context_breakdown_note">"Estimé d'après la longueur du texte, environ 4 caractères par jeton. Le décompte du fournisseur peut varier légèrement."</string>
     <string name="context_breakdown_expand">"Afficher les détails"</string>
     <string name="context_breakdown_collapse">"Masquer les détails"</string>
     <string name="context_group_tools">"Définitions des outils"</string>

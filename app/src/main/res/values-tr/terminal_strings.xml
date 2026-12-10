@@ -17,7 +17,7 @@
     <string name="terminal_restart_shell">Kabuğu yeniden başlat</string>
     <string name="terminal_more_actions">Daha fazla terminal işlemi</string>
     <string name="terminal_reset_font">Metin boyutunu sıfırla</string>
-    <string name="terminal_no_linux_hint">Linux ortamı yüklü değil, bu yüzden bu Android\'in temel kabuğu. bash ile nano, fzf ve python gibi paketleri kullanmak için Ayarlar\'dan yükleyin.</string>
+    <string name="terminal_no_linux_hint">"Linux ortamı yüklü değil, bu yüzden bu Android'in temel kabuğu. bash ile nano, fzf ve python gibi paketleri kullanmak için Ayarlar'dan yükleyin."</string>
     <string name="terminal_key_ctrl">Ctrl</string>
     <string name="terminal_key_alt">Alt</string>
     <string name="terminal_key_fn">Fn</string>

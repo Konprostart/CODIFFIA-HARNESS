@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"解除安裝後仍保留。穩定版與每夜版都能看到它"</string>
     <string name="wp_add_shared_failed">"無法建立 %1$s。請確認已開啟所有檔案存取權限後再試。"</string>
     <string name="wp_documents_root_summary">"應用程式工作區"</string>
+    <string name="wp_editor_description">說明（選填）</string>
+    <string name="wp_editor_description_placeholder">這個專案要做什麼？</string>
+    <string name="wp_editor_description_hint">會作為專案第一個對話的第一則訊息，讓代理一開始就知道目標。</string>
+    <string name="wp_editor_description_hint_existing">與專案一起儲存。既有的對話不會再收到一次。</string>
 </resources>

@@ -48,4 +48,10 @@
     <string name="nine_router_needs_setup">Needs more than a key</string>
     <string name="nine_router_connect_cancel">Cancel</string>
     <string name="nine_router_key_note">The key is sent to 9Router on this phone and shown nowhere else.</string>
+    <string name="nine_router_replace_key">Thay khóa</string>
+    <string name="nine_router_new_key">Khóa API mới</string>
+    <string name="nine_router_save_key">Thay trong 9Router</string>
+    <string name="nine_router_replace_key_hint">Chỉ gửi tới 9Router và CODIFFIA không lưu lại.</string>
+    <string name="nine_router_delete_connection">Xóa kết nối</string>
+    <string name="nine_router_delete_connection_body">Xóa %1$s khỏi 9Router? Mọi thứ dùng nó trong 9Router sẽ ngừng hoạt động cho đến khi có khóa mới được kết nối. Không thể hoàn tác.</string>
 </resources>

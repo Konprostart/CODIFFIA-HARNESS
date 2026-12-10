@@ -8,7 +8,7 @@
     <string name="tips_setting_desc">"De temps en temps, affichez une courte astuce sur les fonctionnalités et les paramètres pendant l\'exécution d\'une tâche."</string>
     <string name="tips_search_desc">"Afficher ou masquer les astuces sur les fonctionnalités pendant l\'exécution des tâches"</string>
     <string name="tip_btw">"Petite question pendant que l\'agent travaille ? Tapez /btw et votre question. Il voit tout jusqu\'à présent et ne rejoint jamais le chat."</string>
-    <string name="tip_steer_auto">"Les messages que vous envoyez maintenant sont lus après l\'étape en cours de l\'agent, vous pouvez donc changer de cap sans l\'arrêter."</string>
+    <string name="tip_steer_auto">"Les messages que vous envoyez maintenant sont lus après l'étape en cours de l'agent, vous pouvez donc changer de cap sans l'arrêter."</string>
     <string name="tip_steer_after">"Les messages que vous envoyez maintenant attendent la fin de la tâche. Passez à AH Auto pour guider l\'agent à mi-tâche."</string>
     <string name="tip_permissions">"Choisissez la fréquence à laquelle l\'agent demande avant d\'agir, de la confirmation de tout à l\'accès complet."</string>
     <string name="tip_chat_agents">"Enregistrez les agents de discussion avec leurs propres fichiers d\'instructions, de modèles, de tonalités et de connaissances, puis choisissez-en un parmi le compositeur."</string>
@@ -41,7 +41,7 @@
     <string name="tip_iterations">"Définissez une limite sur les tours d\'outils afin qu\'une tâche ne puisse pas s\'exécuter indéfiniment."</string>
     <string name="tip_chatgpt">"Vous avez un forfait ChatGPT ? Connectez-vous avec celui-ci au lieu d\'utiliser une clé API."</string>
     <string name="tip_live_code">"Activez Afficher le code en direct pour voir le code écrit pendant que l\'agent le rédige."</string>
-    <string name="tip_repo_map">"Activez la carte de dépôt pour que l\'agent obtienne un index des symboles de votre projet."</string>
+    <string name="tip_repo_map">"Activez la carte de dépôt pour que l'agent obtienne un index des symboles de votre projet."</string>
     <string name="tip_caveman">"Caveman donne des réponses plus courtes et des rapports de jetons, ce qui enregistre les jetons de sortie."</string>
     <string name="tip_telegram">"Associez un bot Telegram pour continuer les discussions et modifier des projets à partir de Telegram."</string>
     <string name="tip_config">"Partagez les paramètres du projet avec votre dépôt via harnais.json."</string>

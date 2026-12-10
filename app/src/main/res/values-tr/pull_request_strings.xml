@@ -17,7 +17,7 @@
     <string name="pr_approval_default_base">"Varsayılan şubeye"</string>
     <string name="pr_create">"Çekme isteği oluştur"</string>
     <string name="pr_create_draft">"Taslak çekme isteği oluştur"</string>
-    <string name="pr_entry_body">"Bu şubenin gönderilen commitlerini GitHub\'de incelenmek üzere önerin."</string>
+    <string name="pr_entry_body">"Bu şubenin gönderilen commitlerini GitHub'de incelenmek üzere önerin."</string>
     <string name="pr_loading">"Bu şubeyi GitHub ile karşılaştırdığımızda…"</string>
     <string name="pr_title_label">"Başlık"</string>
     <string name="pr_description_label">"Açıklama"</string>
@@ -28,7 +28,7 @@
     <string name="pr_include_checks">"Bu sohbetteki kontrolleri dahil et"</string>
     <string name="pr_include_checks_body">"Bu görüşmede kaydedilen derleme, test ve tüy bırakma sonuçlarını ekler."</string>
     <string name="pr_existing_body">"%1$s\'ye yapılan yeni aktarımlar bu çekme isteğini otomatik olarak günceller."</string>
-    <string name="pr_not_pushed_title">"Şube henüz GitHub\'de değil"</string>
+    <string name="pr_not_pushed_title">"Şube henüz GitHub'de değil"</string>
     <string name="pr_out_of_date_title">"GitHub\'de bu şubenin daha eski bir kopyası var"</string>
     <string name="pr_push_body">"%1$s\'ye basın, böylece GitHub en son commitlerinizi alır."</string>
     <string name="pr_push_branch">"Şubeyi itin"</string>
@@ -38,7 +38,7 @@
     <string name="pr_behind_title">"%1$s\'de daha yeni commitler: %2$d"</string>
     <string name="pr_behind_body">"Bu şube henüz onları içermiyor. Gözden geçirenler sizden güncellemenizi isteyebilir."</string>
     <string name="pr_no_commits_title">"Henüz önerilecek bir şey yok"</string>
-    <string name="pr_no_commits_body">"%1$s\'nin halihazırda %2$s\'de olmayan hiçbir taahhüdü yoktur."</string>
+    <string name="pr_no_commits_body">"%1$s'nin halihazırda %2$s'de olmayan hiçbir taahhüdü yoktur."</string>
     <string name="pr_commits_header">"Commitler"</string>
     <string name="pr_more">"Daha fazla: %1$d"</string>
     <string name="pr_created_title">"Çekme isteği #%1$d açıldı"</string>

@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"ยังอยู่หลังถอนการติดตั้ง ทั้งเวอร์ชันเสถียรและ nightly เห็นโฟลเดอร์นี้"</string>
     <string name="wp_add_shared_failed">"สร้าง %1$s ไม่ได้ ตรวจสอบว่าเปิดการเข้าถึงไฟล์ทั้งหมดแล้วหรือยัง แล้วลองอีกครั้ง"</string>
     <string name="wp_documents_root_summary">"พื้นที่ทำงานของแอป"</string>
+    <string name="wp_editor_description">คำอธิบาย (ไม่บังคับ)</string>
+    <string name="wp_editor_description_placeholder">โปรเจกต์นี้มีไว้ทำอะไร</string>
+    <string name="wp_editor_description_hint">ส่งเป็นข้อความแรกของแชตแรกในโปรเจกต์ เพื่อให้เอเจนต์เริ่มจากเป้าหมาย</string>
+    <string name="wp_editor_description_hint_existing">บันทึกไว้กับโปรเจกต์ แชตที่มีอยู่จะไม่ได้รับอีกครั้ง</string>
 </resources>

@@ -47,4 +47,10 @@
     <string name="nine_router_needs_setup">Needs more than a key</string>
     <string name="nine_router_connect_cancel">Cancel</string>
     <string name="nine_router_key_note">The key is sent to 9Router on this phone and shown nowhere else.</string>
+    <string name="nine_router_replace_key">Заменить ключ</string>
+    <string name="nine_router_new_key">Новый ключ API</string>
+    <string name="nine_router_save_key">Заменить в 9Router</string>
+    <string name="nine_router_replace_key_hint">Отправляется только в 9Router, CODIFFIA его не хранит.</string>
+    <string name="nine_router_delete_connection">Удалить подключение</string>
+    <string name="nine_router_delete_connection_body">Удалить %1$s из 9Router? Всё, что использует его в 9Router, перестанет работать, пока не подключится новый ключ. Отменить это нельзя.</string>
 </resources>

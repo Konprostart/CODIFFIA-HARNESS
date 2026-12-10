@@ -48,6 +48,8 @@ private data class UsageView(
     val usageRows: List<StatsUsagePojo> = emptyList(),
     /** Sessions behind the same window, which carry each row's project id. */
     val sessionRows: List<SessionEntity> = emptyList(),
+    /** The same window's rows attributed to a `task` call, for the delegate section. */
+    val subagentRows: List<com.androidharness.app.data.db.SubagentUsagePojo> = emptyList(),
 )
 
 @Composable
@@ -74,8 +76,19 @@ internal fun StatsScreen(
     }
     val window = range.window(now)
     val flow = remember(repository, window, range) {
-        combine(repository.sessions, repository.statsUsageBetween(window.since, window.until), repository.codeActivityBetween(window.since, window.until)) { sessions, usage, code ->
-            UsageView(statsSnapshot(usage, sessions.takeIf { range == StatsRange.LIFETIME }), code, usage, sessions)
+        combine(
+            repository.sessions,
+            repository.statsUsageBetween(window.since, window.until),
+            repository.subagentUsageBetween(window.since, window.until),
+            repository.codeActivityBetween(window.since, window.until),
+        ) { sessions, usage, subagentUsage, code ->
+            UsageView(
+                statsSnapshot(usage, sessions.takeIf { range == StatsRange.LIFETIME }),
+                code, usage, sessions,
+                // The delegate rows are the same rows `usage` already sums, read by their
+                // `task` call id; this only attributes them, it does not add them again.
+                subagentRows = subagentUsage,
+            )
         }
     }
     val view = key(window, range) { flow.collectAsStateWithLifecycle(initialValue = UsageView()).value }
@@ -96,6 +109,9 @@ internal fun StatsScreen(
             projects = projects.map { it.id to it.name },
         )
     }
+    // Delegated tasks are attributed here, not added: the rows below are already inside
+    // `view.stats.bundle`, so only the grouping is new.
+    val delegateRows = remember(view.subagentRows) { subagentSpend(view.subagentRows) }
     val bundle = view.stats.bundle
     val models = view.stats.byModel.map { row -> row to com.androidharness.app.llm.ModelPrices.estimateSplit(
         model = row.model, totalInputTokens = row.inputTokens, outputTokens = row.outputTokens,
@@ -226,6 +242,52 @@ internal fun StatsScreen(
                             Text(price?.let { "≈ $${"%.2f".format(it)}" } ?: uiContext.getString(R.string.ui_price_unavailable), style = MaterialTheme.typography.bodySmall)
                         }
                         LinearProgressIndicator(progress = { model.totalTokens.toFloat() / max }, modifier = Modifier.fillMaxWidth().height(4.dp))
+                    }
+                }
+            }
+            UsageCard {
+                Text(stringResource(R.string.stats_by_delegate), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                if (delegateRows.isEmpty()) {
+                    // No delegation in this window is a fact, not a missing number.
+                    Text(
+                        stringResource(R.string.stats_by_delegate_empty),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant,
+                    )
+                } else {
+                    // Share of the window total, never an addition to it: the hero above already
+                    // counted every one of these rows once.
+                    val windowTotal = bundle.input + bundle.output
+                    Text(
+                        stringResource(
+                            R.string.stats_by_delegate_summary,
+                            formatTokenCount(delegateRows.sumOf { it.total }),
+                            delegationShare(delegateRows.sumOf { it.total }, windowTotal)
+                                ?.let { "${"%.0f".format(it * 100)}%" }
+                                ?: uiContext.getString(R.string.stats_by_delegate_unknown_share),
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant,
+                    )
+                    for (task in delegateRows) {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.fillMaxWidth()) {
+                            Text(task.callId, fontFamily = HarnessMono, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                                UsageMetric(stringResource(R.string.stats_project_input), formatTokenCount(task.input), Modifier.weight(1f))
+                                UsageMetric(stringResource(R.string.stats_project_output), formatTokenCount(task.output), Modifier.weight(1f))
+                                UsageMetric("Requests", task.requests.toString(), Modifier.weight(1f))
+                            }
+                            if (task.models.isNotEmpty()) {
+                                Text(
+                                    task.models.take(3).joinToString(" · "),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = scheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                        HorizontalDivider(color = scheme.outlineVariant.copy(alpha = .5f))
                     }
                 }
             }

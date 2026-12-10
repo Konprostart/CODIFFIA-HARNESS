@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"Сохраняется после удаления. Стабильная и ночная сборки видят её обе"</string>
     <string name="wp_add_shared_failed">"Не удалось создать %1$s. Проверьте, что доступ ко всем файлам включён, и попробуйте снова."</string>
     <string name="wp_documents_root_summary">"Рабочая область приложения"</string>
+    <string name="wp_editor_description">Описание (необязательно)</string>
+    <string name="wp_editor_description_placeholder">Для чего этот проект?</string>
+    <string name="wp_editor_description_hint">Отправляется первым сообщением в первом чате проекта, чтобы агент начал с цели.</string>
+    <string name="wp_editor_description_hint_existing">Сохраняется вместе с проектом. В существующие чаты оно повторно не отправляется.</string>
 </resources>

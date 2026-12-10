@@ -73,7 +73,7 @@ object ApkInspector {
     private fun readEntry(apk: File, name: String): ByteArray? = RandomAccessFile(apk, "r").use { raf ->
         val eocd = findEndOfCentralDirectory(raf) ?: return null
         val entries = le16(raf, eocd + 10)
-        var cursor = le32(raf, eocd + 16).toLong()
+        var cursor = le32(raf, eocd + 16)
         val want = name.toByteArray(Charsets.UTF_8)
         repeat(entries) {
             if (le32(raf, cursor) != 0x02014b50L) return null
@@ -86,9 +86,9 @@ object ApkInspector {
             val entryName = ByteArray(nameLength).also { raf.seek(cursor + 46); raf.readFully(it) }
             if (entryName.contentEquals(want)) {
                 // The local header repeats the name and extra lengths; the data starts after them.
-                val localNameLength = le16(raf, localOffset.toLong() + 26)
-                val localExtraLength = le16(raf, localOffset.toLong() + 28)
-                val dataStart = localOffset.toLong() + 30 + localNameLength + localExtraLength
+                val localNameLength = le16(raf, localOffset + 26)
+                val localExtraLength = le16(raf, localOffset + 28)
+                val dataStart = localOffset + 30 + localNameLength + localExtraLength
                 raf.seek(dataStart)
                 val raw = ByteArray(compressedSize.toInt())
                 raf.readFully(raw)

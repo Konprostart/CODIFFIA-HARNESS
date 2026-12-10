@@ -30,10 +30,12 @@ class ApkInspectorTest {
         }
         val pool = stringPool(strings)
         val resMap = chunk(0x0180, 2, intArrayOf(0x0101021b, 0x0101021c, 0x0101021d))
-        val attrs = mutableListOf<Int>() // name index, raw index, type, data packed as ints
-        attrs += listOf(0, -1, 0x10, versionCode ?: -1)
-        attrs += listOf(1, if (versionName != null) 5 else -1, 0x03, 5)
-        attrs += listOf(2, 4, 0x03, 4)
+        // Each attribute: name index, raw value index, type, data.
+        val attrs = listOf(
+            listOf(0, -1, 0x10, versionCode ?: -1),
+            listOf(1, if (versionName != null) 5 else -1, 0x03, 5),
+            listOf(2, 4, 0x03, 4),
+        )
         val startElement = startElement(name = 3, attrs)
         val body = concat(pool, resMap, startElement)
         return chunk(0x0003, 8, intArrayOf(), body)

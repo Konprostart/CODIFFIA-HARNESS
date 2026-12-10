@@ -86,7 +86,8 @@ class SubagentUsageTest {
         )
         val mainAgentInput = 3_000L
         val mainAgentOutput = 400L
-        val windowTotal = delegated.sumOf { it.input + it.output } + mainAgentInput + mainAgentOutput
+        // The DAO's rows, summed the way the totals query sums them.
+        val windowTotal = delegated.sumOf { it.inputTokens + it.outputTokens } + mainAgentInput + mainAgentOutput
         val delegatedTotal = subagentSpend(delegated).sumOf { it.total }
         assertEquals(1_800, delegatedTotal)
         assertTrue(delegatedTotal <= windowTotal)

@@ -48,12 +48,12 @@ class SubagentUsageQueryTest {
 
     @Test
     fun `the index that serves the filter exists`() {
-        // Read from the entity that declares it; a missing index would make the stats screen
-        // scan the whole table on every tick.
+        // Read from the entity that declares it. Room's Index.value is an Array<String>, and a
+        // missing index would make the stats screen scan the whole table on every tick.
         val index = UsageEventEntity::class.java.annotations
             .filterIsInstance<androidx.room.Entity>()
             .flatMap { it.indices.toList() }
-            .any { it.value == "subagentCallId" }
+            .any { "subagentCallId" in it.value.toList() }
         assertTrue(index)
     }
 }

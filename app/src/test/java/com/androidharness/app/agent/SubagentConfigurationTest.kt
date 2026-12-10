@@ -13,15 +13,26 @@ class SubagentConfigurationTest {
 
     @Test fun selectedProviderUsesItsOwnCredentialsAndModel() = runBlocking {
         val settings = AppSettings(subagentProviderId = other.id, subagentModel = "research")
+        // A model named on the call is a choice about this one delegate, so it now wins over
+        // the standing setting's model — but the setting's provider and key still serve it, and
+        // the model is checked against that provider rather than the parent's.
         val connection = SubagentConfiguration.forTask(main, "main-key", "execution", configured = {
             SubagentConfiguration.configured(settings, listOf(main, other)) { id ->
                 assertEquals(other.id, id)
                 "other-key"
             }
-        }, resolver = { error("The user's selected model must bypass the main provider catalog") })
-        assertEquals(other.copy(model = "research"), connection.config)
+        }, resolver = { id -> SubagentModels.match(id, listOf("research", "execution")) })
+        assertEquals(other.copy(model = "execution"), connection.config)
         assertEquals("other-key", connection.apiKey)
         assertEquals("execution", main.model)
+    }
+
+    @Test fun theSettingModelStillAppliesWhenTheCallNamesNone() = runBlocking {
+        val settings = AppSettings(subagentProviderId = other.id, subagentModel = "research")
+        val connection = SubagentConfiguration.forTask(main, "main-key", null, configured = {
+            SubagentConfiguration.configured(settings, listOf(main, other)) { "other-key" }
+        }, resolver = null)
+        assertEquals(other.copy(model = "research"), connection.config)
     }
 
     @Test fun unsetSelectionInheritsTheCurrentExecutionModel() = runBlocking {

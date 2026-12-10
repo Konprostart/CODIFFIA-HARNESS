@@ -104,6 +104,10 @@ internal class NineRouterControl(
     }
     companion object {
         const val KEY_NAME = "CODIFFIA HARNESS"
+
+        /** 9Router connection ids are opaque, but never path syntax or a traversal. */
+        private val CONNECTION_ID = Regex("[A-Za-z0-9_-]{1,128}")
+
         internal fun cliToken(machine: String, secret: String): String = MessageDigest.getInstance("SHA-256")
             .digest((machine + "9r-cli-auth" + secret).toByteArray()).joinToString("") { "%02x".format(it) }.take(16)
     }
@@ -187,7 +191,8 @@ internal class NineRouterControl(
         if (key.isEmpty()) return NineRouterKeyChange.Rejected("Enter the new API key.")
         return try {
             val body = buildJsonObject { put("apiKey", key) }
-            when (val response = rawRequest("PUT", "/api/providers/$connectionId", body)) {
+            val response = rawRequest("PUT", "/api/providers/$connectionId", body)
+            when (response.code) {
                 200, 201 -> {
                     val connection = response.body["connection"] as? JsonObject
                     NineRouterKeyChange.Updated(
@@ -226,8 +231,9 @@ internal class NineRouterControl(
             return NineRouterDelete.Failed("That connection id is not a 9Router connection id.")
         }
         return try {
-            when (val response = rawRequest("DELETE", "/api/providers/$connectionId")) {
-                200, 204 -> NineRouterDelete.Deleted(connectionId)
+            val response = rawRequest("DELETE", "/api/providers/$connectionId")
+            when (response.code) {
+                200, 204 -> NineRouterDelete.Deleted
                 401 -> NineRouterDelete.Unauthorized
                 404 -> NineRouterDelete.NotFound
                 in 400..499 -> NineRouterDelete.Rejected(
@@ -275,9 +281,4 @@ internal class NineRouterControl(
     }
 
     private data class RawResponse(val code: Int, val body: JsonObject)
-
-    private companion object {
-        /** 9Router connection ids are opaque, but never path syntax or a traversal. */
-        val CONNECTION_ID = Regex("[A-Za-z0-9_-]{1,128}")
-    }
 }

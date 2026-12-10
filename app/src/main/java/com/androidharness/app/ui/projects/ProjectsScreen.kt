@@ -243,6 +243,10 @@ fun ProjectScreen(
     val checks by container.projectChecks.results.collectAsStateWithLifecycle()
     val terminal by container.terminal.state.collectAsStateWithLifecycle()
     val project = projects.firstOrNull { it.id == projectId }
+    // The saved description, read from the database: this composable's `project` parameter is
+    // the project id (a String), so an entity of that name cannot be reached here.
+    var projectDescription by remember(projectId) { mutableStateOf<String?>(null) }
+    LaunchedEffect(projectId) { projectDescription = container.workspace.workProject(projectId)?.description }
     val chats = remember(sessions, projectId, settings.archivedSessions, settings.pinnedSessions) {
         sessions.filter { it.projectId == projectId && it.id !in settings.archivedSessions }
             .sortedByDescending { it.id in settings.pinnedSessions }
@@ -345,7 +349,7 @@ fun ProjectScreen(
                             Text(project.name, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             // The saved purpose, so the fact the first chat was given is not
                             // hidden afterwards. Absent when the project has none.
-                            project.description?.takeIf { it.isNotBlank() }?.let { brief ->
+                            projectDescription?.trim()?.takeIf { it.isNotEmpty() }?.let { brief ->
                                 Text(brief, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
                                     maxLines = 3, overflow = TextOverflow.Ellipsis)
                             }

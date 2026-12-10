@@ -2,6 +2,8 @@ package com.androidharness.app.core.install
 
 import android.content.Context
 
+import com.androidharness.app.data.apks.ApkInstaller
+
 /**
  * Remembers that `app_test` opened Android's installer, across an app restart.
  *

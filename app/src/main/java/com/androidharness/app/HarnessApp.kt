@@ -436,7 +436,6 @@ class AppContainer(val appContext: Context) {
         memory = memory,
         dhizuku = dhizuku,
         deviceAccess = deviceAccess,
-        appContext = appContext,
         // Declared below; resolved on each call, after construction.
         pullRequests = { githubRepositories },
         githubReleases = { com.androidharness.app.github.GitHubReleases(github.api) },
@@ -563,6 +562,8 @@ class AppContainer(val appContext: Context) {
         },
         prepareGitHub = { github.refreshIfNeeded() },
         deviceAccess = deviceAccess,
+        // app_test hands a built APK to Android's installer, which needs the app.
+        appContext = appContext,
         universalMemory = memory,
         chatOnlyTools = listOf(com.androidharness.app.tools.ReadChatTextTool(sessions::messages),
             com.androidharness.app.tools.ReadScreenTool(),

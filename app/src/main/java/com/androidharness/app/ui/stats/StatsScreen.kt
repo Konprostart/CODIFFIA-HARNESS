@@ -292,7 +292,8 @@ internal fun StatsScreen(
                 }
             }
             UsageCard {
-                Text(stringResource(R.string.stats_by_project), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)                if (projectRows.isEmpty()) {
+                Text(stringResource(R.string.stats_by_project), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                if (projectRows.isEmpty()) {
                     // Nothing invented: a project with no usage in this window is simply not listed.
                     Text(
                         stringResource(R.string.stats_by_project_empty),

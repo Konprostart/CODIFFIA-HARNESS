@@ -131,6 +131,16 @@ object ApkInspector {
         }
     }.getOrNull()
 
+    /** The same little-endian reads, over a byte array: binary XML is already in memory. */
+    private fun le16(bytes: ByteArray, at: Int): Int =
+        (bytes[at].toInt() and 0xFF) or ((bytes[at + 1].toInt() and 0xFF) shl 8)
+
+    private fun le32(bytes: ByteArray, at: Int): Long {
+        var value = 0L
+        for (i in 0 until 4) value = value or ((bytes[at + i].toLong() and 0xFF) shl (8 * i))
+        return value
+    }
+
     private fun le16(raf: RandomAccessFile, at: Long): Int {
         raf.seek(at)
         return raf.readUnsignedByte() or (raf.readUnsignedByte() shl 8)
@@ -176,16 +186,15 @@ object ApkInspector {
                     for (i in 0 until attrCount) {
                         val at = ext + attrStart + i * attrSize
                         val attrName = strings.getOrNull(le32(xml, at + 4).toInt()).orEmpty()
-                        val raw = le32(xml, at + 8).toInt()
+                        // Attr: ns(4) name(4) rawValue(4) typedValue{size(2) res0(1) dataType(1) data(4)}
                         val dataType = xml.getOrNull(at + 15)?.toInt()?.and(0xFF) ?: continue
                         val data = le32(xml, at + 16)
                         when (attrName) {
-                            "package" -> packageName = strings.getOrNull(le32(xml, at + 8).toInt()).orEmpty()
+                            // `package` is always a literal string: its index is in the same slot.
+                            "package" -> packageName = strings.getOrNull(data.toInt()).orEmpty()
                             "versionName" -> versionName = if (dataType == 0x03) strings.getOrNull(data.toInt()) else null
                             "versionCode" -> versionCode = if (dataType == 0x10 || dataType == 0x11) data.toInt() else null
                         }
-                        // `raw` is unused on purpose: it is the same string or index as `data`.
-                        @Suppress("UNUSED_EXPRESSION") raw
                     }
                     return Declared(packageName, versionName, versionCode)
                 }

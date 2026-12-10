@@ -111,6 +111,6 @@
     <string name="wp_documents_root_summary">"Espace de travail de l\'app"</string>
     <string name="wp_editor_description">Description (facultatif)</string>
     <string name="wp_editor_description_placeholder">À quoi sert ce projet ?</string>
-    <string name="wp_editor_description_hint">Envoyée comme premier message du premier chat du projet, pour que l'agent parte de l'objectif.</string>
+    <string name="wp_editor_description_hint">"Envoyée comme premier message du premier chat du projet, pour que l'agent parte de l'objectif."</string>
     <string name="wp_editor_description_hint_existing">Enregistrée avec le projet. Les chats existants ne la reçoivent pas de nouveau.</string>
 </resources>

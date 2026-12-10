@@ -524,7 +524,7 @@
     <string name="settings_voice_edit_details">Edit details</string>
     <string name="settings_voice_remove_provider">Remove provider</string>
     <string name="settings_voice_remove_title">Remove %1$s?</string>
-    <string name="settings_voice_remove_body">Its key is deleted from this phone. Anything using it goes back to this phone's own voice.</string>
+    <string name="settings_voice_remove_body">"Its key is deleted from this phone. Anything using it goes back to this phone's own voice."</string>
     <string name="settings_voice_editor_new_help">Works with any server that speaks the OpenAI audio API, such as Groq, Together, LocalAI or Speaches.</string>
     <string name="settings_voice_editor_edit_title">Edit %1$s</string>
     <string name="settings_voice_can_do">What it can do</string>

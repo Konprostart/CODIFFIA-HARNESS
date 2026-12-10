@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"ඉවත් කිරීමෙන් පසුවත් පවතී. ස්ථාවර සහ නයිට්ලි ගොඩනැගීම් දෙකම එය දකී"</string>
     <string name="wp_add_shared_failed">"%1$s සෑදිය නොහැකි විය. සියලු ගොනු සඳහා ප්‍රවේශය සක්‍රීය දැයි පරීක්ෂා කර නැවත උත්සාහ කරන්න."</string>
     <string name="wp_documents_root_summary">"යෙදුම් කාර්යාවකාශය"</string>
+    <string name="wp_editor_description">විස්තරය (අවශ්‍ය නොවේ)</string>
+    <string name="wp_editor_description_placeholder">මෙම ව්‍යාපෘතිය කුමක් සඳහාද?</string>
+    <string name="wp_editor_description_hint">ව්‍යාපෘතියේ පළමු චැට්හි පළමු පණිවිඩය ලෙස යවනු ලැබේ, එවිට නියෝජිතයා ඉලක්කයෙන් ආරම්භ කරයි.</string>
+    <string name="wp_editor_description_hint_existing">ව්‍යාපෘතිය සමඟ සුරකිනු ලැබේ. පවතින චැට් වෙත නැවත යවනු නොලැබේ.</string>
 </resources>

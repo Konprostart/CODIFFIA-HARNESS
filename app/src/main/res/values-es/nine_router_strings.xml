@@ -47,4 +47,10 @@
     <string name="nine_router_needs_setup">Needs more than a key</string>
     <string name="nine_router_connect_cancel">Cancel</string>
     <string name="nine_router_key_note">The key is sent to 9Router on this phone and shown nowhere else.</string>
+    <string name="nine_router_replace_key">Reemplazar clave</string>
+    <string name="nine_router_new_key">Nueva clave de API</string>
+    <string name="nine_router_save_key">Reemplazar en 9Router</string>
+    <string name="nine_router_replace_key_hint">Solo se envía a 9Router; CODIFFIA no la guarda.</string>
+    <string name="nine_router_delete_connection">Eliminar conexión</string>
+    <string name="nine_router_delete_connection_body">¿Quitar %1$s de 9Router? Todo lo que lo usa en 9Router dejará de funcionar hasta conectar otra clave. No se puede deshacer.</string>
 </resources>

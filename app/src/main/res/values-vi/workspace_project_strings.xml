@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"Vẫn còn sau khi gỡ cài đặt. Bản ổn định và bản nightly đều thấy nó"</string>
     <string name="wp_add_shared_failed">"Không tạo được %1$s. Kiểm tra quyền truy cập mọi tệp đã bật rồi thử lại."</string>
     <string name="wp_documents_root_summary">"Không gian làm việc của ứng dụng"</string>
+    <string name="wp_editor_description">Mô tả (tùy chọn)</string>
+    <string name="wp_editor_description_placeholder">Dự án này để làm gì?</string>
+    <string name="wp_editor_description_hint">Được gửi làm tin nhắn đầu tiên của cuộc trò chuyện đầu tiên trong dự án để tác nhân bắt đầu bằng mục tiêu.</string>
+    <string name="wp_editor_description_hint_existing">Được lưu cùng dự án. Các cuộc trò chuyện hiện có không nhận lại.</string>
 </resources>

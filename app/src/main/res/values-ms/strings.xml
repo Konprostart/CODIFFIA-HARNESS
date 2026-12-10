@@ -1353,4 +1353,8 @@
     <string name="stats_project_cached">%1$s input cache</string>
     <string name="settings_page_diagnostics_title">Diagnostik</string>
     <string name="settings_page_diagnostics_desc">Crash, tempoh dan status ejen, disimpan pada telefon ini</string>
+    <string name="stats_by_delegate">Tugasan diwakilkan (subagen)</string>
+    <string name="stats_by_delegate_empty">Tiada tugasan diwakilkan menggunakan token dalam tempoh ini.</string>
+    <string name="stats_by_delegate_summary">%1$s token dalam tugasan diwakilkan, %2$s daripada jumlah di atas</string>
+    <string name="stats_by_delegate_unknown_share">bahagian tidak diketahui</string>
 </resources>

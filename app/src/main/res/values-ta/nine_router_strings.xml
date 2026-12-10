@@ -48,4 +48,10 @@
     <string name="nine_router_needs_setup">Needs more than a key</string>
     <string name="nine_router_connect_cancel">Cancel</string>
     <string name="nine_router_key_note">The key is sent to 9Router on this phone and shown nowhere else.</string>
+    <string name="nine_router_replace_key">சாவியை மாற்று</string>
+    <string name="nine_router_new_key">புதிய API சாவி</string>
+    <string name="nine_router_save_key">9Router இல் மாற்று</string>
+    <string name="nine_router_replace_key_hint">9Router க்கு மட்டுமே அனுப்பப்படும், CODIFFIA சேமிக்காது.</string>
+    <string name="nine_router_delete_connection">இணைப்பை நீக்கு</string>
+    <string name="nine_router_delete_connection_body">%1$s ஐ 9Router இலிருந்து அகற்றவா? சாவி மீண்டும் இணைக்கப்படும் வரை 9Router இல் அதைப் பயன்படுத்தும் அனைத்தும் நிற்கும். இதை மீளச் செய்ய முடியாது.</string>
 </resources>

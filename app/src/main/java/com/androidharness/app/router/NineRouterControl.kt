@@ -87,7 +87,7 @@ internal class NineRouterControl(
     fun request(method: String, path: String, body: JsonObject? = null): JsonObject {
         require(path.startsWith("/api/") && !path.contains("..") && !path.contains('?'))
         val payload = body?.toString()?.toRequestBody("application/json".toMediaType())
-        val request = Request.Builder().url("$baseUrl$path")
+        val request = Request.Builder().url("${baseUrl.trimEnd('/')}$path")
             .header("x-9r-cli-token", token()).method(method, if (method in listOf("POST", "PUT", "PATCH")) payload ?: "{}".toRequestBody("application/json".toMediaType()) else null).build()
         return http.newCall(request).execute().use { response ->
             check(response.isSuccessful) { "9Router control request failed (HTTP ${response.code}). Start 9Router and try again." }
@@ -267,7 +267,7 @@ internal class NineRouterControl(
     private fun rawRequest(method: String, path: String, body: JsonObject? = null): RawResponse {
         require(path.startsWith("/api/") && !path.contains("..") && !path.contains('?'))
         val payload = body?.toString()?.toRequestBody("application/json".toMediaType())
-        val request = Request.Builder().url("$baseUrl$path")
+        val request = Request.Builder().url("${baseUrl.trimEnd('/')}$path")
             .header("x-9r-cli-token", token())
             .method(method, if (method in listOf("POST", "PUT", "PATCH")) payload ?: "{}".toRequestBody("application/json".toMediaType()) else null)
             .build()

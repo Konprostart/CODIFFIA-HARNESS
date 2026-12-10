@@ -22,8 +22,10 @@ class Migration33To34Test {
     private fun Connection.int(sql: String): Int =
         createStatement().use { st -> st.executeQuery(sql).use { rs -> rs.next(); rs.getInt(1) } }
 
-    private fun Connection.string(sql: String): String? =
+    // `run {}` keeps the `use {}` result as the return value instead of being read as a block.
+    private fun Connection.string(sql: String): String? = run {
         createStatement().use { st -> st.executeQuery(sql).use { rs -> if (rs.next()) rs.getString(1) else null } }
+    }
 
     /** The project table exactly as version 33 left it. */
     private fun Connection.create33() = exec(

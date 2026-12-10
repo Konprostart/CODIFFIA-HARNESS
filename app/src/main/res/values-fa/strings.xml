@@ -1366,4 +1366,8 @@
     <string name="stats_project_cached">%1$s ورودی کش‌شده</string>
     <string name="settings_page_diagnostics_title">عیب‌یابی</string>
     <string name="settings_page_diagnostics_desc">خرابی‌ها، زمان‌ها و وضعیت عامل، روی همین گوشی ذخیره می‌شود</string>
+    <string name="stats_by_delegate">وظایف سپرده‌شده (زیرعامل‌ها)</string>
+    <string name="stats_by_delegate_empty">در این بازه هیچ وظیفه سپرده‌شده‌ای توکن مصرف نکرده است.</string>
+    <string name="stats_by_delegate_summary">%1$s توکن در وظایف سپرده‌شده، %2$s از مجموع بالا</string>
+    <string name="stats_by_delegate_unknown_share">سهم نامشخص</string>
 </resources>

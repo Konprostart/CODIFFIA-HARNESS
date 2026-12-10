@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"Tetap ada setelah uninstal. Build stabil dan nightly keduanya melihatnya"</string>
     <string name="wp_add_shared_failed">"Tidak dapat membuat %1$s. Periksa apakah akses semua file aktif, lalu coba lagi."</string>
     <string name="wp_documents_root_summary">"Ruang kerja aplikasi"</string>
+    <string name="wp_editor_description">Deskripsi (opsional)</string>
+    <string name="wp_editor_description_placeholder">Untuk apa proyek ini?</string>
+    <string name="wp_editor_description_hint">Dikirim sebagai pesan pertama pada chat pertama proyek, agar agen mulai dengan tujuannya.</string>
+    <string name="wp_editor_description_hint_existing">Disimpan bersama proyek. Chat yang sudah ada tidak menerimanya lagi.</string>
 </resources>

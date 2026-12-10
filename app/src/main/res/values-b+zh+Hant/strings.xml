@@ -1353,4 +1353,8 @@
     <string name="stats_project_cached">%1$s cached input</string>
     <string name="settings_page_diagnostics_title">診斷</string>
     <string name="settings_page_diagnostics_desc">當機、耗時與代理狀態，保存在這支手機上</string>
+    <string name="stats_by_delegate">委派任務（子代理）</string>
+    <string name="stats_by_delegate_empty">此期間沒有委派任務使用權杖。</string>
+    <string name="stats_by_delegate_summary">委派任務共 %1$s 個權杖，佔上方總量 %2$s</string>
+    <string name="stats_by_delegate_unknown_share">佔比不明</string>
 </resources>

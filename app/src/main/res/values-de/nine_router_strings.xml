@@ -47,4 +47,10 @@
     <string name="nine_router_needs_setup">Needs more than a key</string>
     <string name="nine_router_connect_cancel">Cancel</string>
     <string name="nine_router_key_note">The key is sent to 9Router on this phone and shown nowhere else.</string>
+    <string name="nine_router_replace_key">Schlüssel ersetzen</string>
+    <string name="nine_router_new_key">Neuer API-Schlüssel</string>
+    <string name="nine_router_save_key">In 9Router ersetzen</string>
+    <string name="nine_router_replace_key_hint">Nur an 9Router gesendet, CODIFFIA speichert ihn nicht.</string>
+    <string name="nine_router_delete_connection">Verbindung löschen</string>
+    <string name="nine_router_delete_connection_body">%1$s aus 9Router entfernen? Alles, was ihn in 9Router nutzt, funktioniert erst wieder mit einem verbundenen Schlüssel. Das lässt sich nicht rückgängig machen.</string>
 </resources>

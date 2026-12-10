@@ -1353,4 +1353,8 @@
     <string name="stats_project_cached">%1$s キャッシュ入力</string>
     <string name="settings_page_diagnostics_title">診断</string>
     <string name="settings_page_diagnostics_desc">クラッシュ、所要時間、エージェントの状態をこの端末に保存</string>
+    <string name="stats_by_delegate">委任したタスク（サブエージェント）</string>
+    <string name="stats_by_delegate_empty">この期間に委任したタスクでトークンは使われていません。</string>
+    <string name="stats_by_delegate_summary">委任したタスクで %1$s トークン、上の合計の %2$s</string>
+    <string name="stats_by_delegate_unknown_share">割合不明</string>
 </resources>

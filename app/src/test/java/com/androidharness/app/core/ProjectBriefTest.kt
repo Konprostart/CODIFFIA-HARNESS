@@ -34,7 +34,8 @@ class ProjectBriefTest {
     fun `a nameless project still gets the description`() {
         val prompt = ProjectBrief.forProject(null, "Fix the login screen")!!
         assertTrue(prompt.contains("Fix the login screen"))
-        assertTrue(!prompt.contains(""))
+        // No name means no quoted scene-setting: the prompt must not open a pair of quotes.
+        assertTrue("unexpected quoted name in: $prompt", !prompt.contains("\""))
     }
 
     @Test

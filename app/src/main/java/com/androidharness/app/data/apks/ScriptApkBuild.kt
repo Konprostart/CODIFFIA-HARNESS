@@ -19,6 +19,9 @@ import java.io.File
  */
 object ScriptApkBuild {
 
+    private const val MANIFEST = "AndroidManifest.xml"
+    private const val SCRIPT = "build-apk.sh"
+
     /** The script's documented way of saying where it put the APK. */
     private val APK_LINE = Regex("(?m)^\\s*APK:\\s*(.+?)\\s*$")
 
@@ -29,11 +32,22 @@ object ScriptApkBuild {
     data class Missing(val reason: String)
 
     /** True when [root] builds through its own script. */
-    fun isScriptProject(root: File): Boolean =
-        File(root, "AndroidManifest.xml").isFile && File(root, "build-apk.sh").isFile
+    fun isScriptProject(root: File): Boolean = runCatching { scriptOf(root) != null }.getOrDefault(false)
 
-    /** The script to run for [root], or null when the project does not use one. */
-    fun scriptOf(root: File): File? = File(root, "build-apk.sh").takeIf { isScriptProject(root) }
+    /**
+     * The script to run for [root], or null when the project does not use one.
+     *
+     * The last segment of the path is compared exactly, so a folder called `xbuild-apk.sh` or
+     * a file named `build-apk.sh.bak` never counts as the project's script.
+     */
+    fun scriptOf(root: File): File? {
+        val manifest = runCatching { File(root, MANIFEST).isFile }.getOrDefault(false)
+        if (!manifest) return null
+        val script = File(root, SCRIPT)
+        if (!runCatching { script.isFile }.getOrDefault(false)) return null
+        if (script.canonicalName.substringAfterLast(File.separatorChar) != SCRIPT) return null
+        return script
+    }
 
     /**
      * The APK path the build output names, relative to [root] when it can be.

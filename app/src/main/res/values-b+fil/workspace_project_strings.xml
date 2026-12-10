@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"Nananatili pagkatapos ng uninstall. Nakikita ito ng stable at nightly build"</string>
     <string name="wp_add_shared_failed">"Hindi magawa ang %1$s. Tingnan kung naka-on ang access sa lahat ng file, pagkatapos subukan ulit."</string>
     <string name="wp_documents_root_summary">"Workspace ng app"</string>
+    <string name="wp_editor_description">Paglalarawan (opsyonal)</string>
+    <string name="wp_editor_description_placeholder">Para saan ang proyektong ito?</string>
+    <string name="wp_editor_description_hint">Ipinapadala bilang unang mensahe ng unang chat ng proyekto, para may layunin agad ang agent.</string>
+    <string name="wp_editor_description_hint_existing">Itinatago kasama ng proyekto. Hindi na ito ipinapadala muli sa mga existing na chat.</string>
 </resources>

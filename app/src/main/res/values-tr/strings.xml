@@ -1366,4 +1366,8 @@
     <string name="stats_project_cached">%1$s önbellekli girdi</string>
     <string name="settings_page_diagnostics_title">Tanılama</string>
     <string name="settings_page_diagnostics_desc">Çökmeler, süreler ve ajan durumu bu telefonda saklanır</string>
+    <string name="stats_by_delegate">Devredilen görevler (alt ajanlar)</string>
+    <string name="stats_by_delegate_empty">Bu dönemde hiçbir devredilen görev token kullanmadı.</string>
+    <string name="stats_by_delegate_summary">Devredilen görevlerde %1$s token, yukarıdaki toplamın %2$s kadarı</string>
+    <string name="stats_by_delegate_unknown_share">oran bilinmiyor</string>
 </resources>

@@ -1379,4 +1379,8 @@
     <string name="stats_project_cached">%1$s d\'entrée en cache</string>
     <string name="settings_page_diagnostics_title">Diagnostic</string>
     <string name="settings_page_diagnostics_desc">Plantages, durées et état de l\'agent, conservés sur ce téléphone</string>
+    <string name="stats_by_delegate">Tâches déléguées (sous-agents)</string>
+    <string name="stats_by_delegate_empty">Aucune tâche déléguée n'a consommé de jetons sur cette période.</string>
+    <string name="stats_by_delegate_summary">%1$s jetons dans les tâches déléguées, soit %2$s du total ci-dessus</string>
+    <string name="stats_by_delegate_unknown_share">part inconnue</string>
 </resources>

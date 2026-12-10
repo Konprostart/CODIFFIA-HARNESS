@@ -1366,4 +1366,8 @@
     <string name="stats_project_cached">%1$s ক্যাশ করা ইনপুট</string>
     <string name="settings_page_diagnostics_title">ডায়াগনস্টিকস</string>
     <string name="settings_page_diagnostics_desc">ক্র্যাশ, সময়কাল ও এজেন্টের অবস্থা — এই ফোনেই সংরক্ষিত</string>
+    <string name="stats_by_delegate">অর্পিত কাজ (সাবএজেন্ট)</string>
+    <string name="stats_by_delegate_empty">এই সময়ে কোনো অর্পিত কাজ টোকেন ব্যবহার করেনি।</string>
+    <string name="stats_by_delegate_summary">অর্পিত কাজে %1$s টোকেন, উপরের মোটের %2$s</string>
+    <string name="stats_by_delegate_unknown_share">অংশ অজানা</string>
 </resources>

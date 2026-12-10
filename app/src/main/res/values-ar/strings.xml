@@ -1418,4 +1418,8 @@
     <string name="stats_project_cached">%1$s مدخل مخزّن مؤقتًا</string>
     <string name="settings_page_diagnostics_title">التشخيص</string>
     <string name="settings_page_diagnostics_desc">الأعطال والمدد وحالة الوكيل، محفوظة على هذا الهاتف</string>
+    <string name="stats_by_delegate">المهام المفوَّضة (وكلاء فرعيون)</string>
+    <string name="stats_by_delegate_empty">لم تستهلك أي مهام مفوَّضة رموزًا في هذه الفترة.</string>
+    <string name="stats_by_delegate_summary">%1$s رمزًا في المهام المفوَّضة، أي %2$s من الإجمالي أعلاه</string>
+    <string name="stats_by_delegate_unknown_share">النسبة غير معروفة</string>
 </resources>

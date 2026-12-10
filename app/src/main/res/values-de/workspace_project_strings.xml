@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"Bleibt nach der Deinstallation. Stable- und Nightly-Builds sehen ihn beide"</string>
     <string name="wp_add_shared_failed">"%1$s konnte nicht erstellt werden. Prüfe, ob der Zugriff auf alle Dateien aktiv ist, und versuche es erneut."</string>
     <string name="wp_documents_root_summary">"App-Arbeitsbereich"</string>
+    <string name="wp_editor_description">Beschreibung (optional)</string>
+    <string name="wp_editor_description_placeholder">Wofür ist dieses Projekt?</string>
+    <string name="wp_editor_description_hint">Wird als erste Nachricht des ersten Chats gesendet, damit der Agent mit dem Ziel beginnt.</string>
+    <string name="wp_editor_description_hint_existing">Wird mit dem Projekt gespeichert. Bestehende Chats bekommen sie nicht erneut.</string>
 </resources>

@@ -44,6 +44,11 @@ class NineRouterKeyAndDeleteTest {
         data.deleteRecursively()
     }
 
+    /**
+     * The real client, aimed at the stand-in. The token it sends is derived from the machine id
+     * and the cli secret it creates on first use, so every call here goes through the same
+     * authentication path production uses.
+     */
     private fun control() = NineRouterControl(data, baseUrl = server.url("/").toString().trimEnd('/'))
 
     private fun respond(code: Int, body: String) {

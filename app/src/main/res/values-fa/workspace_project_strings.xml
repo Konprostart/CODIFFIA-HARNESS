@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"پس از حذف برنامه باقی می‌ماند. نسخه stable و nightly هر دو آن را می‌بینند"</string>
     <string name="wp_add_shared_failed">"%1$s ساخته نشد. بررسی کنید دسترسی به همه فایل‌ها روشن باشد و دوباره تلاش کنید."</string>
     <string name="wp_documents_root_summary">"فضای کاری برنامه"</string>
+    <string name="wp_editor_description">توضیح (اختیاری)</string>
+    <string name="wp_editor_description_placeholder">این پروژه برای چه چیزی است؟</string>
+    <string name="wp_editor_description_hint">به‌عنوان نخستین پیام اولین گفت‌وگوی پروژه فرستاده می‌شود تا عامل با هدف شروع کند.</string>
+    <string name="wp_editor_description_hint_existing">با پروژه ذخیره می‌شود. به گفت‌وگوهای موجود دوباره فرستاده نمی‌شود.</string>
 </resources>

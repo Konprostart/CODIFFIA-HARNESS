@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"アンインストール後も残ります。安定版とナイトリー版の両方から見えます"</string>
     <string name="wp_add_shared_failed">"%1$s を作成できませんでした。すべてのファイルへのアクセスが有効か確認して、もう一度お試しください。"</string>
     <string name="wp_documents_root_summary">"アプリのワークスペース"</string>
+    <string name="wp_editor_description">説明（任意）</string>
+    <string name="wp_editor_description_placeholder">このプロジェクトの目的は？</string>
+    <string name="wp_editor_description_hint">プロジェクト最初のチャットの最初のメッセージとして送られ、エージェントは目標から始めます。</string>
+    <string name="wp_editor_description_hint_existing">プロジェクトと一緒に保存されます。既存のチャットには再送されません。</string>
 </resources>

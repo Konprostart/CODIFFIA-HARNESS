@@ -109,4 +109,8 @@
     <string name="wp_add_shared_sub">"আনইনস্টলের পরেও থাকে। স্থির ও নাইটলি বিল্ড দুটোই এটি দেখে"</string>
     <string name="wp_add_shared_failed">"%1$s তৈরি করা যায়নি। সব ফাইলে অ্যাক্সেস চালু আছে কি না দেখে আবার চেষ্টা করুন।"</string>
     <string name="wp_documents_root_summary">"অ্যাপ ওয়ার্কস্পেস"</string>
+    <string name="wp_editor_description">বিবরণ (ঐচ্ছিক)</string>
+    <string name="wp_editor_description_placeholder">এই প্রকল্পটি কীসের জন্য?</string>
+    <string name="wp_editor_description_hint">প্রকল্পের প্রথম চ্যাটের প্রথম বার্তা হিসেবে পাঠানো হয়, যাতে এজেন্ট লক্ষ্য দিয়েই শুরু করে।</string>
+    <string name="wp_editor_description_hint_existing">প্রকল্পের সাথে সংরক্ষিত। বিদ্যমান চ্যাটগুলোতে আবার পাঠানো হয় না।</string>
 </resources>

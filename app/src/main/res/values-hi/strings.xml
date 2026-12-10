@@ -1366,4 +1366,8 @@
     <string name="stats_project_cached">%1$s कैश्ड इनपुट</string>
     <string name="settings_page_diagnostics_title">निदान</string>
     <string name="settings_page_diagnostics_desc">क्रैश, अवधियाँ और एजेंट स्थिति, इसी फ़ोन पर संग्रहीत</string>
+    <string name="stats_by_delegate">सौंपे गए कार्य (सबएजेंट)</string>
+    <string name="stats_by_delegate_empty">इस अवधि में किसी सौंपे गए कार्य ने टोकन खर्च नहीं किए।</string>
+    <string name="stats_by_delegate_summary">सौंपे गए कार्यों में %1$s टोकन, ऊपर के कुल का %2$s</string>
+    <string name="stats_by_delegate_unknown_share">हिस्सा अज्ञात</string>
 </resources>

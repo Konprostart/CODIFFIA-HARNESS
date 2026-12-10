@@ -70,16 +70,16 @@ class ApkInspectorTest {
     }
 
     private fun startElement(name: Int, attrs: List<List<Int>>): ByteArray {
+        // Each attribute is name(4) rawValue(4) typedValue{size(2) res0(1) dataType(1) data(4)}.
         val suffix = attrs.fold(ByteArray(0)) { acc, a ->
-            acc + le32(0xFFFFFFFF.toInt()) + le32(a[0]) + le32(a[1]) + le32(a[2]) + le32(a[3])
+            acc + le32(0xFFFFFFFF.toInt()) + le32(a[0]) + le32(a[1]) + le16(8) + byteArrayOf(0, a[2].toByte()) + le32(a[3])
         }
-        // header 16 bytes: chunk header + lineNumber(4) + comment(4) for a node
+        // A node's header is ctx(4) comment(4), then the element's ext: ns(4) name(4)
+        // attributeStart(2) attributeSize(2) attributeCount(2) idIndex(2) classIndex(2) styleIndex(2).
         val headerSize = 16
-        val extStart = 20 // after lineNumber and comment
-        val ext = le32(0xFFFFFFFF.toInt()) + le32(name) +
-            le16(extStart) + le16(20) + le16(attrs.size) + le16(0) + le16(0) + le16(0)
+        val ext = le32(-1) + le32(name) + le16(20) + le16(20) + le16(attrs.size) + le16(0) + le16(0) + le16(0)
         val body = ext + suffix
-        return le16(0x0102) + le16(headerSize) + le32(headerSize + body.size) + le32(0) + le32(0) + body
+        return le16(0x0102) + le16(headerSize) + le32(headerSize + body.size) + body
     }
 
     private fun apk(name: String, manifest: ByteArray?, stored: Boolean = false): File {

@@ -7,25 +7,25 @@
     <string name="setup_restore">"Restaurer CODIFFIA HARNESS"</string>
     <string name="setup_restore_body">"Récupérez vos discussions et réglages depuis un fichier de sauvegarde"</string>
 
-    <string name="setup_storage_title">"Autoriser l\'accès aux fichiers"</string>
+    <string name="setup_storage_title">"Autoriser l'accès aux fichiers"</string>
     <string name="setup_storage_body">"Facultatif. Sans cela, CODIFFIA HARNESS travaille dans son propre dossier et demande quand une tâche a besoin de vos fichiers."</string>
     <string name="setup_storage_all_files">"Accès à tous les fichiers"</string>
-    <string name="setup_storage_all_files_body">"Lire et modifier n\'importe quel dossier, comme le terminal et les outils de fichiers l\'attendent. Idéal pour programmer."</string>
+    <string name="setup_storage_all_files_body">"Lire et modifier n'importe quel dossier, comme le terminal et les outils de fichiers l'attendent. Idéal pour programmer."</string>
     <string name="setup_storage_legacy">"Autorisation de stockage"</string>
     <string name="setup_storage_legacy_body">"Lire et modifier les fichiers et dossiers de votre téléphone."</string>
     <string name="setup_storage_read">"Lire le stockage"</string>
     <string name="setup_storage_read_body">"Lire les photos, vidéos, musique et autres fichiers partagés."</string>
     <string name="setup_storage_audio">"Musique et audio"</string>
-    <string name="setup_storage_audio_body">"Lire votre musique et vos autres fichiers audio. Pour les photos, l\'app ouvre le sélecteur du système quand vous en joignez une."</string>
-    <string name="setup_storage_unavailable">"Ce téléphone n\'a pas de réglage « Accès à tous les fichiers », les projets vivent donc dans le dossier propre à l\'app."</string>
-    <string name="setup_storage_skip">"Ignorer pour l\'instant"</string>
-    <string name="setup_storage_granted">"L\'accès aux fichiers est actif"</string>
-    <string name="setup_allow_access">"Autoriser l\'accès"</string>
+    <string name="setup_storage_audio_body">"Lire votre musique et vos autres fichiers audio. Pour les photos, l'app ouvre le sélecteur du système quand vous en joignez une."</string>
+    <string name="setup_storage_unavailable">"Ce téléphone n'a pas de réglage « Accès à tous les fichiers », les projets vivent donc dans le dossier propre à l'app."</string>
+    <string name="setup_storage_skip">"Ignorer pour l'instant"</string>
+    <string name="setup_storage_granted">"L'accès aux fichiers est actif"</string>
+    <string name="setup_allow_access">"Autoriser l'accès"</string>
 
     <string name="setup_restore_title">"Restaurez vos données"</string>
     <string name="setup_restore_subtitle">"Choisissez les fichiers de sauvegarde de votre ancien téléphone. Restaurez-en un, les deux ou aucun."</string>
     <string name="setup_restore_chats">"Discussions"</string>
-    <string name="setup_restore_chats_body">"Un fichier .harnessbackup avec vos discussions, images, statistiques d\'utilisation, souvenirs et extraits"</string>
+    <string name="setup_restore_chats_body">"Un fichier .harnessbackup avec vos discussions, images, statistiques d'utilisation, souvenirs et extraits"</string>
     <string name="setup_restore_settings">"Réglages et fournisseurs"</string>
     <string name="setup_restore_settings_body">"Un fichier .hbackup protégé par mot de passe avec vos fournisseurs, clés API et préférences"</string>
     <string name="setup_restore_choose">"Choisir un fichier"</string>
@@ -36,7 +36,7 @@
     <string name="setup_powerups_subtitle">"Tout est facultatif. Vous pourrez les activer plus tard dans les Réglages."</string>
 
     <string name="setup_ready_title">"Tout est prêt"</string>
-    <string name="setup_ready_body">"Voici ce qui est prêt à l\'emploi."</string>
+    <string name="setup_ready_body">"Voici ce qui est prêt à l'emploi."</string>
     <string name="setup_ready_storage">"Accès aux fichiers"</string>
     <string name="setup_ready_notifications">"Notifications"</string>
     <string name="setup_ready_shizuku">"Shizuku"</string>

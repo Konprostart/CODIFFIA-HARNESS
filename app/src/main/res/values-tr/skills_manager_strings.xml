@@ -32,7 +32,7 @@
     <string name="sk_markdown">"Markdown"</string>
     <string name="sk_files">"Dosyalar (%1$d)"</string>
     <string name="sk_saved">"%1$s kaydedildi"</string>
-    <string name="sk_fix_frontmatter">"frontmatter\'ı düzelt"</string>
+    <string name="sk_fix_frontmatter">"frontmatter'ı düzelt"</string>
     <string name="sk_chars">"%1$d / %2$d karakter"</string>
     <string name="sk_delete_hint">"Yalnızca kendi becerileriniz silinir. Düzenlediğiniz paketlenmiş bir beceri orijinaline döner."</string>
     <string name="sk_discard_title">"Değişiklikleriniz atılsın mı?"</string>

@@ -24,10 +24,10 @@
     <string name="live_handoff_sent">"Ajana gönderildi"</string>
     <string name="live_handoff_failed">"Sohbet şu anda planı kaldıramazdı. Sohbetten tekrar deneyin."</string>
     <string name="live_error_generic">"Canlı Mod durduruldu. Tekrar denemek için dokunun."</string>
-    <string name="live_error_permission">"Canlı Mod\'un mikrofon erişimine ihtiyacı var."</string>
+    <string name="live_error_permission">"Canlı Mod'un mikrofon erişimine ihtiyacı var."</string>
     <string name="live_error_no_recognizer">"Bu cihazın konuşma tanıyıcısı yoktur. Ses ayarlarında Groq Whisper seçeneğine geçin."</string>
     <string name="live_error_recognizer_network">"Konuşma tanıma hizmetine ulaşamıyor. Bağlantınızı kontrol edin ve tekrar denemek için dokunun."</string>
-    <string name="live_error_no_groq_key">"Groq Whisper\'nin bir API anahtarına ihtiyacı var. Ses ayarlarından bir tane ekleyin."</string>
+    <string name="live_error_no_groq_key">"Groq Whisper'nin bir API anahtarına ihtiyacı var. Ses ayarlarından bir tane ekleyin."</string>
     <string name="live_error_transcription">"Bunu yazıya dökemedim."</string>
     <string name="live_error_microphone">"Mikrofon başlatılamadı: %1$s"</string>
     <string name="live_error_model_missing">"Canlı Mod modelinin sağlayıcısı gitti. Canlı Mod ayarlarında başka bir model seçin."</string>
@@ -40,7 +40,7 @@
     </plurals>
     <string name="settings_page_live_desc">"Hızlı bir modelde eller serbest ses planlama"</string>
     <string name="live_settings_enable">"Canlı Mod"</string>
-    <string name="live_settings_enable_desc">"Gönder\'e dokunmadan fikirler üzerinde konuşun. Yanıtlar yüksek sesle okunur ve tüm konuşma sohbete kaydedilir, böylece ajan daha sonra harekete geçebilir."</string>
+    <string name="live_settings_enable_desc">"Gönder'e dokunmadan fikirler üzerinde konuşun. Yanıtlar yüksek sesle okunur ve tüm konuşma sohbete kaydedilir, böylece ajan daha sonra harekete geçebilir."</string>
     <string name="live_settings_experimental_note">"Bu erken bir versiyondur. Gürültülü odalar, uzun duraklamalar ve bazı konuşma motorları nedeniyle zorlu koşullar sizi bekliyor. Boş bir mesaj kutusundaki düğmeden veya bir görev çalışırken + menüsünden başlatın."</string>
     <string name="live_settings_model">"Canlı Mod modeli"</string>
     <string name="live_settings_model_chat">"Sohbetin modelini kullanın"</string>
@@ -58,7 +58,7 @@
     <string name="live_settings_speak_desc">"Her yanıtı Ses ayarlarınızla yüksek sesle okuyun. Mikrofon bitene kadar bekler."</string>
     <string name="live_settings_silence">"Yanıtlamadan önce duraklatın"</string>
     <string name="live_settings_silence_desc">"Canlı Mod yanıt vermeden önce ne kadar süre konuşmayı bırakabileceğiniz. Düşüncenin ortasında seni keserse onu kaldır."</string>
-    <string name="live_settings_seconds">"%1$s\'ler"</string>
+    <string name="live_settings_seconds">"%1$s'ler"</string>
     <string name="live_settings_engines">"Metne konuşma: %1$s"</string>
     <string name="live_engine_system">"Sistem tanıyıcı"</string>
     <string name="live_engine_groq">"Groq Whisper"</string>

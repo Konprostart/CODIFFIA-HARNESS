@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_welcome_title">Welcome to CODIFFIA HARNESS</string>
-    <string name="setup_welcome_body">Your coding agent, right on your phone. Let\'s get you set up.</string>
+    <string name="setup_welcome_body">Your coding agent, right on your phone. Let's get you set up.</string>
     <string name="setup_start_fresh">Start fresh</string>
     <string name="setup_start_fresh_body">Set up a brand new CODIFFIA HARNESS</string>
     <string name="setup_restore">Restore CODIFFIA HARNESS</string>
@@ -17,7 +17,7 @@
     <string name="setup_storage_audio">Music &amp; audio</string>
     <string name="setup_storage_audio_body">Read your music and other audio files. For photos, the app opens the system picker when you attach one.</string>
     <string name="setup_storage_read_body">Read photos, videos, music and other shared files.</string>
-    <string name="setup_storage_unavailable">This phone has no All files access setting, so projects live in the app\'s own folder.</string>
+    <string name="setup_storage_unavailable">This phone has no All files access setting, so projects live in the app's own folder.</string>
     <string name="setup_storage_skip">Skip for now</string>
     <string name="setup_storage_granted">File access is on</string>
     <string name="setup_allow_access">Allow access</string>
@@ -35,8 +35,8 @@
     <string name="setup_powerups_title">Power-ups</string>
     <string name="setup_powerups_subtitle">All optional. You can turn any of these on later in Settings.</string>
 
-    <string name="setup_ready_title">You\'re all set</string>
-    <string name="setup_ready_body">Here is what\'s ready to go.</string>
+    <string name="setup_ready_title">You're all set</string>
+    <string name="setup_ready_body">Here is what's ready to go.</string>
     <string name="setup_ready_storage">File access</string>
     <string name="setup_ready_notifications">Notifications</string>
     <string name="setup_ready_shizuku">Shizuku</string>

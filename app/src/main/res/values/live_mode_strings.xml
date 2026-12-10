@@ -12,7 +12,7 @@
 
     <string name="live_status_starting">Getting ready…</string>
     <string name="live_status_listening">Listening</string>
-    <string name="live_status_hearing">Go on, I\'m listening</string>
+    <string name="live_status_hearing">Go on, I'm listening</string>
     <string name="live_status_transcribing">Catching that…</string>
     <string name="live_status_thinking">Thinking…</string>
     <string name="live_status_reading">Looking at your files…</string>
@@ -25,16 +25,16 @@
 
     <string name="live_handoff_default_brief">Implement what we planned in the Live Mode conversation. Use the decisions from it, and ask me before guessing on anything it left open.</string>
     <string name="live_handoff_sent">Sent to the agent</string>
-    <string name="live_handoff_failed">The chat couldn\'t take the plan right now. Try again from the chat.</string>
+    <string name="live_handoff_failed">The chat couldn't take the plan right now. Try again from the chat.</string>
 
     <string name="live_error_generic">Live Mode stopped. Tap to try again.</string>
     <string name="live_error_permission">Live Mode needs microphone access.</string>
     <string name="live_error_no_recognizer">This device has no speech recognizer. Switch to Groq Whisper in Voice settings.</string>
-    <string name="live_error_recognizer_network">Speech recognition can\'t reach its service. Check your connection and tap to try again.</string>
+    <string name="live_error_recognizer_network">Speech recognition can't reach its service. Check your connection and tap to try again.</string>
     <string name="live_error_no_groq_key">Groq Whisper needs an API key. Add one in Voice settings.</string>
-    <string name="live_error_transcription">Couldn\'t transcribe that.</string>
-    <string name="live_error_microphone">The microphone couldn\'t start: %1$s</string>
-    <string name="live_error_model_missing">The Live Mode model\'s provider is gone. Pick another model in Live Mode settings.</string>
+    <string name="live_error_transcription">Couldn't transcribe that.</string>
+    <string name="live_error_microphone">The microphone couldn't start: %1$s</string>
+    <string name="live_error_model_missing">The Live Mode model's provider is gone. Pick another model in Live Mode settings.</string>
 
     <string name="live_transcript_title">Live Mode conversation</string>
     <string name="live_transcript_expand">Show conversation</string>
@@ -49,11 +49,11 @@
     <string name="live_settings_enable_desc">Talk through ideas without tapping send. Replies are read aloud and the whole conversation is saved to the chat, so the agent can act on it later.</string>
     <string name="live_settings_experimental_note">This is an early version. Expect rough edges with noisy rooms, long pauses and some speech engines. Start it from the button on an empty message box, or from the + menu while a task runs.</string>
     <string name="live_settings_model">Live Mode model</string>
-    <string name="live_settings_model_chat">Use the chat\'s model</string>
+    <string name="live_settings_model_chat">Use the chat's model</string>
     <string name="live_settings_model_choose">Choose the Live Mode model</string>
     <string name="live_settings_model_desc">A fast, light model keeps spoken replies quick. The main agent keeps its own model, so a running task is not affected.</string>
     <string name="live_settings_access">What Live Mode can do</string>
-    <string name="live_settings_access_desc">Live Mode never edits files or runs commands itself. To act, it hands the plan to the main agent, which works with this chat\'s usual permissions and approvals.</string>
+    <string name="live_settings_access_desc">Live Mode never edits files or runs commands itself. To act, it hands the plan to the main agent, which works with this chat's usual permissions and approvals.</string>
     <string name="live_access_talk">Talk only</string>
     <string name="live_access_talk_desc">No tools. Fastest replies, from the conversation alone.</string>
     <string name="live_access_read">Read only</string>

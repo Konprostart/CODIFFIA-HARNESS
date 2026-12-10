@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="backup_title">"Sauvegarde et restauration"</string>
-    <string name="backup_card_body">"Enregistrez vos discussions avec leurs images, statistiques d\'utilisation, souvenirs et extraits dans un seul fichier. Les clés API et les réglages n\'y figurent jamais."</string>
+    <string name="backup_card_body">"Enregistrez vos discussions avec leurs images, statistiques d'utilisation, souvenirs et extraits dans un seul fichier. Les clés API et les réglages n'y figurent jamais."</string>
     <string name="backup_action_back_up">"Sauvegarder"</string>
     <string name="backup_action_restore">"Restaurer"</string>
 
@@ -11,19 +11,19 @@
     <string name="backup_select_all">"Tout sélectionner"</string>
     <string name="backup_select_none">"Vider"</string>
     <string name="backup_option_images">"Images"</string>
-    <string name="backup_option_usage">"Statistiques d\'utilisation"</string>
+    <string name="backup_option_usage">"Statistiques d'utilisation"</string>
     <string name="backup_option_memories">"Souvenirs"</string>
     <string name="backup_option_snippets">"Extraits"</string>
-    <string name="backup_no_chats">"Aucune discussion pour l\'instant. Les souvenirs et extraits peuvent quand même être sauvegardés."</string>
+    <string name="backup_no_chats">"Aucune discussion pour l'instant. Les souvenirs et extraits peuvent quand même être sauvegardés."</string>
     <string name="backup_no_matches">"Aucune discussion ne correspond à la recherche."</string>
     <string name="backup_extras_only">"Sauvegarder les extras"</string>
     <string name="backup_loading_chats">"Collecte de vos discussions"</string>
     <string name="backup_packing">"Empaquetage des discussions"</string>
     <string name="backup_packing_extras">"Ajout des images et des souvenirs"</string>
     <string name="backup_progress_count">"%1$d sur %2$d"</string>
-    <string name="backup_keep_open">"Gardez l\'app ouverte jusqu\'à la fin."</string>
+    <string name="backup_keep_open">"Gardez l'app ouverte jusqu'à la fin."</string>
     <string name="backup_cancel">"Annuler"</string>
-    <string name="backup_cancelled">"Sauvegarde annulée. Aucun fichier n\'a été laissé."</string>
+    <string name="backup_cancelled">"Sauvegarde annulée. Aucun fichier n'a été laissé."</string>
     <string name="backup_done_title">"Sauvegarde enregistrée"</string>
     <string name="backup_done_body">"Conservez ce fichier en lieu sûr, par exemple dans votre stockage cloud."</string>
     <string name="backup_share">"Partager"</string>
@@ -38,7 +38,7 @@
     <string name="restore_reading">"Lecture de la sauvegarde"</string>
     <string name="restore_review_title">"Restaurer des discussions"</string>
     <string name="restore_from">"Sauvegardé le %1$s"</string>
-    <string name="restore_legacy_note">"Ce fichier de sauvegarde est ancien ; il ne contient pas d\'images ni de statistiques d\'utilisation."</string>
+    <string name="restore_legacy_note">"Ce fichier de sauvegarde est ancien ; il ne contient pas d'images ni de statistiques d'utilisation."</string>
     <string name="restore_on_phone">"Sur ce téléphone"</string>
     <string name="restore_duplicates_label">"Discussions déjà sur ce téléphone"</string>
     <string name="restore_skip">"Ignorer"</string>
@@ -47,7 +47,7 @@
     <string name="restore_extras_only">"Restaurer les extras"</string>
     <string name="restore_working">"Restauration des discussions"</string>
     <string name="restore_working_extras">"Restauration des images et des souvenirs"</string>
-    <string name="restore_cancel_note">"Les discussions restaurées avant l\'annulation restent sur ce téléphone."</string>
+    <string name="restore_cancel_note">"Les discussions restaurées avant l'annulation restent sur ce téléphone."</string>
     <string name="restore_cancelled">"Restauration arrêtée. Les discussions déjà restaurées ont été conservées."</string>
     <string name="restore_done_title">"Discussions restaurées"</string>
     <string name="restore_done_body">"Retrouvez-les dans votre liste de discussions."</string>
@@ -103,7 +103,7 @@
     <string name="backup_chat_password_label">Mot de passe de la sauvegarde</string>
     <string name="backup_chat_password_hint">Ajoutez un mot de passe pour chiffrer cette sauvegarde. Une sauvegarde non chiffrée peut être lue par quiconque copie le fichier.</string>
     <string name="backup_chat_encrypted_note">Cette sauvegarde est chiffrée avec votre mot de passe. Conservez-le : sans lui, la restauration est impossible.</string>
-    <string name="backup_chat_unencrypted_warning">Cette sauvegarde n\'est PAS chiffrée. Désactivez l\'option des images pour activer le chiffrement.</string>
+    <string name="backup_chat_unencrypted_warning">Cette sauvegarde n'est PAS chiffrée. Désactivez l'option des images pour activer le chiffrement.</string>
     <string name="backup_chat_password_prompt_title">Sauvegarde chiffrée</string>
     <string name="backup_chat_password_unlock">Déverrouiller la sauvegarde</string>
     <string name="project_backup_title">Save a project</string>

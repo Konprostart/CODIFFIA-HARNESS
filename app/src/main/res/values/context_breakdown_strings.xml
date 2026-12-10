@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="context_breakdown_title">What fills the context</string>
-    <string name="context_breakdown_note">Estimated from text length, about 4 characters per token. The provider\'s own count can differ a little.</string>
+    <string name="context_breakdown_note">Estimated from text length, about 4 characters per token. The provider's own count can differ a little.</string>
     <string name="context_breakdown_expand">Show details</string>
     <string name="context_breakdown_collapse">Hide details</string>
     <string name="context_group_tools">Tool definitions</string>

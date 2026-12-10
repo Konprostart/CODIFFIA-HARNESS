@@ -16,12 +16,12 @@
     <string name="rumble_try">"Hisset"</string>
     <string name="rumble_hint">"Telefonunuzun dokunmatik titreşim ayarını takip eder."</string>
     <string name="rumble_engine_title">"Dokunsal motor"</string>
-    <string name="rumble_engine_status_system">"Bu telefon Android\'nin yerleşik dokunsal efektlerini destekler."</string>
+    <string name="rumble_engine_status_system">"Bu telefon Android'nin yerleşik dokunsal efektlerini destekler."</string>
     <string name="rumble_engine_status_custom">"Bu telefon yerleşik dokunsal efektleri desteklemediğinden özel dalga biçimi kullanılır."</string>
     <string name="rumble_engine_auto">"Otomatik"</string>
     <string name="rumble_engine_auto_desc">"Telefon desteklediğinde yerleşik efektleri kullanın, aksi takdirde özel dalga biçimini kullanın."</string>
     <string name="rumble_engine_system">"Yerleşik efektler"</string>
-    <string name="rumble_engine_system_desc">"Android\'nin kendi ayarlanmış dokunsal özellikleri (Android 11 veya üstü). Desteklenmiyorsa özel duruma geri döner."</string>
+    <string name="rumble_engine_system_desc">"Android'nin kendi ayarlanmış dokunsal özellikleri (Android 11 veya üstü). Desteklenmiyorsa özel duruma geri döner."</string>
     <string name="rumble_engine_custom">"Özel dalga formu"</string>
     <string name="rumble_engine_custom_desc">"Titreşim motorlu herhangi bir telefonda Güç ve Hissetmeyle şekillenen kendi nabzımız."</string>
     <string name="rumble_events_title">"Etkinlikler"</string>
@@ -32,7 +32,7 @@
     <string name="rumble_flow_title">"Yazarken gürlüyor"</string>
     <string name="rumble_flow_desc">"Chat yanıtı geldiği sürece yumuşak, rahatlatıcı bir uğultu. Zengin görseller kendi daha yavaş uğultusunu alır. Yalnızca Chat."</string>
     <string name="rumble_flow_status_system">"Telefonunuzun gelişmiş dokunsal özelliklerini kullanma."</string>
-    <string name="rumble_flow_status_custom">"Bu telefonda gelişmiş bir dokunma teknolojisi bulunmadığından bunun yerine AH Rumble\'ın kendi titreşimleri kullanılıyor."</string>
+    <string name="rumble_flow_status_custom">"Bu telefonda gelişmiş bir dokunma teknolojisi bulunmadığından bunun yerine AH Rumble'ın kendi titreşimleri kullanılıyor."</string>
     <string name="rumble_flow_try">"Akışı hissedin"</string>
     <string name="rumble_cue_think">"Düşünme"</string>
     <string name="rumble_cue_think_desc">"Model düşünmeye geri dönüyor."</string>
@@ -58,11 +58,11 @@
     <string name="rumble_pattern_swell">"Şişme"</string>
     <string name="rumble_pattern_rise">"Yüksel"</string>
     <string name="rumble_level">"Seviye"</string>
-    <string name="rumble_play_cue">"%1$s\'yi hissedin"</string>
+    <string name="rumble_play_cue">"%1$s'yi hissedin"</string>
     <string name="rumble_fine_tuning_title">"İnce ayar"</string>
     <string name="rumble_spacing">"Minimum aralık"</string>
     <string name="rumble_spacing_hint">"Birbirine bundan daha yakın olan darbeler atlanır, böylece araç çağrılarının patlamaları sakin kalır."</string>
     <string name="rumble_battery_saver">"Pil tasarrufunda duraklat"</string>
     <string name="rumble_battery_saver_desc">"Pil tasarrufu açıkken darbeleri atlayın."</string>
-    <string name="rumble_reset">"AH Rumble\'ı sıfırla"</string>
+    <string name="rumble_reset">"AH Rumble'ı sıfırla"</string>
 </resources>

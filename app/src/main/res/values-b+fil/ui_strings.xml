@@ -1097,7 +1097,7 @@
     <string name="ui_edit_mcp_server">"I-edit ang MCP server"</string>
     <string name="ui_local">"Lokal"</string>
     <string name="ui_local_process_stdio_transport_running_as_the">"Lokal na proseso (stdio transport) na tumatakbo bilang user ng app na may "</string>
-    <string name="ui_linux_toolchain_s_path_it_starts_lazily">"Linux toolchain\'s PATH; ito ay nagsisimula nang tamad bago tumakbo at namatay kasama "</string>
+    <string name="ui_linux_toolchain_s_path_it_starts_lazily">"Linux toolchain's PATH; ito ay nagsisimula nang tamad bago tumakbo at namatay kasama "</string>
     <string name="ui_the_app_needs_node_python_from_the">"ang app. Kailangan ng node/python mula sa Linux na kapaligiran."</string>
     <string name="ui_not_installed_optional">"Hindi naka-install: opsyonal."</string>
     <string name="ui_installed_not_running">"Naka-install, hindi tumatakbo."</string>

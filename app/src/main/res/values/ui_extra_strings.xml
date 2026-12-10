@@ -79,7 +79,7 @@
     <string name="ui_open_unsaved">"%1$s open · %2$s unsaved"</string>
     <string name="ui_in">"%1$s %2$s in %3$s %4$s"</string>
     <string name="ui_results">"%1$s results (%2$s)"</string>
-    <string name="ui_lives_only_in_the_app_s_encrypted">"lives only in the app\'s encrypted storage."</string>
+    <string name="ui_lives_only_in_the_app_s_encrypted">"lives only in the app's encrypted storage."</string>
     <string name="ui_button_appears_after_test">"button appears after Test."</string>
     <string name="ui_no_agents_md_found_in_this_workspace">"No AGENTS.md found in this workspace. Start from the template below, "</string>
     <string name="ui_or_type_init_in_chat_to_have">"or type /init in chat to have the agent analyze the workspace and write one."</string>
@@ -137,17 +137,17 @@
     <string name="ui_wait_for_compaction_to_finish_or_stop">"Wait for compaction to finish, or stop it before sending a message."</string>
     <string name="ui_stop_the_current_task_before_compacting_this">"Stop the current task before compacting this chat."</string>
     <string name="ui_saved_provider_is_unavailable">"Saved provider is unavailable"</string>
-    <string name="ui_add_the_saved_provider_s_api_key">"Add the saved provider\'s API key before resuming"</string>
+    <string name="ui_add_the_saved_provider_s_api_key">"Add the saved provider's API key before resuming"</string>
     <string name="ui_pause_the_task_before_editing_its_fallback">"Pause the task before editing its fallback chain."</string>
     <string name="ui_stop_the_task_or_compaction_before_changing">"Stop the task or compaction before changing context or limits"</string>
     <string name="ui_could_not_load_that_image">"Could not load that image."</string>
     <string name="ui_pages">"%1$s pages"</string>
     <string name="ui_could_not_attach_that_file">"Could not attach that file: %1$s"</string>
     <string name="ui_model_selection_is_being_saved_try_sending">"Model selection is being saved. Try sending again in a moment."</string>
-    <string name="ui_this_chat_s_provider_is_unavailable_choose">"This chat\'s provider is unavailable. Choose another provider in the model picker."</string>
+    <string name="ui_this_chat_s_provider_is_unavailable_choose">"This chat's provider is unavailable. Choose another provider in the model picker."</string>
     <string name="ui_the_selected_local_model_was_removed_download">"The selected local model was removed. Download it again or explicitly choose another provider."</string>
     <string name="ui_no_provider_configured_add_one_from_the">"No provider configured. Add one from the Providers screen first."</string>
-    <string name="ui_this_chat_s_model_is_no_longer">"This chat\'s model is no longer available. Choose another model in the picker."</string>
+    <string name="ui_this_chat_s_model_is_no_longer">"This chat's model is no longer available. Choose another model in the picker."</string>
     <string name="ui_provider_has_no_api_key_edit_it">"Provider \"%1$s\" has no API key. Edit it on the Providers screen."</string>
     <string name="ui_the_active_chat_changed">"The active chat changed"</string>
     <string name="ui_could_not_start_the_message">"Could not start the message"</string>
@@ -200,7 +200,7 @@
     <string name="settings_troubleshooting_live_updates">Live updates</string>
     <string name="settings_agent_group_live_updates">Live status</string>
     <string name="settings_agent_live_updates">Live activities</string>
-    <string name="settings_agent_live_updates_subtitle">Keep the current agent run visible in the status bar, on the lock screen and in your device\'s live activity area.</string>
+    <string name="settings_agent_live_updates_subtitle">Keep the current agent run visible in the status bar, on the lock screen and in your device's live activity area.</string>
     <string name="settings_agent_live_updates_device">%1$s · %2$s</string>
     <string name="settings_agent_live_updates_usage">The card appears only while the agent is actually working, and shows Approve/Deny when the agent needs you. Idle background services are never promoted.</string>
     <string name="settings_agent_live_updates_open">Open notification settings</string>
@@ -241,7 +241,7 @@
     <string name="settings_tts_model_id">Model id</string>
     <string name="settings_tts_voice">Voice</string>
     <string name="settings_tts_voice_automatic">Automatic (system language)</string>
-    <string name="settings_tts_voice_custom">This model has no built-in voice list. Enter the voice id from Groq\'s documentation.</string>
+    <string name="settings_tts_voice_custom">This model has no built-in voice list. Enter the voice id from Groq's documentation.</string>
     <string name="settings_tts_voice_id">Voice id</string>
     <string name="settings_tts_save">Save</string>
     <string name="settings_tts_refresh">Refresh</string>
@@ -282,7 +282,7 @@
     <string name="tts_error_playback">Could not play the spoken reply.</string>
     <string name="tts_error_groq">Could not generate speech with Groq.</string>
     <string name="tts_terms_title">Accept the model terms</string>
-    <string name="tts_terms_body">Groq requires an organization admin to accept this model\'s terms before it can be used. Open the console, accept them, then come back and try again.</string>
+    <string name="tts_terms_body">Groq requires an organization admin to accept this model's terms before it can be used. Open the console, accept them, then come back and try again.</string>
     <string name="tts_terms_accept">Open Groq Console</string>
     <string name="tts_terms_later">Not now</string>
     <string name="provider_controls_title">Connection controls</string>
@@ -427,13 +427,13 @@
 
     <!-- Wireless ADB: built-in pairing with Android's own wireless debugging. -->
     <string name="wireless_adb_section_title">Wireless ADB</string>
-    <string name="wireless_adb_subtitle">Pair with Android\'s own wireless debugging and run shell commands as UID 2000, without the Shizuku app.</string>
-    <string name="wireless_adb_explain">Wireless ADB is optional and does not replace Shizuku. It uses the same pairing flow Shizuku uses on a non-rooted phone. Android shows a six-digit code, this app proves it knows the code over a local TLS connection, and the device then trusts the app\'s key. Commands run as the ADB shell user, not as root, so UID 0 features and app-private files stay out of reach.</string>
+    <string name="wireless_adb_subtitle">Pair with Android's own wireless debugging and run shell commands as UID 2000, without the Shizuku app.</string>
+    <string name="wireless_adb_explain">Wireless ADB is optional and does not replace Shizuku. It uses the same pairing flow Shizuku uses on a non-rooted phone. Android shows a six-digit code, this app proves it knows the code over a local TLS connection, and the device then trusts the app's key. Commands run as the ADB shell user, not as root, so UID 0 features and app-private files stay out of reach.</string>
     <string name="wireless_adb_explain_steps">Steps: 1) Enable Developer options. 2) Open Wireless debugging and turn it on. 3) Tap Pair device with pairing code. 4) Tap Pair below and type the code in the notification. Keep the Android pairing dialog open until the notification says paired.</string>
     <string name="wireless_adb_explain_notification">The code is entered in a notification on purpose. Android keeps its pairing dialog on top of the app, so on a phone the notification shade is the only place where both stay usable. The code is used once and never saved.</string>
     <string name="wireless_adb_explain_requirements">Requires Android 11 or newer, Wi-Fi enabled and notification permission. Wireless debugging turns off after a reboot: the pairing survives, but you must turn the toggle on again before reconnecting. Android 16 may also ask for local network access.</string>
-    <string name="wireless_adb_explain_security">The ADB shell can read shared storage, change settings, grant permissions, install apps and inspect system services. Only connect on a device you control. Forgetting the pairing removes this app\'s stored key; you can also unpair it in the system Wireless debugging screen.</string>
-    <string name="wireless_adb_explain_miui">Some Xiaomi and MIUI builds block notification replies unless notifications use the Android style. If the reply action does not appear, open the app\'s notification settings and switch the style.</string>
+    <string name="wireless_adb_explain_security">The ADB shell can read shared storage, change settings, grant permissions, install apps and inspect system services. Only connect on a device you control. Forgetting the pairing removes this app's stored key; you can also unpair it in the system Wireless debugging screen.</string>
+    <string name="wireless_adb_explain_miui">Some Xiaomi and MIUI builds block notification replies unless notifications use the Android style. If the reply action does not appear, open the app's notification settings and switch the style.</string>
     <string name="wireless_adb_privileged_note">When connected, the privileged shell tier uses this connection automatically for terminal commands, Linux environment setup, package work and background jobs. The Shizuku transport stays available and is used when it is connected.</string>
     <string name="wireless_adb_status_unpaired">Not paired</string>
     <string name="wireless_adb_status_paired">Paired, not connected</string>
@@ -479,7 +479,7 @@
     <string name="settings_voice_female">Female</string>
     <string name="settings_voice_male">Male</string>
     <string name="settings_voice_multilingual">Multi</string>
-    <string name="settings_voice_promo_body">You can dictate messages instead of typing them. The phone\'s own recognizer needs no setup.</string>
+    <string name="settings_voice_promo_body">You can dictate messages instead of typing them. The phone's own recognizer needs no setup.</string>
     <string name="settings_voice_promo_device">Use phone audio</string>
     <string name="settings_voice_promo_cloud">Set up cloud voice</string>
     <string name="settings_voice_provider_key">%1$s API key</string>
@@ -526,7 +526,7 @@
     <string name="settings_voice_edit_details">Edit details</string>
     <string name="settings_voice_remove_provider">Remove provider</string>
     <string name="settings_voice_remove_title">Remove %1$s?</string>
-    <string name="settings_voice_remove_body">Its key is deleted from this phone. Anything using it goes back to this phone\'s own voice.</string>
+    <string name="settings_voice_remove_body">Its key is deleted from this phone. Anything using it goes back to this phone's own voice.</string>
     <string name="settings_voice_editor_new_help">Works with any server that speaks the OpenAI audio API, such as Groq, Together, LocalAI or Speaches.</string>
     <string name="settings_voice_editor_edit_title">Edit %1$s</string>
     <string name="settings_voice_can_do">What it can do</string>

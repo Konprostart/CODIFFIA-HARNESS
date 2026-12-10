@@ -21,7 +21,7 @@
     <string name="btw_composer_action">Ask by the way</string>
     <string name="btw_error_empty_chat">Send a message first, then ask a side question about it.</string>
     <string name="btw_error_local_busy">Local models answer one request at a time. Ask after the current reply finishes.</string>
-    <string name="btw_error_no_key">Add this provider\'s API key before asking.</string>
+    <string name="btw_error_no_key">Add this provider's API key before asking.</string>
     <string name="btw_error_generic">The side question failed.</string>
     <plurals name="btw_tool_count">
         <item quantity="one">%1$d read-only tool call</item>

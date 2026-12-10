@@ -33,7 +33,7 @@
     <string name="theme_canvas_colors">"Kanvas renklerini eşleştir"</string>
     <string name="theme_canvas_colors_hint">"Bu görüntüden uygulamanızın renk paletini oluşturun."</string>
     <string name="theme_canvas_working">"Kanvasınızı Hazırlıyoruz…"</string>
-    <string name="theme_canvas_error">"Bu görsel kullanılamadı. 32 MB\'ın altında başka bir fotoğraf deneyin."</string>
+    <string name="theme_canvas_error">"Bu görsel kullanılamadı. 32 MB'ın altında başka bir fotoğraf deneyin."</string>
     <string name="theme_canvas_empty">"Bu alanı kendinize ait kılmak için bir fotoğraf veya sanat eseri ekleyin."</string>
     <string name="theme_canvas_preview_message">"Konuşmalarınız, Kanvasınız."</string>
     <string name="theme_canvas_preview_reply">"Kendinizi evinizdeymiş gibi hissedin."</string>

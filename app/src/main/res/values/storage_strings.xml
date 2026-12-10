@@ -58,7 +58,7 @@
     <string name="storage_partial_detail">Some files inside could not be read, so the real size may be larger.</string>
     <string name="storage_shared_detail">More than one workspace or package uses this. It is counted once, here.</string>
     <string name="storage_untracked_reason">Installed before the app recorded package files, so its size is part of Other Linux files.</string>
-    <string name="storage_measure_note_full">Logical file sizes, not Android\'s disk allocation. Links are not followed, hard links count once, and every file is counted under one item only.</string>
+    <string name="storage_measure_note_full">Logical file sizes, not Android's disk allocation. Links are not followed, hard links count once, and every file is counted under one item only.</string>
 
     <string name="storage_category_app_data">App data</string>
     <string name="storage_category_plugins">Plugins</string>
@@ -101,9 +101,9 @@
     <string name="storage_role_web_data">Web page data</string>
     <string name="storage_role_web_data_note">Cookies, site storage and cache for web pages opened in the app</string>
     <string name="storage_role_background_work">Background tasks</string>
-    <string name="storage_role_background_work_note">Android\'s list of scheduled background work</string>
+    <string name="storage_role_background_work_note">Android's list of scheduled background work</string>
     <string name="storage_role_other_app_data">Other app data</string>
-    <string name="storage_role_other_app_data_note">Files in the app\'s folders that no other item covers</string>
+    <string name="storage_role_other_app_data_note">Files in the app's folders that no other item covers</string>
 
     <string name="storage_role_plugin_note">Installed plugin files</string>
     <string name="storage_role_plugin_leftovers">Leftover plugin files</string>

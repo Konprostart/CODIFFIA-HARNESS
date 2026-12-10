@@ -58,7 +58,7 @@
     <string name="storage_partial_detail">İçindeki bazı dosyalar okunamadı, bu yüzden gerçek boyut daha büyük olabilir.</string>
     <string name="storage_shared_detail">Bunu birden fazla çalışma alanı veya paket kullanıyor. Burada bir kez sayılır.</string>
     <string name="storage_untracked_reason">Uygulama paket dosyalarını kaydetmeden önce yüklendiği için boyutu Diğer Linux dosyalarının parçasıdır.</string>
-    <string name="storage_measure_note_full">Mantıksal dosya boyutları, Android\'in disk ayırımı değil. Bağlantılar izlenmez, sabit bağlantılar bir kez sayılır ve her dosya yalnızca bir öğe altında sayılır.</string>
+    <string name="storage_measure_note_full">Mantıksal dosya boyutları, Android'in disk ayırımı değil. Bağlantılar izlenmez, sabit bağlantılar bir kez sayılır ve her dosya yalnızca bir öğe altında sayılır.</string>
 
     <string name="storage_category_app_data">Uygulama verileri</string>
     <string name="storage_category_plugins">Eklentiler</string>
@@ -101,7 +101,7 @@
     <string name="storage_role_web_data">Web sayfası verileri</string>
     <string name="storage_role_web_data_note">Uygulamada açılan web sayfaları için tanımlama bilgileri, site depolaması ve önbellek</string>
     <string name="storage_role_background_work">Arka plan görevleri</string>
-    <string name="storage_role_background_work_note">Android\'in zamanlanmış arka plan çalışmaları listesi</string>
+    <string name="storage_role_background_work_note">Android'in zamanlanmış arka plan çalışmaları listesi</string>
     <string name="storage_role_other_app_data">Diğer uygulama verileri</string>
     <string name="storage_role_other_app_data_note">Uygulamanın klasörlerinde başka hiçbir öğenin kapsamadığı dosyalar</string>
 
@@ -126,7 +126,7 @@
     <string name="storage_role_npm_note">Genel npm paketi</string>
     <string name="storage_role_pip_note">pip ile yüklenen Python paketi</string>
     <string name="storage_role_codegraph">CodeGraph çalışma zamanı</string>
-    <string name="storage_role_codegraph_note">Kod dizinleyici ve kendi Node.js\'i</string>
+    <string name="storage_role_codegraph_note">Kod dizinleyici ve kendi Node.js'i</string>
     <string name="storage_role_linux_home">Linux home klasörü</string>
     <string name="storage_role_linux_home_note">Linux home içinde kaydedilen gizli dosyalar, ayarlar ve dosyalar</string>
     <string name="storage_role_linux_tmp">Linux geçici dosyaları</string>
@@ -175,7 +175,7 @@
     <string name="storage_role_cache_model_catalog">Model kataloğu</string>
     <string name="storage_role_cache_model_catalog_note">models.dev adresinden model adları, sınırlar ve fiyatlar. Gerektiğinde yeniden indirilir.</string>
     <string name="storage_role_cache_other">Diğer uygulama önbelleği</string>
-    <string name="storage_role_cache_other_note">Android\'in uygulamanın silmesine izin verdiği diğer her şey</string>
+    <string name="storage_role_cache_other_note">Android'in uygulamanın silmesine izin verdiği diğer her şey</string>
     <string name="storage_cleanup_effect_build">Eski derleme çıktısı kaldırılıyor. Sonraki derleme bunu yeniden oluşturur: zaman alır ama kaynak dosya kaybolmaz.</string>
     <string name="storage_role_stale_build_note">30 gündür değişmeyen bir projedeki derleme çıktısı. Sonraki derlemede yeniden oluşur.</string>
 </resources>

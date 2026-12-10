@@ -23,9 +23,9 @@
     <string name="as_empty">"Aucun"</string>
     <string name="as_needs_you_label">"A besoin de vous · %1$s"</string>
     <string name="as_group">"Paramètres du chat"</string>
-    <string name="as_setting_title">"Laisser l\'agent modifier les paramètres"</string>
+    <string name="as_setting_title">"Laisser l'agent modifier les paramètres"</string>
     <string name="as_access_off">"Désactivé"</string>
-    <string name="as_access_off_desc">"L\'agent peut rechercher les paramètres et vous les indiquer, mais pas les modifier."</string>
+    <string name="as_access_off_desc">"L'agent peut rechercher les paramètres et vous les indiquer, mais pas les modifier."</string>
     <string name="as_access_ask">"Demande à chaque fois"</string>
     <string name="as_access_ask_desc">"Chaque modification attend votre approbation dans le chat."</string>
     <string name="as_access_allowed">"Autorisé"</string>
@@ -52,7 +52,7 @@
     <string name="as_sections_rearranged_all">"Sections réorganisées"</string>
     <plurals name="as_sections_items_changed">
         <item quantity="one">"%2$s : %1$d élément modifié"</item>
-        <item quantity="many">"%2$s : %1$d d\'éléments modifiés"</item>
+        <item quantity="many">"%2$s : %1$d d'éléments modifiés"</item>
         <item quantity="other">"%2$s : %1$d éléments modifiés"</item>
     </plurals>
 </resources>

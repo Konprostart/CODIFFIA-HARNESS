@@ -30,7 +30,7 @@
     <string name="assistant_read_screen">Looked at your screen</string>
     <string name="assistant_sources_hide">Hide sources</string>
     <string name="assistant_ask_again">Ask again</string>
-    <string name="assistant_screen_context_note">This is what was on the user\'s screen when they opened the assistant. The screenshot, if attached, shows the same screen.</string>
+    <string name="assistant_screen_context_note">This is what was on the user's screen when they opened the assistant. The screenshot, if attached, shows the same screen.</string>
 
     <!-- Settings -->
     <string name="assistant_settings_group">Assistant</string>
@@ -53,7 +53,7 @@
     <string name="assistant_settings_voice_first_desc">Listen as soon as the assistant opens. You can still switch to the keyboard.</string>
     <string name="assistant_settings_model">Model</string>
     <string name="assistant_settings_model_follow">Same as Chat</string>
-    <string name="assistant_settings_model_choose">Choose the assistant\'s model</string>
+    <string name="assistant_settings_model_choose">Choose the assistant's model</string>
     <string name="assistant_settings_model_desc">Pick a model just for the assistant, like a fast one for quick questions. Chat keeps its own model.</string>
     <string name="assistant_settings_thinking">Thinking</string>
     <string name="assistant_settings_thinking_desc">How hard the assistant thinks before it answers. Each model uses its closest level, and models without levels decide for themselves.</string>

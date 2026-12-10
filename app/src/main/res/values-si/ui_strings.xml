@@ -370,7 +370,7 @@
     <string name="ui_optional_provider_defaults">"විකල්ප · සැපයුම්කරු Defaults"</string>
     <string name="ui_custom_cel_mapping_is_active">"ස්වයංක්‍රීය CEL Mapping ක්‍රියාත්මක වේ"</string>
     <string name="ui_reasoning_parameter_mapping_optional">"සාක්ෂි පරාමිති සිතියම (අවශ්ය)"</string>
-    <string name="ui_leave_blank_to_inherit_this_model_provider">"මේක උරුම කරන්න හිස්ව දාන්න model/provider\'s default mapping. එය override කිරීමට CEL ප්රකාශය ඇතුළත් කරන්න. JSON එය ආපසු ලබා දෙන Object එක පිටත්වෙන ඉල්ලුම ශාලාවට එකතු වේ."</string>
+    <string name="ui_leave_blank_to_inherit_this_model_provider">"මේක උරුම කරන්න හිස්ව දාන්න model/provider's default mapping. එය override කිරීමට CEL ප්රකාශය ඇතුළත් කරන්න. JSON එය ආපසු ලබා දෙන Object එක පිටත්වෙන ඉල්ලුම ශාලාවට එකතු වේ."</string>
     <string name="ui_reasoninglevel_is_lowercase_for_example_disabled_low">"reasoningLevel is lowercase (උදාහරණයක් ලෙස: අසාර්ථක, අඩු, ඉහළ, උපරිම, xhigh). Nested objects එකට එකතු; zero field removes."</string>
     <string name="ui_cel_expression_optional">"CEL ප්රකාශය ( Optional)"</string>
     <string name="ui_native_on_off_control">"ස්වභාවය on/off පාලන"</string>
@@ -500,7 +500,7 @@
     <string name="ui_the_active_agent_still_retains_all_background">"ක්‍රියාකාරී නියෝජිතය තවමත් සියලු පසුබිම සංකේතය සහ ව්‍යාපෘතිය විස්තර තබා ගනී, එබැවින් ඔබට නව මාර්ගය පිරිසිදුව ගමන් කළ හැකිය."</string>
     <string name="ui_fork_chat">"ෆෝර්ක් චැට්"</string>
     <string name="ui_voice_speech_input">"හඬ සහ කථන ආදානය"</string>
-    <string name="ui_you_can_transcribe_speech_with_groq_whisper">"ඔබගේ කතාවට පරිවර්තනය කළ හැකිය. Groq Whisper (අපේක්ෂව වේගවත් හා නිවැරදි වෘත්තීය පරිවර්තනය සමඟ hold/swipe හැසිරීම්) හෝ Android\'s inbuilt speech recognizer භාවිතා කරන්න.\n\n"</string>
+    <string name="ui_you_can_transcribe_speech_with_groq_whisper">"ඔබගේ කතාවට පරිවර්තනය කළ හැකිය. Groq Whisper (අපේක්ෂව වේගවත් හා නිවැරදි වෘත්තීය පරිවර්තනය සමඟ hold/swipe හැසිරීම්) හෝ Android's inbuilt speech recognizer භාවිතා කරන්න.\n\n"</string>
     <string name="ui_configure_groq_whisper_in_settings_with_your">"Configure කරන්න Groq Whisper ඔබගේ නිදහස් සමඟ Settings Groq API යතුර, නැත්නම් වහාම inbuilt speech භාවිතා කිරීම ආරම්භ කරන්න."</string>
     <string name="ui_configure_groq_whisper">"Configure කරන්න Groq Whisper"</string>
     <string name="ui_use_inbuilt_speech">"inbuilt speech භාවිතා කරන්න"</string>

@@ -442,7 +442,7 @@
     <string name="settings_root_project_permissions_desc">"Payagan ang ahente na humiling ng root sa mga napiling proyekto. Ang buong access mode ay hindi override ang pagpipiliang ito."</string>
     <string name="settings_root_everywhere_title">"Gamitin ang root kahit saan?"</string>
     <string name="settings_root_everywhere_note">"Nililimitahan ng pansamantalang root mode ang root sa isang session ng app, isang chat o isang aksyon, at sa mga proyektong pinapayagan mo."</string>
-    <string name="settings_root_everywhere_warning">"Ang pag-off nito ay nagbibigay-daan sa ahente na gamitin ang root sa bawat proyekto at makipag-chat hangga\'t aktibo ang root na koneksyon. Hindi na nalalapat ang mga pahintulot ng proyekto at mga limitasyon sa bawat paggamit."</string>
+    <string name="settings_root_everywhere_warning">"Ang pag-off nito ay nagbibigay-daan sa ahente na gamitin ang root sa bawat proyekto at makipag-chat hangga't aktibo ang root na koneksyon. Hindi na nalalapat ang mga pahintulot ng proyekto at mga limitasyon sa bawat paggamit."</string>
     <string name="settings_root_everywhere_caution">"I-off lang ito sa isang device na ganap mong kinokontrol. Ibinigay mo pa rin ang root nang tahasan nang isang beses pagkatapos magsimula ang bawat app."</string>
     <string name="settings_root_everywhere_confirm">"Gamitin ang root kahit saan"</string>
     <string name="settings_root_keep_temp">"Panatilihin ang pansamantalang mode"</string>
@@ -701,7 +701,7 @@
     <string name="chat_tools_wait">"Tapusin o ihinto ang kasalukuyang gawain bago magpalit ng mga tool."</string>
     <string name="chat_tools_save">"I-save ang mga tool"</string>
     <string name="chat_continue_code">"Magpatuloy sa Code"</string>
-    <string name="chat_handoff_description">"Pumili ng workspace para sa bagong Code na pag-uusap. Ang iyong talakayan ay nananatili sa Chat at ang konteksto nito ay nagpapatuloy. Walang tatakbo hangga\'t hindi ka nagpapadala ng mensahe."</string>
+    <string name="chat_handoff_description">"Pumili ng workspace para sa bagong Code na pag-uusap. Ang iyong talakayan ay nananatili sa Chat at ang konteksto nito ay nagpapatuloy. Walang tatakbo hangga't hindi ka nagpapadala ng mensahe."</string>
     <string name="chat_create_code">"Lumikha ng Code na pag-uusap"</string>
     <string name="chat_from_chat">"Mula sa Chat"</string>
     <string name="chat_empty_title">"Ano ang nasa isip mo?"</string>
@@ -1067,7 +1067,7 @@
     <string name="storage_prompt_grant">Grant access</string>
     <string name="storage_prompt_later">Not now</string>
     <string name="settings_storage_cards_title">Storage access cards</string>
-    <string name="settings_storage_cards_desc">Let the agent show a card with buttons to Android\'s storage pages when a task needs access. It never grants anything itself.</string>
+    <string name="settings_storage_cards_desc">Let the agent show a card with buttons to Android's storage pages when a task needs access. It never grants anything itself.</string>
     <string name="storage_card_title">Storage access needed</string>
     <string name="storage_card_title_granted">Storage access granted</string>
     <string name="storage_card_granted_body">The agent can use shared storage now. Tell it to continue.</string>
